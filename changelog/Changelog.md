@@ -1,8 +1,7 @@
-The Neo4j changelog is divided into different changelogs for different editions and releases. You'll find relevant links to all of these resources on this index page.
+The Neo4j changelog is divided into different changelogs for different editions and releases.
+You'll find relevant links to all of these resources on this index page.
 
-Please note that all changes are forwarded into later releases (where applicable), which means that the latest patch release of each minor version will contain all changes from all patch releases of all previous minor versions.
-
-For reference on how to write a good changelog update, see the [[guidelines|Changelog-guidelines]].
+For reference on how to write a good changelog statement, see the [[guidelines|Changelog-guidelines]].
 
 ###Under development
 * [[Neo4j 3.0|Neo4j-3.0-changelog]]
