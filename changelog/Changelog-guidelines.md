@@ -1,4 +1,5 @@
 The changelog statements are written in Markdown code, please see the [[GitHub Markdown help page|https://help.github.com/articles/markdown-basics/]] for a syntax overview.
+You could either clone this wiki repository, or update individual pages live.
 
 * The changelogs are divided between minor releases, and patch releases are separated by a headline each.
   * Use three hashes for a headline.
