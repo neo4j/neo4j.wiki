@@ -3,6 +3,9 @@
 
 Cypher:
 * Allow exists() to accept maps, enabling IS NOT NULL to work with LOAD CSV
+* Specifying `planner=cost` now gives the correct cost-based planner (IDP)
+* Fixes a bug where `MERGE` would create duplicate relationships if it had an array property
+* Functions `toInt()` and `toFloat()` will now accept arguments of type `CTNumber`
 
 ###2.3.0
 ######Includes all changes from [[2.2.6|Neo4j-2.2-Community-changelog#226]]
