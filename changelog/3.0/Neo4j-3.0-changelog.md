@@ -23,3 +23,6 @@ Cypher:
 * The slow query logging now also logs parameter values
   * [#5747](https://github.com/neo4j/neo4j/pull/5747)
 * Removes eagerness from query execution plans in cases where it is not necessary
+
+Desktop:
+* Updated to use JRE 1.8.0_60
