@@ -86,6 +86,9 @@ Query-logging:
   - dbms.querylog.rotation.threshold: Specifies at which file size the query log will auto-rotate
   - dbms.querylog.max_archives: Specifies maximum number of history files to keep
 
+Enterprise:
+* Add a metrics component to Neo4j Enterprise Edition, which can be configured to export metrics to Graphite, Ganglia and CSV files.
+
 ###2.3.0-M03
 ######Includes all changes from [[2.2.5|Neo4j-2.2-Enterprise-changelog#225]]
 
