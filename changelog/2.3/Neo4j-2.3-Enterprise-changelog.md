@@ -211,3 +211,8 @@ Import tool:
   Maximum total number of bad entries (nodes and relationships) during an import is still controlled
   using --bad-tolerance=<max bad entries>. Skipping of bad relationships/nodes can be enabled/disabled
   individually with --skip-duplicate-nodes and --skip-bad-relationships.
+
+Harness:
+* Expose GraphDatabaseService to be used in assertions
+* Support fixtures based on `Function<GraphDatabaseService,Void>`
+* Support running `Neo4jRule`/`TestServerBuilder` with an existing database
