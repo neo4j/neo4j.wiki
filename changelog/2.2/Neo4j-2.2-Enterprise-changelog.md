@@ -72,6 +72,9 @@ Cluster:
   This solves an issue where in clusters with all but one instances configured slave only, master
   failure and rejoin would still leave the cluster without master.
 
+Com:
+* `TransactionCommittingResponseUnpacker` takes even more advantage of batching when applying transactions to avoid overhead that occurs after each normal transaction
+
 ###2.2.5
 ######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
 Csv:
