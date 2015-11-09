@@ -5,6 +5,8 @@ Cypher:
   for all non-schema changing updates.
 * Fixes #5631 - MERGE with multiple labels with uniqueness constraints
 * Fixed issue around aggregation and literal maps
+* Fixes #5768 - planner erroneously trying to use an index to solve a match/predicate pair when the predicate depends on the match
+* Fixes #5799 - issues with variable length relationships of length one
 
 ###2.2.6
 ######Includes all changes from [[2.1.8|Neo4j-2.1-Advanced-changelog#218]]

@@ -23,6 +23,14 @@ Cypher:
 * The slow query logging now also logs parameter values
   * [#5747](https://github.com/neo4j/neo4j/pull/5747)
 * Removes eagerness from query execution plans in cases where it is not necessary
+* `HAS` is no longer supported
+  * [#5816](https://github.com/neo4j/neo4j/pull/5816)
+* Fixes #5742 - problems with `DELETE`
+  * [#5810](https://github.com/neo4j/neo4j/pull/5810)
+* Fixes #5714 - compiling queries scales exponentially
+  * [#5821](https://github.com/neo4j/neo4j/pull/5821)
+* Spatial functions `point()` and `distance()` are now supported
+  * [#5520](https://github.com/neo4j/neo4j/pull/5520)
 
 Desktop:
 * Updated to use JRE 1.8.0_60

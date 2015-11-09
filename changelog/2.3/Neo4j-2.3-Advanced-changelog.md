@@ -6,6 +6,8 @@ Cypher:
 * Specifying `planner=cost` now gives the correct cost-based planner (IDP)
 * Fixes a bug where `MERGE` would create duplicate relationships if it had an array property
 * Functions `toInt()` and `toFloat()` will now accept arguments of type `CTNumber`
+* Fixes #5779 - false positive warnings about Cartesian products
+* Fixes #5745 - inability to `ORDER BY` boolean properties
 
 ###2.3.0
 ######Includes all changes from [[2.2.6|Neo4j-2.2-Advanced-changelog#226]]
