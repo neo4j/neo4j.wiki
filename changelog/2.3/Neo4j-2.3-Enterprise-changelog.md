@@ -1,5 +1,4 @@
 ###2.3.1
-######Not yet released
 
 Browser:
 * :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)
