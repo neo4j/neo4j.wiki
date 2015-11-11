@@ -1,4 +1,5 @@
 ###2.3.1
+######Includes all changes from [[2.2.7|Neo4j-2.2-Enterprise-changelog#227]]
 
 Browser:
 * :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)
