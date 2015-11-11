@@ -8,6 +8,25 @@ Cypher:
 * Fixes #5768 - planner erroneously trying to use an index to solve a match/predicate pair when the predicate depends on the match
 * Fixes #5799 - issues with variable length relationships of length one
 
+Kernel:
+* Made index sampling for indexes w/o uniqueness constraint more accurate.
+
+Import Tool:
+* Fixes issue where nodes with many labels wouldn't be stored correctly. Issue might have been
+  observed as an InvalidRecordException about dynamic record for the node labels when loading the labels.
+* Treats extra data columns from input sources, i.e. values that have no corresponding header as "bad".
+  Added option --ignore-extra-columns to be able to merely log those into the "bad" file.
+
+Server:
+* rrdb file for node/relationship counters in the legacy webadmin UI moved to its own directory,
+  outside of the directory of the graph database. Defaults to data/rrd.
+
+Packaging:
+* If neo4j server, when asking it to stop, doesn't manage to shut down on its within the timeout
+  a warning will be displayed in the console and waiting will continue. Previously the server would
+  be forcefully shut down, resulting in database needing recovery on the next startup.
+* Resolved issues with Neo4j failing to start because of lsof issues.
+
 ###2.2.6
 ######Includes all changes from [[2.1.8|Neo4j-2.1-Advanced-changelog#218]]
 Cypher:
