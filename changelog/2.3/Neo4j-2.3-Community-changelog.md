@@ -1,6 +1,9 @@
 ###2.3.1
 ######Not yet released
 
+Browser:
+* :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)
+
 Cypher:
 * Allow exists() to accept maps, enabling IS NOT NULL to work with LOAD CSV
 * Specifying `planner=cost` now gives the correct cost-based planner (IDP)
