@@ -1,8 +1,10 @@
 ###2.3.1
-######Not yet released
+######Includes all changes from [[2.2.7|Neo4j-2.2-Community-changelog#227]]
 
 Browser:
 * :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)
+* Adds tooltips to icons
+* Adds references to query plans
 
 Cypher:
 * Allow exists() to accept maps, enabling IS NOT NULL to work with LOAD CSV
@@ -11,6 +13,13 @@ Cypher:
 * Functions `toInt()` and `toFloat()` will now accept arguments of type `CTNumber`
 * Fixes #5779 - false positive warnings about Cartesian products
 * Fixes #5745 - inability to `ORDER BY` boolean properties
+
+Kernel:
+* Fixes issue where exception would be thrown when trying to list relationships for dense node w/o any relationships left.
+* Fixes issue starting BatchInserter when run in enterprise edition.
+
+Packaging:
+* Adds more PowerShell scripts to common Neo4j Server tasks.
 
 ###2.3.0
 ######Includes all changes from [[2.2.6|Neo4j-2.2-Community-changelog#226]]
