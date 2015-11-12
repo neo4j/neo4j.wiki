@@ -3,6 +3,8 @@
 
 Browser:
 * :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)
+* Adds tooltips to icons
+* Adds references to query plans
 
 Cypher:
 * Allow exists() to accept maps, enabling IS NOT NULL to work with LOAD CSV
@@ -11,6 +13,21 @@ Cypher:
 * Functions `toInt()` and `toFloat()` will now accept arguments of type `CTNumber`
 * Fixes #5779 - false positive warnings about Cartesian products
 * Fixes #5745 - inability to `ORDER BY` boolean properties
+
+Kernel:
+* Fixes issue where exception would be thrown when trying to list relationships for dense node w/o any relationships left.
+* Fixes issue starting BatchInserter when run in enterprise edition.
+
+Packaging:
+* Adds more PowerShell scripts to common Neo4j Server tasks.
+
+Cluster:
+* Fixes issue where temporarily failed instance would, when it came back, pass around invalid suspicions potentially resulting in more instabilities
+
+HA:
+* Fixes issue where master could wait an unnecessarily long time to switch to master once it get elected as master. This fix should reduce
+  observed windows of cluster being temporarily without master.
+* Fixes a race condition where voting would fail if there was a concurrent role switch happening.
 
 ###2.3.0
 ######Includes all changes from [[2.2.6|Neo4j-2.2-Enterprise-changelog#226]]
