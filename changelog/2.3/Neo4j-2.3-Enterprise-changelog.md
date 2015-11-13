@@ -1,3 +1,5 @@
+###2.3.2
+
 ###2.3.1
 ######Includes all changes from [[2.2.7|Neo4j-2.2-Enterprise-changelog#227]]
 
