@@ -35,6 +35,7 @@ Cypher:
 Desktop:
 * Updated to use JRE 1.8.0_60
 
-Server:
-* Introduction of Bolt binary protocol, available by default on port 7687
+Server & Drivers:
+* Introduction of Bolt binary protocol, available by default on port 7687. This protocol, along with the new drivers, provide a brand new surface for Cypher execution, with a more equal experience across languages.
   * For full details, see http://alpha.neohq.net/
+* First release of Java driver (Python and JS drivers to follow shortly)
