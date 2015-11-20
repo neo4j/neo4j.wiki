@@ -1,4 +1,6 @@
 ###2.3.2
+######Not yet released
+######Includes all changes from [[2.2.8|Neo4j-2.2-Enterprise-changelog#228]]
 
 ###2.3.1
 ######Includes all changes from [[2.2.7|Neo4j-2.2-Enterprise-changelog#227]]

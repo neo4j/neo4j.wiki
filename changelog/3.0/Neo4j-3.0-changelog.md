@@ -26,6 +26,7 @@ Cypher:
   * Fixes #5714 - compiling queries scales exponentially - [#5821](https://github.com/neo4j/neo4j/pull/5821)
   * Fixes numeric overflow in AVG and SUM - [#5707](https://github.com/neo4j/neo4j/pull/5707)
   * Fixes #5777 - toString should support boolean - [#5879](https://github.com/neo4j/neo4j/pull/5879), [#5900](https://github.com/neo4j/neo4j/pull/5900)
+  * Equality should treat chars as strings - [#5909](https://github.com/neo4j/neo4j/pull/5909)
 
 Desktop:
 * Updated to use JRE 1.8.0_60
