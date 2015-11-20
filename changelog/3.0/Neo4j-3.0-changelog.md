@@ -8,7 +8,9 @@ Cypher:
 * Initial support for update queries in the cost-based planner:
   * `CREATE` nodes and relationships - [#5593](https://github.com/neo4j/neo4j/pull/5593)
   * `DELETE` and `DETACH DELETE` - [#5678](https://github.com/neo4j/neo4j/pull/5678), [#5534](https://github.com/neo4j/neo4j/pull/5534)
-  * `SET` and `REMOVE` with labels - * [#5700](https://github.com/neo4j/neo4j/pull/5700), [#5740](https://github.com/neo4j/neo4j/pull/5740)
+  * `SET` and `REMOVE` labels - [#5700](https://github.com/neo4j/neo4j/pull/5700), [#5740](https://github.com/neo4j/neo4j/pull/5740)
+  * `SET` properties - [#5876](https://github.com/neo4j/neo4j/pull/5876)
+  * `MERGE` node - [#5907](https://github.com/neo4j/neo4j/pull/5907)
 * General improvements and performance enhancements:
   * Removes eagerness from query execution plans in cases where it is not necessary
   * Improved performance for counting queries by utilizing the counts store - [#5506](https://github.com/neo4j/neo4j/pull/5506)
@@ -16,10 +18,14 @@ Cypher:
   * The slow query logging now also logs parameter values - [#5747](https://github.com/neo4j/neo4j/pull/5747)
   * Removed deprecated `has()` function (use `exists()` instead) - [#5816](https://github.com/neo4j/neo4j/pull/5816)
   * Added initial support for spatial functions `point()` and `distance()` - [#5520](https://github.com/neo4j/neo4j/pull/5520)
+  * Use term **_variable_** to refer to _the concept previously know as identifier_ - [#5881](https://github.com/neo4j/neo4j/pull/5881)
+  * Take exclusive locks for incrementing properties - [#5891](https://github.com/neo4j/neo4j/pull/5891) 
 * Bug-fixes:
-  * Fixes #5432 -- `percentileCont` and `percentileDisc` accepts bad arguments - [#5701](https://github.com/neo4j/neo4j/pull/5701)
+  * Fixes #5432 - `percentileCont` and `percentileDisc` accepts bad arguments - [#5701](https://github.com/neo4j/neo4j/pull/5701)
   * Fixes #5742 - problems with `DELETE` - [#5810](https://github.com/neo4j/neo4j/pull/5810)
   * Fixes #5714 - compiling queries scales exponentially - [#5821](https://github.com/neo4j/neo4j/pull/5821)
+  * Fixes numeric overflow in AVG and SUM - [#5707](https://github.com/neo4j/neo4j/pull/5707)
+  * Fixes #5777 - toString should support boolean - [#5879](https://github.com/neo4j/neo4j/pull/5879), [#5900](https://github.com/neo4j/neo4j/pull/5900)
 
 Desktop:
 * Updated to use JRE 1.8.0_60
