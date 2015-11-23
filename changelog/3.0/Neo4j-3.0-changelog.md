@@ -4,6 +4,8 @@ Instead, if a change is edition-specific, this will be reflected by a subbullet 
 ###3.0.0-M01
 ######Not yet released
 
+NOTE: Requires java 8
+
 Cypher:
 * Initial support for update queries in the cost-based planner:
   * `CREATE` nodes and relationships - [#5593](https://github.com/neo4j/neo4j/pull/5593)
@@ -35,3 +37,9 @@ Server & Drivers:
 * Introduction of Bolt binary protocol, available by default on port 7687. This protocol, along with the new drivers, provide a brand new surface for Cypher execution, with a more equal experience across languages.
   * For full details, see http://alpha.neohq.net/
 * First release of Java driver (Python and JS drivers to follow shortly)
+* Removes RRDB and the dashboard in legacy webadmin interface
+
+Metrics:
+* Deprecate metrics reporting into a single csv file since support event based metrics was added.
+  Event based metrics don't have a fixed interval which makes it impossible to log alongside
+  other events arriving at different intervals.
