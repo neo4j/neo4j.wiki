@@ -2,6 +2,9 @@
 ######Not yet released
 ######Includes all changes from [[2.2.8|Neo4j-2.2-Community-changelog#228]]
 
+Cypher:
+* Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
+
 ###2.3.1
 ######Includes all changes from [[2.2.7|Neo4j-2.2-Community-changelog#227]]
 

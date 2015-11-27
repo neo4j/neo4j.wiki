@@ -5,6 +5,9 @@
 Metrics:
 * Collection of the metrics data is disabled by default, since there are no reporters (e.g., Graphite, Ganglia, CSV) enabled by default
 
+Cypher:
+* Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
+
 ###2.3.1
 ######Includes all changes from [[2.2.7|Neo4j-2.2-Enterprise-changelog#227]]
 

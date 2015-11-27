@@ -1,10 +1,17 @@
 For Neo4j 3.0 and later versions, the changelog is no longer split between the editions.
 Instead, if a change is edition-specific, this will be reflected by a subbullet in the changelog statement.
 
-###3.0.0-M01
+NOTE: All 3.0.x versions and milestones require java 8
+
+###3.0.0-M02
 ######Not yet released
 
-NOTE: Requires java 8
+Cypher:
+* Bug-fixes:
+  * Fixes #5902 - Regression: NoSuchIndex is now a DatabaseError - [#5925](https://github.com/neo4j/neo4j/pull/5925)
+  * Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
+
+###3.0.0-M01
 
 Cypher:
 * Initial support for update queries in the cost-based planner:
