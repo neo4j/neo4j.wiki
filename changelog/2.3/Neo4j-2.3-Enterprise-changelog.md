@@ -3,6 +3,7 @@
 
 Metrics:
 * Collection of the metrics data is disabled by default, since there are no reporters (e.g., Graphite, Ganglia, CSV) enabled by default
+* No default for csv output directory. The old default (database store directory) was sub-optimal and confusing due to mixing of csv files with database files
 
 Cypher:
 * Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
