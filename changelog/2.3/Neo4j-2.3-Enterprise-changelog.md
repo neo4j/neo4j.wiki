@@ -1,6 +1,5 @@
 ###2.3.2
 ######Not yet released
-######Includes all changes from [[2.2.8|Neo4j-2.2-Enterprise-changelog#228]]
 
 Metrics:
 * Collection of the metrics data is disabled by default, since there are no reporters (e.g., Graphite, Ganglia, CSV) enabled by default
