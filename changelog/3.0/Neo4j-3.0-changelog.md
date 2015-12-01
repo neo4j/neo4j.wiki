@@ -12,6 +12,7 @@ Cypher:
   * Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
 
 ###3.0.0-M01
+######Includes all changes from [[2.3.1|Neo4j-2.3-Enterprise-changelog#231]]
 
 Cypher:
 * Initial support for update queries in the cost-based planner:
