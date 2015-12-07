@@ -10,6 +10,9 @@ Cypher:
 * Bug-fixes:
   * Fixes #5902 - Regression: NoSuchIndex is now a DatabaseError - [#5925](https://github.com/neo4j/neo4j/pull/5925)
   * Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
+* General improvements and performance enhancements:
+  * Read-only queries will no longer grab locks when using unique indexes - [#5988](https://github.com/neo4j/neo4j/pull/5988)
+* Cypher queries can now be forced to run eagerly by specifying the pre-parsing option `updateStrategy = eager` - [#5968](https://github.com/neo4j/neo4j/pull/5968)
 
 ###3.0.0-M01
 ######Includes all changes from [[2.3.1|Neo4j-2.3-Enterprise-changelog#231]]
