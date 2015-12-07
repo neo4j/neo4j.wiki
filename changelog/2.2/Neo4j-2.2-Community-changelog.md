@@ -4,6 +4,8 @@
 Cypher:
 * Equality should treat chars as strings - [#5909](https://github.com/neo4j/neo4j/pull/5909)
 * Fixes #5902 - Regression: NoSuchIndex is now a DatabaseError - [#5925](https://github.com/neo4j/neo4j/pull/5925)
+* Fixes #5921 - type expectation for `IN` being too specific
+* Fixes an issue with inner variables in `FOREACH`
 
 ###2.2.7
 ######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
