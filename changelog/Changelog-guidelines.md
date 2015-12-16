@@ -3,8 +3,9 @@ You could either clone this wiki repository, or update individual pages live.
 
 * The changelogs are divided between minor releases, and patch releases are separated by a headline each.
   * Use three hashes for a headline.
-  * Indicate which patch release of the previous minor release that is included in this release using six dashes after the headline.
+  * Indicate which patch release of the previous minor release is included in this release by using six dashes after the headline.
   (This is of course only known at release time and not during development of the current release.)
+* Forward-copy the changelog statement to the later versions, since there's no reliable way to indicate which changes of a previous minor release are included in a later release.
 * Each changelog statement should be one bullet point, and if applicable contain a link to a pull request in a sub-bullet point.
   * If a change is specific to a certain minor release only, indicate this in a sub-bullet point.
 * Changelog statements are divided between different modules, and each module with changes in the relevant version should be headlined with a simple colon.
