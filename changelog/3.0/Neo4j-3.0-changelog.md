@@ -20,6 +20,10 @@ Cypher:
 * The pre-parsing option `planner=greedy` is no longer supported, and that planner has been removed - [#6051](https://github.com/neo4j/neo4j/pull/6051)
 * Cypher queries can now be forced to run eagerly by specifying the pre-parsing option `updateStrategy = eager` - [#5968](https://github.com/neo4j/neo4j/pull/5968)
 
+Bolt protocol:
+* A special preamble message is now required to connect to Bolt V1 - [#6006](https://github.com/neo4j/neo4j/pull/6006)
+* Bolt TCP, TLS, WebSocket and Secure WebSocket now all run over the same port [#6020](https://github.com/neo4j/neo4j/pull/6020)
+
 ###3.0.0-M01
 ######Includes all changes from [[2.3.1|Neo4j-2.3-Enterprise-changelog#231]]
 
