@@ -31,7 +31,7 @@ Bolt protocol:
 Kernel:
 * Deprecated support for Ganglia as an output for metrics information. - [#5993] (https://github.com/neo4j/neo4j/pull/5993)
 * Upgrade to Lucene 5, with support for upgrading databases with older Lucene versions. - [#5861] (https://github.com/neo4j/neo4j/pull/5861)
-* Fixes an issue in OSX where a file limit warning would be shown unnecessarliy when using neo4j console. - [#6080] (https://github.com/neo4j/neo4j/pull/6080)
+* Fixes an issue in OSX where a file limit warning would be shown unnecessarily when using neo4j console. - [#6080] (https://github.com/neo4j/neo4j/pull/6080)
 * Makes import tool more flexible with csv delimiter values. - [#6034] (https://github.com/neo4j/neo4j/pull/6034)
 * Fixes #5996 - Calling the terminate method of a transaction after the close method causes the following transaction to fail. - [#6075] (https://github.com/neo4j/neo4j/pull/6075)
 * The migration process now logs progress information in the user log. - [#6050] (https://github.com/neo4j/neo4j/pull/6050)
