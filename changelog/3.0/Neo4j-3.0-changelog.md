@@ -28,6 +28,18 @@ Bolt protocol:
 * A special preamble message is now required to connect to Bolt V1 - [#6006](https://github.com/neo4j/neo4j/pull/6006)
 * Bolt TCP, TLS, WebSocket and Secure WebSocket now all run over the same port [#6020](https://github.com/neo4j/neo4j/pull/6020)
 
+Kernel:
+* Deprecated support for Ganglia as an output for metrics information. - [#5993] (https://github.com/neo4j/neo4j/pull/5993)
+* Upgrade to Lucene 5, with support for upgrading databases with older Lucene versions. - [#5861] (https://github.com/neo4j/neo4j/pull/5861)
+* Fixes an issue in OSX where a file limit warning would be shown unnecessarliy when using neo4j console. - [#6080] (https://github.com/neo4j/neo4j/pull/6080)
+* Makes import tool more flexible about column delimiter values. - [#6034] (https://github.com/neo4j/neo4j/pull/6034)
+* Fixes #5996 - Calling the terminate method of a transaction after the close method causes the following transaction to fail. - [#6075] (https://github.com/neo4j/neo4j/pull/6075)
+* The migration process now logs progress information in the user log. - [#6050] (https://github.com/neo4j/neo4j/pull/6050)
+* Add the option to trace ComExceptions when debug-level logging is turned on. - [#6117] (https://github.com/neo4j/neo4j/pull/6117)
+
+Shell: 
+* Fixed problem of neo4j-shell not starting as correct Neo4j edition. - [#5995] (https://github.com/neo4j/neo4j/pull/5995)
+
 ###3.0.0-M01
 ######Includes all changes from [[2.3.1|Neo4j-2.3-Community-changelog#231]]
 
