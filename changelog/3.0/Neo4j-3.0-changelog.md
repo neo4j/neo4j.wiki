@@ -14,15 +14,15 @@ Cypher:
   * The cost-based planner will now plan a hash join by value instead of a cartesian product, if possible - [#6015](https://github.com/neo4j/neo4j/pull/6015)
   * The pre-parsing option `planner=greedy` is no longer supported, and that planner has been removed - [#6051](https://github.com/neo4j/neo4j/pull/6051)
   * Cypher queries can now be forced to run eagerly by specifying the pre-parsing option `updateStrategy = eager` - [#5968](https://github.com/neo4j/neo4j/pull/5968)
-  * Improved performance of shortestPath with predicates involving all nodes in the path (#5974)[https://github.com/neo4j/neo4j/pull/5974]
+  * Improved performance of shortestPath with predicates involving all nodes in the path [#5974](https://github.com/neo4j/neo4j/pull/5974)
 * Bug-fixes:
   * `shortestPath` has been reworked, and will now use an exhaustive Cypher search of the graph in cases where the standard algorithm will fail to find a path - [#6004](https://github.com/neo4j/neo4j/pull/6004)
   * Fixes #5902 - Regression: NoSuchIndex is now a DatabaseError - [#5925](https://github.com/neo4j/neo4j/pull/5925)
   * Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
   * Fixed a bug with `CREATE UNIQUE` where it would sometimes fail in a concurrent scenario - [#5999](https://github.com/neo4j/neo4j/pull/5999)
   * Fixes #5986 - The planner incorrectly plans an index seek by range for `n.prop > m.prop` where `n` and `m` are nodes [#6063](https://github.com/neo4j/neo4j/pull/6063)
-  * Fixes bug in new count-store optimization on empty database - (#6053)[https://github.com/neo4j/neo4j/pull/6053]
-  * Makes query plans logged to logfile more readable - (#6100)[https://github.com/neo4j/neo4j/pull/6100]
+  * Fixes bug in new count-store optimization on empty database - [#6053](https://github.com/neo4j/neo4j/pull/6053)
+  * Makes query plans logged to logfile more readable - [#6100](https://github.com/neo4j/neo4j/pull/6100)
 
 Bolt protocol:
 * A special preamble message is now required to connect to Bolt V1 - [#6006](https://github.com/neo4j/neo4j/pull/6006)

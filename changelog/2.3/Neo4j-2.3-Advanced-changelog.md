@@ -6,7 +6,7 @@ Cypher:
 * Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
 * Fixed a bug with `CREATE UNIQUE` where it would sometimes fail in a concurrent scenario - [#5999](https://github.com/neo4j/neo4j/pull/5999)
 * Fixes #5986 - The planner incorrectly plans an index seek by range for `n.prop > m.prop` where `n` and `m` are nodes [#6063](https://github.com/neo4j/neo4j/pull/6063)
-* Improved performance of shortestPath with predicates involving all nodes in the path (#5974)[https://github.com/neo4j/neo4j/pull/5974]
+* Improved performance of shortestPath with predicates involving all nodes in the path [#5974](https://github.com/neo4j/neo4j/pull/5974)
 
 ###2.3.1
 ######Includes all changes from [[2.2.7|Neo4j-2.2-Community-changelog#227]]
