@@ -1,5 +1,5 @@
 For Neo4j 3.0 and later versions, the changelog is no longer split between the editions.
-Instead, if a change is edition-specific, this will be reflected by a subbullet in the changelog statement.
+Instead, if a change is edition-specific, this will be reflected by a sub-bullet in the changelog statement.
 
 NOTE: All 3.0.x versions and milestones require java 8
 
@@ -7,25 +7,29 @@ NOTE: All 3.0.x versions and milestones require java 8
 ######Not yet released
 
 Cypher:
+* Additional support for update queries in the cost-based planner:
+  * Support for `REMOVE` in the cost-based planner [#6071](https://github.com/neo4j/neo4j/pull/6071)
+* General improvements and performance enhancements:
+  * Read-only queries will no longer grab locks when using unique indexes - [#5988](https://github.com/neo4j/neo4j/pull/5988)
+  * The cost-based planner will now plan a hash join by value instead of a cartesian product, if possible - [#6015](https://github.com/neo4j/neo4j/pull/6015)
+  * The pre-parsing option `planner=greedy` is no longer supported, and that planner has been removed - [#6051](https://github.com/neo4j/neo4j/pull/6051)
+  * Cypher queries can now be forced to run eagerly by specifying the pre-parsing option `updateStrategy = eager` - [#5968](https://github.com/neo4j/neo4j/pull/5968)
+  * Improved performance of shortestPath with predicates involving all nodes in the path (#5974)[https://github.com/neo4j/neo4j/pull/5974]
 * Bug-fixes:
+  * `shortestPath` has been reworked, and will now use an exhaustive Cypher search of the graph in cases where the standard algorithm will fail to find a path - [#6004](https://github.com/neo4j/neo4j/pull/6004)
   * Fixes #5902 - Regression: NoSuchIndex is now a DatabaseError - [#5925](https://github.com/neo4j/neo4j/pull/5925)
   * Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
   * Fixed a bug with `CREATE UNIQUE` where it would sometimes fail in a concurrent scenario - [#5999](https://github.com/neo4j/neo4j/pull/5999)
   * Fixes #5986 - The planner incorrectly plans an index seek by range for `n.prop > m.prop` where `n` and `m` are nodes [#6063](https://github.com/neo4j/neo4j/pull/6063)
-* General improvements and performance enhancements:
-  * Read-only queries will no longer grab locks when using unique indexes - [#5988](https://github.com/neo4j/neo4j/pull/5988)
-  * The cost-based planner will now plan a hash join by value instead of a cartesian product, if possible - [#6015](https://github.com/neo4j/neo4j/pull/6015)
-  * Support for `REMOVE` in the cost-based planner [#6071](https://github.com/neo4j/neo4j/pull/6071)
-* `shortestPath` has been reworked, and will now use an exhaustive Cypher search of the graph in cases where the standard algorithm will fail to find a path - [#6004](https://github.com/neo4j/neo4j/pull/6004)
-* The pre-parsing option `planner=greedy` is no longer supported, and that planner has been removed - [#6051](https://github.com/neo4j/neo4j/pull/6051)
-* Cypher queries can now be forced to run eagerly by specifying the pre-parsing option `updateStrategy = eager` - [#5968](https://github.com/neo4j/neo4j/pull/5968)
+  * Fixes bug in new count-store optimization on empty database - (#6053)[https://github.com/neo4j/neo4j/pull/6053]
+  * Makes query plans logged to logfile more readable - (#6100)[https://github.com/neo4j/neo4j/pull/6100]
 
 Bolt protocol:
 * A special preamble message is now required to connect to Bolt V1 - [#6006](https://github.com/neo4j/neo4j/pull/6006)
 * Bolt TCP, TLS, WebSocket and Secure WebSocket now all run over the same port [#6020](https://github.com/neo4j/neo4j/pull/6020)
 
 ###3.0.0-M01
-######Includes all changes from [[2.3.1|Neo4j-2.3-Enterprise-changelog#231]]
+######Includes all changes from [[2.3.1|Neo4j-2.3-Community-changelog#231]]
 
 Cypher:
 * Initial support for update queries in the cost-based planner:
