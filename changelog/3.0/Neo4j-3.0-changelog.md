@@ -6,6 +6,10 @@ NOTE: All 3.0.x versions and milestones require java 8
 ###3.0.0-M02
 ######Not yet released
 
+Known issues:
+* Write performance regressions have been noted under heavy load compared to 3.0.0-M01
+
+
 Cypher:
 * Additional support for update queries in the cost-based planner:
   * Support for `REMOVE` in the cost-based planner [#6071](https://github.com/neo4j/neo4j/pull/6071)
