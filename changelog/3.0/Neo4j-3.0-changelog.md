@@ -8,6 +8,7 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 Known issues:
 * Write performance regressions have been noted under heavy load compared to 3.0.0-M01
+* Cypher 2.3 compatibility might not function properly for some queries. For example, errors have been triggered when calculating shortest paths.
 
 
 Cypher:
