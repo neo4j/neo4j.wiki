@@ -7,6 +7,15 @@ Cypher:
 * Fixes #5921 - type expectation for `IN` being too specific
 * Fixes an issue with inner variables in `FOREACH`
 
+Kernel:
+* Fix a bug with legacy index transaction state, that could lead to missing index entries, when a transaction involve both a node legacy index and a relationship legacy index, that both have the same name, and one of the indexes is dropped or relationships are removed from the relationship legacy index. [#6022](https://github.com/neo4j/neo4j/pull/6022)
+
+Import Tool:
+* `import-tool` can now configure custom characters for quoting and field delimiting, using `--quote` and `--delimiter` respectively. [#6034](https://github.com/neo4j/neo4j/pull/6034)
+
+Packaging:
+* `neo4j stop` now prints "done" when it completes successfully. [#5949](https://github.com/neo4j/neo4j/pull/5949)
+
 ###2.2.7
 ######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
 Cypher:
