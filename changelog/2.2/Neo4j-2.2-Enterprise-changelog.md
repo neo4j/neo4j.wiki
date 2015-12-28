@@ -7,6 +7,20 @@ Cypher:
 * Fixes #5921 - type expectation for `IN` being too specific
 * Fixes an issue with inner variables in `FOREACH`
 
+Kernel:
+* Fix a bug with legacy index transaction state, that could lead to missing index entries, when a transaction involve both a node legacy index and a relationship legacy index, that both have the same name, and one of the indexes is dropped or relationships are removed from the relationship legacy index. [#6022](https://github.com/neo4j/neo4j/pull/6022)
+
+Import Tool:
+* `import-tool` can now configure custom characters for quoting and field delimiting, using `--quote` and `--delimiter` respectively. [#6034](https://github.com/neo4j/neo4j/pull/6034)
+
+Packaging:
+* `neo4j stop` now prints "done" when it completes successfully. [#5949](https://github.com/neo4j/neo4j/pull/5949)
+
+HA:
+* Fix a problem where a master switch could put slave instances in a state, where they never re-planned queries. This could lead to slow query execution on the slave instances, due to bad execution plans. [#5935](https://github.com/neo4j/neo4j/pull/5935)
+* Fix a problem where internal transaction pools would incorrectly hold on to the defunct lock manager from the previous epoch after a master switch, which would then cause arbitrary future transactions to fail with a "MasterClient214 could not connect" ComException. [#6075](https://github.com/neo4j/neo4j/pull/6075)
+* Fix numerous cases where the internal ComException could bubble out to user-land. We now throw more user-friendly exceptions instead, typically TransientTransactionFailureException. [#6102](https://github.com/neo4j/neo4j/pull/6102) [#6146](https://github.com/neo4j/neo4j/pull/6146)
+
 ###2.2.7
 ######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
 Cypher:
