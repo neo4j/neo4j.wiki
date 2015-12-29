@@ -1,5 +1,5 @@
 ###2.2.8
-######Not yet released
+######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
 
 Cypher:
 * Equality should treat chars as strings - [#5909](https://github.com/neo4j/neo4j/pull/5909)
