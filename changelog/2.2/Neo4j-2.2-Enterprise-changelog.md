@@ -6,6 +6,7 @@ Cypher:
 * Fixes #5902 - Regression: NoSuchIndex is now a DatabaseError - [#5925](https://github.com/neo4j/neo4j/pull/5925)
 * Fixes #5921 - type expectation for `IN` being too specific
 * Fixes an issue with inner variables in `FOREACH`
+* Stop taking locks when reading from unique indexes, [#5988](https://github.com/neo4j/neo4j/pull/5988).
 
 Kernel:
 * Fix a bug with legacy index transaction state, that could lead to missing index entries, when a transaction involve both a node legacy index and a relationship legacy index, that both have the same name, and one of the indexes is dropped or relationships are removed from the relationship legacy index. [#6022](https://github.com/neo4j/neo4j/pull/6022)
