@@ -5,7 +5,7 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ###3.0.0-M03
 
-##Not yet released
+######Not yet released
 
 ###3.0.0-M02
 
