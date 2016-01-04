@@ -4,7 +4,6 @@ Instead, if a change is edition-specific, this will be reflected by a sub-bullet
 NOTE: All 3.0.x versions and milestones require java 8
 
 ###3.0.0-M02
-######Not yet released
 
 Known issues:
 * Write performance regressions have been noted under heavy load compared to 3.0.0-M01
