@@ -7,6 +7,13 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ######Not yet released
 
+Packaging:
+* `neo4j start` no longer waits for Neo4j to be up before it exits. As a consequence the `neo4j start-no-wait` option has been removed. To wait for Neo4j you should now poll the HTTP endpoint (e.g. `http://localhost:7474`) until you get a `200` reponse.
+* `neo4j start` now issues a `nohup`, so Neo4j will keep running when the current shell session exits.
+* Unofficial support for Cygwin has been dropped.
+* Support for Bash version 3.1 and earlier has been dropped.
+* All `neo4j` and `neo4j-arbiter` commands now require a valid Java environment.
+
 ###3.0.0-M02
 
 Known issues:
