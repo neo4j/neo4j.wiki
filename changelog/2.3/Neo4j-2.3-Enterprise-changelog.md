@@ -1,15 +1,37 @@
 ###2.3.2
-######Not yet released
+######Not yet released; Includes all changes from [[2.2.8|Neo4j-2.2-Enterprise-changelog#228]]
+
+Kernel:
+* Fix a bug where graph-global node and relationship scans would miss changes in the current transaction. [#5888](https://github.com/neo4j/neo4j/pull/5888)
+* Fix a bug where a particular sequence of mutually cancelling drops and creates of constraints would lead to effectively read-only transactions being erroneously considered as write transactions. [#5953](https://github.com/neo4j/neo4j/pull/5953)
+* Fix bug [#6133](https://github.com/neo4j/neo4j/issues/6133) where configuring `string_array_size` and `array_block_size` to different values would sometimes prevent the database from reading large string properties. [#6141](https://github.com/neo4j/neo4j/pull/6141)
 
 Metrics:
 * Collection of the metrics data is disabled by default, since there are no reporters (e.g., Graphite, Ganglia, CSV) enabled by default
 * No default for csv output directory. The old default (database store directory) was sub-optimal and confusing due to mixing of csv files with database files
+* Single-CSV-file metrics reporting has been deprecated, and will be removed in the next major release. [#5892](https://github.com/neo4j/neo4j/pull/5892)
+* Ganglia metrics reporting has been marked as deprecated. [#5993](https://github.com/neo4j/neo4j/pull/5993)
 
 Cypher:
 * Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
 * Fixed a bug with `CREATE UNIQUE` where it would sometimes fail in a concurrent scenario - [#5999](https://github.com/neo4j/neo4j/pull/5999)
 * Fixes #5986 - The planner incorrectly plans an index seek by range for `n.prop > m.prop` where `n` and `m` are nodes [#6063](https://github.com/neo4j/neo4j/pull/6063)
 * Improved performance of shortestPath with predicates involving all nodes in the path [#5974](https://github.com/neo4j/neo4j/pull/5974)
+
+Server:
+* The batch end-point now ignores unparsable placeholder marks, fixing [#5664](https://github.com/neo4j/neo4j/issues/5664). [#6032](https://github.com/neo4j/neo4j/pull/6032)
+
+Shell:
+* The `neo4j-shell` in the Enterprise distribution now supports Property Existence Constraints when opening Enterprise Edition databases with `-path`. [#5995](https://github.com/neo4j/neo4j/pull/5995)
+
+Packaging:
+* Fix a bug where `neo4j console` would mistakenly warn about file descriptor limits on OS X, fixing [#159](https://github.com/neo4j/neo4j/issues/159). [#6080](https://github.com/neo4j/neo4j/pull/6080)
+
+HA:
+* Fix a bug where HA instances could not join a cluster because they in certain cases could not resolve the addresses of other members of the cluster. [#5869](https://github.com/neo4j/neo4j/pull/5869) [#5930](https://github.com/neo4j/neo4j/pull/5930) [#5932](https://github.com/neo4j/neo4j/pull/5932)
+* Add a `fixed_asc` option for the `ha.tx_push_strategy` that makes HA failover a little more deterministic in which instance becomes the new master. [#5712](https://github.com/neo4j/neo4j/pull/5712)
+* Fix a bug that could cause slaves to never re-plan queries, regardless of how many commits and data changes they accept, which in turn could lead to bad query plans and slow Cypher execution. [#5935](https://github.com/neo4j/neo4j/pull/5935)
+* Improve cluster stability by making all logging in time-critical threads asynchronous and wait-free, and also by removing some unnecessary logging. [#5629](https://github.com/neo4j/neo4j/pull/5629)
 
 ###2.3.1
 ######Includes all changes from [[2.2.7|Neo4j-2.2-Enterprise-changelog#227]]
