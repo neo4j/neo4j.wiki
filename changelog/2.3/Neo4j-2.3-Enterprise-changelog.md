@@ -1,5 +1,6 @@
 ###2.3.2
-######Not yet released; Includes all changes from [[2.2.8|Neo4j-2.2-Enterprise-changelog#228]]
+######Not yet released
+######Includes all changes from [[2.2.8|Neo4j-2.2-Enterprise-changelog#228]]
 
 Kernel:
 * Fix a bug where graph-global node and relationship scans would miss changes in the current transaction. [#5888](https://github.com/neo4j/neo4j/pull/5888)
