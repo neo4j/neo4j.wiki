@@ -7,6 +7,13 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ######Not yet released
 
+Cypher:
+* Support for `MERGE` pattern in the cost-based planner - [#6069](https://github.com/neo4j/neo4j/pull/6069)
+* General improvements and performance enhancements:
+  * The query planner is now able to plan index lookups where the label or property predicate is dependant on a previous read - [#6162](https://github.com/neo4j/neo4j/pull/6162)
+* Bug-fixes:
+  * `allShortestPaths` has now also been reworked, and will now use an exhaustive Cypher search of the graph in cases where the standard algorithm will fail to find a path - [#6121](https://github.com/neo4j/neo4j/pull/6121)
+
 Packaging:
 * `neo4j start` no longer waits for Neo4j to be up before it exits. As a consequence the `neo4j start-no-wait` option has been removed. To wait for Neo4j you should now poll the HTTP endpoint (for example `http://localhost:7474`) until you get a `200` reponse.
 * `neo4j start` now issues a `nohup`, so Neo4j will keep running when the current shell session exits.
