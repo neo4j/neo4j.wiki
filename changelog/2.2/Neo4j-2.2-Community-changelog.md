@@ -4,6 +4,9 @@
 Cypher:
 * Fixes #6183 - `DELETE` broken when using 2.0 compatibility mode in 2.2 - [#6206](https://github.com/neo4j/neo4j/pull/6206)
 
+Import Tool:
+* `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
+
 ###2.2.8
 ######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
 
