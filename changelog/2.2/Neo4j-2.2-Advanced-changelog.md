@@ -53,6 +53,7 @@ Packaging:
 
 ###2.2.6
 ######Includes all changes from [[2.1.8|Neo4j-2.1-Advanced-changelog#218]]
+
 Cypher:
 * Fixes #5336 - Properly handle matching on multiple labels
 * Fixes #5195 - USING INDEX hints breaks some queries

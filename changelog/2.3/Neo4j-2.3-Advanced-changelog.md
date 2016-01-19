@@ -1,6 +1,14 @@
-###2.3.2
+###2.3.3
 ######Not yet released
-######Includes all changes from [[2.2.8|Neo4j-2.2-Community-changelog#228]]
+
+Cypher:
+* Fixes #6183 - `DELETE` broken when using 2.0 compatibility mode in 2.2 - [#6206](https://github.com/neo4j/neo4j/pull/6206)
+
+Import Tool:
+* `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
+
+###2.3.2
+######Includes all changes from [[2.2.8|Neo4j-2.2-Advanced-changelog#228]]
 
 Kernel:
 * Fix a bug where graph-global node and relationship scans would miss changes in the current transaction. [#5888](https://github.com/neo4j/neo4j/pull/5888)
@@ -20,7 +28,7 @@ Packaging:
 * Fix a bug where `neo4j console` would mistakenly warn about file descriptor limits on OS X, fixing [#159](https://github.com/neo4j/neo4j/issues/159). [#6080](https://github.com/neo4j/neo4j/pull/6080)
 
 ###2.3.1
-######Includes all changes from [[2.2.7|Neo4j-2.2-Community-changelog#227]]
+######Includes all changes from [[2.2.7|Neo4j-2.2-Advanced-changelog#227]]
 
 Browser:
 * :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)

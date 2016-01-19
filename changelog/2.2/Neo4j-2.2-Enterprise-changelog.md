@@ -30,6 +30,7 @@ HA:
 
 ###2.2.7
 ######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
+
 Cypher:
 * Setting dbms.cypher.statistics_divergence_threshold=1.0 disables replanning
   for all non-schema changing updates.
