@@ -21,7 +21,7 @@ Packaging:
 * Support for Bash version 3.1 and earlier has been dropped.
 * All `neo4j` and `neo4j-arbiter` commands now require a valid Java environment.
 * The standard location for database directories has changed from `data` to `data/databases` (for example `data/graph.db` moves to `data/databases/graph.db`).
-* All dependencies are now in `lib` rather than split between `lib` and `system/lib`.
+* All jars are now in `lib` rather than split between `lib` and `system/lib`.
 
 Browser:
 * Neo4j Browser is now built from a separate repo and pulled in as an external dependency
