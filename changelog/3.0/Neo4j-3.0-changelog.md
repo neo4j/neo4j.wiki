@@ -23,6 +23,11 @@ Packaging:
 * The standard location for database directories has changed from `data` to `data/databases` (for example `data/graph.db` moves to `data/databases/graph.db`).
 * All dependencies are now in `lib` rather than split between `lib` and `system/lib`.
 
+Browser:
+* Neo4j Browser is now built from a separate repo and pulled in as an external dependency
+* Zoom added to the graph vizualisation when in fullscreen mode
+* Added text table view to results frame
+
 ###3.0.0-M02
 
 Known issues:
