@@ -7,6 +7,9 @@ Cypher:
 Import Tool:
 * `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
 
+Kernel:
+* Fixes #2987 - Fix AStar result in case End equals Start - [#6223](https://github.com/neo4j/neo4j/pull/6223)
+
 ###2.3.2
 ######Includes all changes from [[2.2.8|Neo4j-2.2-Community-changelog#228]]
 
