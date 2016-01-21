@@ -19,7 +19,7 @@ Packaging:
 * `neo4j start` now issues a `nohup`, so Neo4j will keep running when the current shell session exits.
 * Unofficial support for Cygwin has been dropped.
 * Support for Bash version 3.1 and earlier has been dropped.
-* All `neo4j` and `neo4j-arbiter` commands now require a valid Java environment.
+* The `neo4j` and `neo4j-arbiter` commands `status` and `info` now require a valid Java environment.
 * The standard location for database directories has changed from `data` to `data/databases` (for example `data/graph.db` moves to `data/databases/graph.db`).
 * All jars are now in `lib` rather than split between `lib` and `system/lib`.
 
