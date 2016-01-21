@@ -17,6 +17,9 @@ Cypher:
 Packaging:
 * `neo4j start` no longer waits for Neo4j to be up before it exits. As a consequence the `neo4j start-no-wait` option has been removed. To wait for Neo4j you should now poll the HTTP endpoint (for example `http://localhost:7474`) until you get a `200` reponse.
 * `neo4j start` now issues a `nohup`, so Neo4j will keep running when the current shell session exits.
+* Calling `neo4j stop` when Neo4j is not running is no longer considered an error so process will exit with status `0`.
+* `neo4j stop` no longer hangs indefinitely if shutdown doesn't complete within two minutes; instead it exits with status `1`.
+* The service installed by the Debian package no longer kills Neo4j if shutdown doesn't complete within 30 seconds; instead it behaves in the same way as `neo4j stop`.
 * Unofficial support for Cygwin has been dropped.
 * Support for Bash version 3.1 and earlier has been dropped.
 * The `neo4j` and `neo4j-arbiter` commands `status` and `info` now require a valid Java environment.
