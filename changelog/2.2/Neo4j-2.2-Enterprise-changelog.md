@@ -5,7 +5,6 @@ Cypher:
 * Fixes #6183 - `DELETE` broken when using 2.0 compatibility mode in 2.2 - [#6206](https://github.com/neo4j/neo4j/pull/6206)
 
 ###2.2.8
-######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
 
 Cypher:
 * Equality should treat chars as strings - [#5909](https://github.com/neo4j/neo4j/pull/5909)
@@ -29,7 +28,6 @@ HA:
 * Fix numerous cases where the internal ComException could bubble out to user-land. We now throw more user-friendly exceptions instead, typically TransientTransactionFailureException. [#6102](https://github.com/neo4j/neo4j/pull/6102) [#6146](https://github.com/neo4j/neo4j/pull/6146)
 
 ###2.2.7
-######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
 
 Cypher:
 * Setting dbms.cypher.statistics_divergence_threshold=1.0 disables replanning
@@ -72,7 +70,7 @@ HA:
   locks of other transactions.
 
 ###2.2.6
-######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
+
 Cypher:
 * Fixes #5336 - Properly handle matching on multiple labels
 * Fixes #5195 - USING INDEX hints breaks some queries
@@ -141,7 +139,7 @@ Com:
 * `TransactionCommittingResponseUnpacker` takes even more advantage of batching when applying transactions to avoid overhead that occurs after each normal transaction
 
 ###2.2.5
-######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
+
 Csv:
 * Detects and uses BOM (byte-order mark) headers in input streams
 
@@ -189,7 +187,7 @@ Backup:
   issue where deleted records in a restored database could end up being reused
 
 ###2.2.4
-######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
+
 Cypher:
 * DbHits for property lookups reduced to one per lookup
 * Identifiers are properly exposed in nested foreach clauses
@@ -215,7 +213,7 @@ Import tool:
 * Multiline fields are now enabled by default
 
 ###2.2.3
-######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
+
 Browser:
 * Displays security policies from the database server
 * Optionally disconnect from server after period of mouse and keyboard inactivity

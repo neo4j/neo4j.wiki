@@ -5,7 +5,6 @@ Cypher:
 * Fixes #6183 - `DELETE` broken when using 2.0 compatibility mode in 2.2 - [#6206](https://github.com/neo4j/neo4j/pull/6206)
 
 ###2.2.8
-######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
 
 Cypher:
 * Equality should treat chars as strings - [#5909](https://github.com/neo4j/neo4j/pull/5909)
@@ -23,7 +22,7 @@ Packaging:
 * `neo4j stop` now prints "done" when it completes successfully. [#5949](https://github.com/neo4j/neo4j/pull/5949)
 
 ###2.2.7
-######Includes all changes from [[2.1.8|Neo4j-2.1-Enterprise-changelog#218]]
+
 Cypher:
 * Setting dbms.cypher.statistics_divergence_threshold=1.0 disables replanning
   for all non-schema changing updates.
@@ -52,7 +51,6 @@ Packaging:
 * Resolved issues with Neo4j failing to start because of lsof issues.
 
 ###2.2.6
-######Includes all changes from [[2.1.8|Neo4j-2.1-Advanced-changelog#218]]
 
 Cypher:
 * Fixes #5336 - Properly handle matching on multiple labels
@@ -98,7 +96,7 @@ Shell:
 * Local database instance will be shutdown after command execution
 
 ###2.2.5
-######Includes all changes from [[2.1.8|Neo4j-2.1-Advanced-changelog#218]]
+
 Csv:
 * Detects and uses BOM (byte-order mark) headers in input streams
 
@@ -136,7 +134,7 @@ Import Tool:
 * No longer ignores --multiline-field option
 
 ###2.2.4
-######Includes all changes from [[2.1.8|Neo4j-2.1-Advanced-changelog#218]]
+
 Cypher:
 * DbHits for property lookups reduced to one per lookup
 * Identifiers are properly exposed in nested foreach clauses
@@ -162,7 +160,7 @@ Import tool:
 * Multiline fields are now enabled by default
 
 ###2.2.3
-######Includes all changes from [[2.1.8|Neo4j-2.1-Advanced-changelog#218]]
+
 Browser:
 * Displays security policies from the database server
 
