@@ -3,6 +3,10 @@
 
 Cypher:
 * Fixes #6183 - `DELETE` broken when using 2.0 compatibility mode in 2.2 - [#6206](https://github.com/neo4j/neo4j/pull/6206)
+* Fixes an issue with the greedy planner where predicates were sometimes lost past horizons - [#6210](https://github.com/neo4j/neo4j/pull/6210)
+
+Import Tool:
+* `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
 
 ###2.2.8
 

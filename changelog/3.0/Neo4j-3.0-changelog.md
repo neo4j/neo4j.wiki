@@ -10,8 +10,12 @@ Cypher:
 * Support for `MERGE` pattern in the cost-based planner - [#6069](https://github.com/neo4j/neo4j/pull/6069)
 * General improvements and performance enhancements:
   * The query planner is now able to plan index lookups where the label or property predicate is dependant on a previous read - [#6162](https://github.com/neo4j/neo4j/pull/6162)
+  * Now provides a better error message when encountering illegal unicode literals - [#6236](https://github.com/neo4j/neo4j/pull/6236)
 * Bug-fixes:
   * `allShortestPaths` has now also been reworked, and will now use an exhaustive Cypher search of the graph in cases where the standard algorithm will fail to find a path - [#6121](https://github.com/neo4j/neo4j/pull/6121)
+  * Fixes #6057 - `MERGE` inside `UNWIND` broken - [#6259](https://github.com/neo4j/neo4j/pull/6259)
+  * Fixes an issue related to planning disconnected patterns separated by horizons - [#6216](https://github.com/neo4j/neo4j/pull/6216)
+  * Fixes an issue where queries containing large amounts of clauses would not compile - [#6257](https://github.com/neo4j/neo4j/pull/6257)
 
 Packaging:
 * `neo4j start` no longer waits for Neo4j to be up before it exits. As a consequence the `neo4j start-no-wait` option has been removed. To wait for Neo4j you should now poll the HTTP endpoint (for example `http://localhost:7474`) until you get a `200` reponse.

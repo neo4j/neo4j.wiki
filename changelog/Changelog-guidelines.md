@@ -4,8 +4,8 @@ You could either clone this wiki repository (recommended), or update individual 
 * The changelogs are divided between minor releases, and patch releases are separated by a headline each.
   * Use three hashes for a headline.
 * Always forward-copy the changelog statement to the later versions, since there's no reliable way to indicate which changes of a previous minor release are included in a later release.
+  * If a changelog statement only applies to certain minor releases, only copy it to the relevant logs.
 * Each changelog statement should be one bullet point, and if applicable contain a link to a pull request in a sub-bullet point.
-  * If a change is specific to a certain minor release only, indicate this in a sub-bullet point.
 * Changelog statements are divided between different modules, and each module with changes in the relevant version should be headlined with a simple colon.
 * If a change is made to fix a reported GitHub issue, this should be indicated by linking the relevant issue in the changelog statement. 
 
