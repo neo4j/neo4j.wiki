@@ -4,7 +4,6 @@ Instead, if a change is edition-specific, this will be reflected by a sub-bullet
 NOTE: All 3.0.x versions and milestones require java 8
 
 ###3.0.0-M03
-
 ######Not yet released
 
 Cypher:
@@ -73,7 +72,18 @@ Shell:
 * Fixed problem of neo4j-shell not starting as correct Neo4j edition. - [#5995] (https://github.com/neo4j/neo4j/pull/5995)
 
 ###3.0.0-M01
-######Includes all changes from [[2.3.1|Neo4j-2.3-Community-changelog#231]]
+
+Browser:
+* :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)
+* Adds tooltips to icons
+* Adds references to query plans
+
+Kernel:
+* Fixes issue where exception would be thrown when trying to list relationships for dense node w/o any relationships left.
+* Fixes issue starting BatchInserter when run in enterprise edition.
+
+Packaging:
+* Adds more PowerShell scripts to common Neo4j Server tasks.
 
 Cypher:
 * Initial support for update queries in the cost-based planner:
@@ -98,6 +108,12 @@ Cypher:
   * Fixes numeric overflow in AVG and SUM - [#5707](https://github.com/neo4j/neo4j/pull/5707)
   * Fixes #5777 - toString should support boolean - [#5879](https://github.com/neo4j/neo4j/pull/5879), [#5900](https://github.com/neo4j/neo4j/pull/5900)
   * Equality should treat chars as strings - [#5909](https://github.com/neo4j/neo4j/pull/5909)
+  * Specifying `planner=cost` now gives the correct cost-based planner (IDP)
+  * Allow exists() to accept maps, enabling IS NOT NULL to work with LOAD CSV
+  * Fixes a bug where `MERGE` would create duplicate relationships if it had an array property
+  * Functions `toInt()` and `toFloat()` will now accept arguments of type `CTNumber`
+  * Fixes #5779 - false positive warnings about Cartesian products
+  * Fixes #5745 - inability to `ORDER BY` boolean properties
 
 Desktop:
 * Updated to use JRE 1.8.0_60
