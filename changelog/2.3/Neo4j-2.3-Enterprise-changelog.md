@@ -8,12 +8,15 @@ Import Tool:
 * `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
 
 ###2.3.2
-######Includes all changes from [[2.2.8|Neo4j-2.2-Enterprise-changelog#228]]
+
+Import Tool:
+* `import-tool` can now configure custom characters for quoting and field delimiting, using `--quote` and `--delimiter` respectively. [#6034](https://github.com/neo4j/neo4j/pull/6034)
 
 Kernel:
 * Fix a bug where graph-global node and relationship scans would miss changes in the current transaction. [#5888](https://github.com/neo4j/neo4j/pull/5888)
 * Fix a bug where a particular sequence of mutually cancelling drops and creates of constraints would lead to effectively read-only transactions being erroneously considered as write transactions. [#5953](https://github.com/neo4j/neo4j/pull/5953)
 * Fix bug [#6133](https://github.com/neo4j/neo4j/issues/6133) where configuring `string_array_size` and `array_block_size` to different values would sometimes prevent the database from reading large string properties. [#6141](https://github.com/neo4j/neo4j/pull/6141)
+* Fix a bug with legacy index transaction state, that could lead to missing index entries, when a transaction involve both a node legacy index and a relationship legacy index, that both have the same name, and one of the indexes is dropped or relationships are removed from the relationship legacy index. [#6022](https://github.com/neo4j/neo4j/pull/6022)
 
 Metrics:
 * Collection of the metrics data is disabled by default, since there are no reporters (e.g., Graphite, Ganglia, CSV) enabled by default
@@ -26,6 +29,11 @@ Cypher:
 * Fixed a bug with `CREATE UNIQUE` where it would sometimes fail in a concurrent scenario - [#5999](https://github.com/neo4j/neo4j/pull/5999)
 * Fixes #5986 - The planner incorrectly plans an index seek by range for `n.prop > m.prop` where `n` and `m` are nodes [#6063](https://github.com/neo4j/neo4j/pull/6063)
 * Improved performance of shortestPath with predicates involving all nodes in the path [#5974](https://github.com/neo4j/neo4j/pull/5974)
+* Equality should treat chars as strings - [#5909](https://github.com/neo4j/neo4j/pull/5909)
+* Fixes #5902 - Regression: NoSuchIndex is now a DatabaseError - [#5925](https://github.com/neo4j/neo4j/pull/5925)
+* Fixes #5921 - type expectation for `IN` being too specific
+* Fixes an issue with inner variables in `FOREACH`
+* Stop taking locks when reading from unique indexes, [#5988](https://github.com/neo4j/neo4j/pull/5988).
 
 Server:
 * The batch end-point now ignores unparsable placeholder marks, fixing [#5664](https://github.com/neo4j/neo4j/issues/5664). [#6032](https://github.com/neo4j/neo4j/pull/6032)
@@ -35,12 +43,16 @@ Shell:
 
 Packaging:
 * Fix a bug where `neo4j console` would mistakenly warn about file descriptor limits on OS X, fixing [#159](https://github.com/neo4j/neo4j/issues/159). [#6080](https://github.com/neo4j/neo4j/pull/6080)
+* `neo4j stop` now prints "done" when it completes successfully. [#5949](https://github.com/neo4j/neo4j/pull/5949)
 
 HA:
 * Fix a bug where HA instances could not join a cluster because they in certain cases could not resolve the addresses of other members of the cluster. [#5869](https://github.com/neo4j/neo4j/pull/5869) [#5930](https://github.com/neo4j/neo4j/pull/5930) [#5932](https://github.com/neo4j/neo4j/pull/5932)
 * Add a `fixed_asc` option for the `ha.tx_push_strategy` that makes HA failover a little more deterministic in which instance becomes the new master. [#5712](https://github.com/neo4j/neo4j/pull/5712)
 * Fix a bug that could cause slaves to never re-plan queries, regardless of how many commits and data changes they accept, which in turn could lead to bad query plans and slow Cypher execution. [#5935](https://github.com/neo4j/neo4j/pull/5935)
 * Improve cluster stability by making all logging in time-critical threads asynchronous and wait-free, and also by removing some unnecessary logging. [#5629](https://github.com/neo4j/neo4j/pull/5629)
+* Fix a problem where a master switch could put slave instances in a state, where they never re-planned queries. This could lead to slow query execution on the slave instances, due to bad execution plans. [#5935](https://github.com/neo4j/neo4j/pull/5935)
+* Fix a problem where internal transaction pools would incorrectly hold on to the defunct lock manager from the previous epoch after a master switch, which would then cause arbitrary future transactions to fail with a "MasterClient214 could not connect" ComException. [#6075](https://github.com/neo4j/neo4j/pull/6075)
+* Fix numerous cases where the internal ComException could bubble out to user-land. We now throw more user-friendly exceptions instead, typically TransientTransactionFailureException. [#6102](https://github.com/neo4j/neo4j/pull/6102) [#6146](https://github.com/neo4j/neo4j/pull/6146)
 
 ###2.3.1
 ######Includes all changes from [[2.2.7|Neo4j-2.2-Enterprise-changelog#227]]
