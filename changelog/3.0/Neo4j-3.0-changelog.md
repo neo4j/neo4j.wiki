@@ -17,6 +17,10 @@ Cypher:
   * Fixes an issue related to planning disconnected patterns separated by horizons - [#6216](https://github.com/neo4j/neo4j/pull/6216)
   * Fixes an issue where queries containing large amounts of clauses would not compile - [#6257](https://github.com/neo4j/neo4j/pull/6257)
 
+Bolt protocol:
+* Introduced Procedures which are very similar to Unmanaged Extensions, while with the difference that procedures use the Neo4j type system for input and output, and could be invoked through Cypher using `CALL myProcedure(params)`.
+
+
 Packaging:
 * `neo4j start` no longer waits for Neo4j to be up before it exits. As a consequence the `neo4j start-no-wait` option has been removed. To wait for Neo4j you should now poll the HTTP endpoint (for example `http://localhost:7474`) until you get a `200` reponse.
 * `neo4j start` now issues a `nohup`, so Neo4j will keep running when the current shell session exits.
