@@ -28,6 +28,7 @@ Packaging:
 * The `neo4j` and `neo4j-arbiter` commands `status` and `info` now require a valid Java environment.
 * The standard location for database directories has changed from `data` to `data/databases` (for example `data/graph.db` moves to `data/databases/graph.db`).
 * All jars are now in `lib` rather than split between `lib` and `system/lib`.
+* Merge advanced edition features into enterprise, and remove advanced edition.
 
 Browser:
 * Neo4j Browser is now built from a separate repo and pulled in as an external dependency
