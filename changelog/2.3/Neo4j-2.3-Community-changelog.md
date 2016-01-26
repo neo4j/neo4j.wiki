@@ -15,6 +15,7 @@ Import Tool:
 
 Import Tool:
 * `import-tool` can now configure custom characters for quoting and field delimiting, using `--quote` and `--delimiter` respectively. [#6034](https://github.com/neo4j/neo4j/pull/6034)
+* Fixes issues importing > 2.4 billion nodes due to int overflow. The problem would occur in `PREPARE` phase of the nodes.
 
 Kernel:
 * Fix a bug where graph-global node and relationship scans would miss changes in the current transaction. [#5888](https://github.com/neo4j/neo4j/pull/5888)
