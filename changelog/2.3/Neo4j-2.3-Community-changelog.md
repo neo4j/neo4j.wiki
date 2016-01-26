@@ -9,7 +9,7 @@ Cypher:
 
 Import Tool:
 * `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
-* #6253 Fixes an int overflow issue when importing a big number of dense nodes
+* Fixes an int overflow issue when importing a big number of dense nodes - [#6253](https://github.com/neo4j/neo4j/pull/6253)
 
 ###2.3.2
 
