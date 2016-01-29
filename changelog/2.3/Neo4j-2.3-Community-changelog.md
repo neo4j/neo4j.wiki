@@ -22,7 +22,7 @@ Kernel:
 * Fix a bug where a particular sequence of mutually cancelling drops and creates of constraints would lead to effectively read-only transactions being erroneously considered as write transactions. [#5953](https://github.com/neo4j/neo4j/pull/5953)
 * Fix bug [#6133](https://github.com/neo4j/neo4j/issues/6133) where configuring `string_array_size` and `array_block_size` to different values would sometimes prevent the database from reading large string properties. [#6141](https://github.com/neo4j/neo4j/pull/6141)
 * Fix a bug with legacy index transaction state, that could lead to missing index entries, when a transaction involve both a node legacy index and a relationship legacy index, that both have the same name, and one of the indexes is dropped or relationships are removed from the relationship legacy index. [#6022](https://github.com/neo4j/neo4j/pull/6022)
-
+* Improved the import tool to better handle whitespace around numeric values. [#6321](https://github.com/neo4j/neo4j/pull/6321)
 Cypher:
 * Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
 * Fixed a bug with `CREATE UNIQUE` where it would sometimes fail in a concurrent scenario - [#5999](https://github.com/neo4j/neo4j/pull/5999)
