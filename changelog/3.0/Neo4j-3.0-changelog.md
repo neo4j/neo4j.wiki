@@ -39,6 +39,9 @@ Browser:
 * Zoom added to the graph vizualisation when in fullscreen mode
 * Added text table view to results frame
 
+Kernel:
+* Skip indexing of strings and arrays that are longer then maximum allowed term size. - [#6213] (https://github.com/neo4j/neo4j/pull/6213)
+
 ###3.0.0-M02
 
 Known issues:
