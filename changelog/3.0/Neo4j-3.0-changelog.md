@@ -20,6 +20,7 @@ Cypher:
   * Fixes #6057 - `MERGE` inside `UNWIND` broken - [#6259](https://github.com/neo4j/neo4j/pull/6259)
   * Fixes an issue related to planning disconnected patterns separated by horizons - [#6216](https://github.com/neo4j/neo4j/pull/6216)
   * Fixes an issue where queries containing large amounts of clauses would not compile - [#6257](https://github.com/neo4j/neo4j/pull/6257)
+  * The issues around Cypher 2.3 compatibility in 3.0.0-M02 have been resolved
 
 Bolt protocol:
 * Introduced Procedures which are very similar to Unmanaged Extensions, while with the difference that procedures use the Neo4j type system for input and output, and could be invoked through Cypher using `CALL myProcedure(params)`.
