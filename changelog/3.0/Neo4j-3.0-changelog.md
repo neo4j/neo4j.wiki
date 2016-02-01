@@ -7,10 +7,14 @@ NOTE: All 3.0.x versions and milestones require java 8
 ######Not yet released
 
 Cypher:
-* Support for `MERGE` pattern in the cost-based planner - [#6069](https://github.com/neo4j/neo4j/pull/6069)
+* Additional support for update queries in the cost-based planner:
+  * `MERGE` with patterns - [#6069](https://github.com/neo4j/neo4j/pull/6069)
+  * `LOAD CSV` clause - [#6242](https://github.com/neo4j/neo4j/pull/6242)
+  * `FOREACH` clause - [#6260](https://github.com/neo4j/neo4j/pull/6260)
 * General improvements and performance enhancements:
   * The query planner is now able to plan index lookups where the label or property predicate is dependant on a previous read - [#6162](https://github.com/neo4j/neo4j/pull/6162)
   * Now provides a better error message when encountering illegal unicode literals - [#6236](https://github.com/neo4j/neo4j/pull/6236)
+  * Queries using predicates with `CONTAINS` on indexed nodes will now be able to use a native index lookup for increased performance - [#6233](https://github.com/neo4j/neo4j/pull/6233)
 * Bug-fixes:
   * `allShortestPaths` has now also been reworked, and will now use an exhaustive Cypher search of the graph in cases where the standard algorithm will fail to find a path - [#6121](https://github.com/neo4j/neo4j/pull/6121)
   * Fixes #6057 - `MERGE` inside `UNWIND` broken - [#6259](https://github.com/neo4j/neo4j/pull/6259)
