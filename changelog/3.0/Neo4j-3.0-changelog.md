@@ -6,6 +6,10 @@ NOTE: All 3.0.x versions and milestones require java 8
 ###3.0.0-M03
 ######Not yet released
 
+Known issues:
+* `neo4j` service cannot be started after installing RPM
+  * Workaround: execute this command after installing `sudo mkdir -p /usr/share/neo4j/neo4j-home/ssl && sudo chown neo4j:neo4j /usr/share/neo4j/neo4j-home/ssl`
+
 Cypher:
 * Additional support for update queries in the cost-based planner:
   * `MERGE` with patterns - [#6069](https://github.com/neo4j/neo4j/pull/6069)
