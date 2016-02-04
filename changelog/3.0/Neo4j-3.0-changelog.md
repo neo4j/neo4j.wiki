@@ -3,8 +3,9 @@ Instead, if a change is edition-specific, this will be reflected by a sub-bullet
 
 NOTE: All 3.0.x versions and milestones require java 8
 
+###3.0.0-M04
+
 ###3.0.0-M03
-######Not yet released
 
 Known issues:
 * `neo4j` service cannot be started after installing RPM
