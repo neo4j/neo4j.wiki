@@ -10,7 +10,7 @@ Cypher:
 * Removed deprecated function `str()`
 
 Packaging:
-* The `neo4j-arbiter` script has been removed. In order to run an arbiter set `org.neo4j.server.database.mode=ARBITER` in configuration and run `neo4j`. Consequently, the `neo4j-arbiter` Debian package has also been removed.
+* The `neo4j-arbiter` script has been removed; to run an arbiter set `org.neo4j.server.database.mode=ARBITER` in configuration and run `neo4j`. Consequently, the `neo4j-arbiter` Debian package is no longer being published; to run the arbiter install the `neo4j-enterprise` package and run `neo4j`.
 
 ###3.0.0-M03
 
