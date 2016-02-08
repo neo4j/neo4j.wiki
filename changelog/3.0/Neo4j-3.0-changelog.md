@@ -9,6 +9,9 @@ NOTE: All 3.0.x versions and milestones require java 8
 Cypher:
 * Removed deprecated function `str()`
 
+Packaging:
+* The `neo4j-arbiter` script has been removed. In order to run an arbiter set `org.neo4j.server.database.mode=ARBITER` in configuration and run `neo4j`. Consequently, the `neo4j-arbiter` Debian package has also been removed.
+
 ###3.0.0-M03
 
 Known issues:
