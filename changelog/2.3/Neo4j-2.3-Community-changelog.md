@@ -10,7 +10,7 @@ Cypher:
 Import Tool:
 * `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
 * Fixes an int overflow issue when importing a big number of dense nodes - [#6253](https://github.com/neo4j/neo4j/pull/6253)
-* Ability to supply some store configuration in import tool. Considered configuration options are those affecting store at time of creation, such as `array_block_size` and `string_block_size` and are supplied via a configuration file specified using `--db-config` option. See #6284
+* Ability to supply some store configuration in import tool. Considered configuration options are those affecting store at time of creation, such as `array_block_size` and `string_block_size` and are supplied via a configuration file specified using `--db-config` option. See [#6284](https://github.com/neo4j/neo4j/pull/6284)
 
 Kernel:
 * Fixes #6133 - Fix reading of propertiess with different block sizes - [#6141] (https://github.com/neo4j/neo4j/pull/6141)
