@@ -10,7 +10,15 @@ Cypher:
 * Removed deprecated function `str()`
 
 Packaging:
-* The `neo4j-arbiter` script has been removed; to run an arbiter set `org.neo4j.server.database.mode=ARBITER` in configuration and run `neo4j`. Consequently, the `neo4j-arbiter` Debian package is no longer being published; to run the arbiter install the `neo4j-enterprise` package and run `neo4j`.
+* configuration changes
+  * the two configuration files `neo4j.properties` and `neo4j-server.properties` have been merged into a single new file `neo4j.conf`
+  * the system property used to specify the location of the new configuration file is `org.neo4j.config.file` (in place of using `org.neo4j.server.properties` to specify the location of `neo4j-server.properties`)
+  * the configuration setting `org.neo4j.server.db.tuning.properties`, used to specify the location of `neo4j.properties` is no longer used
+  * deprecated configuration settings and migrations from 2.2 have been removed
+* the Arbiter has been merged into the main product and is now controlled by configuration
+  * to run an arbiter set `org.neo4j.server.database.mode=ARBITER` in `neo4j.conf`
+  * the `neo4j-arbiter` script has been removed; to run an arbiter use the `neo4j` script
+  * the `neo4j-arbiter` Debian package is no longer being published; to run an arbiter install the `neo4j-enterprise` package
 
 ###3.0.0-M03
 
