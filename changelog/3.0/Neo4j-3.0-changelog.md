@@ -20,6 +20,12 @@ Packaging:
   * the `neo4j-arbiter` script has been removed; to run an arbiter use the `neo4j` script
   * the `neo4j-arbiter` Debian package is no longer being published; to run an arbiter install the `neo4j-enterprise` package
 
+Kernel:
+* 3.0 can no longer upgrade directly from 1.9
+
+Lucene-index:
+* Index population made faster due to usasge of parallel index writing in Lucene, see [#6334](https://github.com/neo4j/neo4j/pull/6334)
+
 ###3.0.0-M03
 
 Known issues:
