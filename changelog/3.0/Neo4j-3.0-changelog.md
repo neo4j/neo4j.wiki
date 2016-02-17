@@ -24,7 +24,7 @@ Kernel:
 * 3.0 can no longer upgrade directly from 1.9
 
 Lucene-index:
-* Index population made faster due to usasge of parallel index writing in Lucene, see [#6334](https://github.com/neo4j/neo4j/pull/6334)
+* Index population made faster due to usage of parallel index writing in Lucene, see [#6334](https://github.com/neo4j/neo4j/pull/6334)
 
 ###3.0.0-M03
 
