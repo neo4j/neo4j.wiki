@@ -7,8 +7,22 @@ NOTE: All 3.0.x versions and milestones require java 8
 ##Not yet released
 
 Cypher:
-* Removed deprecated function `str()`
 * Support for calling procedures with `CALL`
+* Removed deprecated function `str()` - [#6352](https://github.com/neo4j/neo4j/pull/6352)
+* Added a new configuration option `dbms.cypher.forbid.exhaustive.shortestpath` which, if enabled, will make queries that use the exhaustive fallback for `shortestPath` throw an error - [#6325](https://github.com/neo4j/neo4j/pull/6325)
+* Very large query plan descriptions will now compact similar consecutive operators and truncate long list of variables - [#6341](https://github.com/neo4j/neo4j/pull/6341)
+* Bug-fixes:
+  * Reduce exponentially long planning times on very long patterns by constraining the solution space - [#6269](https://github.com/neo4j/neo4j/pull/6269)
+  * Fixes an issue where the relationship-by-id operator did not work with arguments - [#6333](https://github.com/neo4j/neo4j/pull/6333)
+  * Will no longer warn about missing property keys in literal maps - [#6347](https://github.com/neo4j/neo4j/pull/6347)
+  * The cost-based planner will now be able to solve queries with `PERIODIC COMMIT` - [#6356](https://github.com/neo4j/neo4j/pull/6356)
+  * Fixes an issue where the planner did not correctly calculate connected components from previously matched relationships - [#6368](https://github.com/neo4j/neo4j/pull/6368)
+  * Use correct uniqueness constraints for the rule planner in 2.3 compatibility mode - [#6361](https://github.com/neo4j/neo4j/pull/6361)
+  * Will no longer create new label tokens when executing `REMOVE` - [#6369](https://github.com/neo4j/neo4j/pull/6369), [#6367](https://github.com/neo4j/neo4j/pull/6367)
+  * `DISTINCT` and aggregation will now work properly with array properties nested inside lists and maps - [#6340](https://github.com/neo4j/neo4j/pull/6340)
+  * `range()` function will now be able to work with integral values that require more than 32 bits - [#6430](https://github.com/neo4j/neo4j/pull/6430)
+  * Fixes #6274 - Serialization of returned deleted entities throws exception - [#6354](https://github.com/neo4j/neo4j/pull/6354)
+  * Will no longer warn for missing labels, relationship types, or property keys when creating new entities - [#6422](https://github.com/neo4j/neo4j/pull/6422)
 
 Packaging:
 * configuration changes

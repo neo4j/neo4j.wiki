@@ -6,6 +6,13 @@ Cypher:
 * Now provides a better error message when encountering illegal unicode literals - [#6236](https://github.com/neo4j/neo4j/pull/6236)
 * Fixes #5598 - Deletion of paths broken - [#6237](https://github.com/neo4j/neo4j/pull/6237)
 * Fixes an issue related to planning disconnected patterns separated by horizons - [#6216](https://github.com/neo4j/neo4j/pull/6216)
+* Reduce exponentially long planning times on very long patterns by constraining the solution space - [#6269](https://github.com/neo4j/neo4j/pull/6269)
+* Fixes an issue where the relationship-by-id operator did not work with arguments - [#6333](https://github.com/neo4j/neo4j/pull/6333)
+* Fixes an issue where the planner did not correctly calculate connected components from previously matched relationships - [#6368](https://github.com/neo4j/neo4j/pull/6368)
+* Will no longer create new label tokens when executing `REMOVE` - [#6369](https://github.com/neo4j/neo4j/pull/6369)
+* `DISTINCT` and aggregation will now work properly with array properties nested inside lists and maps - [#6340](https://github.com/neo4j/neo4j/pull/6340)
+* Will no longer overflow integral values after using up the first 32 bits - [#6430](https://github.com/neo4j/neo4j/pull/6430)
+* `range()` function will now be able to work with integral values that require more than 32 bits - [#6430](https://github.com/neo4j/neo4j/pull/6430)
 
 Import Tool:
 * `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
