@@ -8,6 +8,9 @@ Cypher:
 Import Tool:
 * `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
 
+Clustering:
+* Adds a timer to arbiter's shutdown hook in case of deadlock trying to about an indefinitely retrying cluster join.
+
 ###2.2.8
 
 Cypher:
