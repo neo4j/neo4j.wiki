@@ -26,6 +26,15 @@ Kernel:
 Lucene-index:
 * Index population made faster due to usage of parallel index writing in Lucene, see [#6334](https://github.com/neo4j/neo4j/pull/6334)
 
+Bolt protocol:
+* Support for read-only procedures
+* Support for writing procedures
+* Added built-in procedures:
+  * `sys.db.labels`, returns all labels that are in use in the database
+  * `sys.db.relationshipTypes`, returns all relationship types that are in use in the database
+  * `sys.db.propertyKeys`, returns all property keys that in the database
+  * `sys.db.procedures`, returns all procedures that are in the database
+
 ###3.0.0-M03
 
 Known issues:
@@ -68,15 +77,6 @@ Browser:
 
 Kernel:
 * Skip indexing of strings and arrays that are longer then maximum allowed term size. - [#6213] (https://github.com/neo4j/neo4j/pull/6213)
-
-Bolt protocol:
-* Support for read-only procedures
-* Support for writing procedures
-* Added built-in procedures:
-  * `sys.db.labels`, returns all labels that are in use in the database
-  * `sys.db.relationshipTypes`, returns all relationship types that are in use in the database
-  * `sys.db.propertyKeys`, returns all property keys that in the database
-  * `sys.db.procedures`, returns all procedures that are in the database
 
 ###3.0.0-M02
 
