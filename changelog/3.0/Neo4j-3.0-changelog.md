@@ -37,6 +37,14 @@ Packaging:
 
 Kernel:
 * 3.0 can no longer upgrade directly from 1.9
+* Fixes #6209 - Fix raw ASCII support in import tool - [#6221](https://github.com/neo4j/neo4j/pull/6221)
+* Ability to import > 2.4 billion nodes in import tool - [#6180] (https://github.com/neo4j/neo4j/pull/6180)
+* Log MasterClient errors in debug instead of info logs, and better logging of other ComExceptions- [#6146] (https://github.com/neo4j/neo4j/pull/6146)
+* Fixes #6133 - Fix reading of propertiess with different block sizes - [#6141] (https://github.com/neo4j/neo4j/pull/6141)
+* Fixes #2987 - Fix AStar result in case End equals Start - [#6223](https://github.com/neo4j/neo4j/pull/6223)
+* Report error and starting line in import if quote is unbalanced - [#6217](https://github.com/neo4j/neo4j/pull/6217)
+* Slight performance improvement for imports in very property-heavy scenarios. - [#6225] (https://github.com/neo4j/neo4j/pull/6225)
+* Improved the import tool to better handle whitespace around numeric values. [#6321](https://github.com/neo4j/neo4j/pull/6321)
 
 Lucene-index:
 * Index population made faster due to usage of parallel index writing in Lucene, see [#6334](https://github.com/neo4j/neo4j/pull/6334)
