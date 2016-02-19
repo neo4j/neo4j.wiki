@@ -3,8 +3,11 @@ Instead, if a change is edition-specific, this will be reflected by a sub-bullet
 
 NOTE: All 3.0.x versions and milestones require java 8
 
-###3.0.0-M04
+###3.0.0-M05
 ##Not yet released
+
+
+###3.0.0-M04
 
 Cypher:
 * Support for calling procedures with `CALL`
