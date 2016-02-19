@@ -66,7 +66,7 @@ Neo4j Browser:
   * Explore relationships
   * Remove node from visualization
   * Release/unlock sticky node
-* Fix broker slider in text table view
+* Fix broken slider in text table view
 
 ###3.0.0-M03
 
