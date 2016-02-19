@@ -58,6 +58,13 @@ Bolt protocol:
   * `sys.db.propertyKeys`, returns all property keys that in the database
   * `sys.db.procedures`, returns all procedures that are in the database
 
+Neo4j Browser:
+* Graph visualization context menu (click on node in viz).
+  * Explore relationships
+  * Remove node from visualization
+  * Release/unlock sticky node
+* Fix broker slider in text table view
+
 ###3.0.0-M03
 
 Known issues:
