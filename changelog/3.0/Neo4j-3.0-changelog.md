@@ -6,6 +6,10 @@ NOTE: All 3.0.x versions and milestones require java 8
 ###3.0.0-RC1
 ##Not yet released
 
+Packaging:
+
+* shell scripts
+  * the `neo4j info` command has been removed without replacement; use `neo4j status` to see the status of Neo4j when running in the background
 
 ###3.0.0-M04
 
