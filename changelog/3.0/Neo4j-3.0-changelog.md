@@ -7,9 +7,27 @@ NOTE: All 3.0.x versions and milestones require java 8
 ##Not yet released
 
 Packaging:
-
+* directory structure
+  * it is no longer possible to configure Neo4j to mount a database on an arbitrary path; all databases live under the `data` directory and are mounted by name
+  * the location of the `data` directory is now configurable
 * shell scripts
   * the `neo4j info` command has been removed without replacement; use `neo4j status` to see the status of Neo4j when running in the background
+  * the new `neo4j-admin` script has been introduced
+  * the `neo4j-admin import` command can be used to import a database from an arbitrary path
+  * `Initialize-Neo4jServer` cmdlet: the `ClearExistingDatabase` parameter has been removed without replacement
+  * `Start-Neo4jImport` cmdlet: the `--into` parameter is now mandatory 
+* configuration
+  * the setting `org.neo4j.server.database.location` has been removed
+  * a new setting `dbms.active_database` is used to specify the database to mount by name
+  * a new setting `dbms.directories.data` is used to configure the path of the `data` directory
+
+Testing:
+* `neo4j-harness` will no longer mount existing databases from arbitrary paths; use `neo4j-admin import` to import existing test databases into a configurable `data` directory
+
+Monitoring:
+* JMX
+  * a new property `DatabaseName` has been added
+  * the `StoreDirectory` property has been removed for security reasons
 
 ###3.0.0-M04
 
