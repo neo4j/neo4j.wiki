@@ -10,6 +10,7 @@ Packaging:
 * directory structure
   * it is no longer possible to configure Neo4j to mount a database on an arbitrary path; all databases live under the `data` directory and are mounted by name
   * the location of the `data` directory is now configurable
+  * the contents of the `data` directory is now an internal implementation detail and subject to change without notice; you should not depend on its structure
 * shell scripts
   * the `neo4j info` command has been removed without replacement; use `neo4j status` to see the status of Neo4j when running in the background
   * the new `neo4j-admin` script has been introduced
