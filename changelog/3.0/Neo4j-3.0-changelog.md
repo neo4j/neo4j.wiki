@@ -23,6 +23,7 @@ Packaging:
   * a new setting `dbms.directories.data` is used to configure the path of the `data` directory
 * logging
   * `console.log` is now called `neo4j.log`
+  * `messages.log` is now called `debug.log`
 
 Testing:
 * `neo4j-harness` will no longer mount existing databases from arbitrary paths; use `neo4j-admin import` to import existing test databases into a configurable `data` directory
