@@ -33,6 +33,9 @@ Monitoring:
   * a new property `DatabaseName` has been added
   * the `StoreDirectory` property has been removed for security reasons
 
+HA:
+* Fixed an issue where a cluster member would send traffic from the wrong address, in case multiple IPs were available - [#6562](https://github.com/neo4j/neo4j/pull/6562)
+
 ###3.0.0-M04
 
 Cypher:
