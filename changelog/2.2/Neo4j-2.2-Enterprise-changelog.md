@@ -15,6 +15,7 @@ Import Tool:
 
 Clustering:
 * Adds a timer to arbiter's shutdown hook in case of deadlock trying to about an indefinitely retrying cluster join.
+* Fixed an issue where a cluster member would send traffic from the wrong address, in case multiple IPs were available - [#6562](https://github.com/neo4j/neo4j/pull/6562)
 
 ###2.2.8
 
