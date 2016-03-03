@@ -37,6 +37,9 @@ Monitoring:
 HA:
 * Fixed an issue where a cluster member would send traffic from the wrong address, in case multiple IPs were available - [#6562](https://github.com/neo4j/neo4j/pull/6562)
 
+Embedded:
+* `dbms.directories.logs` is required to be set to the location where logs should be stored.
+
 ###3.0.0-M04
 
 Cypher:
