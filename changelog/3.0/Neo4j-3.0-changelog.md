@@ -6,6 +6,9 @@ NOTE: All 3.0.x versions and milestones require java 8
 ###3.0.0-M05
 ##Not yet released
 
+Cypher:
+ * Added properties() function to return graph entities as maps [#6581](https://github.com/neo4j/neo4j/pull/6581)
+
 Packaging:
 * directory structure
   * it is no longer possible to configure Neo4j to mount a database on an arbitrary path; all databases live under the `data` directory and are mounted by name
