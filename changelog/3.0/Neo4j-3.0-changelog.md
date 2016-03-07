@@ -29,6 +29,9 @@ Packaging:
   * `console.log` is now called `neo4j.log`
   * `messages.log` is now called `debug.log`
   * `queries.log` is now called `query.log`
+* Linux packages
+  * RPMs are not available for this release
+  * Deb packages are available for this release
 
 Testing:
 * `neo4j-harness` will no longer mount existing databases from arbitrary paths; use `neo4j-admin import` to import existing test databases into a configurable `data` directory
