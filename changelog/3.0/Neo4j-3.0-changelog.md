@@ -10,8 +10,8 @@ NOTE: All 3.0.x versions and milestones require java 8
 ##Not yet released
 
 Cypher:
- * Added properties() function to return graph entities as maps [#6581](https://github.com/neo4j/neo4j/pull/6581)
- * Made ENDS WITH an indexed backed predicate [#6514](https://github.com/neo4j/neo4j/pull/6514)
+ * Added `properties()` function to return graph entities as maps [#6581](https://github.com/neo4j/neo4j/pull/6581)
+ * Made `ENDS WITH` an indexed backed predicate [#6514](https://github.com/neo4j/neo4j/pull/6514)
 
 Packaging:
 * directory structure
