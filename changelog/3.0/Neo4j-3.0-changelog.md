@@ -53,6 +53,12 @@ Neo4j Browser:
 * Fixed issue where graph rendering would break when a node has more than 7 direct relationships
 * Fixed cypher highlighting bug
 
+Kernel (Enterprise):
+* New record format with much higher ID limits + automatic migration from community format
+
+Consistency Checker:
+* Legacy consistency checker has been removed
+
 ###3.0.0-M04
 
 Cypher:
