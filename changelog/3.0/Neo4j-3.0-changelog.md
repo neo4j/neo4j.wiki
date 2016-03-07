@@ -77,6 +77,10 @@ Kernel:
 Graph Algo:
 * Fixes #2987 - Fix AStar result in case End equals Start - [#6223](https://github.com/neo4j/neo4j/pull/6223)
 
+Bolt Protocol:
+* Introduced auth capabilities (protocol incompatible with M04)
+* Improved error messages and log detail
+
 ###3.0.0-M04
 
 Cypher:
