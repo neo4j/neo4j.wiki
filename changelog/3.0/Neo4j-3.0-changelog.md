@@ -51,7 +51,7 @@ Neo4j Browser:
 * Stop trimming attribute values when displaying graph result
 * Fixed issue where `/` would focus on editor when typing in a field
 * Fixed issue where graph rendering would break when a node has more than 7 direct relationships
-* Fixed cypher highlighting buy
+* Fixed cypher highlighting bug
 
 ###3.0.0-M04
 
