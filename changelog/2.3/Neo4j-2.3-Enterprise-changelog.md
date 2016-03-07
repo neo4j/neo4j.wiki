@@ -20,7 +20,7 @@ Import Tool:
 * Ability to supply some store configuration in import tool. Considered configuration options are those affecting store at time of creation, such as `array_block_size` and `string_block_size` and are supplied via a configuration file specified using `--db-config` option. See [#6284](https://github.com/neo4j/neo4j/pull/6284)
 
 Kernel:
-* Fixes #6133 - Fix reading of propertiess with different block sizes - [#6141] (https://github.com/neo4j/neo4j/pull/6141)
+* Fixes #6133 - Fix reading of properties with different block sizes - [#6141] (https://github.com/neo4j/neo4j/pull/6141)
 * Fixes #2987 - Fix AStar result in case End equals Start - [#6223](https://github.com/neo4j/neo4j/pull/6223)
 * Report error and starting line in import if quote is unbalanced - [#6217](https://github.com/neo4j/neo4j/pull/6217)
 * Slight performance improvement for imports in very property-heavy scenarios. - [#6225] (https://github.com/neo4j/neo4j/pull/6225)
