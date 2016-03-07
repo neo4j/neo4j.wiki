@@ -54,7 +54,7 @@ Neo4j Browser:
 * Fixed cypher highlighting bug
 
 Kernel (Enterprise):
-* New record format with much higher ID limits + automatic migration from community format
+* New record format with much higher ID limits + automatic migration from community format.
 
 Consistency Checker:
 * Legacy consistency checker has been removed
