@@ -6,6 +6,9 @@ NOTE: All 3.0.x versions and milestones require java 8
 ###3.0.0-RC1
 ##Not yet released
 
+* logging
+  * `neo4j-gc.log` is now called `gc.log`
+
 ###3.0.0-M05
 ##Not yet released
 
