@@ -6,8 +6,12 @@ NOTE: All 3.0.x versions and milestones require java 8
 ###3.0.0-RC1
 ##Not yet released
 
-* logging
-  * `neo4j-gc.log` is now called `gc.log`
+Packaging:
+  * logging
+    * `neo4j-gc.log` is now called `gc.log`
+  * configuration
+    * Obsolete and deprecated settings and automatic migration for them have been removed.
+    * By default the online backup server now listens only on `127.0.0.1`. This matches the previous behaviour of the settings file shipped in the packages, so default installations will see no change.
 
 ###3.0.0-M05
 ##Not yet released
