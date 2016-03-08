@@ -17,7 +17,7 @@ Cypher:
  * Made `ENDS WITH` an indexed backed predicate [#6514](https://github.com/neo4j/neo4j/pull/6514)
  * Improved performance for more counting queries by utilizing the counts store in more cases:
    * Counting labels/property combinations with existence constraint - [#6472](https://github.com/neo4j/neo4j/pull/6472)
-   * Counting count(*) same as count(n) - [#6472](https://github.com/neo4j/neo4j/pull/6472)
+   * Treating count(*) same as count(n) - [#6472](https://github.com/neo4j/neo4j/pull/6472)
  * Documentation:
    * Using `list` instead of `collection` in code and documents: [#6388](https://github.com/neo4j/neo4j/pull/6388), [#6415](https://github.com/neo4j/neo4j/pull/6415)
  * Bug fixes:
