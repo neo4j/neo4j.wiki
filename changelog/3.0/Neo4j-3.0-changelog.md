@@ -12,6 +12,15 @@ NOTE: All 3.0.x versions and milestones require java 8
 Cypher:
  * Added `properties()` function to return graph entities as maps [#6581](https://github.com/neo4j/neo4j/pull/6581)
  * Made `ENDS WITH` an indexed backed predicate [#6514](https://github.com/neo4j/neo4j/pull/6514)
+ * Improved performance for more counting queries by utilizing the counts store in more cases:
+   * Counting labels/property combinations with existence constraint - [#6472](https://github.com/neo4j/neo4j/pull/6472)
+   * Counting count(*) same as count(n) - [#6472](https://github.com/neo4j/neo4j/pull/6472)
+ * Documentation:
+   * Using `list` instead of `collection` in code and documents: [#6388](https://github.com/neo4j/neo4j/pull/6388), [#6415](https://github.com/neo4j/neo4j/pull/6415)
+ * Bug fixes:
+   * Fixed OOM errors on `count(*)` with `unwind` [#6463](https://github.com/neo4j/neo4j/pull/6463)
+   * Fixed eagerness with deletes followed by reads [#6549](https://github.com/neo4j/neo4j/pull/6549)
+   * Fixed inability to execute queries with query_cache_size=0 [#6569](https://github.com/neo4j/neo4j/pull/6569)
 
 Packaging:
 * directory structure
