@@ -14,6 +14,9 @@ Packaging:
     * Obsolete and deprecated settings and automatic migration for them have been removed.
     * By default the online backup server now listens only on `127.0.0.1`. This matches the previous behaviour of the settings file shipped in the packages, so default installations will see no change.
 
+Kernel (Enterprise):
+* It is now possible to restrict the IO bandwidth consumed by the background check-pointing process, by specifying and IOPS (IOs Per Second) limit in `neo4j.conf` with the `dbms.checkpoint.iops.limit=<some integer>` setting. The setting is advisory, and followed on a _best effort_ basis.
+
 ###3.0.0-M05
 
 Cypher:
