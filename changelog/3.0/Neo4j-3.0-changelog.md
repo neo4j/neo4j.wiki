@@ -14,7 +14,6 @@ Packaging:
     * By default the online backup server now listens only on `127.0.0.1`. This matches the previous behaviour of the settings file shipped in the packages, so default installations will see no change.
 
 ###3.0.0-M05
-##Not yet released
 
 Cypher:
  * Added `properties()` function to return graph entities as maps [#6581](https://github.com/neo4j/neo4j/pull/6581)
