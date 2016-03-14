@@ -115,6 +115,9 @@ Bolt Protocol:
   * `sys.db.propertyKeys` is now `db.propertyKeys`
   * `sys.db.relationshipTypes` is now `db.relationshipTypes`
   * `sys.db.procedures` is now `sys.procedures`
+* Reintroduce `ACK_FAILURE` as a milder alternative to `RESET`
+* Better query logging with BOLT
+* Consolidation and clean up in status messages.
 
 ###3.0.0-M04
 
