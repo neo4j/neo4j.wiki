@@ -106,6 +106,15 @@ Graph Algo:
 Bolt Protocol:
 * Introduced auth capabilities (protocol incompatible with M04)
 * Improved error messages and log detail
+* More built-in procedures:
+  * `db.indexes`
+  * `db.constraints`
+  * `sys.components`
+* Renamed built-in procedures:
+  * `sys.db.labels` is now `db.labels`
+  * `sys.db.propertyKeys` is now `db.propertyKeys`
+  * `sys.db.relationshipTypes` is now `db.relationshipTypes`
+  * `sys.db.procedures` is now `sys.procedures`
 
 ###3.0.0-M04
 
