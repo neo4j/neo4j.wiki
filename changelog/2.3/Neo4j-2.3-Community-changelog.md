@@ -28,6 +28,12 @@ Kernel:
 * Report error and starting line in import if quote is unbalanced - [#6217](https://github.com/neo4j/neo4j/pull/6217)
 * Slight performance improvement for imports in very property-heavy scenarios. - [#6225] (https://github.com/neo4j/neo4j/pull/6225)
 * Improved the import tool to better handle whitespace around numeric values. [#6321](https://github.com/neo4j/neo4j/pull/6321)
+* Fixes #6209 - Fix raw ASCII support in import tool - [#6221](https://github.com/neo4j/neo4j/pull/6221)
+* Ability to import > 2.4 billion nodes in import tool - [#6180] (https://github.com/neo4j/neo4j/pull/6180)
+* Log MasterClient errors in debug instead of info logs, and better logging of other ComExceptions- [#6146] (https://github.com/neo4j/neo4j/pull/6146)
+* Fixed a rare exception when reading records [#6712](https://github.com/neo4j/neo4j/pull/6712)
+* Fixed an issue with incremental backups and invalid high ids [#6627](https://github.com/neo4j/neo4j/pull/6627)
+
 
 Consistency checker:
 * Fixes an issue where relationship inconsistencies would sometimes be overlooked, see [#6517] (https://github.com/neo4j/neo4j/pull/6517)
