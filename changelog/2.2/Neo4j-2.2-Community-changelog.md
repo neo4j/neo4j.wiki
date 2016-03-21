@@ -23,9 +23,6 @@ Kernel:
 * Fixed a rare exception when reading records [#6712](https://github.com/neo4j/neo4j/pull/6712)
 * Fixed an issue with incremental backups and invalid high ids [#6627](https://github.com/neo4j/neo4j/pull/6627)
 
-HA:
-* Fixed an issue which prevented HA from working properly with several IP-addresses [#6562](https://github.com/neo4j/neo4j/pull/6562)
-
 ###2.2.8
 
 Cypher:
