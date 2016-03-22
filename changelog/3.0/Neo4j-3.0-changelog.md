@@ -6,6 +6,16 @@ NOTE: All 3.0.x versions and milestones require java 8
 ###3.0.0-RC1
 ##Not yet released
 
+Cypher:
+ * Improve selectivity estimation for inequalities [#6605](https://github.com/neo4j/neo4j/pull/6605)
+ * Ensure functions are case-insensitive for various optimizations [#6717](https://github.com/neo4j/neo4j/pull/6717)
+ * Disallow multiple threads in procedures [#6727](https://github.com/neo4j/neo4j/pull/6727)
+ * Made Expand(Into) more deterministic [#6724](https://github.com/neo4j/neo4j/pull/6724)
+ * Bug fixes:
+   * Fixed intermittent errors with stale plan cache query context [#6602](https://github.com/neo4j/neo4j/pull/6602)
+   * Fixed create/merge with existing aliases identifiers [#6733](https://github.com/neo4j/neo4j/pull/6733)
+   * Fixed combining dbhits and time in compacted query plans [#6732](https://github.com/neo4j/neo4j/pull/6732)
+
 Packaging:
   * logging
     * `neo4j-gc.log` is now called `gc.log`

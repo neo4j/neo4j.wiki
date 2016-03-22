@@ -16,6 +16,8 @@ Cypher:
 * Fixed OOM errors on `count(*)` with `unwind` [#6463](https://github.com/neo4j/neo4j/pull/6463)
 * Fixed eagerness with deletes followed by reads [#6564](https://github.com/neo4j/neo4j/pull/6564)
 * Fixed inability to execute queries with query_cache_size=0 [#6569](https://github.com/neo4j/neo4j/pull/6569)
+* Fixed intermittent errors with stale plan cache query context [#6602](https://github.com/neo4j/neo4j/pull/6602)
+* Made Expand(Into) more deterministic [#6724](https://github.com/neo4j/neo4j/pull/6724)
 
 Import Tool:
 * `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
