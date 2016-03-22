@@ -15,6 +15,7 @@ Cypher:
    * Fixed intermittent errors with stale plan cache query context [#6602](https://github.com/neo4j/neo4j/pull/6602)
    * Fixed create/merge with existing aliases identifiers [#6733](https://github.com/neo4j/neo4j/pull/6733)
    * Fixed combining dbhits and time in compacted query plans [#6732](https://github.com/neo4j/neo4j/pull/6732)
+   * Fixed planning issues with label cardinality when aliasing variables [#6751](https://github.com/neo4j/neo4j/pull/6751)
 
 Packaging:
   * logging

@@ -1,3 +1,9 @@
+###2.2.10
+######Not yet released
+
+Cypher:
+* Fixed planning issues with label cardinality when aliasing identifiers [#6751](https://github.com/neo4j/neo4j/pull/6751)
+
 ###2.2.9
 ######Not yet released
 
