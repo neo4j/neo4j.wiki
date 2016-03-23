@@ -22,6 +22,10 @@ Packaging:
     * `neo4j-gc.log` is now called `gc.log`
     * Logs are now stored in the directory specified in `dbms.logs.directory`, and defaults to `logs`.
     * All logs use UTC timezone.
+    * `debug.log` is now properly put in the `logs` directory when using Desktop.
+    * Consistency checker reports now go in the logs directory.
+  * directory structure
+    * Certificates are stored in the `certificates` directory.
   * configuration
     * Obsolete and deprecated settings and automatic migration for them have been removed.
     * By default the online backup server now listens only on `127.0.0.1`. This matches the previous behaviour of the settings file shipped in the packages, so default installations will see no change.
