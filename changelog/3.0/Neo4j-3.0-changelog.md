@@ -26,6 +26,7 @@ Packaging:
     * Consistency checker reports now go in the logs directory.
   * directory structure
     * Certificates are stored in the `certificates` directory.
+    * Databases are now stored in a directory called `databases` under the directory specified in `dbms.directories.data`
   * configuration
     * Obsolete and deprecated settings and automatic migration for them have been removed.
     * By default the online backup server now listens only on `127.0.0.1`. This matches the previous behaviour of the settings file shipped in the packages, so default installations will see no change.
