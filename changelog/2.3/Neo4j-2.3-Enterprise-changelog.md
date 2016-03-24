@@ -1,5 +1,9 @@
-###2.3.3
+###2.3.4
 ######Not yet released
+
+
+
+###2.3.3
 
 Cypher:
 * Fixes an issue with the greedy planner where predicates were sometimes lost past horizons - [#6210](https://github.com/neo4j/neo4j/pull/6210)
