@@ -31,7 +31,7 @@ Packaging:
     * Obsolete and deprecated settings and automatic migration for them have been removed.
     * By default the online backup server now listens only on `127.0.0.1`. This matches the previous behaviour of the settings file shipped in the packages, so default installations will see no change.
   * The Linux/OS X Neo4j scripts now respond to the following environment variables
-    * `NEO4J_HOME`: The root of the Neo4j install. Defaults to the parent of the directory where the script is located. Must be set if that correct.
+    * `NEO4J_HOME`: The root of the Neo4j install. Defaults to the parent of the directory where the script is located. Must be set if that is not correct.
     * `NEO4J_BIN`: The directory where the scripts are located. Must be set if the scripts are invoked via a symlink.
     * `NEO4J_CONF`: The directory where configuration files are located. Defaults to `${NEO4J_HOME}/conf`. Must be set if that is not correct.
   * Debian package
