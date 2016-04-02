@@ -24,8 +24,9 @@ Packaging:
     * All logs use UTC timezone.
     * `debug.log` is now properly put in the `logs` directory when using Desktop.
     * Consistency checker reports now go in the logs directory.
+    * `http.log` is now handled using the same mecahnisms as the other logs, and is no longer configurable via logback.
   * directory structure
-    * Certificates are stored in the `certificates` directory.
+    * Certificates are stored in the `certificates` directory, and are called `neo4j.key` and `neo4j.cert`.
     * Databases are now stored in a directory called `databases` under the directory specified in `dbms.directories.data`
   * configuration
     * Obsolete and deprecated settings and automatic migration for them have been removed.
