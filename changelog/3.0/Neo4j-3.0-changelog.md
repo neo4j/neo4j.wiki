@@ -30,6 +30,7 @@ Packaging:
     * Databases are now stored in a directory called `databases` under the directory specified in `dbms.directories.data`
   * configuration
     * Obsolete and deprecated settings and automatic migration for them have been removed.
+    * Many settings have been modified and configuration will need to be updated manually. See the documentation for details.
     * By default the online backup server now listens only on `127.0.0.1`. This matches the previous behaviour of the settings file shipped in the packages, so default installations will see no change.
   * The Linux/OS X Neo4j scripts now respond to the following environment variables
     * `NEO4J_HOME`: The root of the Neo4j install. Defaults to the parent of the directory where the script is located. Must be set if that is not correct.
