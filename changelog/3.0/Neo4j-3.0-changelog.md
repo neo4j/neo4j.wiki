@@ -11,11 +11,21 @@ Cypher:
  * Ensure functions are case-insensitive for various optimizations [#6717](https://github.com/neo4j/neo4j/pull/6717)
  * Disallow multiple threads in procedures [#6727](https://github.com/neo4j/neo4j/pull/6727)
  * Made Expand(Into) more deterministic [#6724](https://github.com/neo4j/neo4j/pull/6724)
+ * Improve the performance of queries containing multiple MERGE statements: 
+   * [#6801](https://github.com/neo4j/neo4j/pull/6801)
+   * [#6870](https://github.com/neo4j/neo4j/pull/6870)
  * Bug fixes:
    * Fixed intermittent errors with stale plan cache query context [#6602](https://github.com/neo4j/neo4j/pull/6602)
    * Fixed create/merge with existing aliases identifiers [#6733](https://github.com/neo4j/neo4j/pull/6733)
    * Fixed combining dbhits and time in compacted query plans [#6732](https://github.com/neo4j/neo4j/pull/6732)
    * Fixed planning issues with label cardinality when aliasing variables [#6751](https://github.com/neo4j/neo4j/pull/6751)
+   * Fixed planning issues for complex CREATE/MERGE queries [#6758](https://github.com/neo4j/neo4j/pull/6758)
+   * Fixes #6488 - ensure that a modulo operation performed on a property does not lose precision - [#6756](https://github.com/neo4j/neo4j/pull/6756)
+   * Fixed SET so that it supports setting a property with a generic expression representing either nodes or relationships [#6802](https://github.com/neo4j/neo4j/pull/6802)
+   * Fixes #6809 - ensure that COLLECT(DISTINCT) handles null elements - [#6814](https://github.com/neo4j/neo4j/pull/6814)
+   * Fixed double counting of self-loop relationships [#6881](https://github.com/neo4j/neo4j/pull/6881)
+   * Fixed update queries so that variables introduced before multiple projections are carried through, thereby preventing the (re)creation of already-bound nodes/relationships [#6867](https://github.com/neo4j/neo4j/pull/6867)
+   * Fixed inconsistent behaviour when attempting to access an array element with a non-integer index, so that any such query will now fail irrespective of whether the type of index is known beforehand or only at runtime [#6858](https://github.com/neo4j/neo4j/pull/6858)
 
 Packaging:
   * logging
