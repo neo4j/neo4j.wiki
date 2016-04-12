@@ -28,6 +28,9 @@ Cypher:
    * Fixed inconsistent behaviour when attempting to access an array element with a non-integer index, so that any such query will now fail irrespective of whether the type of index is known beforehand or only at runtime [#6858](https://github.com/neo4j/neo4j/pull/6858)
 
 Packaging:
+  * Windows command line UI
+    * The UI has been simplified so that it is no longer necessary to invoke the Powershell module. Neo4j can be started with `bin\neo4j console`; see the docs for more details.
+    * The Powershell module's API has been simplified and updated. These changes are not backwards compatible; see the docs for more details.
   * logging
     * `neo4j-gc.log` is now called `gc.log`
     * Logs are now stored in the directory specified in `dbms.logs.directory`, and defaults to `logs`.
