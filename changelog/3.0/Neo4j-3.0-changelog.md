@@ -6,6 +6,7 @@ NOTE: All 3.0.x versions and milestones require java 8
 ###3.0.0-RC1
 
 Cypher:
+ * Introduce CALL ... YIELD syntax to mix Procedures within a Cypher statement [#6670](https://github.com/neo4j/neo4j/pull/6670)
  * Improve selectivity estimation for inequalities [#6605](https://github.com/neo4j/neo4j/pull/6605)
  * Ensure functions are case-insensitive for various optimizations [#6717](https://github.com/neo4j/neo4j/pull/6717)
  * Disallow multiple threads in procedures [#6727](https://github.com/neo4j/neo4j/pull/6727)
