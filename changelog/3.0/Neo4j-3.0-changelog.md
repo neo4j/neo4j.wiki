@@ -4,7 +4,6 @@ Instead, if a change is edition-specific, this will be reflected by a sub-bullet
 NOTE: All 3.0.x versions and milestones require java 8
 
 ###3.0.0-RC1
-##Not yet released
 
 Cypher:
  * Improve selectivity estimation for inequalities [#6605](https://github.com/neo4j/neo4j/pull/6605)
@@ -37,7 +36,7 @@ Packaging:
     * All logs use UTC timezone.
     * `debug.log` is now properly put in the `logs` directory when using Desktop.
     * Consistency checker reports now go in the logs directory.
-    * `http.log` is now handled using the same mecahnisms as the other logs, and is no longer configurable via logback.
+    * `http.log` is now handled using the same mechanisms as the other logs, and is no longer configurable via logback.
   * directory structure
     * Certificates are stored in the `certificates` directory, and are called `neo4j.key` and `neo4j.cert`.
     * Databases are now stored in a directory called `databases` under the directory specified in `dbms.directories.data`
