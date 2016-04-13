@@ -79,6 +79,16 @@ Procedures:
 Bolt Protocol: 
  * Added `severity` in `notifications` to be returned in the result summary [#6600] (https://github.com/neo4j/neo4j/pull/6600)
 
+Neo4j Browser: 
+* New: Neo4j Sync (sign in and sync your favorites, folders and grass)
+* New: Use Bolt for communication where it's available
+* New: New icons and a facelift for the editor
+* New: Added new default queries to favorites drawer
+* Fixed: Limiting frame count could remove pinned frames
+* Fixed: Set caret to end of line when browsing through history
+* Fixed: Viz glitch when too many relationships on a node
+* Removed: Webadmin
+
 ###3.0.0-M05
 
 Cypher:
