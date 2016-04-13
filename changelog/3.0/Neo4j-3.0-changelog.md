@@ -54,6 +54,17 @@ Packaging:
 
 Kernel (Enterprise):
 * It is now possible to restrict the IO bandwidth consumed by the background check-pointing process, by specifying and IOPS (IOs Per Second) limit in `neo4j.conf` with the `dbms.checkpoint.iops.limit=<some integer>` setting. The setting is advisory, and followed on a _best effort_ basis.
+* More efficient reference decoding in highlimit record format [#6819](https://github.com/neo4j/neo4j/pull/6819)
+
+Kernel
+* Process all property updates from particular node as single update during index population [#6624] (https://github.com/neo4j/neo4j/pull/6624)
+* Remove possibility to recover database directly from consistency checker [#6830] (https://github.com/neo4j/neo4j/pull/6830)
+* Optimized page size during import [#6611] (https://github.com/neo4j/neo4j/pull/6611)
+* Fix record counting in legacy Consistency Checker [#6697] (https://github.com/neo4j/neo4j/pull/6697)
+* Fix bug where corrupted counts store may be interpreted as being valid [#6849] (https://github.com/neo4j/neo4j/pull/6849)
+* Fixes issue with incremental backup failing with invalid high id [#6627] (https://github.com/neo4j/neo4j/pull/6627)
+* Fix a bug in Windows with HA mode when connecting to self [#6667] (https://github.com/neo4j/neo4j/pull/6667)
+* Fixed a bug where some properties could get dropped during large imports [#6692] (https://github.com/neo4j/neo4j/pull/6692)
 
 Procedures:
  * `sys.` top-level procedure namespace is renamed to `dbms.` [#6880] (https://github.com/neo4j/neo4j/pull/6880)
