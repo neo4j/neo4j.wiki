@@ -5,6 +5,16 @@ Cypher:
 * Fixes #6488 - ensure that a modulo operation performed on a property does not lose precision - [#6756](https://github.com/neo4j/neo4j/pull/6756)
 * Fixes #6809 - ensure that COLLECT(DISTINCT) handles null elements - [#6814](https://github.com/neo4j/neo4j/pull/6814)
 
+Kernel:
+* Optimized page size during import [#6611] (https://github.com/neo4j/neo4j/pull/6611)
+* Bug fixes
+   * Fix record counting in legacy Consistency Checker [#6697] (https://github.com/neo4j/neo4j/pull/6697)
+   * Fix bug where corrupted counts store may be interpreted as being valid [#6849] (https://github.com/neo4j/neo4j/pull/6849)
+   * Fixes issue with incremental backup failing with invalid high id [#6627] (https://github.com/neo4j/neo4j/pull/6627)
+   * Fix a bug in Windows with HA mode when connecting to self [#6667] (https://github.com/neo4j/neo4j/pull/6667)
+   * Fixed a bug where some properties could get dropped during large imports [#6692] (https://github.com/neo4j/neo4j/pull/6692)
+
+
 ###2.3.3
 
 Cypher:
