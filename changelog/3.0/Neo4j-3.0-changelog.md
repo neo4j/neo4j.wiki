@@ -55,6 +55,18 @@ Packaging:
 Kernel (Enterprise):
 * It is now possible to restrict the IO bandwidth consumed by the background check-pointing process, by specifying and IOPS (IOs Per Second) limit in `neo4j.conf` with the `dbms.checkpoint.iops.limit=<some integer>` setting. The setting is advisory, and followed on a _best effort_ basis.
 
+Procedures:
+ * `sys.` top-level procedure namespace is renamed to `dbms.` [#6880] (https://github.com/neo4j/neo4j/pull/6880)
+ * `dbms.components` would now return Neo4j edition too [#6878] (https://github.com/neo4j/neo4j/pull/6878)
+ * `dbms.changePassword` now rejects the password change if the new password is the same with the current one. [#6857] (https://github.com/neo4j/neo4j/pull/6857)
+ * `db.indexes` now includes `description`, `state`, and `index state` fields [#6710] (https://github.com/neo4j/neo4j/pull/6710) [#6725] (https://github.com/neo4j/neo4j/pull/6725)
+ * `db.indexes` now also list unique indexes [#6736] (https://github.com/neo4j/neo4j/pull/6736)
+ * Made it possible to use `CALL` together with periodic commit [#6837] (https://github.com/neo4j/neo4j/pull/6837)
+ * Added a new built-in procedure `dbms.queryJmx` that allows querying JMX beans by name, and getting back a Neo4j-typed representation of the result [#6835](https://github.com/neo4j/neo4j/pull/6835)
+
+Bolt Protocol: 
+ * Added `severity` in `notifications` to be returned in the result summary [#6600] (https://github.com/neo4j/neo4j/pull/6600)
+
 ###3.0.0-M05
 
 Cypher:
