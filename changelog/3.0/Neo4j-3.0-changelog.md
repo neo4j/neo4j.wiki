@@ -18,7 +18,7 @@ Cypher:
 * Fixes transaction handling for PERIODIC COMMIT in the server and Bolt server - [#6997](https://github.com/neo4j/neo4j/pull/6997) and [#6995](https://github.com/neo4j/neo4j/pull/6995)
 
 Kernel - Enterprise
-* Make the new infinitely-scalable record format not enabled by default [#6953](https://github.com/neo4j/neo4j/pull/6953)
+* Make the new high-limit record format not enabled by default [#6953](https://github.com/neo4j/neo4j/pull/6953)
 * Dynamically configure the default record format specific settings [#6864](https://github.com/neo4j/neo4j/pull/6864
 * Restrict custom IO devices from performing store copy. [#6901] (https://github.com/neo4j/neo4j/pull/6901)
 * Specify a default value for dbms.checkpoint.iops.limit [#6949] (https://github.com/neo4j/neo4j/pull/6949)
