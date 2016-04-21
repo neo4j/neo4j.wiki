@@ -27,9 +27,12 @@ Procedures:
 Bolt Protocol:
  * Returning deleted nodes and relationships [#6960](https://github.com/neo4j/neo4j/pull/6960)
 
+Neo4j Desktop:
+ * The "command prompt" feature has been removed and there is now no way to run `neo4j-shell` or `neo4j-import` in a Desktop installation; most functionality of these tools is available in the Neo4j Browser; to use `neo4j-shell` or `neo4j-import`, install the tarball or zip package as appropriate for your platform.
 
 Known Problems:
  * Java 8 is not included in Ubuntu 14.04 LTS, and will have to be installed manually prior to installing or upgrading to 3.0.
+ * Custom procedures cannot be loaded in Neo4j Desktop.
 
 ###3.0.0-RC1
 
