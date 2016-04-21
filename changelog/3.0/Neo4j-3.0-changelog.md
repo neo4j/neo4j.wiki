@@ -19,6 +19,10 @@ Kernel
 	* Fix deadlock caused by inconsistent lock ordering on nodes for relationships [#6930](https://github.com/neo4j/neo4j/pull/6930)
 	* Fix an issue where progress reporting for batch import and database migration was overzealous.  [#6971](https://github.com/neo4j/neo4j/pull/6971)
 
+Procedures:
+ * Fixed issue when having multiple `CALL` statement in a query [#6950](https://github.com/neo4j/neo4j/pull/6950)
+ * Support `CALL` in neo4j shell [#6916](https://github.com/neo4j/neo4j/pull/6916)
+ * Fix for leaking transactions in procedures [#6973](https://github.com/neo4j/neo4j/pull/6973)
 
 ###3.0.0-RC1
 
