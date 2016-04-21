@@ -2,9 +2,20 @@ For Neo4j 3.0 and later versions, the changelog is no longer split between the e
 Instead, if a change is edition-specific, this will be reflected by a sub-bullet in the changelog statement.
 
 NOTE: All 3.0.x versions and milestones require java 8
-###3.0.0
+###3.0.0 - (NOT YET RELEASED)
 
-##NOT YET RELEASED
+Kernel - Enterprise
+* Make the new infinitely-scalable record format not enabled by default [#6953](https://github.com/neo4j/neo4j/pull/6953)
+* Dynamically configure the default record format specific settings [#6864](https://github.com/neo4j/neo4j/pull/6864
+* Restrict custom IO devices from performing store copy. [#6901] (https://github.com/neo4j/neo4j/pull/6901)
+* Specify a default value for dbms.checkpoint.iops.limit [#6949] (https://github.com/neo4j/neo4j/pull/6949)
+* Increase default backup timeout [#6988](https://github.com/neo4j/neo4j/pull/6988)
+
+Kernel
+* Bug fixes
+	* Fix deadlock caused by inconsistent lock ordering on nodes for relationships [#6930](https://github.com/neo4j/neo4j/pull/6930)
+	* Fix an issue where progress reporting for batch import and database migration was overzealous.  [#6971](https://github.com/neo4j/neo4j/pull/6971)
+
 
 ###3.0.0-RC1
 
