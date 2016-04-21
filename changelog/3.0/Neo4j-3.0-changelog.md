@@ -27,6 +27,10 @@ Procedures:
 Bolt Protocol:
  * Returning deleted nodes and relationships [#6960](https://github.com/neo4j/neo4j/pull/6960)
 
+
+Known Problems:
+ * Java 8 is not included in Ubuntu 14.04 LTS, and will have to be installed manually prior to installing or upgrading to 3.0.
+
 ###3.0.0-RC1
 
 Cypher:
