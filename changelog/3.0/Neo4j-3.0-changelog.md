@@ -6,6 +6,16 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ######Not yet released
 
+Cypher:
+* Optimizes memory usage for aggregation queries - [#6948](https://github.com/neo4j/neo4j/pull/6948)
+* Fixes #6956 and #6876 - resolves a bug when deleting entities in a FOREACH query - [#6896](https://github.com/neo4j/neo4j/pull/6896)
+* Fixes rule planning issue regarding a bound relationship occurring multiple times in a pattern with unnamed start and end nodes - [#6922](https://github.com/neo4j/neo4j/pull/6922)
+* Fixes the logic around aggregations so that only variables in scope are used as grouping key expressions - [#6917](https://github.com/neo4j/neo4j/pull/6917)
+* Fixes the sampling of the Lucene index size - [#6963](https://github.com/neo4j/neo4j/pull/6963)
+* Fixes a transaction leak in the procedure result when using Cypher to execute a procedure - [#6973](https://github.com/neo4j/neo4j/pull/6973)
+* Fixes around PERIODIC COMMIT and transactions - [#6974](https://github.com/neo4j/neo4j/pull/6974)
+* Reverts a change causing regressions in query performance - [#6996](https://github.com/neo4j/neo4j/pull/6996)
+* Fixes transaction handling for PERIODIC COMMIT in the server and Bolt server - [#6997](https://github.com/neo4j/neo4j/pull/6997) and [#6995](https://github.com/neo4j/neo4j/pull/6995)
 
 Kernel - Enterprise
 * Make the new infinitely-scalable record format not enabled by default [#6953](https://github.com/neo4j/neo4j/pull/6953)
