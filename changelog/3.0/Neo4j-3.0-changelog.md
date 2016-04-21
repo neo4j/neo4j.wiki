@@ -24,6 +24,9 @@ Procedures:
  * Support `CALL` in neo4j shell [#6916](https://github.com/neo4j/neo4j/pull/6916)
  * Fix for leaking transactions in procedures [#6973](https://github.com/neo4j/neo4j/pull/6973)
 
+Bolt Protocol:
+ * Returning deleted nodes and relationships [#6960](https://github.com/neo4j/neo4j/pull/6960)
+
 ###3.0.0-RC1
 
 Cypher:
