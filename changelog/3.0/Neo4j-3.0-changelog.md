@@ -52,6 +52,9 @@ Known Problems:
 
 ###3.0.0-RC1
 
+Server:
+  * Changed some status codes for consistency [#7009](https://github.com/neo4j/neo4j/issues/7009). See [manual](http://neo4j.com/docs/developer-manual/current/#_status_codes) for current codes in use.
+
 Cypher:
  * Introduce CALL ... YIELD syntax to mix Procedures within a Cypher statement [#6670](https://github.com/neo4j/neo4j/pull/6670)
  * Improve selectivity estimation for inequalities [#6605](https://github.com/neo4j/neo4j/pull/6605)
