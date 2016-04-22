@@ -42,9 +42,11 @@ Neo4j Desktop:
 
 Neo4j Browser: 
  * New: Sample scripts section in Favorites drawer
+ * Updated: External links to Neo4j docs
  * Fixed: Problem using Bolt when auth on server was disabled
  * Fixed: Bug where paths weren't rendered in visualization
  * Fixed: Periodic commits prepended by planner rule now works
+ * Fixed: Bug where closing frame did not terminate cypher queries 
 
 Known Problems:
  * Java 8 is not included in Ubuntu 14.04 LTS, and will have to be installed manually prior to installing or upgrading to 3.0.
