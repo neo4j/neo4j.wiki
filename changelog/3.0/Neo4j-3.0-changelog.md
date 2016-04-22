@@ -51,6 +51,7 @@ Neo4j Browser:
 Known Problems:
  * Java 8 is not included in Ubuntu 14.04 LTS, and will have to be installed manually prior to installing or upgrading to 3.0.
  * Custom procedures cannot be loaded in Neo4j Desktop.
+ * Query killing by closing frame in Neo4j Browser does not work.
 
 ###3.0.0-RC1
 
