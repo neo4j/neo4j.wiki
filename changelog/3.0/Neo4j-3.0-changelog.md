@@ -52,6 +52,7 @@ Known Problems:
  * Java 8 is not included in Ubuntu 14.04 LTS, and will have to be installed manually prior to installing or upgrading to 3.0.
  * Custom procedures cannot be loaded in Neo4j Desktop.
  * Query termination via the Bolt protocol does not work.
+ * Data for High Availability and Cluster not showing up in `:sysinfo` frame in Neo4j Browser.
  * The obsolete setting `dbms.querylog.filename` must not be present in the configuration file `neo4j.conf` or Neo4j will not start.
  * The settings to control GC logging (`dbms.logs.gc.*`) do not have any effect on Windows. On Windows GC logging can be configured by explicitly specifying JVM arguments using the setting `dbms.jvm.additional` in `neo4j-wrapper.conf`.
 
