@@ -19,6 +19,7 @@ Neo4j Browser
 * Experimental: Graph StyleSheets (GraSS) can now be imported with the `:style` command. Ex: `:style http://url-to-grass`.
 * Fixed: Broken docs links on help topics.
 * Fixed: The styling editor in the visualization frame no longer disappears with every change.
+* Fixed: The display of HA and Cluster parts of `:sysinfo` now works.
 
 ###3.0.0
 
