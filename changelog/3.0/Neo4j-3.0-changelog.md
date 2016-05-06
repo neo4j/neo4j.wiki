@@ -6,6 +6,14 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ######Not yet released
 
+Neo4j Browser
+* URL param API to populate the editor on load. `http://localhost:7474/?cmd=play&arg=movies` will populate the editor with `:play movies`. Nothing is automatically executed, the users will have to execute manually.
+* Use server config `browser.post_connect_cmd` to define a command that the Neo4j Browser will execute once connected to the database.
+* Community Edition: Use server config `browser.remote_content_hostname_whitelist` to allow playing remote guides from specified sources. `*` to allow content from any hostname. Used to be Enterprise Edition only.
+* Experimental: Graph StyleSheets (GraSS) can now be imported with the `:style` command. Ex: `:style http://url-to-grass`.
+* Fixed: Broken docs links on help topics.
+* Fixed: The styling editor in the visualization frame no longer disappears with every change.
+
 ###3.0.0
 
 Cypher:
