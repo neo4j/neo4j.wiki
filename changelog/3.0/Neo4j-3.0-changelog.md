@@ -24,7 +24,7 @@ Neo4j Browser
 Neo4j Desktop:
 
 * Configuration file can be specified as a command-line parameter, e.g. `neo4j-ce.exe --config-file my-neo4j.conf`
-* Fixed: The settings window now displays the correct location for the plugins folder.
+* Fixed: The Options window now displays the correct location for the plugins folder.
 
 ###3.0.0
 
