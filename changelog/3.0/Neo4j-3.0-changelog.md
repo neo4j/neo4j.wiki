@@ -8,7 +8,7 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 Cypher:
 * Fixes concurrency errors on deleting nodes and relationships [#6928](https://github.com/neo4j/neo4j/pull/6928)
-* Make detach delete atomic
+* Make detach delete atomic [6b315e2](https://github.com/neo4j/neo4j/commit/6b315e2f56882245d8ae5d78020f982dd1e6de6b)
 * Fixes two phase locking [#7061](https://github.com/neo4j/neo4j/pull/7061)
 
 Neo4j Browser
