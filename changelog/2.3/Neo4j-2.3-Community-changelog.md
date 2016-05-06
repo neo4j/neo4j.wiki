@@ -9,6 +9,9 @@ Cypher:
 * Fixes rule planning issue regarding a bound relationship occurring multiple times in a pattern with unnamed start and end nodes - [#6922](https://github.com/neo4j/neo4j/pull/6922)
 * Fixes the logic around aggregations so that only variables in scope are used as grouping key expressions - [#6917](https://github.com/neo4j/neo4j/pull/6917)
 * Fixes the sampling of the Lucene index size - [#6963](https://github.com/neo4j/neo4j/pull/6963)
+* Fixes concurrency errors on deleting nodes and relationships [#6928](https://github.com/neo4j/neo4j/pull/6928)
+* Make detach delete atomic
+* Fixes two phase locking [#7061](https://github.com/neo4j/neo4j/pull/7061)
 
 Kernel:
 * Optimized page size during import [#6611] (https://github.com/neo4j/neo4j/pull/6611)

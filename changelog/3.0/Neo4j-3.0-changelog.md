@@ -6,6 +6,11 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ######Not yet released
 
+Cypher:
+* Fixes concurrency errors on deleting nodes and relationships [#6928](https://github.com/neo4j/neo4j/pull/6928)
+* Make detach delete atomic
+* Fixes two phase locking [#7061](https://github.com/neo4j/neo4j/pull/7061)
+
 Neo4j Browser
 * URL param API to populate the editor on load. `http://localhost:7474/?cmd=play&arg=movies` will populate the editor with `:play movies`. Nothing is automatically executed, the users will have to execute manually.
 * Use server config `browser.post_connect_cmd` to define a command that the Neo4j Browser will execute once connected to the database.
