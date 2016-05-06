@@ -21,6 +21,11 @@ Neo4j Browser
 * Fixed: The styling editor in the visualization frame no longer disappears with every change.
 * Fixed: The display of HA and Cluster parts of `:sysinfo` now works.
 
+Neo4j Desktop:
+
+* Configuration file can be specified as a command-line parameter, e.g. `neo4j-ce.exe --config-file my-neo4j.conf`
+* Fixed: The settings window now displays the correct location for the plugins folder.
+
 ###3.0.0
 
 Cypher:
