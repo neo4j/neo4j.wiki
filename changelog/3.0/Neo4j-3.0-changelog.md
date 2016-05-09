@@ -2,9 +2,11 @@ For Neo4j 3.0 and later versions, the changelog is no longer split between the e
 Instead, if a change is edition-specific, this will be reflected by a sub-bullet in the changelog statement.
 
 NOTE: All 3.0.x versions and milestones require java 8
-###3.0.1
+###3.0.2
 
 ######Not yet released
+
+###3.0.1
 
 Cypher:
 * Fixes concurrency errors on deleting nodes and relationships [#6928](https://github.com/neo4j/neo4j/pull/6928)
