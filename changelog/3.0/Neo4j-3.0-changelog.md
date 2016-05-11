@@ -7,7 +7,7 @@ NOTE: All 3.0.x versions and milestones require java 8
 ######Not yet released
 
 Import Tool:
-* `import-tool` now copes much better with datasets that have a large number of dense nodes  [#7026](https://github.com/neo4j/neo4j/pull/7026)
+* `import-tool` is now much faster at importing datasets that have a large number of dense nodes  [#7026](https://github.com/neo4j/neo4j/pull/7026)
 
 Upgrade:
 * Store upgrade from older versions may now change ids of relationships – this can invalidate the contents of manual relationship indexes [#7026](https://github.com/neo4j/neo4j/pull/7026)
