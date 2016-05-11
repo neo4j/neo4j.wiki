@@ -12,6 +12,9 @@ Import Tool:
 Upgrade:
 * Store upgrade from older versions may now change ids of relationships – this can invalidate the contents of manual relationship indexes [#7026](https://github.com/neo4j/neo4j/pull/7026)
 
+Packaging:
+* Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
+
 Bug fixes:
 * The presence of the obsolete setting `dbms.querylog.filename` in `neo4j.conf` no longer stops Neo4j from starting up [#7093](https://github.com/neo4j/neo4j/pull/7093)
 
