@@ -4,3 +4,8 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ######Not yet released
 
+Packaging:
+* Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
+
+Bug fixes:
+* Fixed the `-` argument in `neo4j-shell` for reading files via STDIN [#7090](https://github.com/neo4j/neo4j/pull/7090) [#7056](https://github.com/neo4j/neo4j/issues/7056)
