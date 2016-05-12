@@ -4,6 +4,9 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ######Not yet released
 
+Cypher: 
+* Fixes IDP solver configs to prevent unnecessary expansion [#7047](https://github.com/neo4j/neo4j/pull/7047)
+
 Packaging:
 * Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
 
