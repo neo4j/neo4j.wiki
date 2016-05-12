@@ -6,6 +6,9 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ######Not yet released
 
+Cypher: 
+* Fixes IDP solver configs to prevent unnecessary expansion [#7047](https://github.com/neo4j/neo4j/pull/7047)
+
 Import Tool:
 * `import-tool` is now much faster at importing datasets that have a large number of dense nodes  [#7026](https://github.com/neo4j/neo4j/pull/7026)
 

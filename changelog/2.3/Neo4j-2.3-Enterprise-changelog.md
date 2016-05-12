@@ -12,6 +12,7 @@ Cypher:
 * Fixes concurrency errors on deleting nodes and relationships [#6928](https://github.com/neo4j/neo4j/pull/6928)
 * Make detach delete atomic
 * Fixes two phase locking [#7061](https://github.com/neo4j/neo4j/pull/7061)
+* Fixes IDP solver configs to prevent unnecessary expansion [#7047](https://github.com/neo4j/neo4j/pull/7047)
 
 Kernel:
 * Optimized page size during import [#6611] (https://github.com/neo4j/neo4j/pull/6611)
