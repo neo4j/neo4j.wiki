@@ -12,8 +12,6 @@ Bug fixes:
 
 ###3.1.0-M01
 
-######Not yet released
-
 Cypher: 
 * Fixes IDP solver configs to prevent unnecessary expansion [#7047](https://github.com/neo4j/neo4j/pull/7047)
 
