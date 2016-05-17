@@ -22,7 +22,19 @@ Kernel:
    * Fixes issue with incremental backup failing with invalid high id [#6627] (https://github.com/neo4j/neo4j/pull/6627)
    * Fix a bug in Windows with HA mode when connecting to self [#6667] (https://github.com/neo4j/neo4j/pull/6667)
    * Fixed a bug where some properties could get dropped during large imports [#6692] (https://github.com/neo4j/neo4j/pull/6692)
+   *
+   *
+   *
+   *
 
+   
+#6782
+#6859
+#6981
+#7041
+#7049
+#7054
+#7060
 Packaging:
 * Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
 
