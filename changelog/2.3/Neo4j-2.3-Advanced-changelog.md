@@ -1,9 +1,6 @@
 ###2.3.5
 ######Not yet released
 
-Packaging:
-* Neo4j can now be started on OS X if *only* Java 8 is installed [#7113](https://github.com/neo4j/neo4j/pull/7113) [#6895](https://github.com/neo4j/neo4j/issues/6895)
-
 ###2.3.4
 ######Not yet released
 
@@ -31,6 +28,7 @@ Kernel:
 
 Packaging:
 * Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
+* Neo4j can now be started on OS X if *only* Java 8 is installed [#7113](https://github.com/neo4j/neo4j/pull/7113) [#6895](https://github.com/neo4j/neo4j/issues/6895)
 
 ###2.3.3
 
