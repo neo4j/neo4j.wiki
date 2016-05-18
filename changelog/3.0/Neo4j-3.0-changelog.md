@@ -22,6 +22,7 @@ Bug fixes:
 * The presence of the obsolete setting `dbms.querylog.filename` in `neo4j.conf` no longer stops Neo4j from starting up [#7093](https://github.com/neo4j/neo4j/pull/7093)
 * Fixed the `-` argument in `neo4j-shell` for reading files via STDIN [#7090](https://github.com/neo4j/neo4j/pull/7090) [#7056](https://github.com/neo4j/neo4j/issues/7056)
 * Make sure `/var/run/neo4j` exists when starting the service [#7086](https://github.com/neo4j/neo4j/issues/7086)
+* Publish the jar for `neo4j-slf4j` which was missing from 3.0.0 and 3.0.1
 
 ###3.0.1
 
