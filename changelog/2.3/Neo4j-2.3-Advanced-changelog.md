@@ -17,6 +17,7 @@ Cypher:
 * Fixes two phase locking [#7061](https://github.com/neo4j/neo4j/pull/7061)
 * Fixes IDP solver configs to prevent unnecessary expansion [#7047](https://github.com/neo4j/neo4j/pull/7047)
 
+Kernel:
 * Optimized page size during import [#6611] (https://github.com/neo4j/neo4j/pull/6611)
 * Bug fixes
    * Fix record counting in legacy Consistency Checker [#6697] (https://github.com/neo4j/neo4j/pull/6697)
