@@ -17,7 +17,6 @@ Cypher:
 * Fixes two phase locking [#7061](https://github.com/neo4j/neo4j/pull/7061)
 * Fixes IDP solver configs to prevent unnecessary expansion [#7047](https://github.com/neo4j/neo4j/pull/7047)
 
-Kernel:
 * Optimized page size during import [#6611] (https://github.com/neo4j/neo4j/pull/6611)
 * Bug fixes
    * Fix record counting in legacy Consistency Checker [#6697] (https://github.com/neo4j/neo4j/pull/6697)
@@ -25,6 +24,12 @@ Kernel:
    * Fixes issue with incremental backup failing with invalid high id [#6627] (https://github.com/neo4j/neo4j/pull/6627)
    * Fix a bug in Windows with HA mode when connecting to self [#6667] (https://github.com/neo4j/neo4j/pull/6667)
    * Fixed a bug where some properties could get dropped during large imports [#6692] (https://github.com/neo4j/neo4j/pull/6692)
+   * Safe release of outdated entries in TimedRepository [#6782](https://github.com/neo4j/neo4j/pull/6782)
+   * Separate checkpoint triggers for backup and store copy [#6981](https://github.com/neo4j/neo4j/pull/6981)
+   * Unlock relationship short-lived lock on failure [#7041](https://github.com/neo4j/neo4j/pull/7041)
+   * Fix NPE after Recovery [#7049](https://github.com/neo4j/neo4j/pull/7049)
+   * A little faster decoding of short string/array [#7054](https://github.com/neo4j/neo4j/pull/7054)
+   * Handling of unused records in property chain [#7060](https://github.com/neo4j/neo4j/pull/7060)
 
 Packaging:
 * Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
