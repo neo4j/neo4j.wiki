@@ -3,6 +3,9 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ######Not yet released
 
+Cypher:
+* Miscellaneous improvements to LOAD CSV
+
 Packaging:
 * Set a default max number of open files in `/etc/default/neo4j` [#7095](https://github.com/neo4j/neo4j/pull/7095) [#7111](https://github.com/neo4j/neo4j/pull/7111)
 
