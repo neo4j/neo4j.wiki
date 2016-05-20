@@ -2,7 +2,6 @@
 ######Not yet released
 
 ###2.3.4
-######Not yet released
 
 Cypher:
 * Fixes #6488 - ensure that a modulo operation performed on a property does not lose precision - [#6756](https://github.com/neo4j/neo4j/pull/6756)
