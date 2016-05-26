@@ -42,6 +42,11 @@ Browser:
 Security:
 * Load the authorization manager dynamically - [#6721](https://github.com/neo4j/neo4j/pull/6721) [#7130](https://github.com/neo4j/neo4j/pull/7130)
 
+Kernel:
+* Fix rare record decoding exceptions caused by page reads racing with page writes to the same record, or page eviction - [#7089](https://github.com/neo4j/neo4j/pull/7089)
+* Reading properties scales better by no longer needing to acquire read locks.
+This also removes `experimental.use_read_locks_on_property_reads` setting. - [#7179](https://github.com/neo4j/neo4j/pull/7179)
+
 ###3.1.0-M01
 
 Cypher: 
