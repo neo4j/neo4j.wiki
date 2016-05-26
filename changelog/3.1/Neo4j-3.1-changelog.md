@@ -1,4 +1,12 @@
 NOTE: All 3.1.x versions and milestones require java 8
+
+###3.1.0-M03
+
+######Not yet released
+
+Packaging
+* Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7222](https://github.com/neo4j/neo4j/pull/7222) [#7188](https://github.com/neo4j/neo4j/issues/7188)
+
 ###3.1.0-M02
 
 ######Not yet released
