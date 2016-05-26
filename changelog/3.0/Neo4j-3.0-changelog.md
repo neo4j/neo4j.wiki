@@ -7,8 +7,18 @@ NOTE: All 3.0.x versions and milestones require java 8
 ######Not yet released
 
 Cypher: 
-* Fixes IDP solver configs to prevent unnecessary expansion [#7047](https://github.com/neo4j/neo4j/pull/7047)
+* Fixes IDP solver configs to prevent unnecessary expansion - [#7047](https://github.com/neo4j/neo4j/pull/7047)
 * Miscellaneous improvements to LOAD CSV
+* Use GeoJSON for point serialisation in REST - [#7119](https://github.com/neo4j/neo4j/pull/7119) [#7104](https://github.com/neo4j/neo4j/pull/7104)
+* Fixes #7087 - resolves a bug whereby procedures yielding a collection of nodes were returning only a single node - [#7112](https://github.com/neo4j/neo4j/pull/7112)
+* Fixes #7046 - resolves a bug whereby paths could not be returned from procedures - [#7105](https://github.com/neo4j/neo4j/pull/7105)
+* Fixes #7084 - resolves a bug causing an out of memory issue when using `PERIODIC COMMIT` in the shell - [#7109](https://github.com/neo4j/neo4j/pull/7109)
+* Better error messages for percentile functions - [#7142](https://github.com/neo4j/neo4j/pull/7142)
+* Fixes #7059 - resolves a bug whereby using a regular expression in the `WHERE` clause led to invalid results being returned [#7157](https://github.com/neo4j/neo4j/pull/7157)
+* Fixes the running of `MERGE` inside `FOREACH` in compatibility mode - [#7146](https://github.com/neo4j/neo4j/pull/7146)
+* Fixes issue when removing properties from variables having an unknown type - [#7152](https://github.com/neo4j/neo4j/pull/7152)
+* Fixes #7053 and #7055 - allow `ToString` to defer some type checks to runtime - [#7169](https://github.com/neo4j/neo4j/pull/7169)
+* Improved error handling for spatial points - [#7120](https://github.com/neo4j/neo4j/pull/7120)
 
 Import Tool:
 * `import-tool` is now much faster at importing datasets that have a large number of dense nodes  [#7026](https://github.com/neo4j/neo4j/pull/7026)
@@ -29,9 +39,9 @@ Bug fixes:
 ###3.0.1
 
 Cypher:
-* Fixes concurrency errors on deleting nodes and relationships [#6928](https://github.com/neo4j/neo4j/pull/6928)
-* Make detach delete atomic [6b315e2](https://github.com/neo4j/neo4j/commit/6b315e2f56882245d8ae5d78020f982dd1e6de6b)
-* Fixes two phase locking [#7061](https://github.com/neo4j/neo4j/pull/7061)
+* Fixes concurrency errors on deleting nodes and relationships - [#6928](https://github.com/neo4j/neo4j/pull/6928)
+* Make detach delete atomic - [6b315e2](https://github.com/neo4j/neo4j/commit/6b315e2f56882245d8ae5d78020f982dd1e6de6b)
+* Fixes two phase locking - [#7061](https://github.com/neo4j/neo4j/pull/7061)
 
 Neo4j Browser
 * URL param API to populate the editor on load. `http://localhost:7474/?cmd=play&arg=movies` will populate the editor with `:play movies`. Nothing is automatically executed, the users will have to execute manually.
