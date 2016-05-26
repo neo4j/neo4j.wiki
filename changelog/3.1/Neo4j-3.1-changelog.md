@@ -13,6 +13,17 @@ Packaging
 
 Cypher:
 * Miscellaneous improvements to LOAD CSV
+* Use GeoJSON for point serialisation in REST - [#7119](https://github.com/neo4j/neo4j/pull/7119) [#7104](https://github.com/neo4j/neo4j/pull/7104)
+* Fixes #7087 - resolves a bug whereby procedures yielding a collection of nodes were returning only a single node - [#7112](https://github.com/neo4j/neo4j/pull/7112)
+* Fixes #7046 - resolves a bug whereby paths could not be returned from procedures - [#7105](https://github.com/neo4j/neo4j/pull/7105)
+* Fixes #7084 - resolves a bug causing an out of memory issue when using `PERIODIC COMMIT` in the shell - [#7109](https://github.com/neo4j/neo4j/pull/7109)
+* Better error messages for percentile functions - [#7142](https://github.com/neo4j/neo4j/pull/7142)
+* Fixes #7059 - resolves a bug whereby using a regular expression in the `WHERE` clause led to invalid results being returned [#7157](https://github.com/neo4j/neo4j/pull/7157)
+* Fixes the running of `MERGE` inside `FOREACH` in compatibility mode - [#7146](https://github.com/neo4j/neo4j/pull/7146)
+* Fixes issue when removing properties from variables having an unknown type - [#7152](https://github.com/neo4j/neo4j/pull/7152)
+* Fixes #7053 and #7055 - allow `ToString` to defer some type checks to runtime - [#7169](https://github.com/neo4j/neo4j/pull/7169)
+* Improved error handling for spatial points - [#7120](https://github.com/neo4j/neo4j/pull/7120)
+* Add pattern comprehension and map projection to Cypher so that tree-shaped data may be returned from a query - [#7125](https://github.com/neo4j/neo4j/pull/7125)
 
 Packaging:
 * Set a default max number of open files in `/etc/default/neo4j` [#7095](https://github.com/neo4j/neo4j/pull/7095) [#7111](https://github.com/neo4j/neo4j/pull/7111)
@@ -29,7 +40,7 @@ Browser:
 * Fix: Optimizations in text table rendering
 
 Security:
-* Load the authorization manager dynamically [#6721](https://github.com/neo4j/neo4j/pull/6721) [#7130](https://github.com/neo4j/neo4j/pull/7130)
+* Load the authorization manager dynamically - [#6721](https://github.com/neo4j/neo4j/pull/6721) [#7130](https://github.com/neo4j/neo4j/pull/7130)
 
 ###3.1.0-M01
 
