@@ -13,8 +13,14 @@ Bug fixes:
 * Fixed the `-` argument in `neo4j-shell` for reading files via STDIN [#7090](https://github.com/neo4j/neo4j/pull/7090) [#7056](https://github.com/neo4j/neo4j/issues/7056)
 * Make sure `/var/run/neo4j` exists when starting the service [#7086](https://github.com/neo4j/neo4j/issues/7086)
 
+Browser:  
+* Display index used when doing NodeIndexSeek, in query plan
+* Update neo4j-driver to 1.0.1
+* Fix: Don't require server config `browser.remote_content_hostname_whitelist` to include protocol.
+* Fix: Don't display 0 ms for periodic commit queries.
+* Fix: Optimizations in text table rendering
+
 ###3.1.0-M01
 
 Cypher: 
 * Fixes IDP solver configs to prevent unnecessary expansion [#7047](https://github.com/neo4j/neo4j/pull/7047)
-
