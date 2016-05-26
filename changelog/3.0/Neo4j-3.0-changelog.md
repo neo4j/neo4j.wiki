@@ -33,6 +33,7 @@ Packaging:
 Kernel:
 * Reading properties scales better by no longer needing to acquire read locks.
 This also removes `experimental.use_read_locks_on_property_reads` setting. - [#7179](https://github.com/neo4j/neo4j/pull/7179)
+* Fix rare record decoding exceptions caused by page reads racing with page writes to the same record, or page eviction. - [#7089](https://github.com/neo4j/neo4j/pull/7089)
 
 Bug fixes:
 * The presence of the obsolete setting `dbms.querylog.filename` in `neo4j.conf` no longer stops Neo4j from starting up [#7093](https://github.com/neo4j/neo4j/pull/7093)
