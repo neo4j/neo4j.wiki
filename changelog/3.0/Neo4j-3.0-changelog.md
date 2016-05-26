@@ -18,6 +18,7 @@ Upgrade:
 
 Packaging:
 * Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
+* Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7222](https://github.com/neo4j/neo4j/pull/7222) [#7188](https://github.com/neo4j/neo4j/issues/7188)
 
 Bug fixes:
 * The presence of the obsolete setting `dbms.querylog.filename` in `neo4j.conf` no longer stops Neo4j from starting up [#7093](https://github.com/neo4j/neo4j/pull/7093)
