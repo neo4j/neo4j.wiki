@@ -3,6 +3,7 @@
 
 Cypher
 * Miscellaneous improvements to LOAD CSV
+* Remove the compiled runtime - [#7107](https://github.com/neo4j/neo4j/pull/7107)
 
 ###2.3.4
 
