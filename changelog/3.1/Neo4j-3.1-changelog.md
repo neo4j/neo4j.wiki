@@ -29,7 +29,7 @@ Browser:
 * Fix: Optimizations in text table rendering
 
 Security:
-* Load the authorization manager dynamically [#6721](https://github.com/neo4j/neo4j/pull/6721), [#7130](https://github.com/neo4j/neo4j/pull/7130)
+* Load the authorization manager dynamically [#6721](https://github.com/neo4j/neo4j/pull/6721) [#7130](https://github.com/neo4j/neo4j/pull/7130)
 
 ###3.1.0-M01
 
