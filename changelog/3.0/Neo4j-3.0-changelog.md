@@ -30,6 +30,10 @@ Packaging:
 * Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
 * Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7222](https://github.com/neo4j/neo4j/pull/7222) [#7188](https://github.com/neo4j/neo4j/issues/7188)
 
+Kernel:
+* Reading properties scales better by no longer needing to acquire read locks.
+This also removes `experimental.use_read_locks_on_property_reads` setting. - [#7179](https://github.com/neo4j/neo4j/pull/7179)
+
 Bug fixes:
 * The presence of the obsolete setting `dbms.querylog.filename` in `neo4j.conf` no longer stops Neo4j from starting up [#7093](https://github.com/neo4j/neo4j/pull/7093)
 * Fixed the `-` argument in `neo4j-shell` for reading files via STDIN [#7090](https://github.com/neo4j/neo4j/pull/7090) [#7056](https://github.com/neo4j/neo4j/issues/7056)
