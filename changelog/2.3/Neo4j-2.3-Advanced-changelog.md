@@ -5,6 +5,10 @@ Cypher:
 * Miscellaneous improvements to LOAD CSV
 * Remove the compiled runtime - [#7107](https://github.com/neo4j/neo4j/pull/7107)
 
+Kernel:
+* Reading properties scales better by no longer needing to acquire read locks.
+This also removes `experimental.use_read_locks_on_property_reads` setting. - [#7179](https://github.com/neo4j/neo4j/pull/7179)
+
 ###2.3.4
 
 Cypher:
