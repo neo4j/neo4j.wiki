@@ -9,8 +9,6 @@ Packaging
 
 ###3.1.0-M02
 
-######Not yet released
-
 Cypher:
 * Miscellaneous improvements to LOAD CSV
 * Use GeoJSON for point serialisation in REST - [#7119](https://github.com/neo4j/neo4j/pull/7119) [#7104](https://github.com/neo4j/neo4j/pull/7104)
