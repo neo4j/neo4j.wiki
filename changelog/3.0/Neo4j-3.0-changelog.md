@@ -26,6 +26,12 @@ Cypher:
 * Fixes issue when removing properties from variables having an unknown type - [#7152](https://github.com/neo4j/neo4j/pull/7152)
 * Fixes #7053 and #7055 - allow `ToString` to defer some type checks to runtime - [#7169](https://github.com/neo4j/neo4j/pull/7169)
 * Improved error handling for spatial points - [#7120](https://github.com/neo4j/neo4j/pull/7120)
+* Set a Neo-specific user-agent when using `LOAD CSV` connections - [#7210](https://github.com/neo4j/neo4j/pull/7210)
+* Fixes the handling of null lists for the `IN` operator - [#7190](https://github.com/neo4j/neo4j/pull/7190)
+* Resolves the ambiguity between Geographic and Cartesian CRS - [#7165](https://github.com/neo4j/neo4j/pull/7165)
+* Gives a semantic exception when providing an aggregation function call as a direct argument to a procedure - [#7197](https://github.com/neo4j/neo4j/pull/7197)
+* Handles gracefully the accessing of properties of a newly-deleted node or relationship - [#7217](https://github.com/neo4j/neo4j/pull/7217)
+* Makes `IN` predicates faster by handling lists using auto-parametrization - [#7248](https://github.com/neo4j/neo4j/pull/7248)
 
 Import Tool:
 * `import-tool` is now much faster at importing datasets that have a large number of dense nodes  [#7026](https://github.com/neo4j/neo4j/pull/7026)
