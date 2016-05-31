@@ -41,13 +41,6 @@ Kernel:
 * Reading properties scales better by no longer needing to acquire read locks.
 This also removes `experimental.use_read_locks_on_property_reads` setting. - [#7179](https://github.com/neo4j/neo4j/pull/7179)
 * Fix rare record decoding exceptions caused by page reads racing with page writes to the same record, or page eviction. - [#7089](https://github.com/neo4j/neo4j/pull/7089)
-
-Bug fixes:
-* The presence of the obsolete setting `dbms.querylog.filename` in `neo4j.conf` no longer stops Neo4j from starting up [#7093](https://github.com/neo4j/neo4j/pull/7093)
-* Fixed the `-` argument in `neo4j-shell` for reading files via STDIN [#7090](https://github.com/neo4j/neo4j/pull/7090) [#7056](https://github.com/neo4j/neo4j/issues/7056)
-* Make sure `/var/run/neo4j` exists when starting the service [#7086](https://github.com/neo4j/neo4j/issues/7086)
-* Publish the jar for `neo4j-slf4j` which was missing from 3.0.0 and 3.0.1
-* Fixed the resolution of relative paths passed to command-line tools. [#7231](https://github.com/neo4j/neo4j/pull/7231)
 * Safer handling of unused property records [#7060](https://github.com/neo4j/neo4j/pull/7060)
 * Faster string/array decoding [#7054](https://github.com/neo4j/neo4j/pull/7054)
 * Improve error message for incorrect store format [#7007](https://github.com/neo4j/neo4j/pull/7007)
@@ -60,8 +53,15 @@ Bug fixes:
 * Safe freeing of aggressively reused ids [#7072](https://github.com/neo4j/neo4j/pull/7072)
 * Fix bug with partitioned index document update when document will be added to each partition [#7153](https://github.com/neo4j/neo4j/pull/7153)
 
+Bug fixes:
+* The presence of the obsolete setting `dbms.querylog.filename` in `neo4j.conf` no longer stops Neo4j from starting up [#7093](https://github.com/neo4j/neo4j/pull/7093)
+* Fixed the `-` argument in `neo4j-shell` for reading files via STDIN [#7090](https://github.com/neo4j/neo4j/pull/7090) [#7056](https://github.com/neo4j/neo4j/issues/7056)
+* Make sure `/var/run/neo4j` exists when starting the service [#7086](https://github.com/neo4j/neo4j/issues/7086)
+* Publish the jar for `neo4j-slf4j` which was missing from 3.0.0 and 3.0.1
+* Fixed the resolution of relative paths passed to command-line tools. [#7231](https://github.com/neo4j/neo4j/pull/7231)
+
 Import tool:
-* Parallel batch importer imports relationships per type[#7026](https://github.com/neo4j/neo4j/pull/7026)
+* Parallel batch importer imports relationships per type [#7026](https://github.com/neo4j/neo4j/pull/7026)
 
 
 Browser:  
