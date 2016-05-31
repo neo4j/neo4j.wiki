@@ -6,6 +6,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 Packaging
 * Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7222](https://github.com/neo4j/neo4j/pull/7222) [#7188](https://github.com/neo4j/neo4j/issues/7188)
+* Fixes a bug where changes to the `NEO4J_ULIMIT_NOFILE` default is not used on restart. (Debian packages only.)
 
 ###3.1.0-M02
 
