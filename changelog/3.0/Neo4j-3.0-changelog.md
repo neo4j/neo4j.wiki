@@ -60,10 +60,6 @@ Bug fixes:
 * Publish the jar for `neo4j-slf4j` which was missing from 3.0.0 and 3.0.1
 * Fixed the resolution of relative paths passed to command-line tools. [#7231](https://github.com/neo4j/neo4j/pull/7231)
 
-Import tool:
-* Parallel batch importer imports relationships per type [#7026](https://github.com/neo4j/neo4j/pull/7026)
-
-
 Browser:  
 * Display index used when doing NodeIndexSeek, in query plan
 * Update neo4j-driver to 1.0.1
