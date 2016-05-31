@@ -48,6 +48,21 @@ Bug fixes:
 * Make sure `/var/run/neo4j` exists when starting the service [#7086](https://github.com/neo4j/neo4j/issues/7086)
 * Publish the jar for `neo4j-slf4j` which was missing from 3.0.0 and 3.0.1
 * Fixed the resolution of relative paths passed to command-line tools. [#7231](https://github.com/neo4j/neo4j/pull/7231)
+* Safer handling of unused property records [#7060](https://github.com/neo4j/neo4j/pull/7060)
+* Faster string/array decoding [#7054](https://github.com/neo4j/neo4j/pull/7054)
+* Improve error message for incorrect store format [#7007](https://github.com/neo4j/neo4j/pull/7007)
+* Fix problem when recovering with an invalid IdGenerator [#7049](https://github.com/neo4j/neo4j/pull/7049)
+* Fix issue with legacy index log corruption [#7213](https://github.com/neo4j/neo4j/pull/7213)
+* Fix issue with dense nodes not being recognised as such after a big import [#7224](https://github.com/neo4j/neo4j/pull/7224)
+* Removes the short-lived read locks on property reads [#7179](https://github.com/neo4j/neo4j/pull/7179)
+* Fix issue of null being added to legacy indexes [#7097](https://github.com/neo4j/neo4j/pull/7097)
+* Fix rare record decoding exceptions caused by page reads racing with page writes to the same record, or page eviction. [#7089](https://github.com/neo4j/neo4j/pull/7089)
+* Safe freeing of aggressively reused ids [#7072](https://github.com/neo4j/neo4j/pull/7072)
+* Fix bug with partitioned index document update when document will be added to each partition [#7153](https://github.com/neo4j/neo4j/pull/7153)
+
+Import tool:
+* Parallel batch importer imports relationships per type[#7026](https://github.com/neo4j/neo4j/pull/7026)
+
 
 Browser:  
 * Display index used when doing NodeIndexSeek, in query plan
