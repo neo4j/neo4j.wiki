@@ -2,6 +2,13 @@ For Neo4j 3.0 and later versions, the changelog is no longer split between the e
 Instead, if a change is edition-specific, this will be reflected by a sub-bullet in the changelog statement.
 
 NOTE: All 3.0.x versions and milestones require java 8
+###3.0.3
+
+######Not yet released
+
+Packaging:
+* Fixes a bug where changes to the `NEO4J_ULIMIT_NOFILE` default is not used on restart. (Debian packages only.)
+
 ###3.0.2
 
 ######Not yet released
