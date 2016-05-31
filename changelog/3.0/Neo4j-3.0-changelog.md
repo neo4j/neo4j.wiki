@@ -41,6 +41,13 @@ Bug fixes:
 * Make sure `/var/run/neo4j` exists when starting the service [#7086](https://github.com/neo4j/neo4j/issues/7086)
 * Publish the jar for `neo4j-slf4j` which was missing from 3.0.0 and 3.0.1
 
+Browser:  
+* Display index used when doing NodeIndexSeek, in query plan
+* Update neo4j-driver to 1.0.1
+* Fix: Don't require server config `browser.remote_content_hostname_whitelist` to include protocol.
+* Fix: Don't display 0 ms for periodic commit queries.
+* Fix: Optimizations in text table rendering
+
 ###3.0.1
 
 Cypher:
