@@ -40,6 +40,7 @@ Bug fixes:
 * Fixed the `-` argument in `neo4j-shell` for reading files via STDIN [#7090](https://github.com/neo4j/neo4j/pull/7090) [#7056](https://github.com/neo4j/neo4j/issues/7056)
 * Make sure `/var/run/neo4j` exists when starting the service [#7086](https://github.com/neo4j/neo4j/issues/7086)
 * Publish the jar for `neo4j-slf4j` which was missing from 3.0.0 and 3.0.1
+* Fixed the resolution of relative paths passed to command-line tools. [#7231](https://github.com/neo4j/neo4j/pull/7231)
 
 Browser:  
 * Display index used when doing NodeIndexSeek, in query plan
