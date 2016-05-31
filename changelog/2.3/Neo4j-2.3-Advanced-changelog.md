@@ -4,6 +4,8 @@
 Cypher:
 * Miscellaneous improvements to LOAD CSV
 * Remove the compiled runtime - [#7107](https://github.com/neo4j/neo4j/pull/7107)
+* Fixes the handling of null lists for the `IN` operator - [#7190](https://github.com/neo4j/neo4j/pull/7190)
+* Handles gracefully the accessing of properties of a newly-deleted node or relationship - [#7217](https://github.com/neo4j/neo4j/pull/7217)
 
 Kernel:
 * Reading properties scales better by no longer needing to acquire read locks.
