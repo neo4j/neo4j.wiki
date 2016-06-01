@@ -55,7 +55,6 @@ This also removes `experimental.use_read_locks_on_property_reads` setting. - [#7
 * Fix issue with dense nodes not being recognised as such after a big import [#7224](https://github.com/neo4j/neo4j/pull/7224)
 * Removes the short-lived read locks on property reads [#7179](https://github.com/neo4j/neo4j/pull/7179)
 * Fix issue of null being added to legacy indexes [#7097](https://github.com/neo4j/neo4j/pull/7097)
-* Fix rare record decoding exceptions caused by page reads racing with page writes to the same record, or page eviction. [#7089](https://github.com/neo4j/neo4j/pull/7089)
 * Safe freeing of aggressively reused ids [#7072](https://github.com/neo4j/neo4j/pull/7072)
 * Fix bug with partitioned index document update when document will be added to each partition [#7153](https://github.com/neo4j/neo4j/pull/7153)
 
