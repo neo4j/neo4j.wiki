@@ -15,7 +15,7 @@ Packaging:
 
 Cypher: 
 * Fixes IDP solver configs to prevent unnecessary expansion - [#7047](https://github.com/neo4j/neo4j/pull/7047)
-* Miscellaneous improvements to LOAD CSV
+* Miscellaneous improvements to LOAD CSV [#7149](https://github.com/neo4j/neo4j/pull/7149
 * Use GeoJSON for point serialisation in REST - [#7119](https://github.com/neo4j/neo4j/pull/7119) [#7104](https://github.com/neo4j/neo4j/pull/7104)
 * Fixes #7087 - resolves a bug whereby procedures yielding a collection of nodes were returning only a single node - [#7112](https://github.com/neo4j/neo4j/pull/7112)
 * Fixes #7046 - resolves a bug whereby paths could not be returned from procedures - [#7105](https://github.com/neo4j/neo4j/pull/7105)
