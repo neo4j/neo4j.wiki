@@ -11,8 +11,6 @@ Packaging:
 
 ###3.0.2
 
-######Not yet released
-
 Cypher: 
 * Fixes IDP solver configs to prevent unnecessary expansion - [#7047](https://github.com/neo4j/neo4j/pull/7047)
 * Miscellaneous improvements to LOAD CSV [#7149](https://github.com/neo4j/neo4j/pull/7149)
