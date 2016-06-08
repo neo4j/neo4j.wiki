@@ -69,6 +69,10 @@ Browser:
 * Fix: Don't display 0 ms for periodic commit queries.
 * Fix: Optimizations in text table rendering
 
+Known Problems:
+* Property record ids may be reused twice after a role switch in HA potentially resulting in overwitten properties
+* Properties may be read inconsistently on slaves in HA when simultaneously pulling updates
+
 ###3.0.1
 
 Cypher:
