@@ -19,6 +19,10 @@ Packaging
 
 ###3.1.0-M02
 
+Known Issues:
+* Property record ids may be reused twice after a role switch in HA potentially resulting in overwitten properties
+* Properties may be read inconsistently on slaves in HA when simultaneously pulling updates
+
 Cypher:
 * Miscellaneous improvements to LOAD CSV
 * Use GeoJSON for point serialisation in REST - [#7119](https://github.com/neo4j/neo4j/pull/7119) [#7104](https://github.com/neo4j/neo4j/pull/7104)
@@ -54,10 +58,6 @@ Kernel:
 * Fix rare record decoding exceptions caused by page reads racing with page writes to the same record, or page eviction - [#7089](https://github.com/neo4j/neo4j/pull/7089)
 * Reading properties scales better by no longer needing to acquire read locks.
 This also removes `experimental.use_read_locks_on_property_reads` setting. - [#7179](https://github.com/neo4j/neo4j/pull/7179)
-
-Known Problems:
-* Property record ids may be reused twice after a role switch in HA potentially resulting in overwitten properties
-* Properties may be read inconsistently on slaves in HA when simultaneously pulling updates
 
 ###3.1.0-M01
 
