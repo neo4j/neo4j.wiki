@@ -55,6 +55,10 @@ Kernel:
 * Reading properties scales better by no longer needing to acquire read locks.
 This also removes `experimental.use_read_locks_on_property_reads` setting. - [#7179](https://github.com/neo4j/neo4j/pull/7179)
 
+Known Problems:
+* Property record ids may be reused twice after a role switch in HA potentially resulting in overwitten properties
+* Properties may be read inconsistently on slaves in HA when simultaneously pulling updates
+
 ###3.1.0-M01
 
 Cypher: 
