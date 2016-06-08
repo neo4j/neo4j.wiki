@@ -11,6 +11,10 @@ Packaging:
 
 ###3.0.2
 
+Known Issues:
+* Property record ids may be reused twice after a role switch in HA potentially resulting in overwitten properties
+* Properties may be read inconsistently on slaves in HA when simultaneously pulling updates
+
 Cypher: 
 * Fixes IDP solver configs to prevent unnecessary expansion - [#7047](https://github.com/neo4j/neo4j/pull/7047)
 * Miscellaneous improvements to LOAD CSV [#7149](https://github.com/neo4j/neo4j/pull/7149)
@@ -68,10 +72,6 @@ Browser:
 * Fix: Don't require server config `browser.remote_content_hostname_whitelist` to include protocol.
 * Fix: Don't display 0 ms for periodic commit queries.
 * Fix: Optimizations in text table rendering
-
-Known Problems:
-* Property record ids may be reused twice after a role switch in HA potentially resulting in overwitten properties
-* Properties may be read inconsistently on slaves in HA when simultaneously pulling updates
 
 ###3.0.1
 
