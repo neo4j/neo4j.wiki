@@ -11,7 +11,8 @@ Cypher:
 * Removes `ExtendedExecutionResult` and `ExtendedPlanDescription` as these are now obsolete - [#7191](https://github.com/neo4j/neo4j/pull/7191)
 * Gives a semantic exception when providing an aggregation function call as a direct argument to a procedure - [#7197](https://github.com/neo4j/neo4j/pull/7197)
 * Handles gracefully the accessing of properties of a newly-deleted node or relationship - [#7217](https://github.com/neo4j/neo4j/pull/7217)
-* Makes `IN` predicates faster by handling lists using auto-parametrization - [#7248](https://github.com/neo4j/neo4j/pull/7248)
+* Extends auto-parametrization to include lists - [#7248](https://github.com/neo4j/neo4j/pull/7248)
+* Make IN checking faster by caching sets - [7326](https://github.com/neo4j/neo4j/pull/7326)
 
 Packaging
 * Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7222](https://github.com/neo4j/neo4j/pull/7222) [#7188](https://github.com/neo4j/neo4j/issues/7188)
