@@ -15,11 +15,10 @@ Cypher:
 * Improves the performance of `IN` for lists containing constants - [#7253](https://github.com/neo4j/neo4j/pull/7253)
 
 Kernel: 
-* Kernel:
-  * Fix very rare decoding bug with dynamic records, where unused records would temporarily appear to be in use and contain garbage data - [#7310](https://github.com/neo4j/neo4j/pull/7310)
-  * Reintroduced read locks on property reads until discovered issues have been resolved - [7349](https://github.com/neo4j/neo4j/pull/7348)
-  * Tools like consistency checker and backup no longer need to explicitly specify store format, this is now automatically detected - [#7141](https://github.com/neo4j/neo4j/pull/7141)
-  * Decrease default sampling size gathering statistics for non-unique indexes, and introduced configuration setting to tweak this value - [#7160](https://github.com/neo4j/neo4j/pull/7160)
+* Fix very rare decoding bug with dynamic records, where unused records would temporarily appear to be in use and contain garbage data - [#7310](https://github.com/neo4j/neo4j/pull/7310)
+* Reintroduced read locks on property reads until discovered issues have been resolved - [7349](https://github.com/neo4j/neo4j/pull/7348)
+* Tools like consistency checker and backup no longer need to explicitly specify store format, this is now automatically detected - [#7141](https://github.com/neo4j/neo4j/pull/7141)
+* Decrease default sampling size gathering statistics for non-unique indexes, and introduced configuration setting to tweak this value - [#7160](https://github.com/neo4j/neo4j/pull/7160)
 
 ###3.0.2
 
