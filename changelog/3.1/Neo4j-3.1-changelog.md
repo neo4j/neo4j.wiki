@@ -16,17 +16,16 @@ Cypher:
 * Improves the performance of variable-length queries containing `all` or `none` predicates - [#7294](https://github.com/neo4j/neo4j/pull/7294)
 * Improves the performance of the evaluation of `IN` - [#7326](https://github.com/neo4j/neo4j/pull/7326) [#7253](https://github.com/neo4j/neo4j/pull/7253)
 
-Packaging
+Packaging:
 * Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7222](https://github.com/neo4j/neo4j/pull/7222) [#7188](https://github.com/neo4j/neo4j/issues/7188)
 * Fixes a bug where changes to the `NEO4J_ULIMIT_NOFILE` default is not used on restart. (Debian packages only.)
 
-Security:
-* Enterprise:
-    * A minimal auth manager based on Apache Shiro, with multiple users, groups and roles - [#7108](https://github.com/neo4j/neo4j/pull/7108)
-    * Procedures to create users and delete users - [#7266](https://github.com/neo4j/neo4j/pull/7266) [#7301](https://github.com/neo4j/neo4j/pull/7301)
-    * Procedures to add and remove users from roles - [#7297](https://github.com/neo4j/neo4j/pull/7297)
-    * Ensure that credentials are valid prior to requesting a password change - [#7246](https://github.com/neo4j/neo4j/pull/7246)
-    * Create a default user 'neo4j' with full access rights (unless the auth file has been configured manually) - [#7230](https://github.com/neo4j/neo4j/pull/7230)
+Security (Enterprise):
+* A minimal auth manager based on Apache Shiro, with multiple users, groups and roles - [#7108](https://github.com/neo4j/neo4j/pull/7108)
+* Procedures to create users and delete users - [#7266](https://github.com/neo4j/neo4j/pull/7266) [#7301](https://github.com/neo4j/neo4j/pull/7301)
+* Procedures to add and remove users from roles - [#7297](https://github.com/neo4j/neo4j/pull/7297)
+* Ensure that credentials are valid prior to requesting a password change - [#7246](https://github.com/neo4j/neo4j/pull/7246)
+* Create a default user 'neo4j' with full access rights (unless the auth file has been configured manually) - [#7230](https://github.com/neo4j/neo4j/pull/7230)
 
 ###3.1.0-M02
 
