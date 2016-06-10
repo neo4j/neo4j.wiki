@@ -9,6 +9,11 @@ NOTE: All 3.0.x versions and milestones require java 8
 Packaging:
 * Fixes a bug where changes to the `NEO4J_ULIMIT_NOFILE` default is not used on restart. (Debian packages only.)
 
+Cypher:
+* Improves the performance of `toInt` - [#7247](https://github.com/neo4j/neo4j/pull/7247)
+* Improves the performance of variable-length queries containing `all` or `none` predicates - [#7294](https://github.com/neo4j/neo4j/pull/7294)
+* Improves the performance of `IN` for lists containing constants - [#7253](https://github.com/neo4j/neo4j/pull/7253)
+
 ###3.0.2
 
 Known Issues:
