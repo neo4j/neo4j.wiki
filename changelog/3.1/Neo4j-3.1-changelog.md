@@ -29,6 +29,13 @@ Security (Enterprise):
 * Ensure that credentials are valid prior to requesting a password change - [#7246](https://github.com/neo4j/neo4j/pull/7246)
 * Create a default user 'neo4j' with full access rights (unless the auth file has been configured manually) - [#7230](https://github.com/neo4j/neo4j/pull/7230)
 
+Kernel:
+
+* Fix very rare decoding bug with dynamic records, where unused records would temporarily appear to be in use and contain garbage data - #7310
+* Reintroduced read locks on property reads until discovered issues have been resolved - 7349
+* Tools like consistency checker and backup no longer need to explicitly specify store format, this is now automatically detected - #7141
+* Decrease default sampling size gathering statistics for non-unique indexes, and introduced configuration setting to tweak this value - #7160
+
 ###3.1.0-M02
 
 Known Issues:
