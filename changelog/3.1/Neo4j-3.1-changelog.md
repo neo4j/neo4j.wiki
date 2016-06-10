@@ -12,7 +12,6 @@ Cypher:
 * Gives a semantic exception when providing an aggregation function call as a direct argument to a procedure - [#7197](https://github.com/neo4j/neo4j/pull/7197)
 * Handles gracefully the accessing of properties of a newly-deleted node or relationship - [#7217](https://github.com/neo4j/neo4j/pull/7217)
 * Extends auto-parametrization to include lists - [#7248](https://github.com/neo4j/neo4j/pull/7248)
-* Make IN checking faster by caching sets - [7326](https://github.com/neo4j/neo4j/pull/7326)
 * Improves the performance of `toInt` - [#7247](https://github.com/neo4j/neo4j/pull/7247)
 * Improves the performance of variable-length queries containing `all` or `none` predicates - [#7294](https://github.com/neo4j/neo4j/pull/7294)
 * Improves the performance of the evaluation of `IN` - [#7326](https://github.com/neo4j/neo4j/pull/7326) [#7253](https://github.com/neo4j/neo4j/pull/7253)
