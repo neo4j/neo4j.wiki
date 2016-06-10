@@ -1,8 +1,10 @@
 NOTE: All 3.1.x versions and milestones require java 8
 
-###3.1.0-M03
+###3.1.0-M04
 
 ######Not yet released
+
+###3.1.0-M03
 
 Cypher:
 * Set a Neo-specific user-agent when using `LOAD CSV` connections - [#7210](https://github.com/neo4j/neo4j/pull/7210)
