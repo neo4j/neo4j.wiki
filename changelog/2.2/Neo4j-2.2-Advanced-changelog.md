@@ -14,8 +14,8 @@ Cypher:
 
 Kernel:
 * Fixes issue with incremental backup failing with invalid high id [#6627] (https://github.com/neo4j/neo4j/pull/6627)
-* Fix a bug in Windows with HA mode when connecting to self [#6667] (https://github.com/neo4j/neo4j/pull/6667)
-* Fixed a bug where some properties could get dropped during large imports [#6692] (https://github.com/neo4j/neo4j/pull/6692)
+* Fixes a bug in Windows with HA mode when connecting to self [#6667] (https://github.com/neo4j/neo4j/pull/6667)
+* Fixes a bug where some properties could get dropped during large imports [#6692] (https://github.com/neo4j/neo4j/pull/6692)
 * Fixes [#6654](https://github.com/neo4j/neo4j/issues/6654) a rare recursive-table-growth problem in primitive collections [#6754](https://github.com/neo4j/neo4j/pull/6754)
 * Fixes deadlock caused by different lock ordering on nodes for relationships [#6930](https://github.com/neo4j/neo4j/pull/6930)
 * Fixes issue with legacy index transaction log command [#7213](https://github.com/neo4j/neo4j/pull/7213)
