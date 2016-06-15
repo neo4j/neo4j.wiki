@@ -16,6 +16,7 @@ Online backup tool:
 
 Packaging:
 * Debian package allows behaviour on shutdown to be configured - [#7285](https://github.com/neo4j/neo4j/pull/7285)
+* Fix: `NEO4J_ULIMIT_NOFILE` is now respected on Debian package service restart [#7269](https://github.com/neo4j/neo4j/pull/7269)
 
 ###2.3.4
 
