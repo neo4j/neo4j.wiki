@@ -13,10 +13,17 @@ Cypher:
 * Fixes concurrency errors on deleting nodes and relationships [#6928](https://github.com/neo4j/neo4j/pull/6928)
 
 Kernel:
-* Bug fixes
-   * Fixes issue with incremental backup failing with invalid high id [#6627] (https://github.com/neo4j/neo4j/pull/6627)
-   * Fix a bug in Windows with HA mode when connecting to self [#6667] (https://github.com/neo4j/neo4j/pull/6667)
-   * Fixed a bug where some properties could get dropped during large imports [#6692] (https://github.com/neo4j/neo4j/pull/6692)
+* Fixes issue with incremental backup failing with invalid high id [#6627] (https://github.com/neo4j/neo4j/pull/6627)
+* Fix a bug in Windows with HA mode when connecting to self [#6667] (https://github.com/neo4j/neo4j/pull/6667)
+* Fixed a bug where some properties could get dropped during large imports [#6692] (https://github.com/neo4j/neo4j/pull/6692)
+* Fixes [#6654](https://github.com/neo4j/neo4j/issues/6654) a rare recursive-table-growth problem in primitive collections [#6754](https://github.com/neo4j/neo4j/pull/6754)
+* Fixes deadlock caused by different lock ordering on nodes for relationships [#6930](https://github.com/neo4j/neo4j/pull/6930)
+* Fixes issue with legacy index transaction log command [#7213](https://github.com/neo4j/neo4j/pull/7213)
+* Fixes issue with relationship group type overflow [#7363](https://github.com/neo4j/neo4j/pull/7363)
+
+Import Tool:
+* Fixes issue where some properties could get dropped during large imports [#6692](https://github.com/neo4j/neo4j/pull/6692)
+* Added print of Neo4j version [#7057](https://github.com/neo4j/neo4j/pull/7057)
 
 Packaging:
 * Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
