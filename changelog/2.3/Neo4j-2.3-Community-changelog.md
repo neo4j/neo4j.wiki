@@ -10,7 +10,7 @@ Cypher:
 Kernel:
 * Less overhead of releasing forseti client locks. - [#7187](https://github.com/neo4j/neo4j/pull/7187)
 * Improve startup failure logging. - [#7302](https://github.com/neo4j/neo4j/pull/7302)
-* Setting `experimental.use_read_locks_on_property_reads` turned into a boolean system property `org.neo4j.kernel. NeoStoreDataSource.propertyReadLocks`. - [7348](https://github.com/neo4j/neo4j/pull/7348)
+* Setting `experimental.use_read_locks_on_property_reads` turned into a boolean system property `org.neo4j.kernel. NeoStoreDataSource.propertyReadLocks`. - [#7348](https://github.com/neo4j/neo4j/pull/7348)
 
 Import Tool:
 * Errors related to input data will not print stack trace unless supplying `--stacktrace`. - [#7263](https://github.com/neo4j/neo4j/pull/7263)
