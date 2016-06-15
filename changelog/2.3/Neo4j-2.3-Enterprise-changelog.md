@@ -11,6 +11,12 @@ Kernel:
 * Reading properties scales better by no longer needing to acquire read locks.
 This also removes `experimental.use_read_locks_on_property_reads` setting. - [#7179](https://github.com/neo4j/neo4j/pull/7179)
 
+Online backup tool:
+* Logging is improved - [7287](https://github.com/neo4j/neo4j/pull/7287)
+
+Packaging:
+* Debian package allows behaviour on shutdown to be configured - [#7285](https://github.com/neo4j/neo4j/pull/7285)
+
 ###2.3.4
 
 Cypher:
