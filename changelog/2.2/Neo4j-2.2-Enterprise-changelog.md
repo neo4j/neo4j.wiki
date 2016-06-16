@@ -13,7 +13,7 @@ Cypher:
 * Fixes concurrency errors on deleting nodes and relationships [#6928](https://github.com/neo4j/neo4j/pull/6928)
 
 Kernel:
-* Fixes [#6654](https://github.com/neo4j/neo4j/issues/6654) a rare recursive-table-growth problem in primitive collections [#6754](https://github.com/neo4j/neo4j/pull/6754)
+* Fix for rare permanent self-deadlocks in the Enterprise lock manager [#6654](https://github.com/neo4j/neo4j/issues/6654) [#6754](https://github.com/neo4j/neo4j/pull/6754)
 * Fixes deadlock caused by different lock ordering on nodes for relationships [#6930](https://github.com/neo4j/neo4j/pull/6930)
 * Fixes issue with legacy index transaction log command [#7213](https://github.com/neo4j/neo4j/pull/7213)
 * Fixes issue with relationship group type overflow [#7363](https://github.com/neo4j/neo4j/pull/7363)
