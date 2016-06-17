@@ -1,5 +1,7 @@
-###2.3.5
+###2.3.6
 ######Not yet released
+
+###2.3.5
 
 Cypher:
 * Miscellaneous improvements to LOAD CSV
