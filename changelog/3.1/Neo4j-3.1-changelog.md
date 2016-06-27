@@ -1,8 +1,9 @@
 NOTE: All 3.1.x versions and milestones require java 8
-
-###3.1.0-M04
+###3.1.0-M05
 
 ######Not yet released
+
+###3.1.0-M04
 
 Security (Enterprise):
 * Make the auth directory an internal setting - [#7337](https://github.com/neo4j/neo4j/pull/7337)
