@@ -19,6 +19,11 @@ Security (Enterprise):
   * Fixed clearing of auth cache on user management operations - [#7332](https://github.com/neo4j/neo4j/pull/7332)
   * Fixed adding empty user to roles - [#7427](https://github.com/neo4j/neo4j/pull/7427)
 
+Kernel
+  * Transaction termination aware locks [#7343](https://github.com/neo4j/neo4j/pull/7343)
+  * Fixes issue with relationship group type overflow [#7363](https://github.com/neo4j/neo4j/pull/7363)
+  * Fixed NPE after reopen of IndexReader in legacy index [#7380](https://github.com/neo4j/neo4j/pull/7380)
+
 ###3.1.0-M03
 
 Cypher:
