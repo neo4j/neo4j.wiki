@@ -24,6 +24,12 @@ Kernel
   * Fixes issue with relationship group type overflow [#7363](https://github.com/neo4j/neo4j/pull/7363)
   * Fixed NPE after reopen of IndexReader in legacy index [#7380](https://github.com/neo4j/neo4j/pull/7380)
 
+Browser
+  * Use Bolt JS Driver 1.0.2
+  * Fixed: Export results as CSV for Bolt connections
+  * Fixed: Optimize 'auto-complete' query
+  * Fixed: Escape property names in rows result
+
 ###3.1.0-M03
 
 Cypher:
