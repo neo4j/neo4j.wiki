@@ -4,6 +4,21 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ######Not yet released
 
+Security (Enterprise):
+* Make the auth directory an internal setting - [#7337](https://github.com/neo4j/neo4j/pull/7337)
+* Set enterprise auth manager to be default for enterprise edition - [#ed24761a](https://github.com/neo4j/neo4j/pull/7421/commits/ed24761a6b8b4f4630ce2e96f1dc3aa6f490644b)
+* Implemented procedures for users and role management:
+  * Procedures to suspend and activate users - [#7329](https://github.com/neo4j/neo4j/pull/7329)
+  * Initial procedures to list users and roles - [#7354](https://github.com/neo4j/neo4j/pull/7354)
+  * Improved procedures to list users and roles - [#7421](https://github.com/neo4j/neo4j/pull/7421)
+  * Show current user - [#7421](https://github.com/neo4j/neo4j/pull/7421)
+  * New procedure to change a users password - [#7408](https://github.com/neo4j/neo4j/pull/7408)
+* Bug fixes:
+  * Fixed user creation to check for password validity - [#7428](https://github.com/neo4j/neo4j/pull/7428)
+  * Fixed predefined roles for enterprise-auth-manager - [#7421](https://github.com/neo4j/neo4j/pull/7421)
+  * Fixed clearing of auth cache on user management operations - [#7332](https://github.com/neo4j/neo4j/pull/7332)
+  * Fixed adding empty user to roles - [#7427](https://github.com/neo4j/neo4j/pull/7427)
+
 ###3.1.0-M03
 
 Cypher:
