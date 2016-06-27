@@ -30,6 +30,10 @@ Browser
   * Fixed: Optimize 'auto-complete' query
   * Fixed: Escape property names in rows result
 
+Cypher:
+* Improved handling of variable length patterns [7219](https://github.com/neo4j/neo4j/pull/7419)
+* Bug fix for pattern comprehension and `ExpandInto` [7390](https://github.com/neo4j/neo4j/pull/7390)
+
 ###3.1.0-M03
 
 Cypher:
