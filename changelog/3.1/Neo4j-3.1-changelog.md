@@ -2,6 +2,8 @@ NOTE: All 3.1.x versions and milestones require java 8
 ###3.1.0-M05
 
 ######Not yet released
+Cypher:
+* Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
 
 ###3.1.0-M04
 
