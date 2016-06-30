@@ -1,5 +1,7 @@
 ###2.3.6
 ######Not yet released
+Cypher:
+* Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
 
 ###2.3.5
 
