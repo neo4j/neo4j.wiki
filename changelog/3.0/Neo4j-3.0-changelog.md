@@ -8,7 +8,13 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 Cypher:
 * Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
+* Proper error handling for single new line cypher queries [#7313](https://github.com/neo4j/neo4j/issues/7313)
 
+Bolt:
+* Better handling of RESET message in session state machine [#7356] (https://github.com/neo4j/neo4j/issues/7356)
+* Fixed NullPointerException in ChunkedOutput when writing response to driver [#7470] (https://github.com/neo4j/neo4j/pull/7470)
+* Better readable error message when missing username and password [#7487](https://github.com/neo4j/neo4j/pull/7487)
+* TransientErrors (which includes DeadlockError) are reported to user [#7116](https://github.com/neo4j/neo4j/issues/7116)
 
 ###3.0.3
 
