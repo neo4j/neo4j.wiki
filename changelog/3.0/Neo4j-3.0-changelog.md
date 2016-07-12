@@ -9,6 +9,10 @@ NOTE: All 3.0.x versions and milestones require java 8
 Cypher:
 * Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
 * Proper error handling for single new line cypher queries [#7313](https://github.com/neo4j/neo4j/issues/7313)
+* Fixes #7085 - Bad error message when parameter to `CREATE UNIQUE` is null [#7399](https://github.com/neo4j/neo4j/issues/7399)
+* Functions `toInt()`, `toFloat()`, `labels()`, `type()` now accepts arguments with type `Any` [#7392](https://github.com/neo4j/neo4j/issues/7392)
+* `LOAD CSV` failing to find the specified csv file is now a client error [#7384](https://github.com/neo4j/neo4j/issues/7384)
+* Preparsing option `runtime=compiled` is again valid but will use the interpreted runtime [#7418](https://github.com/neo4j/neo4j/issues/7418)
 
 Bolt:
 * Better handling of RESET message in session state machine [#7356] (https://github.com/neo4j/neo4j/issues/7356)

@@ -1,6 +1,9 @@
 ###2.3.6
 ######Not yet released
 
+Cypher:
+* Preparsing option `runtime=compiled` is again valid but will use the interpreted runtime [#7418](https://github.com/neo4j/neo4j/issues/7418)
+
 ###2.3.5
 
 Cypher:
