@@ -1,7 +1,22 @@
 NOTE: All 3.1.x versions and milestones require java 8
 ###3.1.0-M05
 
-######Not yet released
+###### Not yet released
+
+Security:
+* Multi-realm enterprise auth manager with LDAP [#7431](https://github.com/neo4j/neo4j/pull/7431) [#7461](https://github.com/neo4j/neo4j/pull/7461)
+* Added mode to Procedure annotation, deprecates PerformsWrites [#7451](https://github.com/neo4j/neo4j/pull/7451)
+* Do not logout user on password change [#7455] (https://github.com/neo4j/neo4j/pull/7455)
+* Protects admins from deleting themselves, suspending themselves, or removing themselves from the admin role. [#7462](https://github.com/neo4j/neo4j/pull/7462)
+* Authorization through LDAP group to role mapping [#7480](https://github.com/neo4j/neo4j/pull/7480)
+* Mixing old and new procedure annotation is not supported [#7488](https://github.com/neo4j/neo4j/pull/7488)
+* Added listTransactions and terminateTransactionsForUser procedures for managing transactions [#7490](https://github.com/neo4j/neo4j/pull/7490)
+* Remove AccessMode from procedure context, use only AuthSubject [#7512](https://github.com/neo4j/neo4j/pull/7512)
+* Procedure exceptions with status should maintain status codes [#7512](https://github.com/neo4j/neo4j/pull/7512)
+* Improve security error messages, using correct status codes [#7515](https://github.com/neo4j/neo4j/pull/7515)
+* Ensure procedure restriction on transaction access mode cannot raise access [#7519](https://github.com/neo4j/neo4j/pull/7519)
+* Added graceful handling of termination of all own transactions for any user [#7520](https://github.com/neo4j/neo4j/pull/7520)
+
 Cypher:
 * Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
 * Fixes a bug where variables couldn't be used in pattern comprehensions [#7390](https://github.com/neo4j/neo4j/issues/7390)
