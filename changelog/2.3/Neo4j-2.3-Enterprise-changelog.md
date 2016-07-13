@@ -9,6 +9,7 @@ Kernel:
 * Disable short lived read locks. [#7477](https://github.com/neo4j/neo4j/pull/7477)
 * Allow relationship ids to be reused.
 Introduce property 'dbms.ids.reuse.types.override' to specify names of id types (comma separated) that should be reused. Currently only 'RELATIONSHIP' type is supported. [#7242](https://github.com/neo4j/neo4j/pull/7242)
+* Panic in case of any unexpected problems during queued transaction apply on slave. [#7457](https://github.com/neo4j/neo4j/pull/7457) 
 
 ###2.3.5
 
