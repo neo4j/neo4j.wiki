@@ -11,6 +11,13 @@ Cypher:
 * `LOAD CSV` failing to find the specified csv file is now a client error [#7384](https://github.com/neo4j/neo4j/issues/7384)
 * Preparsing option `runtime=compiled` is again valid but will use the interpreted runtime [#7418](https://github.com/neo4j/neo4j/issues/7418)
 
+Bolt:
+* Better handling of RESET message in session state machine [#7356] (https://github.com/neo4j/neo4j/issues/7356)
+* Fixed NullPointerException in ChunkedOutput when writing response to driver [#7470] (https://github.com/neo4j/neo4j/pull/7470)
+* Better readable error message when missing username and password [#7487](https://github.com/neo4j/neo4j/pull/7487)
+* TransientErrors (which includes DeadlockError) are reported to user [#7116](https://github.com/neo4j/neo4j/issues/7116)
+* Better error handling for unpackable values [#7500] (https://github.com/neo4j/neo4j/pull/7500)
+
 ###3.1.0-M04
 
 Security (Enterprise):
