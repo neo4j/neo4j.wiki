@@ -1,5 +1,8 @@
-###2.3.6
+###2.3.7
 ######Not yet released
+
+###2.3.6
+
 Cypher:
 * Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
 * Preparsing option `runtime=compiled` is again valid but will use the interpreted runtime [#7418](https://github.com/neo4j/neo4j/issues/7418)
