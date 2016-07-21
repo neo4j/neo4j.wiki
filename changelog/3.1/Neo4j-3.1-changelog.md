@@ -16,6 +16,9 @@ Security:
 * Improve security error messages, using correct status codes [#7515](https://github.com/neo4j/neo4j/pull/7515)
 * Ensure procedure restriction on transaction access mode cannot raise access [#7519](https://github.com/neo4j/neo4j/pull/7519)
 * Added graceful handling of termination of all own transactions for any user [#7520](https://github.com/neo4j/neo4j/pull/7520)
+* Added procedures for managing bolt sessions [#7532](https://github.com/neo4j/neo4j/pull/7532)
+* Terminate any active bolt sessions and transactions for a user who has been deleted, suspended or who has had their password changed [#7539](https://github.com/neo4j/neo4j/pull/7539)
+* Added the `set-password` command to neo4j-admin [#7586](https://github.com/neo4j/neo4j/pull/7586)
 
 Cypher:
 * Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
