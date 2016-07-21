@@ -31,6 +31,7 @@ Cypher:
 * `min()` and `max()` now accepts strings properly - fixes [#6979](https://github.com/neo4j/neo4j/issues/6979)
 * Improve performance for queries with many `OPTIONAL MATCH` - fixes [#7407](https://github.com/neo4j/neo4j/issues/7407)
 * Improve performance of variable length expands [#7486](https://github.com/neo4j/neo4j/issues/7486)
+* It is now possible to declare and use named paths in pattern comprehensions [#7542](https://github.com/neo4j/neo4j/pull/7542)
 
 Bolt:
 * Better handling of RESET message in session state machine [#7356] (https://github.com/neo4j/neo4j/issues/7356)
