@@ -27,7 +27,6 @@ Cypher:
 * Fixes #7085 - Bad error message when parameter to `CREATE UNIQUE` is null [#7399](https://github.com/neo4j/neo4j/issues/7399)
 * Functions `toInt()`, `toFloat()`, `labels()`, `type()` now accepts arguments with type `Any` [#7392](https://github.com/neo4j/neo4j/issues/7392)
 * `LOAD CSV` failing to find the specified csv file is now a client error [#7384](https://github.com/neo4j/neo4j/issues/7384)
-* Preparsing option `runtime=compiled` is again valid but will use the interpreted runtime [#7418](https://github.com/neo4j/neo4j/issues/7418)
 * `min()` and `max()` now accepts strings properly - fixes [#6979](https://github.com/neo4j/neo4j/issues/6979)
 * Improve performance for queries with many `OPTIONAL MATCH` - fixes [#7407](https://github.com/neo4j/neo4j/issues/7407)
 * Improve performance of variable length expands [#7486](https://github.com/neo4j/neo4j/issues/7486)
