@@ -37,15 +37,15 @@ Bolt:
 * Better error handling for unpackable values [#7500] (https://github.com/neo4j/neo4j/pull/7500)
 
 Kernel:
-* Disable short lived read locks. #7477
-* Allow relationship ids to be reused. Introduce property 'dbms.ids.reuse.types.override' to specify names of id types (comma separated) that should be reused. Currently only 'RELATIONSHIP' type is supported. #7242
-* Panic in case of any unexpected problems during queued transaction apply on slave. #7457
+* Disable short lived read locks. [#7477](https://github.com/neo4j/neo4j/pull/7477)
+* Allow relationship ids to be reused.
+Introduce property 'dbms.ids.reuse.types.override' to specify names of id types (comma separated) that should be reused. Currently only 'RELATIONSHIP' type is supported. [#7242](https://github.com/neo4j/neo4j/pull/7242)
+* Panic in case of any unexpected problems during queued transaction apply on slave. [#7457](https://github.com/neo4j/neo4j/pull/7457) 
 
 HA:
-* Fixes a problem where deleted property record ids may be reused twice after a role switch in HA, causing properties to be overwritten #7342
-* Partitioned instances revert to PENDING state while allowing read only operations #7423
-* Safe freeing of ids for HA slaves #7477
-
+* Fixes a problem where deleted property record ids may be reused twice after a role switch in HA, causing properties to be overwritten [#7342](https://github.com/neo4j/neo4j/pull/7342)
+* Partitioned instances revert to PENDING state while allowing read only operations [#7423](https://github.com/neo4j/neo4j/pull/7423)
+* Safe freeing of ids for HA slaves [#7477](https://github.com/neo4j/neo4j/pull/7477)
 
 ###3.1.0-M04
 
