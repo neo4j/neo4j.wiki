@@ -1,8 +1,9 @@
 NOTE: All 3.1.x versions and milestones require java 8
-###3.1.0-M05
+###3.1.0-M06
 
 ###### Not yet released
 
+###3.1.0-M05
 Security:
 * Multi-realm enterprise auth manager with LDAP [#7431](https://github.com/neo4j/neo4j/pull/7431) [#7461](https://github.com/neo4j/neo4j/pull/7461)
 * Added mode to Procedure annotation, deprecates PerformsWrites [#7451](https://github.com/neo4j/neo4j/pull/7451)
