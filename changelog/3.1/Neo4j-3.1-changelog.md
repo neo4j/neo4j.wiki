@@ -51,6 +51,17 @@ HA:
 * Partitioned instances revert to PENDING state while allowing read only operations [#7423](https://github.com/neo4j/neo4j/pull/7423)
 * Safe freeing of ids for HA slaves [#7477](https://github.com/neo4j/neo4j/pull/7477)
 
+Import Tool:
+- Fixed an argument parsing bug in neo4j-import when multiple csv-files were specified on Windows [#7292](https://github.com/neo4j/neo4j/pull/7292)
+
+Packaging:
+- Allow Debian package users to configure shutdown parameters via defaults [#7323](https://github.com/neo4j/neo4j/pull/7323)
+- Included a new `cypher-shell` [#7501](https://github.com/neo4j/neo4j/pull/7501)
+
+Misc:
+- Merged `neo4j-wrapper.conf` and `neo4j.conf` into a single configuration file. `neo4j-wrapper.conf` is still parsed if it exists for backward compatibility's sake. [#7351](https://github.com/neo4j/neo4j/pull/7351)
+
+
 ###3.1.0-M04
 
 Security (Enterprise):
