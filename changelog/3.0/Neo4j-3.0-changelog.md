@@ -27,6 +27,24 @@ Browser:
 * Update neo4j-driver to 1.0.3
 * Fixed vizualisation bug where auto-complete feature would not display nodes and relationships
 
+Kernel-Enterprise:
+* Allow relationship ids to be reused. Introduce property 'dbms.ids.reuse.types.override' to specify names of id types (comma separated) that should be reused. Currently only 'RELATIONSHIP' type is supported. [#7555] (https://github.com/neo4j/neo4j/pull/7555)
+
+Kernel:
+* Fixed exception thrown when iterating over reverseNodes() if Path was a single node long [#7609] (https://github.com/neo4j/neo4j/pull/7609)
+* Fix failure propagation in concurrent environment during application of transactions to log [#7621] (https://github.com/neo4j/neo4j/pull/7621)
+* Fixes issue in Neo4j 3.0 where refreshing a legacy index that had not changed since last refresh would cause a null pointer exception [#7631] (https://github.com/neo4j/neo4j/pull/7631)
+* When terminating an unsafe transaction on slave during pulling of updates from master, termination-related information is now logged [#7636] (https://github.com/neo4j/neo4j/pull/7636)
+
+HA:
+* Fixes a problem where deleted property record ids may be reused twice after a role switch in HA, causing properties to be overwritten [#7342] (https://github.com/neo4j/neo4j/pull/7342)
+* Unexpected exceptions during transaction application on slaves now causes kernel panic, to prevent partial application of transactions. [#7457] (https://github.com/neo4j/neo4j/pull/7457)
+* Removal of read locks on properties together with a fix for previously found issue ([#7349])(https://github.com/neo4j/neo4j/pull/7348) in 3.0.3 [#7477] (https://github.com/neo4j/neo4j/pull/7477)
+* Rethrowing errors from an END_LOCK_SESSION request, could previously delay/prevent HA state machine from switching to slave/master. Such errors are now logged instead, thereby solving this issue [#7597] (https://github.com/neo4j/neo4j/pull/7597)
+
+Import tool:
+* Relationship group chains are defragmented so that dense nodes are read more efficiently. This was recently changed as part of importing relationships per type due to high memory usage. With this change the memory requirements are unchanged, but adds the benefit of relationship groups being co-located on disk per node. [#7435] (https://github.com/neo4j/neo4j/pull/7435)
+
 ###3.0.3
 
 Packaging:
@@ -39,7 +57,7 @@ Cypher:
 
 Kernel: 
 * Fix very rare decoding bug with dynamic records, where unused records would temporarily appear to be in use and contain garbage data - [#7310](https://github.com/neo4j/neo4j/pull/7310)
-* Reintroduced read locks on property reads until discovered issues have been resolved - [7349](https://github.com/neo4j/neo4j/pull/7348)
+* Reintroduced read locks on property reads until discovered issues have been resolved - [#7349](https://github.com/neo4j/neo4j/pull/7348)
 * Tools like consistency checker and backup no longer need to explicitly specify store format, this is now automatically detected - [#7141](https://github.com/neo4j/neo4j/pull/7141)
 * Decrease default sampling size gathering statistics for non-unique indexes, and introduced configuration setting to tweak this value - [#7160](https://github.com/neo4j/neo4j/pull/7160)
 
