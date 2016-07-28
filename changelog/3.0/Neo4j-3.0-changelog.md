@@ -44,6 +44,11 @@ HA:
 
 Import tool:
 * Relationship group chains are defragmented so that dense nodes are read more efficiently. This was recently changed as part of importing relationships per type due to high memory usage. With this change the memory requirements are unchanged, but adds the benefit of relationship groups being co-located on disk per node. [#7435] (https://github.com/neo4j/neo4j/pull/7435)
+* Fixed an argument parsing bug in neo4j-import when multiple csv-files were specified on Windows [#7292](https://github.com/neo4j/neo4j/pull/7292)
+
+Packaging:
+- Allow Debian package users to configure shutdown parameters via defaults [#7323](https://github.com/neo4j/neo4j/pull/7323)
+
 
 ###3.0.3
 
