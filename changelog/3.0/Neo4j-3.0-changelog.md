@@ -24,7 +24,7 @@ Bolt:
 * Better error handling for unpackable values [#7500] (https://github.com/neo4j/neo4j/pull/7500)
 
 Browser:
-* Updated neo4j-driver to 1.0.3
+* Update neo4j-driver to 1.0.3
 * Fixed vizualisation bug where auto-complete feature would not display nodes and relationships
 
 ###3.0.3
