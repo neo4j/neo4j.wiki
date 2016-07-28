@@ -39,7 +39,7 @@ Kernel:
 HA:
 * Fixes a problem where deleted property record ids may be reused twice after a role switch in HA, causing properties to be overwritten [#7342] (https://github.com/neo4j/neo4j/pull/7342)
 * Unexpected exceptions during transaction application on slaves now causes kernel panic, to prevent partial application of transactions. [#7457] (https://github.com/neo4j/neo4j/pull/7457)
-* Removal of read locks on properties together with a fix for previously found issue ([#7349])(https://github.com/neo4j/neo4j/pull/7348) in 3.0.3 [#7477] (https://github.com/neo4j/neo4j/pull/7477)
+* Removal of read locks on properties together with a fix for previously found issue \([#7349]\)(https://github.com/neo4j/neo4j/pull/7348) in 3.0.3 [#7477] (https://github.com/neo4j/neo4j/pull/7477)
 * Rethrowing errors from an END_LOCK_SESSION request, could previously delay/prevent HA state machine from switching to slave/master. Such errors are now logged instead, thereby solving this issue [#7597] (https://github.com/neo4j/neo4j/pull/7597)
 
 Import tool:
