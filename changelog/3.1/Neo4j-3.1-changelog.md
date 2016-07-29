@@ -3,6 +3,9 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ###### Not yet released
 
+Cypher:
+* Property access is now possible on expressions of type `Any` [7567](https://github.com/neo4j/neo4j/pull/7567)
+
 ###3.1.0-M05
 Security:
 * Multi-realm enterprise auth manager with LDAP [#7431](https://github.com/neo4j/neo4j/pull/7431) [#7461](https://github.com/neo4j/neo4j/pull/7461)
