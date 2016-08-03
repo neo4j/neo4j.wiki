@@ -12,6 +12,9 @@ Browser:
 * Update neo4j-driver to 1.0.3
 * Fixed vizualisation bug where auto-complete feature would not display nodes and relationships
 
+Security:
+* Support user flags in procedures `listUsers` and `showCurrentUser` [7548](https://github.com/neo4j/neo4j/pull/7548)
+
 ###3.1.0-M05
 Security:
 * Multi-realm enterprise auth manager with LDAP [#7431](https://github.com/neo4j/neo4j/pull/7431) [#7461](https://github.com/neo4j/neo4j/pull/7461)
