@@ -4,16 +4,31 @@ NOTE: All 3.1.x versions and milestones require java 8
 ###### Not yet released
 
 Cypher:
-* Property access is now possible on expressions of type `Any` [7567](https://github.com/neo4j/neo4j/pull/7567)
-* Add `toBoolean` and deprecate `toInt()`, `upper()`, `lower()` and `rels()` [7615](https://github.com/neo4j/neo4j/pull/7615)
-* Introduce new syntax for parameters in Cypher (`$param` instead of `$param`) [7558](https://github.com/neo4j/neo4j/pull/7558)
+* Property access is now possible on expressions of type `Any` [#7567](https://github.com/neo4j/neo4j/pull/7567)
+* Add `toBoolean` and deprecate `toInt()`, `upper()`, `lower()` and `rels()` [#7615](https://github.com/neo4j/neo4j/pull/7615)
+* Introduce new syntax for parameters in Cypher (`$param` instead of `$param`) [#7558](https://github.com/neo4j/neo4j/pull/7558)
 
 Browser:
 * Update neo4j-driver to 1.0.3
 * Fixed vizualisation bug where auto-complete feature would not display nodes and relationships
 
 Security:
-* Support user flags in procedures `listUsers` and `showCurrentUser` [7548](https://github.com/neo4j/neo4j/pull/7548)
+* Support user flags in procedures `listUsers` and `showCurrentUser` [#7548](https://github.com/neo4j/neo4j/pull/7548)
+
+Kernel:
+ * Locks are now transaction termination aware by default, and the `unsupported.dbms.tx_termination_aware_locks` setting has been removed. This means that transactions that wait on locks held by other transactions, now respect when they are manually terminated. [#7554](https://github.com/neo4j/neo4j/pull/7554)
+ * Fix a problem with manual termination of an active transaction via REST or Bolt, where the termination could race with the normal completion of the transaction, and in rare cases cause an unrelated other transaction to be terminated. [#7612](https://github.com/neo4j/neo4j/pull/7612)
+ * Fixed exception thrown when iterating over reverseNodes() if Path was a single node long. [#7619](https://github.com/neo4j/neo4j/pull/7619)
+ * Fix failure propagation in concurrent environment during appending of transactions to log. [#7621](https://github.com/neo4j/neo4j/pull/7621)
+ * Fixes issue in Neo4j 3.0 where refreshing a legacy index that had not changed since last refresh would cause a null pointer exception. [#7631](https://github.com/neo4j/neo4j/pull/7631)
+ * Read-only databases now open their index files in read-only mode as well. [#7651](https://github.com/neo4j/neo4j/pull/7651)
+
+HA:
+ * Manual termination of write transactions on slaves in an HA cluster, that races with a mode switch, will now no longer cause exceptions to be thrown, and thus no longer risk upsetting the mode switch process. This speeds up mode switch in these cases. [#7597](https://github.com/neo4j/neo4j/pull/7597)
+ * When terminating an unsafe transaction on slave during pulling of updates from master, termination-related information is now logged. [#7636](https://github.com/neo4j/neo4j/pull/7636)
+
+Import Tool:
+ * Relationship group chains are defragmented so that dense nodes are read more efficiently. This was recently changed as part of importing relationships per type due to high memory usage. With this change the memory requirements are unchanged, but adds the benefit of relationship groups being co-located on disk per node. [#7435](https://github.com/neo4j/neo4j/pull/7435)
 
 ###3.1.0-M05
 Security:
