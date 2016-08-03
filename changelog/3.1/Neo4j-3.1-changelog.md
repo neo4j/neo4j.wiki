@@ -6,6 +6,10 @@ NOTE: All 3.1.x versions and milestones require java 8
 Cypher:
 * Property access is now possible on expressions of type `Any` [7567](https://github.com/neo4j/neo4j/pull/7567)
 
+Browser:
+* Update neo4j-driver to 1.0.3
+* Fixed vizualisation bug where auto-complete feature would not display nodes and relationships
+
 ###3.1.0-M05
 Security:
 * Multi-realm enterprise auth manager with LDAP [#7431](https://github.com/neo4j/neo4j/pull/7431) [#7461](https://github.com/neo4j/neo4j/pull/7461)
