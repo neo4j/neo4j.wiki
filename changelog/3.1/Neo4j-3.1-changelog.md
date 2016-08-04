@@ -6,7 +6,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 Cypher:
 * Property access is now possible on expressions of type `Any` [#7567](https://github.com/neo4j/neo4j/pull/7567)
 * Add `toBoolean` and deprecate `toInt()`, `upper()`, `lower()` and `rels()` [#7615](https://github.com/neo4j/neo4j/pull/7615)
-* Introduce new syntax for parameters in Cypher (`$param` instead of `$param`) [#7558](https://github.com/neo4j/neo4j/pull/7558)
+* Introduce new syntax for parameters in Cypher (`$param` instead of `{param}`) [#7558](https://github.com/neo4j/neo4j/pull/7558)
 
 Browser:
 * Update neo4j-driver to 1.0.3
