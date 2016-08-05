@@ -6,6 +6,9 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ######Not yet released
 
+Packaging:
+* The Docker image now exposes a `/logs` volume which can be used to access the Neo4j logs.
+
 ###3.0.4
 
 Cypher:
