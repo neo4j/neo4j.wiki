@@ -3,6 +3,9 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ###### Not yet released
 
+Packaging:
+* The Docker image is now based on Alpine Linux instead of Debian. This fixes several security vulnerabilities and reduces the attack surface.
+
 ###3.1.0-M06
 
 Cypher:
