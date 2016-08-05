@@ -1,7 +1,9 @@
 NOTE: All 3.1.x versions and milestones require java 8
-###3.1.0-M06
+###3.1.0-M07
 
 ###### Not yet released
+
+###3.1.0-M06
 
 Cypher:
 * Property access is now possible on expressions of type `Any` [#7567](https://github.com/neo4j/neo4j/pull/7567)
