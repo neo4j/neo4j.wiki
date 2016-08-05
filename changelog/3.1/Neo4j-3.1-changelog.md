@@ -5,6 +5,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 Packaging:
 * The Docker image is now based on Alpine Linux instead of Debian. This fixes several security vulnerabilities and reduces the attack surface.
+* The Docker image now exposes a `/logs` volume which can be used to access the Neo4j logs.
 
 ###3.1.0-M06
 
