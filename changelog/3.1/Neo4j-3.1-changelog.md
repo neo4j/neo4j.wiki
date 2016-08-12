@@ -37,6 +37,7 @@ Import Tool:
  * Relationship group chains are defragmented so that dense nodes are read more efficiently. This was recently changed as part of importing relationships per type due to high memory usage. With this change the memory requirements are unchanged, but adds the benefit of relationship groups being co-located on disk per node. [#7435](https://github.com/neo4j/neo4j/pull/7435)
 
 ###3.1.0-M05
+
 Security:
 * Multi-realm enterprise auth manager with LDAP [#7431](https://github.com/neo4j/neo4j/pull/7431) [#7461](https://github.com/neo4j/neo4j/pull/7461)
 * Added mode to Procedure annotation, deprecates PerformsWrites [#7451](https://github.com/neo4j/neo4j/pull/7451)
