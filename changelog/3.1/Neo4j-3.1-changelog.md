@@ -11,7 +11,7 @@ Kernel:
 Import tool:
 * Fixed an argument parsing bug in neo4j-import when multiple csv-files were specified on Windows [#7292](https://github.com/neo4j/neo4j/pull/7292)
 
-Kernel:
+Server:
 * Default REST traversal expander to all relationships [#7735](https://github.com/neo4j/neo4j/pull/7735)
 
 Procedures:
