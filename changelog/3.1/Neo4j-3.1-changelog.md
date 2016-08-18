@@ -16,6 +16,10 @@ Cypher Shell:
 - Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting.
 - Added statistics to verbose mode
 
+Cypher:
+* Procedure names may contain backticks in `CALL` [#7557](https://github.com/neo4j/neo4j/pull/7557)
+* Fix semantic checking of procedure calls that use default arguments [#7725](https://github.com/neo4j/neo4j/pull/7725)
+
 ###3.1.0-M06
 
 Cypher:
