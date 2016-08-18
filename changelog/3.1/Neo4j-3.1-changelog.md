@@ -3,6 +3,18 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ###### Not yet released
 
+Kernel:
+* Fixed NPE after reopen of IndexReader in legacy index [#7380](https://github.com/neo4j/neo4j/pull/7380)
+* Open lucene indexes in read only mode when database started in read only mode (not applicable to ha setup) to prevent cases when usage of interrupts will result in deleted index
+* Speeding up enterprise 'high limit' record format by adding possibility to store small records in a fixed references form to avoid variable length encoding/decoding costs
+
+Import tool:
+* Relationship groups chains are defragmented so that dense nodes are read more efficiently. This was recently changed as part of importing relationships per type due to high memory usage. With this change the memory requirements are unchanged, but adds the benefit of relationship groups being co-located on disk per node
+* Fixed an argument parsing bug in neo4j-import when multiple csv-files were specified on Windows [#7292](https://github.com/neo4j/neo4j/pull/7292)
+
+Server:
+* Fixes [#7497](https://github.com/neo4j/neo4j/pull/7497)
+
 Procedures:
 * Add `db.awaitIndex(label, property, timeout)` procedure which blocks until a specified index comes online. [#7694](https://github.com/neo4j/neo4j/pull/7694)
 
