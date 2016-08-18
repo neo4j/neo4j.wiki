@@ -9,6 +9,10 @@ NOTE: All 3.0.x versions and milestones require java 8
 Packaging:
 * The Docker image now exposes a `/logs` volume which can be used to access the Neo4j logs.
 
+Cypher:
+* Fixes a bug causing queries using unnamed shortest paths to fail [#7599](https://github.com/neo4j/neo4j/pull/7599)
+* Fixes #7546 - resolves a bug with deleting the same node more than once using `DETACH DELETE` [#7726](https://github.com/neo4j/neo4j/pull/7726)
+
 ###3.0.4
 
 Cypher:
