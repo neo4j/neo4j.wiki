@@ -4,17 +4,16 @@ NOTE: All 3.1.x versions and milestones require java 8
 ###### Not yet released
 
 Procedures:
-* Add `db.awaitIndex(label, property, timeout)` procedure which blocks until a specified index comes online. 
+* Add `db.awaitIndex(label, property, timeout)` procedure which blocks until a specified index comes online. [#7694](https://github.com/neo4j/neo4j/pull/7694)
 
 Packaging:
 * The Docker image is now based on Alpine Linux instead of Debian. This fixes several security vulnerabilities and reduces the attack surface.
 * The Docker image now exposes a `/logs` volume which can be used to access the Neo4j logs.
+* Fixed java dependency in Debian package (no longer conflicts with Java9) [#7728](https://github.com/neo4j/neo4j/pull/7728)
 
 Cypher Shell:
-- Cypher statements must now be terminated with a semicolon.
-- Added multiline statement support.
-- Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting.
-- Added statistics to verbose mode
+- Added multiline statement support [#25](https://github.com/neo4j/cypher-shell/pull/25)
+- Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting [#23](https://github.com/neo4j/cypher-shell/pull/23)
 
 Cypher:
 * Procedure names may contain backticks in `CALL` [#7557](https://github.com/neo4j/neo4j/pull/7557)
