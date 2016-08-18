@@ -11,8 +11,8 @@ Kernel:
 Import tool:
 * Fixed an argument parsing bug in neo4j-import when multiple csv-files were specified on Windows [#7292](https://github.com/neo4j/neo4j/pull/7292)
 
-Server:
-* Fixes [#7497](https://github.com/neo4j/neo4j/pull/7497)
+Kernel:
+* Default REST traversal expander to all relationships [#7735](https://github.com/neo4j/neo4j/pull/7735)
 
 Procedures:
 * Add `db.awaitIndex(label, property, timeout)` procedure which blocks until a specified index comes online. [#7694](https://github.com/neo4j/neo4j/pull/7694)
