@@ -5,7 +5,6 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 Procedures:
 * Add `db.awaitIndex(label, property, timeout)` procedure which blocks until a specified index comes online. 
-- Fixed set-password command and added --create=true for first time use [#7702](https://github.com/neo4j/neo4j/pull/7702)
 
 Packaging:
 * The Docker image is now based on Alpine Linux instead of Debian. This fixes several security vulnerabilities and reduces the attack surface.
