@@ -1,6 +1,9 @@
 ###2.3.7
 ######Not yet released
 
+Cypher: 
+* Fixes #7544 - resolves a bug with returning mutable map result values [#7729](https://github.com/neo4j/neo4j/pull/7729)
+
 ###2.3.6
 
 Cypher:
