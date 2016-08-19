@@ -1,7 +1,11 @@
 NOTE: All 3.1.x versions and milestones require java 8
-###3.1.0-M07
+
+###3.1.0-M08
 
 ###### Not yet released
+
+
+###3.1.0-M07
 
 Kernel:
 * Fixed NPE after reopen of IndexReader in legacy index [#7380](https://github.com/neo4j/neo4j/pull/7380)
