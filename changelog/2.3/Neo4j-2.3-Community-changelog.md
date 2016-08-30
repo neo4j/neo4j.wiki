@@ -4,6 +4,9 @@
 Cypher: 
 * Fixes #7544 - resolves a bug with returning mutable map result values [#7729](https://github.com/neo4j/neo4j/pull/7729)
 
+Packaging:
+* Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7728](https://github.com/neo4j/neo4j/pull/7728) [#7188](https://github.com/neo4j/neo4j/issues/7188)
+
 ###2.3.6
 
 Cypher:
