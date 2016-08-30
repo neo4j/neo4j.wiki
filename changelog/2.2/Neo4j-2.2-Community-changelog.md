@@ -1,6 +1,9 @@
 ###2.2.11
 ######Not yet released
 
+Packaging:
+* Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7728](https://github.com/neo4j/neo4j/pull/7728) [#7188](https://github.com/neo4j/neo4j/issues/7188)
+
 ###2.2.10
 
 Cypher:
