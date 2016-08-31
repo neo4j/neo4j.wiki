@@ -12,6 +12,7 @@ Packaging:
 Cypher:
 * Fixes a bug causing queries using unnamed shortest paths to fail [#7599](https://github.com/neo4j/neo4j/pull/7599)
 * Fixes #7546 - resolves a bug with deleting the same node more than once using `DETACH DELETE` [#7726](https://github.com/neo4j/neo4j/pull/7726)
+* For empty statistics (such as when the database is empty), default to a single cardinality [#7734](https://github.com/neo4j/neo4j/pull/7734)
 
 ###3.0.4
 
