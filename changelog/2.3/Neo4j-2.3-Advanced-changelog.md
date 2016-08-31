@@ -1,7 +1,7 @@
 ###2.3.7
 ######Not yet released
 
-#### Kernel
+Kernel:
 
 - Open lucene indexes in read only mode when database started in read only mode (not applicable to ha setup) to prevent cases when usage of interrupts will result in deleted index. [#7530](https://github.com/neo4j/neo4j/pull/7530)
 - Fixed exception thrown when iterating over `reverseNodes()` if `Path` was a single node long [#7609](https://github.com/neo4j/neo4j/issues/7609) [#7619](https://github.com/neo4j/neo4j/pull/7619)
