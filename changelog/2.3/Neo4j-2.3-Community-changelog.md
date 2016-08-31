@@ -1,6 +1,13 @@
 ###2.3.7
 ######Not yet released
 
+Kernel:
+
+- Open lucene indexes in read only mode when database started in read only mode (not applicable to ha setup) to prevent cases when usage of interrupts will result in deleted index. [#7530](https://github.com/neo4j/neo4j/pull/7530)
+- Fixed exception thrown when iterating over `reverseNodes()` if `Path` was a single node long [#7609](https://github.com/neo4j/neo4j/issues/7609) [#7619](https://github.com/neo4j/neo4j/pull/7619)
+- Fixes an issue where failure during forcing of transaction log after multiple concurrent threads appending to it wouldn't have all threads notice the kernel panic before marking their transactions as committed. In rare cases the effect may be that there could be a skipped transaction id in the otherwise sequential gap-free transaction log. [#7621](https://github.com/neo4j/neo4j/pull/7621)
+- Automatically rebuild indexes that fail to open on startup. [#7745](https://github.com/neo4j/neo4j/pull/7745)
+
 Cypher: 
 * Fixes #7544 - resolves a bug with returning mutable map result values [#7729](https://github.com/neo4j/neo4j/pull/7729)
 
