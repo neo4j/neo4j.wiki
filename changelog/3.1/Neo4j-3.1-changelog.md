@@ -7,6 +7,12 @@ NOTE: All 3.1.x versions and milestones require java 8
 Cypher:
 * For empty statistics (such as when the database is empty), default to a single cardinality [#7734](https://github.com/neo4j/neo4j/pull/7734)
 * Fixes a bug where pattern comprehensions inside complex expressions were being solved using the rule planner [#7774](https://github.com/neo4j/neo4j/pull/7774)
+* Support warnings on usage of deprecated procedures [#7807](https://github.com/neo4j/neo4j/pull/7807)
+* Fixes problems when value joins are used on array properties [#7335](https://github.com/neo4j/neo4j/pull/7335)
+* Adds the ability to optionally annotate procedures with `@Description("...")`, which will be visible when invoking `CALL dbms.procedures()` [#7805](https://github.com/neo4j/neo4j/pull/7805)
+* Fixes #7634 - escapes `:` when listing constraints [#7763](https://github.com/neo4j/neo4j/pull/7763)
+* Fixes an issue so that accessing the relationship type of a deleted relationship does not throw an exception [#7796](https://github.com/neo4j/neo4j/pull/7796)
+* Fixes the inability to use returned point types as parameters to later queries [#7757](https://github.com/neo4j/neo4j/pull/7757)
 
 ###3.1.0-M07
 

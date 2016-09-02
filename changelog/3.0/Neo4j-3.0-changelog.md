@@ -14,6 +14,9 @@ Cypher:
 * Fixes #7546 - resolves a bug with deleting the same node more than once using `DETACH DELETE` [#7726](https://github.com/neo4j/neo4j/pull/7726)
 * For empty statistics (such as when the database is empty), default to a single cardinality [#7734](https://github.com/neo4j/neo4j/pull/7734)
 * Fixes #7544 - resolves a bug with returning mutable map result values [#7729](https://github.com/neo4j/neo4j/pull/7729)
+* Fixes #7634 - escapes `:` when listing constraints [#7763](https://github.com/neo4j/neo4j/pull/7763)
+* Fixes an issue so that accessing the relationship type of a deleted relationship does not throw an exception [#7796](https://github.com/neo4j/neo4j/pull/7796)
+* Fixes the inability to use returned point types as parameters to later queries [#7757](https://github.com/neo4j/neo4j/pull/7757)
 
 ###3.0.4
 
