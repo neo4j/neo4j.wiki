@@ -4,6 +4,10 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ###### Not yet released
 
+Kernel:
+* Fixes an issue where multi-partition indexes would, during startup, sometimes not be recognized as ONLINE when in fact they were. This would result in an unnecessary full population of the index [#7826](https://github.com/neo4j/neo4j/pull/7826)
+* Faster import tool due to ability to better utilize all available resources and higher I/O saturation [#7790](https://github.com/neo4j/neo4j/pull/7790)
+
 Cypher:
 * For empty statistics (such as when the database is empty), default to a single cardinality [#7734](https://github.com/neo4j/neo4j/pull/7734)
 * Fixes a bug where pattern comprehensions inside complex expressions were being solved using the rule planner [#7774](https://github.com/neo4j/neo4j/pull/7774)
