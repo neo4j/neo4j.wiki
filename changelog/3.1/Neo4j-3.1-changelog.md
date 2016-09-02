@@ -1,8 +1,11 @@
 NOTE: All 3.1.x versions and milestones require java 8
 
-###3.1.0-M08
+###3.1.0-M09
 
 ###### Not yet released
+
+
+###3.1.0-M08
 
 Security:
 * Refinements to security procedures:
