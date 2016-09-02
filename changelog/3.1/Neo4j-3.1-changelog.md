@@ -53,6 +53,13 @@ Bolt Server:
 HTTP Server
 * Fixed logging problem with Batch endpoint [#7724](https://github.com/neo4j/neo4j/pull/7724)
 
+Shell
+* `neo4j-shell` is deprecated; use `cypher-shell` instead
+* `cypher-shell` has an option (`--encryption`) to choose between encrypted and unencrypted communication with the server
+
+Packaging
+* The Neo4j Debian package now depends on the headless version of the Java runtime packages
+
 ###3.1.0-M07
 
 Kernel:
