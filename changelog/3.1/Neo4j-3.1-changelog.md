@@ -14,6 +14,10 @@ Cypher:
 * Fixes an issue so that accessing the relationship type of a deleted relationship does not throw an exception [#7796](https://github.com/neo4j/neo4j/pull/7796)
 * Fixes the inability to use returned point types as parameters to later queries [#7757](https://github.com/neo4j/neo4j/pull/7757)
 
+Browser:
+* Update neo4j-driver to 1.0.4
+* Added user management frames (`:server user list` and `:server user add`)
+ 
 ###3.1.0-M07
 
 Kernel:
