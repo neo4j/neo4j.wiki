@@ -22,7 +22,19 @@ Browser:
 * Update neo4j-driver to 1.0.4
 * Added user management frames (`:server user list` and `:server user add`)
 * Added core edge overview to `:sysinfo`
- 
+
+Bolt Server:
+* The server state machine has been overhauled and split into two state machines, one for managing protocol messages, the other for transactions [#7714](https://github.com/neo4j/neo4j/pull/7714)
+* The server has been significantly hardened to drop connections on any deviation from protocol [#7714](https://github.com/neo4j/neo4j/pull/7714)
+* `INIT` no longer permits retries for failed logins; a new connection should be used instead
+* Some renaming to clarify "session" vs "connection"
+* Return server version in `INIT` metadata [#7775](https://github.com/neo4j/neo4j/pull/7775)
+* Include query timings in result metadata, specifically "time until result available" and "time until result consumed" [#7783](https://github.com/neo4j/neo4j/pull/7783)
+* Support for passing bookmarks on `BEGIN` and receiving them back on `COMMIT` [#7799](https://github.com/neo4j/neo4j/pull/7799)
+
+HTTP Server
+* Fixed logging problem with Batch endpoint [#7724](https://github.com/neo4j/neo4j/pull/7724)
+
 ###3.1.0-M07
 
 Kernel:
