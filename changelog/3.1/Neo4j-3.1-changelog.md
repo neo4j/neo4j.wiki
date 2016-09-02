@@ -117,21 +117,25 @@ Import Tool:
 ###3.1.0-M05
 
 Security:
-* Multi-realm enterprise auth manager with LDAP [#7431](https://github.com/neo4j/neo4j/pull/7431) [#7461](https://github.com/neo4j/neo4j/pull/7461)
-* Added mode to Procedure annotation, deprecates PerformsWrites [#7451](https://github.com/neo4j/neo4j/pull/7451)
-* Do not logout user on password change [#7455] (https://github.com/neo4j/neo4j/pull/7455)
-* Protects admins from deleting themselves, suspending themselves, or removing themselves from the admin role. [#7462](https://github.com/neo4j/neo4j/pull/7462)
-* Authorization through LDAP group to role mapping [#7480](https://github.com/neo4j/neo4j/pull/7480)
-* Mixing old and new procedure annotation is not supported [#7488](https://github.com/neo4j/neo4j/pull/7488)
-* Added listTransactions and terminateTransactionsForUser procedures for managing transactions [#7490](https://github.com/neo4j/neo4j/pull/7490)
-* Remove AccessMode from procedure context, use only AuthSubject [#7512](https://github.com/neo4j/neo4j/pull/7512)
-* Procedure exceptions with status should maintain status codes [#7512](https://github.com/neo4j/neo4j/pull/7512)
-* Improve security error messages, using correct status codes [#7515](https://github.com/neo4j/neo4j/pull/7515)
-* Ensure procedure restriction on transaction access mode cannot raise access [#7519](https://github.com/neo4j/neo4j/pull/7519)
-* Added graceful handling of termination of all own transactions for any user [#7520](https://github.com/neo4j/neo4j/pull/7520)
-* Added procedures for managing bolt sessions [#7532](https://github.com/neo4j/neo4j/pull/7532)
-* Terminate any active bolt sessions and transactions for a user who has been deleted, suspended or who has had their password changed [#7539](https://github.com/neo4j/neo4j/pull/7539)
-* Added the `set-password` command to neo4j-admin [#7586](https://github.com/neo4j/neo4j/pull/7586)
+* LDAP support:
+  * Multi-realm enterprise auth manager with LDAP [#7431](https://github.com/neo4j/neo4j/pull/7431) [#7461](https://github.com/neo4j/neo4j/pull/7461)
+  * Authorization through LDAP group to role mapping [#7480](https://github.com/neo4j/neo4j/pull/7480)
+* Native user support:
+  * Added mode to Procedure annotation, deprecates PerformsWrites [#7451](https://github.com/neo4j/neo4j/pull/7451)
+  * Do not logout user on password change [#7455] (https://github.com/neo4j/neo4j/pull/7455)
+  * Protects admins from deleting themselves, suspending themselves, or removing themselves from the admin role. [#7462](https://github.com/neo4j/neo4j/pull/7462)
+  * Mixing old and new procedure annotation is not supported [#7488](https://github.com/neo4j/neo4j/pull/7488)
+  * Remove AccessMode from procedure context, use only AuthSubject [#7512](https://github.com/neo4j/neo4j/pull/7512)
+  * Procedure exceptions with status should maintain status codes [#7512](https://github.com/neo4j/neo4j/pull/7512)
+  * Improve security error messages, using correct status codes [#7515](https://github.com/neo4j/neo4j/pull/7515)
+  * Ensure procedure restriction on transaction access mode cannot raise access [#7519](https://github.com/neo4j/neo4j/pull/7519)
+* Listing/terminating transactions
+  * Added listTransactions and terminateTransactionsForUser procedures for managing transactions [#7490](https://github.com/neo4j/neo4j/pull/7490)
+  * Added graceful handling of termination of all own transactions for any user [#7520](https://github.com/neo4j/neo4j/pull/7520)
+  * Added procedures for managing bolt sessions [#7532](https://github.com/neo4j/neo4j/pull/7532)
+  * Terminate any active bolt sessions and transactions for a user who has been deleted, suspended or who has had their password changed [#7539](https://github.com/neo4j/neo4j/pull/7539)
+* Command-line support in neo4j-admin:
+  * Added the `set-password` command to neo4j-admin [#7586](https://github.com/neo4j/neo4j/pull/7586)
 
 Cypher:
 * Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
