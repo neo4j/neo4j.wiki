@@ -5,12 +5,22 @@ NOTE: All 3.1.x versions and milestones require java 8
 ###### Not yet released
 
 Security:
-* Add user management commands to neo4j-admin: list, create, delete and set-password [#7730](https://github.com/neo4j/neo4j/pull/7730)
-* Fixed grammar of security feature error messages [#7744](https://github.com/neo4j/neo4j/pull/7744)
-* Moved user management to community edition [#7768](https://github.com/neo4j/neo4j/pull/7768)
-* Refined security procedure names and namespace [#7793](https://github.com/neo4j/neo4j/pull/7793)
-* Changed default to --requires-password-change=true for neo4j-admin users create [#7813](https://github.com/neo4j/neo4j/pull/7813)
-* Add support for secure LDAP (StartTLS, LDAPS) [#7828](https://github.com/neo4j/neo4j/pull/7828)
+* Refinements to security procedures:
+  * Add procedures to create and delete roles (`dbms.createRole()` and `dbms.deleteRole()`). [#7788](https://github.com/neo4j/neo4j/pull/7788)
+  * Refined security procedure names and namespace [#7793](https://github.com/neo4j/neo4j/pull/7793)
+  * Support warnings on usage of deprecated procedures [#7807](https://github.com/neo4j/neo4j/pull/7807)
+  * Add requirePasswordChange with a default of true to all procedures that enable access for a user [#7815](https://github.com/neo4j/neo4j/pull/7815)
+* Command-line support in neo4j-admin:
+  * Add user management commands to neo4j-admin: list, create, delete and set-password [#7730](https://github.com/neo4j/neo4j/pull/7730)
+  * Changed default to --requires-password-change=true for neo4j-admin users create [#7813](https://github.com/neo4j/neo4j/pull/7813)
+* New features
+  * Extend procedure annotation to allow per-procedure permissions [#7788](https://github.com/neo4j/neo4j/pull/7788)
+  * Moved user management to community edition [#7768](https://github.com/neo4j/neo4j/pull/7768)
+  * User names will now be included in the query log [#7786](https://github.com/neo4j/neo4j/pull/7786)
+  * Add support for secure LDAP (StartTLS, LDAPS) [#7828](https://github.com/neo4j/neo4j/pull/7828)
+* Bug fixes
+  * Fixed grammar of security feature error messages [#7744](https://github.com/neo4j/neo4j/pull/7744)
+  * Fix parsing of group-to-role mapping to support full AD/LDAP distinguished names [#7824](https://github.com/neo4j/neo4j/pull/7824)
 
 Kernel:
 * Fixes an issue where multi-partition indexes would, during startup, sometimes not be recognized as ONLINE when in fact they were. This would result in an unnecessary full population of the index [#7826](https://github.com/neo4j/neo4j/pull/7826)
