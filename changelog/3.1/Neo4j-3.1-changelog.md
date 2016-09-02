@@ -34,6 +34,7 @@ Cypher Shell:
 - Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting [#23](https://github.com/neo4j/cypher-shell/pull/23)
 
 Cypher:
+* Fixes #7544 - resolves a bug with returning mutable map result values [#7729](https://github.com/neo4j/neo4j/pull/7729)
 * Procedure names may contain backticks in `CALL` [#7557](https://github.com/neo4j/neo4j/pull/7557)
 * Fix semantic checking of procedure calls that use default arguments [#7725](https://github.com/neo4j/neo4j/pull/7725)
 
