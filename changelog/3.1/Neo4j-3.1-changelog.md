@@ -17,6 +17,7 @@ Cypher:
 Browser:
 * Update neo4j-driver to 1.0.4
 * Added user management frames (`:server user list` and `:server user add`)
+* Added core edge overview to `:sysinfo`
  
 ###3.1.0-M07
 
