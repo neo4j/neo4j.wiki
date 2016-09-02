@@ -4,6 +4,14 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ###### Not yet released
 
+Security:
+* Add user management commands to neo4j-admin: list, create, delete and set-password [#7730](https://github.com/neo4j/neo4j/pull/7730)
+* Fixed grammar of security feature error messages [#7744](https://github.com/neo4j/neo4j/pull/7744)
+* Moved user management to community edition [#7768](https://github.com/neo4j/neo4j/pull/7768)
+* Refined security procedure names and namespace [#7793](https://github.com/neo4j/neo4j/pull/7793)
+* Changed default to --requires-password-change=true for neo4j-admin users create [#7813](https://github.com/neo4j/neo4j/pull/7813)
+* Add support for secure LDAP (StartTLS, LDAPS) [#7828](https://github.com/neo4j/neo4j/pull/7828)
+
 Kernel:
 * Fixes an issue where multi-partition indexes would, during startup, sometimes not be recognized as ONLINE when in fact they were. This would result in an unnecessary full population of the index [#7826](https://github.com/neo4j/neo4j/pull/7826)
 * Faster import tool due to ability to better utilize all available resources and higher I/O saturation [#7790](https://github.com/neo4j/neo4j/pull/7790)
