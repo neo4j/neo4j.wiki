@@ -35,6 +35,8 @@ Cypher Shell:
 
 Cypher:
 * Fixes #7544 - resolves a bug with returning mutable map result values [#7729](https://github.com/neo4j/neo4j/pull/7729)
+* Fixes a bug causing queries using unnamed shortest paths to fail [#7599](https://github.com/neo4j/neo4j/pull/7599)
+* Fixes #7546 - resolves a bug with deleting the same node more than once using `DETACH DELETE` [#7726](https://github.com/neo4j/neo4j/pull/7726)
 * Procedure names may contain backticks in `CALL` [#7557](https://github.com/neo4j/neo4j/pull/7557)
 * Fix semantic checking of procedure calls that use default arguments [#7725](https://github.com/neo4j/neo4j/pull/7725)
 
