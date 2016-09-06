@@ -1,0 +1,13 @@
+= Neo4j developer foo hub
+
+This is a place for useful developer information.
+If you have foo secrets that all Neo4j devs should know, please add them here somewhere and tell everyone!
+
+== Maven foo
+
+- [Q]: I updated a dependency in a module, and now my `LICENSES.txt` and `NOTICE.txt` needs updating.
+  Even worse, all dependent modules also needs updating, and I don't even know how many these are!
+- [A]: Run `mvn clean install -Doverwrite=true -DskipTests` in your local module.
+  This will produce updated files (that you'll need to commit) and install the module in your local maven repo.
+  Then run `mvn clean compile -Doverwrite=true -DskipTests` on the _top level_ of the repository.
+  This will produce updated files (that needs comitting) for all dependent modules. Voilà!
