@@ -4,4 +4,4 @@
 * [[Wiki home|Home]]
 * [[Job openings|Jobs]]
 * [[Changelog|Changelog]]
-* [[Developer foo hub|DevFooHub]]
+* [[Developer foo hub|Developer-foo-hub]]
