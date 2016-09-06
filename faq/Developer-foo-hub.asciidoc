@@ -16,6 +16,6 @@ mvn clean compile -Doverwrite=true -DskipTests // top level
 ----
 
 - [A]: Run `mvn clean install -Doverwrite=true -DskipTests` in your local module.
-  This will produce updated files (that you'll need to commit) and install the module in your local maven repo.
+  This will produce updated files (that you'll need to commit) and install the module with updated dependencies in your local maven repo.
   Then run `mvn clean compile -Doverwrite=true -DskipTests` on the _top level_ of the repository.
   This will produce updated files (that needs comitting) for all dependent modules. Voilà!
