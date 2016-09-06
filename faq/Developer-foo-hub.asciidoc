@@ -5,8 +5,16 @@ If you have foo secrets that all Neo4j devs should know, please add them here so
 
 == Maven foo
 
-- [Q]: I updated a dependency in a module, and now my `LICENSES.txt` and `NOTICE.txt` needs updating.
+- [Q]: I updated a dependency in a module, and now my `LICENSES.txt` and `NOTICE.txt` files needs updating.
   Even worse, all dependent modules also needs updating, and I don't even know how many these are!
+
+.Quick commands:
+[source,maven]
+----
+mvn clean install -Doverwrite=true -DskipTests // local module
+mvn clean compile -Doverwrite=true -DskipTests // top level
+----
+
 - [A]: Run `mvn clean install -Doverwrite=true -DskipTests` in your local module.
   This will produce updated files (that you'll need to commit) and install the module in your local maven repo.
   Then run `mvn clean compile -Doverwrite=true -DskipTests` on the _top level_ of the repository.
