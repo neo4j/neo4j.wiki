@@ -42,7 +42,6 @@ Cypher:
 Browser:
 * Update neo4j-driver to 1.0.4
 * Added user management frames (`:server user list` and `:server user add`)
-* Added core edge overview to `:sysinfo`
 
 Bolt Server:
 * The server state machine has been overhauled and split into two state machines, one for managing protocol messages, the other for transactions [#7714](https://github.com/neo4j/neo4j/pull/7714)
