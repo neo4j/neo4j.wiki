@@ -18,16 +18,8 @@ Cypher:
 * Fixes an issue so that accessing the relationship type of a deleted relationship does not throw an exception [#7796](https://github.com/neo4j/neo4j/pull/7796)
 * Fixes the inability to use returned point types as parameters to later queries [#7757](https://github.com/neo4j/neo4j/pull/7757)
 
-Kernel:
-* Open legacy indexes in read only mode when database started in read only mode (not applicable to ha setup) to prevent cases when usage of interrupts will result in deleted index [#7651](https://github.com/neo4j/neo4j/pull/7651)
-* Open schema indexes in read only mode when database started in read only mode (not applicable to ha setup) to prevent cases when usage of interrupts will result in deleted index [#7657](https://github.com/neo4j/neo4j/pull/7657)
-* Don't take locks for entities created in the same transaction [#7628](https://github.com/neo4j/neo4j/pull/7628)
-* Allow to access transaction id and transaction commit time on afterCommit in TransactionEventHandlers [#7632](https://github.com/neo4j/neo4j/pull/7632)
-* Improves the performance of CSV input data reading by parsing data in parallel if multi-line fields are disallowed [#7605](https://github.com/neo4j/neo4j/pull/7605)
-* Automatically rebuild indexes that fail to open on startup [#7745](https://github.com/neo4j/neo4j/pull/7745)
-* Faster import tool due to ability to better utilize all available resources and higher I/O saturation [#7790](https://github.com/neo4j/neo4j/pull/7790)
-* Fixed misleading error message on https port conflict [#7854](https://github.com/neo4j/neo4j/pull/7854)
-* Speed up enterprise 'high limit' record format by adding possibility to store small records in a fixed references form to avoid variable length encoding/decoding costs [#7670](https://github.com/neo4j/neo4j/pull/7670)
+Server:
+* Expanded key size used in the creation of server self-signed certificate from 1024 to 2048. Also expanded Diffie Hellman (DH) key size from default 1024 to 2048 for DH-RSA cipher suites that are used in server TLS handshakes [#7614](https://github.com/neo4j/neo4j/pull/7614)
 
 ###3.0.4
 
