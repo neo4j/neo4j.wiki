@@ -6,6 +6,10 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ######Not yet released
 
+Packaging:
+* Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x.
+* Fixed a bug in the Debian packages which caused an "upgrading from 2.x" warning to be printed even when upgrading from 3.x.
+
 ###3.0.5
 
 Packaging:
