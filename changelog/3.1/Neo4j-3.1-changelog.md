@@ -14,11 +14,12 @@ Packaging:
 Cypher:
 * New feature: user-defined functions [#7851](https://github.com/neo4j/neo4j/pull/7851)
 * New feature: built-in procedure `dbms.functions` which lists all functions [#7922](https://github.com/neo4j/neo4j/pull/7922)
-* New feature: built-in procedures `db.resampleIndex(index)` and `db.resampleOutdatedIndexes()` to schedule resampling of indexes. A specific index is specified with a string in the form `:<label>(<property>)` (for example `db.resampleIndex(":Person(name)")` [#7929](https://github.com/neo4j/neo4j/pull/7929)
+* New feature: built-in procedures `db.resampleIndex(index)` and `db.resampleOutdatedIndexes()` to schedule resampling of indexes. A specific index is specified with a string in the form `:<label>(<property>)` (for example `db.resampleIndex(":Person(name)"`) [#7929](https://github.com/neo4j/neo4j/pull/7929)
 * Fixes #7718 - resolves a bug where using `coalesce` with strings in a list fails if one of the items is `null` [#7780](https://github.com/neo4j/neo4j/pull/7780)
 * Fixes a bug so that lists containing `null` are now handled properly [#7936](https://github.com/neo4j/neo4j/pull/7936)
 * Changes made to the cost model constants to improve the performance of index scans and index seeks [#7888](https://github.com/neo4j/neo4j/pull/7888)
 * Removed pointless comparison between an instance and a type [#7840](https://github.com/neo4j/neo4j/pull/7840)
+* Built-in procedure `db.awaitIndex(index, timeout)` has changed so that the index is specified by a string in the form `:<label>(<property>)` (for example `db.resampleIndex(":Person(name)"`), instead of by passing label and property as separate parameters [#7929](https://github.com/neo4j/neo4j/pull/7929) 
 
 ###3.1.0-M08
 
