@@ -11,6 +11,14 @@ Packaging:
 * Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x.
 * Fixed a bug in the Debian packages which caused an "upgrading from 2.x" warning to be printed even when upgrading from 3.x.
 
+Cypher:
+* New feature: user-defined functions [#7851](https://github.com/neo4j/neo4j/pull/7851)
+* New feature: built-in procedure `dbms.functions` which lists all functions [#7922](https://github.com/neo4j/neo4j/pull/7922)
+* Fixes #7718 - resolves a bug where using `coalesce` with strings in a list fails if one of the items is `null` [#7780](https://github.com/neo4j/neo4j/pull/7780)
+* Fixes a bug so that lists containing `null` are now handled properly [#7936](https://github.com/neo4j/neo4j/pull/7936)
+* Changes made to the cost model constants to improve the performance of index scans and index seeks [#7888](https://github.com/neo4j/neo4j/pull/7888)
+* Removed pointless comparison between an instance and a type [#7840](https://github.com/neo4j/neo4j/pull/7840)
+
 ###3.1.0-M08
 
 Security:
