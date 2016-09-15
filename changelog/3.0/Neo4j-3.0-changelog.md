@@ -14,6 +14,10 @@ Cypher:
 * Fixes #7718 - resolves a bug where using `coalesce` with strings in a list fails if one of the items is `null` [#7780](https://github.com/neo4j/neo4j/pull/7780)
 * Fixes a bug so that lists containing `null` are now handled properly [#7936](https://github.com/neo4j/neo4j/pull/7936)
 
+Kernel:
+* Fixed misleading error message on https port conflict [#7854](https://github.com/neo4j/neo4j/pull/7854)
+* Bumps store version of HighLimit format [#7916](https://github.com/neo4j/neo4j/pull/7916)
+
 ###3.0.5
 
 Packaging:
@@ -37,7 +41,6 @@ Kernel:
 * Improves the performance of CSV input data reading by parsing data in parallel if multi-line fields are disallowed [#7605](https://github.com/neo4j/neo4j/pull/7605)
 * Automatically rebuild indexes that fail to open on startup [#7745](https://github.com/neo4j/neo4j/pull/7745)
 * Faster import tool due to ability to better utilize all available resources and higher I/O saturation [#7790](https://github.com/neo4j/neo4j/pull/7790)
-* Fixed misleading error message on https port conflict [#7854](https://github.com/neo4j/neo4j/pull/7854)
 * Speed up enterprise 'high limit' record format by adding possibility to store small records in a fixed references form to avoid variable length encoding/decoding costs [#7670](https://github.com/neo4j/neo4j/pull/7670)
 
 Server:
