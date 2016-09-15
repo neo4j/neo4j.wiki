@@ -10,6 +10,10 @@ Packaging:
 * Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x.
 * Fixed a bug in the Debian packages which caused an "upgrading from 2.x" warning to be printed even when upgrading from 3.x.
 
+Cypher:
+* Fixes #7718 - resolves a bug where using `coalesce` with strings in a list fails if one of the items is `null` [#7780](https://github.com/neo4j/neo4j/pull/7780)
+* Fixes a bug so that lists containing `null` are now handled properly [#7936](https://github.com/neo4j/neo4j/pull/7936)
+
 ###3.0.5
 
 Packaging:
