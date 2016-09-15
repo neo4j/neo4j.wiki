@@ -6,6 +6,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 Operations:
 * It is now possible to dump and load database archives using the `neo4j-admin` `dump` and `load` commands. This can be used for offline backup or moving databases from one Neo4j instance to another. [#7791](https://github.com/neo4j/neo4j/pull/7791)
+* `neo4j-backup` is now deprecated in favour of the new `neo4j-admin backup` command which provides the same functionality. [#7950](https://github.com/neo4j/neo4j/pull/7950)
 
 Packaging:
 * Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x.
