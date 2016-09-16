@@ -15,6 +15,12 @@ Packaging:
 
 ###### Not yet released
 
+Security:
+* Introduce custom caching for authorization and authentication info [#7830](https://github.com/neo4j/neo4j/pull/7830)
+  * Expose cache expiration setting in neo4j.conf
+* Added descriptions to all security procedures [#7848](https://github.com/neo4j/neo4j/pull/7848)
+* Support the ability for client applications to specify which authorizing realm to use when logging in [#7877](https://github.com/neo4j/neo4j/pull/7877)
+
 Operations:
 * It is now possible to dump and load database archives using the `neo4j-admin` `dump` and `load` commands. This can be used for offline backup or moving databases from one Neo4j instance to another. [#7791](https://github.com/neo4j/neo4j/pull/7791)
 
