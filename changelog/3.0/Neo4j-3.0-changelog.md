@@ -18,6 +18,9 @@ Kernel:
 * Fixed misleading error message on https port conflict [#7854](https://github.com/neo4j/neo4j/pull/7854)
 * (Enterprise only) Bumps store version for change in high-limit format. This requires setting `dbms.allow_format_migration=true` config for stores using that format, although no actual store upgrade will be performed since it's a backwards compatible change. The store will be marked as being of the newer version so that older version can't start on an upgraded store.[#7916](https://github.com/neo4j/neo4j/pull/7916)
 
+HA:
+* Update ha component lifecycle to make sure we have only one active update puller on slaves [#7800](https://github.com/neo4j/neo4j/pull/7800)
+
 ###3.0.5
 
 Packaging:
