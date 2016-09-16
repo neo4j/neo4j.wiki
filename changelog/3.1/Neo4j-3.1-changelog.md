@@ -25,10 +25,9 @@ Cypher:
 * Removed pointless comparison between an instance and a type [#7840](https://github.com/neo4j/neo4j/pull/7840)
 * Built-in procedure `db.awaitIndex(index, timeout)` has changed so that the index is specified by a string in the form `:<label>(<property>)` (for example `db.resampleIndex(":Person(name)"`), instead of by passing label and property as separate parameters [#7929](https://github.com/neo4j/neo4j/pull/7929) 
 
-#### Kernel
-
-- Enhance execution guard to be applicable for all transactions. [#7808](https://github.com/neo4j/neo4j/pull/7808)
-- Fixed misleading error message on https port conflict [#7854](https://github.com/neo4j/neo4j/pull/7854)
+Kernel:
+* Enhance execution guard to be applicable for all transactions. [#7808](https://github.com/neo4j/neo4j/pull/7808)
+* Fixed misleading error message on https port conflict [#7854](https://github.com/neo4j/neo4j/pull/7854)
 
 ###3.1.0-M08
 
