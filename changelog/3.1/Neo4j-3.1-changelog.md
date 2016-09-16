@@ -28,6 +28,7 @@ Cypher:
 Kernel:
 * Enhance execution guard to be applicable for all transactions. [#7808](https://github.com/neo4j/neo4j/pull/7808)
 * Fixed misleading error message on https port conflict [#7854](https://github.com/neo4j/neo4j/pull/7854)
+* Update store version, allow db migrator to skip migration of compatible formats during upgrade [#7785](https://github.com/neo4j/neo4j/pull/7785)
 
 ###3.1.0-M08
 
