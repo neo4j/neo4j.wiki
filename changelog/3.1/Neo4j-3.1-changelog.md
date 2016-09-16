@@ -7,8 +7,8 @@ Operations:
 * `neo4j-backup` is now deprecated in favour of the new `neo4j-admin backup` command which provides the same functionality. [#7950](https://github.com/neo4j/neo4j/pull/7950)
 
 Packaging:
-* Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x.
-* Fixed a bug in the Debian packages which caused an "upgrading from 2.x" warning to be printed even when upgrading from 3.x.
+* Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x.  [#7695](https://github.com/neo4j/neo4j/pull/7695)
+* Fixed a bug in the Debian packages which caused an "upgrading from 2.x" warning to be printed even when upgrading from 3.x. [#7918](https://github.com/neo4j/neo4j/pull/7918)
 
 
 ###3.1.0-M09
