@@ -27,7 +27,6 @@ Cypher:
 
 #### Kernel
 
-- Add dump and load commands to neo4j-admin [#7791](https://github.com/neo4j/neo4j/pull/7791)
 - Enhance execution guard to be applicable for all transactions. [#7808](https://github.com/neo4j/neo4j/pull/7808)
 - Fixed misleading error message on https port conflict [#7854](https://github.com/neo4j/neo4j/pull/7854)
 
