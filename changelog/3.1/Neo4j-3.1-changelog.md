@@ -23,6 +23,7 @@ Security:
 
 Operations:
 * It is now possible to dump and load database archives using the `neo4j-admin` `dump` and `load` commands. This can be used for offline backup or moving databases from one Neo4j instance to another. [#7791](https://github.com/neo4j/neo4j/pull/7791)
+* A command has been added to check the consistency of a database. Use `neo4j-admin check-consistency`. The previous method of invoking the consistency checker manually via `org.neo4j.consistency.ConsistencyCheckTool` is deprecated and will be removed in a future release.
 
 Cypher:
 * New feature: user-defined functions [#7851](https://github.com/neo4j/neo4j/pull/7851)
