@@ -14,8 +14,6 @@ Packaging:
 
 ###3.1.0-M09
 
-###### Not yet released
-
 Security:
 * Introduce custom caching for authorization and authentication info [#7830](https://github.com/neo4j/neo4j/pull/7830)
   * Expose cache expiration setting in neo4j.conf
