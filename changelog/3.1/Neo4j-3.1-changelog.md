@@ -5,6 +5,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 Operations:
 * `neo4j-backup` is now deprecated in favour of the new `neo4j-admin backup` command which provides the same functionality. [#7950](https://github.com/neo4j/neo4j/pull/7950)
+* A command has been added to check the consistency of a database. Use `neo4j-admin check-consistency`. The previous method of invoking the consistency checker manually via `org.neo4j.consistency.ConsistencyCheckTool` is deprecated and will be removed in a future release.
 
 Packaging:
 * Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x.  [#7695](https://github.com/neo4j/neo4j/pull/7695)
@@ -23,7 +24,6 @@ Security:
 
 Operations:
 * It is now possible to dump and load database archives using the `neo4j-admin` `dump` and `load` commands. This can be used for offline backup or moving databases from one Neo4j instance to another. [#7791](https://github.com/neo4j/neo4j/pull/7791)
-* A command has been added to check the consistency of a database. Use `neo4j-admin check-consistency`. The previous method of invoking the consistency checker manually via `org.neo4j.consistency.ConsistencyCheckTool` is deprecated and will be removed in a future release.
 
 Cypher:
 * New feature: user-defined functions [#7851](https://github.com/neo4j/neo4j/pull/7851)
