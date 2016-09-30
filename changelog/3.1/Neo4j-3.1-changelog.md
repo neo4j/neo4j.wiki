@@ -5,9 +5,10 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 #### Kernel
 
-- enhance high limit record format to allow relationship types to take up to 24 bits instead of 16 as it was previously, allowing for many more relationship types than before. [#7800](https://github.com/neo4j/neo4j/pull/7800)
+- Enhance high limit record format to allow relationship types to take up to 24 bits instead of 16 as it was previously, allowing for many more relationship types than before. [#7800](https://github.com/neo4j/neo4j/pull/7800)
+- Fixes [#7204](https://github.com/neo4j/neo4j/issues/7204) an issue where log rotation sometimes would cut a transaction in half making it problematic for recovery to read such transactions. Transactions are now never split into multiple log files. Any db experiencing this issue can now also start that db with this fix included due to improved log reading abilities. [#7895](https://github.com/neo4j/neo4j/pull/7895)
 - (Enterprise-only) Bumps store version for change in high-limit format. This requires setting `dbms.allow_format_migration=true` config for stores using that format, although no actual store upgrade will be performed since it's a backwards compatible change. The store will be marked as being of the newer version so that older version can't start on an upgraded store. [#7916](https://github.com/neo4j/neo4j/pull/7916)
-- Lock node without relationships during detach delete [#7991](https://github.com/neo4j/neo4j/pull/7991)
+- Lock node without relationships during detach delete. Fixes: [#7771](https://github.com/neo4j/neo4j/issues/7771) [#7991](https://github.com/neo4j/neo4j/pull/7991)
 
 #### Cypher
 
@@ -55,13 +56,13 @@ NOTE: All 3.1.x versions and milestones require java 8
 - Lazy load ascii-table for frame responses [#225](https://github.com/neo4j/neo4j-browser/pull/225)
 - Use Bolt by default [#229](https://github.com/neo4j/neo4j-browser/pull/229)
 
+#### Bolt Server
+
+- Terminate PERIODIC COMMIT queries [#8038](https://github.com/neo4j/neo4j/pull/8038)
+
 #### Cypher Shell
 
 - Added option `--debug` to get additional information in case of errors [#41](https://github.com/neo4j/cypher-shell/pull/41)
-
-#### Misc
-
-- Terminate PERIODIC COMMIT queries [#8038](https://github.com/neo4j/neo4j/pull/8038)
 
 
 ###3.1.0-M09
