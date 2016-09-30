@@ -3,12 +3,65 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ###### Not yet released
 
-Operations:
-* `neo4j-backup` is now deprecated in favour of the new `neo4j-admin backup` command which provides the same functionality. [#7950](https://github.com/neo4j/neo4j/pull/7950)
+#### Kernel
 
-Packaging:
-* Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x.  [#7695](https://github.com/neo4j/neo4j/pull/7695)
-* Fixed a bug in the Debian packages which caused an "upgrading from 2.x" warning to be printed even when upgrading from 3.x. [#7918](https://github.com/neo4j/neo4j/pull/7918)
+- enhance high limit record format to allow relationship types to take up to 24 bits instead of 16 as it was previously, allowing for many more relationship types than before. [#7800](https://github.com/neo4j/neo4j/pull/7800)
+- (Enterprise-only) Bumps store version for change in high-limit format. This requires setting `dbms.allow_format_migration=true` config for stores using that format, although no actual store upgrade will be performed since it's a backwards compatible change. The store will be marked as being of the newer version so that older version can't start on an upgraded store. [#7916](https://github.com/neo4j/neo4j/pull/7916)
+- Lock node without relationships during detach delete [#7991](https://github.com/neo4j/neo4j/pull/7991)
+
+#### Cypher
+
+- Fix type checking bugs related to mixed-type literal lists [#7992](https://github.com/neo4j/neo4j/pull/7992)
+- Make `IN` work with list slices and subscripts [#8015](https://github.com/neo4j/neo4j/pull/8015)
+
+#### Packaging
+
+- Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x [#7695](https://github.com/neo4j/neo4j/pull/7695)
+- Fixed a bug in the Debian packages which caused an "upgrading from 2.x" warning to be printed even when upgrading from 3.x [#7918](https://github.com/neo4j/neo4j/pull/7918)
+
+#### Security
+
+- Add log for security-related events [#7820](https://github.com/neo4j/neo4j/pull/7820)
+- Add enterprise security plugin realm support [#7839](https://github.com/neo4j/neo4j/pull/7839)
+- Reload changed auth files when modified on disk [#7890](https://github.com/neo4j/neo4j/pull/7890)
+- Added procedure to clear authentication and authorization cache [#7932](https://github.com/neo4j/neo4j/pull/7932)
+- Fixed problem on windows with security log not being closed before backup is run, by tying it to the lifecycle shutdown [#7949](https://github.com/neo4j/neo4j/pull/7949)
+- Fix: removed log stack trace on authentication failure [#7974](https://github.com/neo4j/neo4j/pull/7974)
+- Fixed transient empty file/user repo during reload from disk [#7995](https://github.com/neo4j/neo4j/pull/7995)
+- Disallow deleting final user in neo4j-admin to match server behaviour [#8017](https://github.com/neo4j/neo4j/pull/8017)
+- Simplify security realm configuration [#8034](https://github.com/neo4j/neo4j/pull/8034)
+
+#### HA
+
+- update ha component lifecycle to make sure we have only one active update puller on slaves [#7909](https://github.com/neo4j/neo4j/pull/7909)
+
+#### Tools
+
+- neo4j-admin: add check-consistency command. The previous method of invoking the consistency checker manually via `org.neo4j.consistency.ConsistencyCheckTool` is deprecated and will be removed in a future release. [#7676](https://github.com/neo4j/neo4j/pull/7676)
+- Add `roles` command to the neo4j-admin tool [#7908](https://github.com/neo4j/neo4j/pull/7908)
+- `neo4j-backup` is now deprecated in favour of the new `neo4j-admin backup` command which provides the same functionality [#7950](https://github.com/neo4j/neo4j/pull/7950)
+- moved csv import to `neo4j-admin` [#7954](https://github.com/neo4j/neo4j/pull/7954)
+
+#### Procedures
+
+- Added procedures for killing transactions [#7883](https://github.com/neo4j/neo4j/pull/7883)
+- Added dbms.setTXMetaData procedure for setting application and query specific data that can clarify the results of `listQueries` results or query log entries [#7943](https://github.com/neo4j/neo4j/pull/7943)
+
+#### Browser
+
+- Bolt discovery [#199](https://github.com/neo4j/neo4j-browser/pull/199)
+- Add query parameter support [#218](https://github.com/neo4j/neo4j-browser/pull/218)
+- Persist visualization auto-complete of relationships and add it to Settings Drawer. [#220](https://github.com/neo4j/neo4j-browser/pull/220)
+- Lazy load ascii-table for frame responses [#225](https://github.com/neo4j/neo4j-browser/pull/225)
+- Use Bolt by default [#229](https://github.com/neo4j/neo4j-browser/pull/229)
+
+#### Cypher Shell
+
+- Added option `--debug` to get additional information in case of errors [#41](https://github.com/neo4j/cypher-shell/pull/41)
+
+#### Misc
+
+- Terminate PERIODIC COMMIT queries [#8038](https://github.com/neo4j/neo4j/pull/8038)
 
 
 ###3.1.0-M09
