@@ -12,6 +12,8 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 #### Cypher
 
+- Fixes [#7903](https://github.com/neo4j/neo4j/issues/7903) - resolves a type-checking bug for `toInt()` [#7982](https://github.com/neo4j/neo4j/pull/7982)
+- Refactor type checking for functions and expressions [#7989](https://github.com/neo4j/neo4j/pull/7989)
 - Fix type checking bugs related to mixed-type literal lists [#7992](https://github.com/neo4j/neo4j/pull/7992)
 - Make `IN` work with list slices and subscripts [#8015](https://github.com/neo4j/neo4j/pull/8015)
 
@@ -28,6 +30,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 - Added procedure to clear authentication and authorization cache [#7932](https://github.com/neo4j/neo4j/pull/7932)
 - Fixed problem on windows with security log not being closed before backup is run, by tying it to the lifecycle shutdown [#7949](https://github.com/neo4j/neo4j/pull/7949)
 - Fix: removed log stack trace on authentication failure [#7974](https://github.com/neo4j/neo4j/pull/7974)
+- Terminate Bolt connection on authorization expiration [#7976](https://github.com/neo4j/neo4j/pull/7976)
 - Fixed transient empty file/user repo during reload from disk [#7995](https://github.com/neo4j/neo4j/pull/7995)
 - Disallow deleting final user in neo4j-admin to match server behaviour [#8017](https://github.com/neo4j/neo4j/pull/8017)
 - Simplify security realm configuration [#8034](https://github.com/neo4j/neo4j/pull/8034)
@@ -38,14 +41,14 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 #### Tools
 
-- neo4j-admin: add check-consistency command. The previous method of invoking the consistency checker manually via `org.neo4j.consistency.ConsistencyCheckTool` is deprecated and will be removed in a future release. [#7676](https://github.com/neo4j/neo4j/pull/7676)
-- Add `roles` command to the neo4j-admin tool [#7908](https://github.com/neo4j/neo4j/pull/7908)
+- neo4j-admin: add check-consistency command. The previous method of invoking the consistency checker manually via `org.neo4j.consistency.ConsistencyCheckTool` is deprecated and will be removed in a future release [#7676](https://github.com/neo4j/neo4j/pull/7676)
+- neo4j-admin: add `roles` command [#7908](https://github.com/neo4j/neo4j/pull/7908)
 - `neo4j-backup` is now deprecated in favour of the new `neo4j-admin backup` command which provides the same functionality [#7950](https://github.com/neo4j/neo4j/pull/7950)
 - moved csv import to `neo4j-admin` [#7954](https://github.com/neo4j/neo4j/pull/7954)
 
 #### Procedures
 
-- Added procedures for killing transactions [#7883](https://github.com/neo4j/neo4j/pull/7883)
+- Added procedures for killing queries [#7883](https://github.com/neo4j/neo4j/pull/7883)
 - Added dbms.setTXMetaData procedure for setting application and query specific data that can clarify the results of `listQueries` results or query log entries [#7943](https://github.com/neo4j/neo4j/pull/7943)
 
 #### Browser
@@ -63,7 +66,6 @@ NOTE: All 3.1.x versions and milestones require java 8
 #### Cypher Shell
 
 - Added option `--debug` to get additional information in case of errors [#41](https://github.com/neo4j/cypher-shell/pull/41)
-
 
 ###3.1.0-M09
 
