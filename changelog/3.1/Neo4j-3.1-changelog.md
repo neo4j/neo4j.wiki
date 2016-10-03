@@ -24,16 +24,15 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 #### Security
 
-- Add log for security-related events [#7820](https://github.com/neo4j/neo4j/pull/7820)
-- Add enterprise security plugin realm support [#7839](https://github.com/neo4j/neo4j/pull/7839)
-- Reload changed auth files when modified on disk [#7890](https://github.com/neo4j/neo4j/pull/7890)
-- Added procedure to clear authentication and authorization cache [#7932](https://github.com/neo4j/neo4j/pull/7932)
+- Log all security related events to the new security.log file [#7820](https://github.com/neo4j/neo4j/pull/7820)
+- Support custom security plugins for authentication and authorization [#7839](https://github.com/neo4j/neo4j/pull/7839)
+- Automatically reload auth files from disk every 5 seconds to enable external changes and externally driven cluster synchronisation [#7890](https://github.com/neo4j/neo4j/pull/7890)
+- Added procedure to clear authentication and authorization cache so admin can accelerate changes from cached providers like LDAP [#7932](https://github.com/neo4j/neo4j/pull/7932)
 - Fixed problem on windows with security log not being closed before backup is run, by tying it to the lifecycle shutdown [#7949](https://github.com/neo4j/neo4j/pull/7949)
-- Fix: removed log stack trace on authentication failure [#7974](https://github.com/neo4j/neo4j/pull/7974)
-- Terminate Bolt connection on authorization expiration [#7976](https://github.com/neo4j/neo4j/pull/7976)
-- Fixed transient empty file/user repo during reload from disk [#7995](https://github.com/neo4j/neo4j/pull/7995)
+- Fixed unnecessary stack trace logging of authentication failure [#7974](https://github.com/neo4j/neo4j/pull/7974)
+- Terminate Bolt connection on authorization expiration with specific status code so client apps can differentiate between cache expiry and invalid credentials [#7976](https://github.com/neo4j/neo4j/pull/7976)
 - Disallow deleting final user in neo4j-admin to match server behaviour [#8017](https://github.com/neo4j/neo4j/pull/8017)
-- Simplify security realm configuration [#8034](https://github.com/neo4j/neo4j/pull/8034)
+- Simplify security realm configuration to require only the single line dbms.security.realm=name for most configs [#8034](https://github.com/neo4j/neo4j/pull/8034)
 
 #### HA
 
@@ -62,6 +61,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 #### Bolt Server
 
 - Terminate PERIODIC COMMIT queries [#8038](https://github.com/neo4j/neo4j/pull/8038)
+- Always close transactions [#8042](https://github.com/neo4j/neo4j/pull/8042)
 
 #### Cypher Shell
 
