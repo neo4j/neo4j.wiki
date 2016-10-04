@@ -5,8 +5,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 #### Known problems
 
-- `cypher-shell`: prompting for username and/or password will not work; if the database requires authentication then both username and password must be specified on the command line or in environment variables
-- Docker: the Neo4j browser is not able to communicate with the server via Bolt; the browser must be configured by the user to use HTTP instead
+- Docker: the Neo4j browser is not able to communicate with the server via Bolt *if* you try to connect to the server from a machine *other than* the host; the browser must be configured by the user with an explicit connection address
 - Docker: setting a password with `NEO4J_AUTH` does not work; the password must be changed explicitly after starting the container for the first time
 
 #### Kernel
