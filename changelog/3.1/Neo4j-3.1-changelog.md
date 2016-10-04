@@ -41,7 +41,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 #### HA
 
-- update ha component lifecycle to make sure we have only one active update puller on slaves [#7909](https://github.com/neo4j/neo4j/pull/7909)
+- Update ha component lifecycle to make sure we have only one active update puller on slaves [#7909](https://github.com/neo4j/neo4j/pull/7909)
 
 #### Tools
 
