@@ -3,6 +3,11 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ###### Not yet released
 
+#### Known problems
+
+- `cypher-shell`: prompting for username and/or password will not work; if the database requires authentication then both username and password must be specified on the command line or in environment variables
+- Docker: the Neo4j browser is not able to communicate with the server via Bolt; the browser must be configured by the user to use HTTP instead
+
 #### Kernel
 
 - Enhance high limit record format to allow relationship types to take up to 24 bits instead of 16 as it was previously, allowing for many more relationship types than before. [#7800](https://github.com/neo4j/neo4j/pull/7800)
