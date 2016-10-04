@@ -57,11 +57,11 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 #### Browser
 
-- Bolt discovery [#199](https://github.com/neo4j/neo4j-browser/pull/199)
-- Add query parameter support [#218](https://github.com/neo4j/neo4j-browser/pull/218)
+- Get Bolt address from server discovery service [#199](https://github.com/neo4j/neo4j-browser/pull/199)
+- Query parameter support added [#218](https://github.com/neo4j/neo4j-browser/pull/218)
 - Persist visualization auto-complete of relationships and add it to Settings Drawer. [#220](https://github.com/neo4j/neo4j-browser/pull/220)
-- Lazy load ascii-table for frame responses [#225](https://github.com/neo4j/neo4j-browser/pull/225)
-- Use Bolt by default [#229](https://github.com/neo4j/neo4j-browser/pull/229)
+- Cypher frame now only loads ascii table results when required [#225](https://github.com/neo4j/neo4j-browser/pull/225)
+- Enable Bolt setting by default [#229](https://github.com/neo4j/neo4j-browser/pull/229)
 
 #### Bolt Server
 
