@@ -23,6 +23,9 @@ NOTE: All 3.1.x versions and milestones require java 8
 - Refactor type checking for functions and expressions [#7989](https://github.com/neo4j/neo4j/pull/7989)
 - Fix type checking bugs related to mixed-type literal lists [#7992](https://github.com/neo4j/neo4j/pull/7992)
 - Make `IN` work with list slices and subscripts [#8015](https://github.com/neo4j/neo4j/pull/8015)
+* New feature: user-defined functions [#7851](https://github.com/neo4j/neo4j/pull/7851)
+* New feature: built-in procedure `dbms.functions` which lists all functions [#7922](https://github.com/neo4j/neo4j/pull/7922)
+* New feature: built-in procedures `db.resampleIndex(index)` and `db.resampleOutdatedIndexes()` to schedule resampling of indexes. A specific index is specified with a string in the form `:<label>(<property>)` (for example `db.resampleIndex(":Person(name)"`) [#7929](https://github.com/neo4j/neo4j/pull/7929)
 
 #### Packaging
 
@@ -86,9 +89,6 @@ Operations:
 * It is now possible to dump and load database archives using the `neo4j-admin` `dump` and `load` commands. This can be used for offline backup or moving databases from one Neo4j instance to another. [#7791](https://github.com/neo4j/neo4j/pull/7791)
 
 Cypher:
-* New feature: user-defined functions [#7851](https://github.com/neo4j/neo4j/pull/7851)
-* New feature: built-in procedure `dbms.functions` which lists all functions [#7922](https://github.com/neo4j/neo4j/pull/7922)
-* New feature: built-in procedures `db.resampleIndex(index)` and `db.resampleOutdatedIndexes()` to schedule resampling of indexes. A specific index is specified with a string in the form `:<label>(<property>)` (for example `db.resampleIndex(":Person(name)"`) [#7929](https://github.com/neo4j/neo4j/pull/7929)
 * Fixes #7718 - resolves a bug where using `coalesce` with strings in a list fails if one of the items is `null` [#7780](https://github.com/neo4j/neo4j/pull/7780)
 * Fixes a bug so that lists containing `null` are now handled properly [#7936](https://github.com/neo4j/neo4j/pull/7936)
 * Changes made to the cost model constants to improve the performance of index scans and index seeks [#7888](https://github.com/neo4j/neo4j/pull/7888)
