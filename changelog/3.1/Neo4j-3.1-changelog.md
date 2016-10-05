@@ -19,13 +19,13 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 #### Cypher
 
+* New feature: user-defined functions [#7851](https://github.com/neo4j/neo4j/pull/7851)
+* New feature: built-in procedure `dbms.functions` which lists all functions [#7922](https://github.com/neo4j/neo4j/pull/7922)
+* New feature: built-in procedures `db.resampleIndex(index)` and `db.resampleOutdatedIndexes()` to schedule resampling of indexes. A specific index is specified with a string in the form `:<label>(<property>)` (for example `db.resampleIndex(":Person(name)"`) [#7929](https://github.com/neo4j/neo4j/pull/7929)
 - Fixes [#7903](https://github.com/neo4j/neo4j/issues/7903) - resolves a type-checking bug for `toInt()` [#7982](https://github.com/neo4j/neo4j/pull/7982)
 - Refactor type checking for functions and expressions [#7989](https://github.com/neo4j/neo4j/pull/7989)
 - Fix type checking bugs related to mixed-type literal lists [#7992](https://github.com/neo4j/neo4j/pull/7992)
 - Make `IN` work with list slices and subscripts [#8015](https://github.com/neo4j/neo4j/pull/8015)
-* New feature: user-defined functions [#7851](https://github.com/neo4j/neo4j/pull/7851)
-* New feature: built-in procedure `dbms.functions` which lists all functions [#7922](https://github.com/neo4j/neo4j/pull/7922)
-* New feature: built-in procedures `db.resampleIndex(index)` and `db.resampleOutdatedIndexes()` to schedule resampling of indexes. A specific index is specified with a string in the form `:<label>(<property>)` (for example `db.resampleIndex(":Person(name)"`) [#7929](https://github.com/neo4j/neo4j/pull/7929)
 
 #### Packaging
 
