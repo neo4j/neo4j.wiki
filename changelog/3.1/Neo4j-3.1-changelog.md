@@ -47,7 +47,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ### Browser
 
-- List and kill running queries with the new command `:qs` (the be renamed to `:queries` in coming releases) [\#240](https://github.com/neo4j/neo4j-browser/pull/240)
+- List and kill running queries with the new command `:qs` (to be renamed to `:queries` in coming releases) [\#240](https://github.com/neo4j/neo4j-browser/pull/240)
 - Update neo4j-driver to 1.1.0 [\#250](https://github.com/neo4j/neo4j-browser/pull/250)
 - Bolt query execution time is now timed on the server side. [\#254](https://github.com/neo4j/neo4j-browser/pull/254)
 - Update links to docs on pre-releases to 'beta' [\#260](https://github.com/neo4j/neo4j-browser/pull/260)
