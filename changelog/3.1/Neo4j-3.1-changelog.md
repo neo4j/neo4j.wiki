@@ -26,11 +26,13 @@ NOTE: All 3.1.x versions and milestones require java 8
 - Fixed missing logging of password change via init over Bolt [\#8040](https://github.com/neo4j/neo4j/pull/8040)
 - Made dbms.security.showCurrentUser procedure show authenticated user even if native security realm is not used [\#8074](https://github.com/neo4j/neo4j/pull/8074)
 - Refine behavior of community and enterprise support for dynamic auth managers [\#8083](https://github.com/neo4j/neo4j/pull/8083)
+
       * Remove support for dynamic auth manager loading from community, this will be enterprise only
       * Disables enterprise from falling back to community auth manager on security initialization errors, so config mistakes will correctly result in server startup failure
       * Removes availability of native user and role management procedures when native realm/provider is not enabled [#06a26bc1](https://github.com/neo4j/neo4j/pull/8083/commits/06a26bc15ccb75fdfaea8c44b7a6cfca857f9b67)
       * Fixed issue with `changeUserPassword` command terminating the user session [#27eefe2b](https://github.com/neo4j/neo4j/pull/8083/commits/27eefe2b60ab3edd4d1228cda51ba3943d495dec)
 - Simplify setting initial database password using `neo4j-admin` command-line tool [\#8088](https://github.com/neo4j/neo4j/pull/8088)
+
      * Remove `users` and `roles` command from `neo4j-admin` [#8079](https://github.com/neo4j/neo4j/pull/8079)
      * Create a new `set-initial-password` command for first-time setting of password on offline database
      * User and role management is now only available in online database through procedures
@@ -40,17 +42,16 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 - Increases the default ha.heartbeat_timeout value to 40s [\#8081](https://github.com/neo4j/neo4j/pull/8081)
 
-### Tools
-
-- Correct location of bad.log and debug.log in import tool [\#8054](https://github.com/neo4j/neo4j/pull/8054)
-- Fixed a bug that caused `neo4j-admin import` to delete an existing database. [\#8104](https://github.com/neo4j/neo4j/pull/8104)
-
 ### Browser
 
 - List and kill running queries with the new command `:qs` (to be renamed to `:queries` in coming releases) [\#240](https://github.com/neo4j/neo4j-browser/pull/240)
 - Update neo4j-driver to 1.1.0 [\#250](https://github.com/neo4j/neo4j-browser/pull/250)
 - Bolt query execution time is now timed on the server side. [\#254](https://github.com/neo4j/neo4j-browser/pull/254)
 - Update links to docs on pre-releases to 'beta' [\#260](https://github.com/neo4j/neo4j-browser/pull/260)
+
+### Bolt Server
+
+- Ignore ACK_FAILURE messages when in INTERRUPTED state. [\#8080](https://github.com/neo4j/neo4j/pull/8080)
 
 ### Docker
 
