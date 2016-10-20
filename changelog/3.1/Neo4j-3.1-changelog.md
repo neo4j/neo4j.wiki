@@ -9,6 +9,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 ### Cypher
 
 - Ensures property tokens are not attempted to be created on read operations [\#8100](https://github.com/neo4j/neo4j/pull/8100)
+- User-defined functions and procedures will now print a more helpful error message, including its signature, when used erroneously. [\#8177](https://github.com/neo4j/neo4j/pull/8177)
 
 ### Packaging
 
