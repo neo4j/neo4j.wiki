@@ -17,6 +17,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 ### Security
 
 - Keep a snapshot of the authorization state for the life time of a transaction [\#8114](https://github.com/neo4j/neo4j/pull/8114)
+- Use secure hasher in ldap realm [\#8158](https://github.com/neo4j/neo4j/pull/8158)
 
 ### Tools
 
