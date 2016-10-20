@@ -1,7 +1,55 @@
 NOTE: All 3.1.x versions and milestones require java 8
 ### 3.1.0-BETA2
 
-###### Not yet released
+3.1.0-M12-beta2
+
+Kernel
+
+Add possibility to use label store as a source of affected nodes for schema index creation. #7915
+Fix number of fields growth in legacy indexes #8101
+Cypher
+
+Ensures property tokens are not attempted to be created on read operations #8100
+Packaging
+
+Merge neo4j-wrapper.conf into neo4j.conf when upgrading on Debian. #8187
+Security
+
+Keep a snapshot of the authorization state for the life time of a transaction #8114
+Tools
+
+Correct location of bad.log and debug.log in import tool #8054
+CSV import is implied if no mode is specified in neo4j-admin. #8057
+Fixed a bug that caused neo4j-admin import to delete an existing database. #8104
+Fixed neo4j-admin restore so that --force does not overwrite a running database #8122
+Fixed a race condition in neoj4-import with ID groups which would have some correct relationships considered invalid and logged into bad.log instead #8135
+Fixed neo4j-admin backup printing to stdout #8176
+Config
+
+Heap size config setting is no longer hardcoded to Mb #8138
+
+It is now possible to use the standard java suffixes as a unit k|K|m|M|g|G. For backwards-compatibility reasons, if no unit is specified we will still assume you mean Megabytes.
+
+Browser
+
+Rename command :qs -> :queries #270
+Include the server version in the beta docs url #282
+Show 'beta' welcome frame for pre-releases to promote new features and how users can send us feedback. #288
+Bolt Server
+
+Nicer error message when using null keys in maps #8169
+Cypher Shell
+
+Made semicolons optional for shell commands #55
+Added version of connected Neo4j to welcome message #56
+Fixed lack of interactive detection on Windows #57
+
+Now always uses interactive mode on Windows by default
+If non-interactive mode is desired (for scripting) then a new flag --non-interactive has been added
+Misc
+
+Improved http.log output in case of nulls #8124
+Fixed parsing of config values with trailing spaces #8149 #8165
 
 ### 3.1.0-BETA1
 
