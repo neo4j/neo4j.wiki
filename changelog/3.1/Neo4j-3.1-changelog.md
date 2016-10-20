@@ -59,6 +59,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 - Improved `http.log` output in case of nulls [\#8124](https://github.com/neo4j/neo4j/pull/8124)
 - Fixed parsing of config values with trailing spaces [#8149](https://github.com/neo4j/neo4j/issues/8149) [\#8165](https://github.com/neo4j/neo4j/pull/8165)
 
+
 ### 3.1.0-BETA1
 
 ### Kernel
