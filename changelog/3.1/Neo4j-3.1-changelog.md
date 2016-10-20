@@ -20,6 +20,16 @@ NOTE: All 3.1.x versions and milestones require java 8
 - Keep a snapshot of the authorization state for the life time of a transaction [\#8114](https://github.com/neo4j/neo4j/pull/8114)
 - Use secure hasher in ldap realm [\#8158](https://github.com/neo4j/neo4j/pull/8158)
 
+### Causal Clustering
+
+- Fix bug in core catchup [\#8119](https://github.com/neo4j/neo4j/pull/8119)
+- Reload commit process on edges after a database copy [\#8125](https://github.com/neo4j/neo4j/pull/8125)
+- Document CE settings [\#8130](https://github.com/neo4j/neo4j/pull/8130)
+- Do not panic when copy snapshot fails [\#8139](https://github.com/neo4j/neo4j/pull/8139)
+- Timed out handlers should stop their work [\#8145](https://github.com/neo4j/neo4j/pull/8145)
+- Make catchup inactivity timeout configurable [\#8148](https://github.com/neo4j/neo4j/pull/8148)
+- Fix deadlock on stopping the BatchingTxApplier [\#8168](https://github.com/neo4j/neo4j/pull/8168)
+
 ### Tools
 
 - Correct location of bad.log and debug.log in import tool [\#8054](https://github.com/neo4j/neo4j/pull/8054)
