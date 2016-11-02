@@ -2,9 +2,63 @@ For Neo4j 3.0 and later versions, the changelog is no longer split between the e
 Instead, if a change is edition-specific, this will be reflected by a sub-bullet in the changelog statement.
 
 NOTE: All 3.0.x versions and milestones require java 8
-###3.0.7
+###3.0.8
 
 ######Not yet released
+
+
+## 3.0.7
+
+
+### Kernel
+
+- Add possibility to use label store as a source of affected nodes for schema index creation. [\#7915](https://github.com/neo4j/neo4j/pull/7915)
+- Lock node without relationships during detach delete. Fixes: [#7771](https://github.com/neo4j/neo4j/issues/7771) [\#7991](https://github.com/neo4j/neo4j/pull/7991)
+- Retry count store lookup in case of concurrent state change. [\#8003](https://github.com/neo4j/neo4j/pull/8003)
+- Improved message when store upgrade can't be done [\#8023](https://github.com/neo4j/neo4j/pull/8023)
+- Fix problem where terminating transaction from a different thread could end up terminating wrong transaction when using nested transactions. This could occur when one user attempts to terminate another user's transaction, but incorrectly ends up having their own transaction terminated. [\#8084](https://github.com/neo4j/neo4j/pull/8084)
+- Fix number of fields growth in legacy indexes [\#8101](https://github.com/neo4j/neo4j/pull/8101)
+
+### Cypher
+
+- Tweaks to query re-planning [\#7881](https://github.com/neo4j/neo4j/pull/7881)
+- Fixes [#7903](https://github.com/neo4j/neo4j/issues/7903) - resolves a type-checking bug for `toInt()` [\#7982](https://github.com/neo4j/neo4j/pull/7982)
+- Refactor type checking for functions and expressions [\#7989](https://github.com/neo4j/neo4j/pull/7989)
+- Fix type checking bugs related to mixed-type literal lists [\#7992](https://github.com/neo4j/neo4j/pull/7992)
+- Make `IN` work with list slices and subscripts [\#8015](https://github.com/neo4j/neo4j/pull/8015)
+- Faster planning for cartesian products [\#8046](https://github.com/neo4j/neo4j/pull/8046)
+- Fix bug around IN predicate in Cypher [\#8053](https://github.com/neo4j/neo4j/pull/8053)
+- Ensures property tokens are not attempted to be created on read operations [\#8100](https://github.com/neo4j/neo4j/pull/8100)
+- asPrivateType not handling lists and maps [\#8225](https://github.com/neo4j/neo4j/pull/8225)
+- Plan description fails for NestedExpression [\#8241](https://github.com/neo4j/neo4j/pull/8241)
+- Fixed a `NullPointerException` in `LabelsFunction` [\#8256](https://github.com/neo4j/neo4j/pull/8256)
+
+### High Availability
+
+- Increases the default ha.heartbeat_timeout value to 40s [\#8081](https://github.com/neo4j/neo4j/pull/8081)
+- Adds configuration settings for ordering branch handling and store copying on slaves [\#8234](https://github.com/neo4j/neo4j/pull/8234)
+
+### Tools
+
+- Fixed a race condition in `neoj4-import` with ID groups which would have some correct relationships considered invalid and logged into bad.log instead [\#8135](https://github.com/neo4j/neo4j/pull/8135)
+
+### Config
+
+- Fixed parsing of config values with trailing spaces [#8149](https://github.com/neo4j/neo4j/issues/8149) [\#8165](https://github.com/neo4j/neo4j/pull/8165)
+
+### Browser
+
+- Cypher frame now only loads ascii table results when required [\#242](https://github.com/neo4j/neo4j-browser/pull/242)
+- Update neo4j-driver to 1.0.4 [\#244](https://github.com/neo4j/neo4j-browser/pull/244)
+
+### Bolt Server
+
+- Nicer error message when using null keys in maps [\#8169](https://github.com/neo4j/neo4j/pull/8169)
+
+### Docker
+
+- Listen on localhost only when setting credentials [\#53](https://github.com/neo4j/docker-neo4j/pull/53)
+
 
 ###3.0.6
 
