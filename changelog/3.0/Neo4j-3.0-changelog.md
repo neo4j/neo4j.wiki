@@ -13,7 +13,6 @@ NOTE: All 3.0.x versions and milestones require java 8
 ### Kernel
 
 - Add possibility to use label store as a source of affected nodes for schema index creation. [\#7915](https://github.com/neo4j/neo4j/pull/7915)
-- Includes reason for master replying NOT_LOCKED [\#7975](https://github.com/neo4j/neo4j/pull/7975)
 - Lock node without relationships during detach delete. Fixes: [#7771](https://github.com/neo4j/neo4j/issues/7771) [\#7991](https://github.com/neo4j/neo4j/pull/7991)
 - Retry count store lookup in case of concurrent state change. [\#8003](https://github.com/neo4j/neo4j/pull/8003)
 - Improved message when store upgrade can't be done [\#8023](https://github.com/neo4j/neo4j/pull/8023)
@@ -36,6 +35,7 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ### High Availability
 
+- Includes reason for master replying NOT_LOCKED [\#7975](https://github.com/neo4j/neo4j/pull/7975)
 - Increases the default ha.heartbeat_timeout value to 40s [\#8081](https://github.com/neo4j/neo4j/pull/8081)
 - Adds configuration settings for ordering branch handling and store copying on slaves [\#8234](https://github.com/neo4j/neo4j/pull/8234)
 
