@@ -1,10 +1,80 @@
 NOTE: All 3.1.x versions and milestones require java 8
 
-### 3.1.0-BETA3
- 		 
-###### Not yet released
+## 3.1.0-M13-beta3
 
+### Kernel
 
+- Support username and metadata in TransactionData events [\#8184](https://github.com/neo4j/neo4j/pull/8184)
+- Fixes importer issue which could hang shutdown during panic [\#8198](https://github.com/neo4j/neo4j/pull/8198)
+
+### Cypher
+
+- Support `CALL .. YIELD .. WHERE ..` [\#8200](https://github.com/neo4j/neo4j/pull/8200)
+- asPrivateType not handling lists and maps [\#8225](https://github.com/neo4j/neo4j/pull/8225)
+- Plan description fails for NestedExpression [\#8241](https://github.com/neo4j/neo4j/pull/8241)
+- Fixes [#8249](https://github.com/neo4j/neo4j/issues/8249) - resolves a pattern comprehension bug [\#8252](https://github.com/neo4j/neo4j/pull/8252)
+
+    
+    After desugaring the map projection, it was not possible to find the original
+    PatternComprehension object in the recorded scopes, and the rewriter would
+    fail. By just changing the order, we can record the scope before desugaring
+    the map projections.
+- Fixes [#8239](https://github.com/neo4j/neo4j/issues/8239) - resolves an issue when attempting to access the labels of a node that has just been deleted [\#8256](https://github.com/neo4j/neo4j/pull/8256)
+
+    
+    If the node is deleted at the same time as we are trying to access the labels
+    of that node there is a significant risk that we will have a `NullPointerException`.
+    Instead of an error we should just return an empty iterator for that case.
+- Fix a bug where aliasing of aggregations caused queries to fail in semantic checking. [\#8278](https://github.com/neo4j/neo4j/pull/8278)
+
+### Packaging
+
+- Fixed `neo4j install-service` on Windows 7 [\#8242](https://github.com/neo4j/neo4j/pull/8242)
+
+### Security
+
+- Add `AuthorizationExpired` exception to plugin API so that clients can differentiate between cache expiry requiring a simple reauthentication and more serious failures [\#8193](https://github.com/neo4j/neo4j/pull/8193)
+- Fixed trailing quote in default value in neo4j.conf which leads to syntax error if uncommented [\#8206](https://github.com/neo4j/neo4j/pull/8206)
+- Changed security setting names to have more consistent differentiation between authentication and authorization settings [\#8208](https://github.com/neo4j/neo4j/pull/8208)
+- Changed auth plugins to log to security.log instead of debug.log and exposed security log level in config as `dbms.logs.security.level` [\#8224](https://github.com/neo4j/neo4j/pull/8224)
+- Add config options for default and wildcard procedure `allowed` roles [\#8245](https://github.com/neo4j/neo4j/pull/8245)
+- Added config settings for LDAP connection and read timeouts [\#8255](https://github.com/neo4j/neo4j/pull/8255)
+- Renamed realm to provider in auth plugin api, to be consistent with docs and settings [\#8260](https://github.com/neo4j/neo4j/pull/8260)
+- Added column to `dbms.procedures` in enterprise, listing roles allowed to execute the procedure [\#8262](https://github.com/neo4j/neo4j/pull/8262)
+- Removed support for annotation control over procedure execution [\#8272](https://github.com/neo4j/neo4j/pull/8272)
+- Added `neo4j-admin set-default-admin` command for selecting default admin when upgrading from multi-user community to enterprise [\#8286](https://github.com/neo4j/neo4j/pull/8286)
+- Supported SecurityContext.isAdmin method in community so procedure code that requests admin rights can be identical between community and enterprise [\#8291](https://github.com/neo4j/neo4j/pull/8291)
+
+### High Availability
+
+- Adds configuration settings for ordering branch handling and store copying on slaves [\#8234](https://github.com/neo4j/neo4j/pull/8234)
+
+### Causal Clustering
+
+- Improved descriptions for id allocation settings [\#8170](https://github.com/neo4j/neo4j/pull/8170)
+- Handle network partitions: send heartbeat acknowledgements from the follower back to the leader [\#8236](https://github.com/neo4j/neo4j/pull/8236)
+- Handle network partitions: make leader step down at election timeout in absence of heartbeat responses. [\#8266](https://github.com/neo4j/neo4j/pull/8266)
+- Fix: bug with streaming of store files that grow during the streaming process [\#8270](https://github.com/neo4j/neo4j/pull/8270)
+- Fix: remove unnecessary delay on startup [\#8283](https://github.com/neo4j/neo4j/pull/8283)
+
+### Tools
+
+- Improved `neo4j-admin help` output. [\#8160](https://github.com/neo4j/neo4j/pull/8160)
+- Location of consistency check report can be specified for `neo4j-admin check-consistency` and `neo4j-admin backup` [\#8279](https://github.com/neo4j/neo4j/pull/8279)
+- Fixed path calculations in `neo4j-admin dump` and `neo4j-admin load` [\#8288](https://github.com/neo4j/neo4j/pull/8288)
+
+    - specifying `--to=foo` which previously didn't work is now equivalent to `--to=./foo`
+    - now follows symlinks, in case the database directory is a symlink for example
+    - improved formatting of all help texts
+
+### Browser
+
+- Enable :queries command only when procedure is available [\#301](https://github.com/neo4j/neo4j-browser/pull/301)
+- Sort user roles alphabetically in user admin frame [\#302](https://github.com/neo4j/neo4j-browser/pull/302)
+
+### Docker
+
+- Renamed variables related to causal clustering (previously core-edge) [\#62](https://github.com/neo4j/docker-neo4j/pull/62)
 
 ### 3.1.0-BETA2
 
