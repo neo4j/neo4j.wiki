@@ -6,9 +6,9 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ## 3.1.0-M13-beta3
 
+
 ### Kernel
 
-- Support username and metadata in TransactionData events [\#8184](https://github.com/neo4j/neo4j/pull/8184)
 - Fixes importer issue which could hang shutdown during panic [\#8198](https://github.com/neo4j/neo4j/pull/8198)
 
 ### Cypher
@@ -37,6 +37,7 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ### Security
 
+- Support username and metadata in TransactionData events [\#8184](https://github.com/neo4j/neo4j/pull/8184)
 - Add `AuthorizationExpired` exception to plugin API so that clients can differentiate between cache expiry requiring a simple reauthentication and more serious failures [\#8193](https://github.com/neo4j/neo4j/pull/8193)
 - Fixed trailing quote in default value in neo4j.conf which leads to syntax error if uncommented [\#8206](https://github.com/neo4j/neo4j/pull/8206)
 - Changed security setting names to have more consistent differentiation between authentication and authorization settings [\#8208](https://github.com/neo4j/neo4j/pull/8208)
