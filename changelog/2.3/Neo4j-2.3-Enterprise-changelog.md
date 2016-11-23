@@ -1,5 +1,26 @@
-###2.3.8
+## 2.3.8
+
 ######Not yet released
+
+### Kernel
+
+- Fixes [#7204](https://github.com/neo4j/neo4j/issues/7204) an issue where log rotation sometimes would cut a transaction in half making it problematic for recovery to read such transactions. Transactions are now never split into multiple log files. Any db experiencing this issue can now also start that db with this fix included due to improved log reading abilities. [\#7895](https://github.com/neo4j/neo4j/pull/7895)
+- Lock node without relationships during detach delete [\#8001](https://github.com/neo4j/neo4j/pull/8001)
+- Retry count store lookup in case of concurrent state change. [\#8003](https://github.com/neo4j/neo4j/pull/8003)
+- Make metrics "work" with dbms.tracer=null [\#8402](https://github.com/neo4j/neo4j/pull/8402)
+
+### Cypher
+
+- Tweaks to query re-planning [\#7881](https://github.com/neo4j/neo4j/pull/7881)
+- Fix a bug where aliasing of aggregations caused queries to fail in semantic checking. [\#8278](https://github.com/neo4j/neo4j/pull/8278)
+
+### Browser
+
+- Performance improvement - Limit default number of meta items shown in database sidebar drawer [\#8299](https://github.com/neo4j/neo4j/pull/8299)
+
+### Docker
+
+- Listen on localhost only when setting credentials [\#53](https://github.com/neo4j/docker-neo4j/pull/53)
 
 ###2.3.7
 
