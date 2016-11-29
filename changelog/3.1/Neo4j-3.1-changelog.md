@@ -56,6 +56,12 @@ NOTE: All 3.1.x versions and milestones require java 8
 
      
     This only applies to cases where a predicate require the exhaustive fallback plan.
+- Solve bug when combining pattern comprehension and map projections [\#8406](https://github.com/neo4j/neo4j/pull/8406)
+- Make sure all expressions are shown in plan descriptions [\#8421](https://github.com/neo4j/neo4j/pull/8421)
+
+### Causal Clustering
+
+- Store copies from a Read Replica could result in index files appearing in the top level database directory. This no longer is the case and index files are always placed in the correct subdirectory. [\#8425](https://github.com/neo4j/neo4j/pull/8425)
 
 ### Browser
 
