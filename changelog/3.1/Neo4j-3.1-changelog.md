@@ -2,7 +2,71 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ### 3.1.0-RC1
 
-###### Not yet released
+### Kernel
+
+- The default heuristic value for the `dbms.pagecache.memory.size` setting has been changed to work better in deployments where the configured available heap memory is very small, relative to the available system memory. A warning is now written to the log, when the page cache memory has not been explicitly configured. In embedded deployments, the result of `config.get( GraphDatabaseSettings.pagecache_memory )` will now be `null` instead a the computed heuristic, in order to indicate when the setting has not been explicitly configured. [\#8308](https://github.com/neo4j/neo4j/pull/8308)
+- Setting dbms.tracer=null will no longer prevent the database from starting when metrics are enabled [\#8402](https://github.com/neo4j/neo4j/pull/8402)
+
+### Cypher
+
+- Adds a module providing compile-time feedback on user-defined [\#8068](https://github.com/neo4j/neo4j/pull/8068)
+
+    functions and procedures.
+    
+    This is a repackaging of https://github.com/fbiville/neo4j-sproc-compiler
+    (branch 3.1) and has been relicensed to GPLv3 in the process.
+    
+    This module aims at providing compile-time feedback on user-defined
+    functions and procedures, thus reducing the development feedback
+    loop.
+    
+    As noted in the README, this does not and cannot entirely replace
+    the existing runtime validation procedure. The compile-time
+    annotation processor processes only, by definition, a single
+    compilation unit at a time.
+    
+    For instance, duplicate detection can only be partially checked at
+    compile-time.
+- Fixes a bug with eagerness on property reads. [\#8295](https://github.com/neo4j/neo4j/pull/8295)
+
+    
+    Previous to this commit, the eagerness analysis system has been working with
+    the assumption that the `QueryGraph` encodes all reads being done in a
+    `PlannerQuery`. This is not correct, the `QueryHorizon` may also encode reads.
+    This commit fixes eagerness issues related to property reads in the horizon,
+    when those conflict with writes being done in the `QueryGraph`.
+    
+    Still left to do are reads made by functions in the horizon (`labels()`, `properties()`).
+    Additionally, potential conflicts between reads in horizon and subsequent
+    writes in the tail(s) of the PQs.
+    
+    Also fixed for the rule planner.
+- Fixes a bug whereby previously-bound nodes were created when using `FOREACH` on a mixed-type collection [\#8367](https://github.com/neo4j/neo4j/pull/8367)
+
+    
+    Foreach on a mixed/Any type collection containing nodes should not
+    create nodes already bound by the loop variable.
+    
+    Switches to use SemanticTable.isNode(_:String) which correctly infers node type.
+- Fixed error in relationship direction in VarLengthExpand description [\#8368](https://github.com/neo4j/neo4j/pull/8368)
+- `RETURN *` with `ORDER BY` should not leak internal variable names in the final [\#8389](https://github.com/neo4j/neo4j/pull/8389)
+
+    result due to AST rewriting.
+- Ensures that shortest path enforces relationship uniqueness when using the exhaustive fallback plan [\#8395](https://github.com/neo4j/neo4j/pull/8395)
+
+     
+    This only applies to cases where a predicate require the exhaustive fallback plan.
+
+### Browser
+
+- Add support for the `bolt+routing` protocol when in a Causal Cluster [\#322](https://github.com/neo4j/neo4j-browser/pull/322)
+- Give users feedback when setting :param [\#334](https://github.com/neo4j/neo4j-browser/pull/334)
+- Reuse connections for heartbeat to not flood the security log with login items [\#335](https://github.com/neo4j/neo4j-browser/pull/335)
+
+### Bolt Server
+
+- Errors raised in unpacking should also be sent back to client [\#8192](https://github.com/neo4j/neo4j/pull/8192)
+- Give client error message on all failures [\#8196](https://github.com/neo4j/neo4j/pull/8196)
 
 ## 3.1.0-M13-beta3
 
