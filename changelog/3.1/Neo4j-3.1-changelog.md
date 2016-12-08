@@ -4,6 +4,10 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 *not yet released*
 
+### Kernel
+
+- Add deferred locks to a list of enterprise edition dependencies [\#8465](https://github.com/neo4j/neo4j/pull/8465)
+
 ### 3.1.0-RC1
 
 ### Kernel
