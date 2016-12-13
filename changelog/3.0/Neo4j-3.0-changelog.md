@@ -6,6 +6,55 @@ NOTE: All 3.0.x versions and milestones require java 8
 
 ######Not yet released
 
+### Kernel
+
+- Fixes importer issue which could hang shutdown during panic [\#8198](https://github.com/neo4j/neo4j/pull/8198)
+- Setting dbms.tracer=null will no longer prevent the database from starting when metrics are enabled [\#8402](https://github.com/neo4j/neo4j/pull/8402)
+- Add deferred locks to a list of enterprise edition dependencies [\#8465](https://github.com/neo4j/neo4j/pull/8465)
+
+### Cypher
+
+- Fix a bug where aliasing of aggregations caused queries to fail in semantic checking. [\#8278](https://github.com/neo4j/neo4j/pull/8278)
+- Fixes a bug with eagerness on property reads. [\#8295](https://github.com/neo4j/neo4j/pull/8295)
+
+    
+    Previous to this commit, the eagerness analysis system has been working with
+    the assumption that the `QueryGraph` encodes all reads being done in a
+    `PlannerQuery`. This is not correct, the `QueryHorizon` may also encode reads.
+    This commit fixes eagerness issues related to property reads in the horizon,
+    when those conflict with writes being done in the `QueryGraph`.
+    
+    Still left to do are reads made by functions in the horizon (`labels()`, `properties()`).
+    Additionally, potential conflicts between reads in horizon and subsequent
+    writes in the tail(s) of the PQs.
+    
+    Also fixed for the rule planner.
+- Fixes a bug whereby previously-bound nodes were created when using `FOREACH` on a mixed-type collection [\#8367](https://github.com/neo4j/neo4j/pull/8367)
+
+    
+    Foreach on a mixed/Any type collection containing nodes should not
+    create nodes already bound by the loop variable.
+    
+    Switches to use SemanticTable.isNode(_:String) which correctly infers node type.
+- Fixed error in relationship direction in VarLengthExpand description [\#8368](https://github.com/neo4j/neo4j/pull/8368)
+- `RETURN *` with `ORDER BY` should not leak internal variable names in the final [\#8389](https://github.com/neo4j/neo4j/pull/8389)
+
+    result due to AST rewriting.
+- Ensures that shortest path enforces relationship uniqueness when using the exhaustive fallback plan [\#8395](https://github.com/neo4j/neo4j/pull/8395)
+
+     
+    This only applies to cases where a predicate require the exhaustive fallback plan.
+- Make sure all expressions are shown in plan descriptions [\#8421](https://github.com/neo4j/neo4j/pull/8421)
+- Upgrade Cypher compiler dependency to 2.3.8 [\#8487](https://github.com/neo4j/neo4j/pull/8487)
+
+### Packaging
+
+- Print a helpful message if JAVA_HOME is incorrectly defined [\#8445](https://github.com/neo4j/neo4j/pull/8445)
+
+### Bolt Server
+
+- Give client error message on all failures [\#8196](https://github.com/neo4j/neo4j/pull/8196)
+
 
 ## 3.0.7
 
