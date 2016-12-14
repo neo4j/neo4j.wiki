@@ -2,7 +2,8 @@ For Neo4j 3.0 and later versions, the changelog is no longer split between the e
 Instead, if a change is edition-specific, this will be reflected by a sub-bullet in the changelog statement.
 
 NOTE: All 3.0.x versions and milestones require java 8
-###3.0.8
+
+## 3.0.8
 
 ######Not yet released
 
