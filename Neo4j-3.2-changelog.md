@@ -1,3 +1,4 @@
-3.2.0-alpha01
+NOTE: All 3.2.x versions and milestones require java 8
+### 3.2.0-alpha01
 
-***NOT RELEASED YET***
+*not yet released*
