@@ -29,10 +29,6 @@ NOTE: All 3.2.x versions and milestones require java 8
 - Upgrade Cypher compiler dependency to 2.3.8 [\#8487](https://github.com/neo4j/neo4j/pull/8487)
 - Teach the cost planner how to use legacy relationship indexes [\#8501](https://github.com/neo4j/neo4j/pull/8501)
 
-### Packaging
-
-- Print a helpful message if JAVA_HOME is incorrectly defined [\#8445](https://github.com/neo4j/neo4j/pull/8445)
-
 ### Causal Clustering
 
 - Fix bug where network thread worker would stop if inbound channel queue was full [\#8450](https://github.com/neo4j/neo4j/pull/8450)
@@ -71,15 +67,5 @@ NOTE: All 3.2.x versions and milestones require java 8
 
 ### Cypher Shell
 
-- Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting [\#23](https://github.com/neo4j/cypher-shell/pull/23)
-- Added multiline statement support [\#25](https://github.com/neo4j/cypher-shell/pull/25)
-- Added option (`--encryption`) to choose between encrypted and unencrypted communication with the server [\#36](https://github.com/neo4j/cypher-shell/pull/36)
-- Added option `--debug` to get additional information in case of errors [\#41](https://github.com/neo4j/cypher-shell/pull/41)
-- Made semicolons optional for shell commands [\#55](https://github.com/neo4j/cypher-shell/pull/55)
-- Added version of connected Neo4j to welcome message [\#56](https://github.com/neo4j/cypher-shell/pull/56)
-- Fixed lack of interactive detection on Windows [\#57](https://github.com/neo4j/cypher-shell/pull/57)
-
-    - Now always uses interactive mode on Windows by default
-    - If non-interactive mode is desired (for scripting) then a new flag `--non-interactive` has been added
 - Insist that username is not empty [\#67](https://github.com/neo4j/cypher-shell/pull/67)
 - Fallback to plain `bolt://` when url scheme is `bolt+routing://` [\#69](https://github.com/neo4j/cypher-shell/pull/69)
