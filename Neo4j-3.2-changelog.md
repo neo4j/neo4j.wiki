@@ -23,6 +23,7 @@ NOTE: All 3.2.x versions and milestones require java 8
 
     
     This is the 3.2 version of #8106
+
 - Introduce PruningVarExpand operator [\#8355](https://github.com/neo4j/neo4j/pull/8355)
 - Support count in compiled runtime [\#8439](https://github.com/neo4j/neo4j/pull/8439)
 - Remove RULE planner [\#8452](https://github.com/neo4j/neo4j/pull/8452)
