@@ -7,6 +7,10 @@ NOTE: All 3.2.x versions and milestones require java 8
 ## 3.2.0-alpha02
 
 
+### Kernel
+
+- Include CPU active time, lock wait time, and query status in ListQueries [\#8527](https://github.com/neo4j/neo4j/pull/8527)
+
 ### Cypher
 
 - User-defined aggregation functions [\#8496](https://github.com/neo4j/neo4j/pull/8496)
@@ -21,7 +25,7 @@ NOTE: All 3.2.x versions and milestones require java 8
 ### Security
 
 - Moved auth plugin api to separate module [\#8508](https://github.com/neo4j/neo4j/pull/8508)
-- Fix: logback conflict in enterprise security on embedded use [\#8522](https://github.com/neo4j/neo4j/pull/8522)
+- Generated SSL certificate files should only be readable by owner. [\#8510](https://github.com/neo4j/neo4j/pull/8510)
 - Fix: logback conflict in enterprise security on embedded use [\#8526](https://github.com/neo4j/neo4j/pull/8526)
 - Corrected description for procedure security settings [\#8531](https://github.com/neo4j/neo4j/pull/8531)
 - Improved error messages for unsupported auth tokens [\#8533](https://github.com/neo4j/neo4j/pull/8533)
@@ -63,10 +67,6 @@ NOTE: All 3.2.x versions and milestones require java 8
 ### Cypher Shell
 
 - Fixed incorrect handling of bangs [!] in usernames/passwords [\#71](https://github.com/neo4j/cypher-shell/pull/71)
-
-### Misc
-
-- Generated SSL certificate files should only be readable by owner. [\#8510](https://github.com/neo4j/neo4j/pull/8510)
 
 ## 3.2.0-alpha01
 
