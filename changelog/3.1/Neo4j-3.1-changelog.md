@@ -1,7 +1,69 @@
 NOTE: All 3.1.x versions and milestones require java 8
-### 3.1.1
+## 3.1.1
 
-*not yet released*
+
+### Kernel
+
+- Update legacy indexes to preserve documents sort fields on update [\#8462](https://github.com/neo4j/neo4j/pull/8462)
+- Better exception handling during shutdown in Neo4jJobScheduler [\#8475](https://github.com/neo4j/neo4j/pull/8475)
+
+### Cypher
+
+- Upgrade Cypher compiler dependency to 2.3.8 [\#8487](https://github.com/neo4j/neo4j/pull/8487)
+- Increased use of NodeIndexSeek to wider range of cases. [\#8500](https://github.com/neo4j/neo4j/pull/8500)
+
+    
+    * Equality predicates on expressions of map literals and variables of map type
+    * Index Nested Loop joins even when incoming horizon contained a query plan
+- Better error messages for property assignment to invalid collections [\#8513](https://github.com/neo4j/neo4j/pull/8513)
+- Remove cypher dependency on kernel IndexDescriptor [\#8618](https://github.com/neo4j/neo4j/pull/8618)
+
+### Packaging
+
+- Print a helpful message if JAVA_HOME is incorrectly defined [\#8445](https://github.com/neo4j/neo4j/pull/8445)
+
+### Security
+
+- Moved auth plugin api to separate module [\#8508](https://github.com/neo4j/neo4j/pull/8508)
+- Generated SSL certificate files should only be readable by owner. [\#8510](https://github.com/neo4j/neo4j/pull/8510)
+- Fix: logback conflict in enterprise security on embedded use [\#8526](https://github.com/neo4j/neo4j/pull/8526)
+- Corrected description for procedure security settings [\#8531](https://github.com/neo4j/neo4j/pull/8531)
+- Improved error messages for unsupported auth tokens [\#8533](https://github.com/neo4j/neo4j/pull/8533)
+- Fix of the LDAP auth provider when configured for authorization but not authentication, in which case it would never assign any roles to users regardless of their actual roles. [\#8561](https://github.com/neo4j/neo4j/pull/8561)
+- Improved LDAP Authorization support: [\#8574](https://github.com/neo4j/neo4j/pull/8574)
+
+     * Augment `dbms.security.showCurrentUser` to show the active role set for the current user, regardless of the configured auth providers.
+     * Fix a bug in the LDAP auth provider that causes authorization failures when LDAP authentication is disabled.
+- Fix erroneous LDAP authorization cache expiry in multi-provider setup [\#8595](https://github.com/neo4j/neo4j/pull/8595)
+
+### Causal Clustering
+
+- Fix bug where network thread worker would stop if inbound channel queue was full [\#8450](https://github.com/neo4j/neo4j/pull/8450)
+- Fix for bug where we'd say that an index didn't exist in the range if it was in the last range being stored [\#8466](https://github.com/neo4j/neo4j/pull/8466)
+
+### Tools
+
+- Fixed handling of paths with spaces in them on Windows [\#8514](https://github.com/neo4j/neo4j/pull/8514)
+- Implement new `neo4j-admin backup` surface [\#8539](https://github.com/neo4j/neo4j/pull/8539)
+
+    
+    * consistency-check, if specified, is run for *both* full and
+      incremental backup
+    * Exit with clear error messages on failures with exit code 1
+    * If incremental backup fails, the old backup is *moved*, and then it
+      falls back to full backup
+    * fallback behavior can be disabled if desired, in which case failures
+      are reported directly and old backup is *not* moved
+
+### Bolt Server
+
+- Close network channel on Bolt handshake failure [\#8564](https://github.com/neo4j/neo4j/pull/8564)
+
+### Cypher Shell
+
+- Insist that username is not empty [\#67](https://github.com/neo4j/cypher-shell/pull/67)
+- Fallback to plain `bolt://` when url scheme is `bolt+routing://` [\#69](https://github.com/neo4j/cypher-shell/pull/69)
+- Fixed incorrect handling of bangs [!] in usernames/passwords [\#71](https://github.com/neo4j/cypher-shell/pull/71)
 
 ### 3.1.0
 
