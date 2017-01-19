@@ -5,7 +5,6 @@ NOTE: All 3.1.x versions and milestones require java 8
 ### Kernel
 
 - Update legacy indexes to preserve documents sort fields on update [\#8462](https://github.com/neo4j/neo4j/pull/8462)
-- Better exception handling during shutdown in Neo4jJobScheduler [\#8475](https://github.com/neo4j/neo4j/pull/8475)
 
 ### Cypher
 
@@ -16,6 +15,7 @@ NOTE: All 3.1.x versions and milestones require java 8
     * Equality predicates on expressions of map literals and variables of map type
     * Index Nested Loop joins even when incoming horizon contained a query plan
 - Better error messages for property assignment to invalid collections [\#8513](https://github.com/neo4j/neo4j/pull/8513)
+- Fix bad error message for `toBoolean()` [\#8519](https://github.com/neo4j/neo4j/pull/8519)
 - Remove cypher dependency on kernel IndexDescriptor [\#8618](https://github.com/neo4j/neo4j/pull/8618)
 
 ### Packaging
