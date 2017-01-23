@@ -1,6 +1,20 @@
 ## 2.3.9
 
-######Not yet released
+
+### Kernel
+
+- Fix a bug that could prevent recovery from finding the latest check point record in the logs, preventing adequate recovery of the store. [\#8418](https://github.com/neo4j/neo4j/pull/8418)
+- Fix a bug that on rare occasions could lead to leaking paged memory. [\#8499](https://github.com/neo4j/neo4j/pull/8499)
+
+### Cypher
+
+- Better error messages for property assignment to invalid collections [\#8513](https://github.com/neo4j/neo4j/pull/8513)
+- Remove cypher dependency on kernel IndexDescriptor [\#8615](https://github.com/neo4j/neo4j/pull/8615)
+
+### Security
+
+- Generated SSL certificate files should only be readable by owner. [\#8510](https://github.com/neo4j/neo4j/pull/8510)
+
 
 ## 2.3.8
 
