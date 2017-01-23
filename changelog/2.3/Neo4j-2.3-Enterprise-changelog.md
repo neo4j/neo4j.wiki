@@ -1,6 +1,14 @@
 ## 2.3.9
 
-######Not yet released
+
+### Cypher
+
+- Better error messages for property assignment to invalid collections [\#8513](https://github.com/neo4j/neo4j/pull/8513)
+- Remove cypher dependency on kernel IndexDescriptor [\#8615](https://github.com/neo4j/neo4j/pull/8615)
+
+### Security
+
+- Generated SSL certificate files should only be readable by owner. [\#8510](https://github.com/neo4j/neo4j/pull/8510)
 
 ## 2.3.8
 
