@@ -6,13 +6,12 @@ NOTE: All 3.2.x versions and milestones require java 8
 ### Cypher
 
 - Fix bad error message for `toBoolean()` [\#8519](https://github.com/neo4j/neo4j/pull/8519)
-- Remove cypher dependency on kernel IndexDescriptor [\#8615](https://github.com/neo4j/neo4j/pull/8615)
-- Remove cypher dependency on kernel IndexDescriptor [\#8616](https://github.com/neo4j/neo4j/pull/8616)
 - Remove cypher dependency on kernel IndexDescriptor [\#8618](https://github.com/neo4j/neo4j/pull/8618)
 
 ### Packaging
 
 - Added native systemd service [\#8608](https://github.com/neo4j/neo4j/pull/8608)
+- Added RPM package [\#8647](https://github.com/neo4j/neo4j/pull/8647)
 
 ### Security
 
@@ -38,10 +37,6 @@ NOTE: All 3.2.x versions and milestones require java 8
 ### Cypher Shell
 
 - empty password will give relevant error. [\#74](https://github.com/neo4j/cypher-shell/pull/74)
-
-### Misc
-
-- Added RPM package [\#8647](https://github.com/neo4j/neo4j/pull/8647)
 
 ## 3.2.0-alpha02
 
