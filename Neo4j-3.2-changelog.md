@@ -2,7 +2,46 @@ NOTE: All 3.2.x versions and milestones require java 8
 
 ## 3.2.0-alpha03
 
-*not yet released*
+
+### Cypher
+
+- Fix bad error message for `toBoolean()` [\#8519](https://github.com/neo4j/neo4j/pull/8519)
+- Remove cypher dependency on kernel IndexDescriptor [\#8615](https://github.com/neo4j/neo4j/pull/8615)
+- Remove cypher dependency on kernel IndexDescriptor [\#8616](https://github.com/neo4j/neo4j/pull/8616)
+- Remove cypher dependency on kernel IndexDescriptor [\#8618](https://github.com/neo4j/neo4j/pull/8618)
+
+### Packaging
+
+- Added native systemd service [\#8608](https://github.com/neo4j/neo4j/pull/8608)
+
+### Security
+
+- Fix erroneous LDAP authorization cache expiry in multi-provider setup [\#8595](https://github.com/neo4j/neo4j/pull/8595)
+- Added permission level for token creation [\#8621](https://github.com/neo4j/neo4j/pull/8621)
+- Allow all ASCII characters between '!' and '~' except ':' and ',' for usernames [\#8669](https://github.com/neo4j/neo4j/pull/8669)
+- `dbms.security.showCurrentUser` deprecated by `dbms.showCurrentUser` [\#8671](https://github.com/neo4j/neo4j/pull/8671)
+
+### Causal Clustering
+
+- Seeding a new member of an idle cluster using a backup from that idle cluster could fail. [\#8570](https://github.com/neo4j/neo4j/pull/8570)
+
+### Tools
+
+- neo4j-admin check-consistency: Added ability to run against a backup [\#8635](https://github.com/neo4j/neo4j/pull/8635)
+- Make sure that --help always prints help text for neo4j-admin commands [\#8636](https://github.com/neo4j/neo4j/pull/8636)
+- Added information about environment variables to neo4j-admin help [\#8642](https://github.com/neo4j/neo4j/pull/8642)
+
+### Procedures
+
+- Added procedure to list currently active config [\#8593](https://github.com/neo4j/neo4j/pull/8593)
+
+### Cypher Shell
+
+- empty password will give relevant error. [\#74](https://github.com/neo4j/cypher-shell/pull/74)
+
+### Misc
+
+- Added RPM package [\#8647](https://github.com/neo4j/neo4j/pull/8647)
 
 ## 3.2.0-alpha02
 
