@@ -1,5 +1,5 @@
 NOTE: All 3.2.x versions and milestones require java 8
-## 3.2.0-alpha04
+## 3.2.0-alpha05
 _not yet released_
 
 ## 3.2.0-alpha04
