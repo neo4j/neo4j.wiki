@@ -1,6 +1,40 @@
 NOTE: All 3.2.x versions and milestones require java 8
 ## 3.2.0-alpha04
-_not yet released_
+
+
+### Kernel
+
+- Update metrics plugin to resolve all it's external dependency during instantiation. [\#8707](https://github.com/neo4j/neo4j/pull/8707)
+- Storage of labels are generally faster and uses less memory due to a new and native label index. This index is set as the default, but can be changed using `dbms.label_index` setting. No migration is required, but the new label index will be automatically built on the next start-up of a db. [\#8711](https://github.com/neo4j/neo4j/pull/8711)
+- Fix an issue in batch importer where id duplication detection would miss some 1 in 10.000 ids [\#8731](https://github.com/neo4j/neo4j/pull/8731)
+- Remove ability to configure page size. [\#8741](https://github.com/neo4j/neo4j/pull/8741)
+
+### Cypher
+
+- Fixed #8587 maintaining empty array type when storing and retrieving from properties [\#8611](https://github.com/neo4j/neo4j/pull/8611)
+- Fixed cost planner ensuring concurrency guarantees on MERGE relationship [\#8629](https://github.com/neo4j/neo4j/pull/8629)
+- Fixed #6836 regarding incorrect error message for properties of arrays of arrays [\#8682](https://github.com/neo4j/neo4j/pull/8682)
+- Upgrade Neo4j 3.2 to support Cypher compiler for Neo4j 2.3.9 and Neo4j 3.1.1 [\#8692](https://github.com/neo4j/neo4j/pull/8692)
+- Fixed shortestPath planning when preceded by unwind [\#8699](https://github.com/neo4j/neo4j/pull/8699)
+
+### Security
+
+- When using more than one auth provider, calling native user management procedures will produce a warning. [\#8697](https://github.com/neo4j/neo4j/pull/8697)
+
+### Causal Clustering
+
+- Block Device support in Causal Clustering [\#8657](https://github.com/neo4j/neo4j/pull/8657)
+- Check-points can no longer run while store-copy is running, and vice versa. This to prevent a class of failures e.g. check-point pruning logs beyond starting point of store-copy and to better support native label indexing. [\#8698](https://github.com/neo4j/neo4j/pull/8698)
+- Fixes problem where running out of disk space when appending to the Raft log would cause recovery to fail. [\#8726](https://github.com/neo4j/neo4j/pull/8726)
+
+### Tools
+
+- Ensure queries executed through shell get logged [\#8735](https://github.com/neo4j/neo4j/pull/8735)
+
+### Procedures
+
+- Change listConfig procedure to use `contains` and not `startsWith` [\#8668](https://github.com/neo4j/neo4j/pull/8668)
+- neo4j-admin: added missing version command [\#8723](https://github.com/neo4j/neo4j/pull/8723)
 
 ## 3.2.0-alpha03
 
