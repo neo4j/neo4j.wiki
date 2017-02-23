@@ -1,6 +1,38 @@
 NOTE: All 3.2.x versions and milestones require java 8
-## 3.2.0-alpha05
+## 3.2.0-alpha06
 _not yet released_
+
+## 3.2.0-alpha05
+
+
+### Kernel
+
+- Makes CSV backslash-escaped quotes parsing optional [\#8789](https://github.com/neo4j/neo4j/pull/8789)
+- 3.2 active queries improvements [\#8826](https://github.com/neo4j/neo4j/pull/8826)
+
+### Cypher
+
+- Move the compiled runtime to enterprise [\#8706](https://github.com/neo4j/neo4j/pull/8706)
+- Solves parsing bug for pattern comprehensions [\#8806](https://github.com/neo4j/neo4j/pull/8806)
+- Support Top in the compiled runtime [\#8842](https://github.com/neo4j/neo4j/pull/8842)
+
+### Packaging
+
+- Backport RPM packaging to 3.1 [\#8801](https://github.com/neo4j/neo4j/pull/8801)
+- Package installation now creates a neo4j group [\#8805](https://github.com/neo4j/neo4j/pull/8805)
+
+### Security
+
+- Extend GraphDatabaseService for procedures to start transactions in new threads [\#8770](https://github.com/neo4j/neo4j/pull/8770)
+
+### Tools
+
+- Fixed neo4j-admin set-initial-password to exit with error when password already set [\#8824](https://github.com/neo4j/neo4j/pull/8824)
+- Fixed `neo4j-admin set-default-admin` to exit with error if user doesn't exist [\#8827](https://github.com/neo4j/neo4j/pull/8827)
+
+### Misc
+
+- Changed graphite connection to with hostname instead of resolved ip [\#8787](https://github.com/neo4j/neo4j/pull/8787)
 
 ## 3.2.0-alpha04
 
