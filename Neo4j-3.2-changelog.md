@@ -14,25 +14,25 @@ _not yet released_
 
 - Move the compiled runtime to enterprise [\#8706](https://github.com/neo4j/neo4j/pull/8706)
 - Solves parsing bug for pattern comprehensions [\#8806](https://github.com/neo4j/neo4j/pull/8806)
-- Support Top in the compiled runtime [\#8842](https://github.com/neo4j/neo4j/pull/8842)
+- Re-enable relationship counts from count store [\#8829](https://github.com/neo4j/neo4j/pull/8829)
 
 ### Packaging
 
-- Backport RPM packaging to 3.1 [\#8801](https://github.com/neo4j/neo4j/pull/8801)
 - Package installation now creates a neo4j group [\#8805](https://github.com/neo4j/neo4j/pull/8805)
 
 ### Security
 
-- Extend GraphDatabaseService for procedures to start transactions in new threads [\#8770](https://github.com/neo4j/neo4j/pull/8770)
+- Restrict access to unsecured components and add a configuration option to allow trusted procedures full access. [\#8753](https://github.com/neo4j/neo4j/pull/8753)
+- Extend GraphDatabaseService to allow procedures to start transactions in new threads [\#8770](https://github.com/neo4j/neo4j/pull/8770)
 
 ### Tools
 
-- Fixed neo4j-admin set-initial-password to exit with error when password already set [\#8824](https://github.com/neo4j/neo4j/pull/8824)
+- Fixed `neo4j-admin set-initial-password` to exit with error when password already set [\#8824](https://github.com/neo4j/neo4j/pull/8824)
 - Fixed `neo4j-admin set-default-admin` to exit with error if user doesn't exist [\#8827](https://github.com/neo4j/neo4j/pull/8827)
 
 ### Misc
 
-- Changed graphite connection to with hostname instead of resolved ip [\#8787](https://github.com/neo4j/neo4j/pull/8787)
+- Improved hostname resolution for Graphite connections [\#8787](https://github.com/neo4j/neo4j/pull/8787)
 
 ## 3.2.0-alpha04
 
