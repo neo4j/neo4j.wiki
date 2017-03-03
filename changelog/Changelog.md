@@ -1,7 +1,7 @@
 The Neo4j changelog is divided into different changelogs for different editions and releases.
 You'll find relevant links to all of these resources on this index page.
 
-For reference on how to write a good changelog statement, see the [[guidelines|Changelog-guidelines]].
+**NOTE:** Neo4j 3.0 and above require Java8.
 
 ###Under development
 * [[Neo4j 3.2|Neo4j-3.2-changelog]]
