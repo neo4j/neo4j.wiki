@@ -2,7 +2,70 @@ NOTE: All 3.1.x versions and milestones require java 8
 
 ## 3.1.2
 
-*not yet released*
+### Kernel
+
+- Update metrics plugin to resolve all it's external dependency during instantiation. [\#8707](https://github.com/neo4j/neo4j/pull/8707)
+- Fix an issue in batch importer where id duplication detection would miss some 1 in 10.000 ids [\#8731](https://github.com/neo4j/neo4j/pull/8731)
+- Remove ability to configure page size. [\#8741](https://github.com/neo4j/neo4j/pull/8741)
+- Makes CSV backslash-escaped quotes parsing optional [\#8789](https://github.com/neo4j/neo4j/pull/8789)
+- Improve legacy index restoreSortFields speed. Fix for GH issue #8840 [\#8887](https://github.com/neo4j/neo4j/pull/8887)
+
+### Cypher
+
+- Fixes [#8587](https://github.com/neo4j/neo4j/issues/8587) maintaining empty array type when storing and retrieving from properties [\#8611](https://github.com/neo4j/neo4j/pull/8611)
+- Fixed cost planner ensuring concurrency guarantees on MERGE relationship [\#8629](https://github.com/neo4j/neo4j/pull/8629)
+- Fixes [#8606](https://github.com/neo4j/neo4j/issues/8606) - resolves a bug when using pattern comprehension and `OPTIONAL MATCH` [\#8646](https://github.com/neo4j/neo4j/pull/8646)
+- Fixed bug with relationship direction in create unique with path variable [\#8678](https://github.com/neo4j/neo4j/pull/8678)
+- Upgrade Neo4j 3.1 to support Cypher compiler for Neo4j 2.3.9 [\#8691](https://github.com/neo4j/neo4j/pull/8691)
+- Fixed shortestPath planning when preceded by unwind [\#8699](https://github.com/neo4j/neo4j/pull/8699)
+- Throw exception when calling shortestPath with same start and end node [\#8751](https://github.com/neo4j/neo4j/pull/8751)
+- Solves parsing bug for pattern comprehensions [\#8806](https://github.com/neo4j/neo4j/pull/8806)
+- Added a new config setting `dbms.import.csv.legacy_quote_escaping` to select whether to conform to the standard https://tools.ietf.org/html/rfc4180 for interpreting escaped quotation characters in CSV files loaded using `LOAD CSV`. Setting this to `false` will use the standard, interpreting repeated quotes '\"\"' as a single in-lined quote, while `true` will use the legacy convention originally supported in Neo4j 3.0 and 3.1, allowing a backslash to include quotes in-lined in fields. [\#8903](https://github.com/neo4j/neo4j/pull/8903)
+- Cypher now supports an updated parameter syntax `$param` and it is no longer possible to start symbolic names (variables, property keys, parameter names) with a currency symbol [\#8931](https://github.com/neo4j/neo4j/pull/8931)
+
+### Packaging
+
+- Backport RPM packaging to 3.1 [\#8801](https://github.com/neo4j/neo4j/pull/8801)
+- Package installation now creates a neo4j group [\#8805](https://github.com/neo4j/neo4j/pull/8805)
+- Fixed log rotation on Windows [\#8871](https://github.com/neo4j/neo4j/pull/8871)
+- Fixed location of logs on Windows [\#8884](https://github.com/neo4j/neo4j/pull/8884)
+- Fixed directories specified in Debian/RPM config [\#8895](https://github.com/neo4j/neo4j/pull/8895)
+
+### Security
+
+- Added new permission level for handling creation of tokens [\#8621](https://github.com/neo4j/neo4j/pull/8621)
+
+    
+    * Default role given this permission is `Architect` and `Admin`
+    * setting `dbms.security.allow_publisher_create_token` to true will give this permission to `Publisher` as well
+- Usernames may now contain all ASCII characters between `!` and `~` except `:` and `,` [\#8669](https://github.com/neo4j/neo4j/pull/8669)
+
+### Causal Clustering
+
+- Seeding a new member of an idle cluster using a backup from that idle cluster could fail. [\#8570](https://github.com/neo4j/neo4j/pull/8570)
+- Fixes problem where running out of disk space when appending to the Raft log would cause recovery to fail. [\#8726](https://github.com/neo4j/neo4j/pull/8726)
+- Fix issue recovering skips in raft log. [\#8866](https://github.com/neo4j/neo4j/pull/8866)
+- Core members can refuse to become leaders [\#8889](https://github.com/neo4j/neo4j/pull/8889)
+- Adds /db/server/core/read-only so load balancers can send reads to follower/candidate instances [\#8900](https://github.com/neo4j/neo4j/pull/8900)
+- Update to hazelcast 3.7.5 [\#8910](https://github.com/neo4j/neo4j/pull/8910)
+- update to latest netty on 4.1 [\#8925](https://github.com/neo4j/neo4j/pull/8925)
+
+### Tools
+
+- Ensured queries executed through `neo4j shell` are logged [\#8735](https://github.com/neo4j/neo4j/pull/8735)
+- Fixed `neo4j-admin set-initial-password` to exit with error when password already set [\#8824](https://github.com/neo4j/neo4j/pull/8824)
+- Fixed `neo4j-admin set-default-admin` to exit with error if user doesn't exist [\#8827](https://github.com/neo4j/neo4j/pull/8827)
+
+### Cypher Shell
+
+- empty password gives a more descriptive error message [\#74](https://github.com/neo4j/cypher-shell/pull/74)
+
+### Misc
+
+- Improved hostname resolution for Graphite connections [\#8787](https://github.com/neo4j/neo4j/pull/8787)
+- Fixes an issue where adding multiple key/value pairs for a node or relationship for a legacy index in separate transactions would duplicate some internal keys by mistake so that the lucene documents wouldn't be seen as empty when it really was empty later on. This would make such documents, which should have been removed, lingering in the index. [\#8862](https://github.com/neo4j/neo4j/pull/8862)
+- Fixes an issue where removing one key from a node or relationship which had multiple keys auto-indexed would remove all other keys for that entity from the auto-index too by mistake. [\#8863](https://github.com/neo4j/neo4j/pull/8863)
+- `neo4j start` once again prints correct address on startup [\#8916](https://github.com/neo4j/neo4j/pull/8916)
 
 ## 3.1.1
 
