@@ -10,7 +10,7 @@ _Not yet released._
 ### Kernel
 
 - Improve legacy index restoreSortFields speed. Fix for GH issue #8840 [\#8887](https://github.com/neo4j/neo4j/pull/8887)
-- change requestScheme to protocol [\#8934](https://github.com/neo4j/neo4j/pull/8934)
+- dbms.listQueries would now report requestScheme as protocol. [\#8934](https://github.com/neo4j/neo4j/pull/8934)
 
 ### Cypher
 
