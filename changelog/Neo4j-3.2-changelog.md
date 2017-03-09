@@ -1,6 +1,62 @@
 NOTE: All 3.2.x versions and milestones require java 8
+
+## 3.2.0-alpha07
+
+_Not yet released._
+
 ## 3.2.0-alpha06
-_not yet released_
+
+
+### Kernel
+
+- Improve legacy index restoreSortFields speed. Fix for GH issue #8840 [\#8887](https://github.com/neo4j/neo4j/pull/8887)
+- change requestScheme to protocol [\#8934](https://github.com/neo4j/neo4j/pull/8934)
+
+### Cypher
+
+- Cypher will no longer throw an exception when comparing values using the comparability operators `<`, `<=`, `>=`, and `>` [\#8745](https://github.com/neo4j/neo4j/pull/8745)
+- Throw exception when calling shortestPath with same start and end node [\#8751](https://github.com/neo4j/neo4j/pull/8751)
+- Using `LIMIT` with zero or negative argument will never pull any rows. [\#8850](https://github.com/neo4j/neo4j/pull/8850)
+- Interpreted runtime will no longer throw an exception when ordering, for any combination of values. [\#8886](https://github.com/neo4j/neo4j/pull/8886)
+
+    changelog: Ordering for lists now work as intended.
+- Added a new config setting `dbms.import.csv.legacy_quote_escaping` to select whether to conform to the standard https://tools.ietf.org/html/rfc4180 for interpreting escaped quotation characters in CSV files loaded using `LOAD CSV`. Setting this to `false` will use the standard, interpreting repeated quotes '\"\"' as a single in-lined quote, while `true` will use the legacy convention originally supported in Neo4j 3.0 and 3.1, allowing a backslash to include quotes in-lined in fields. [\#8903](https://github.com/neo4j/neo4j/pull/8903)
+- Cypher now reports the correct count for self-relationships (loops) [\#8930](https://github.com/neo4j/neo4j/pull/8930)
+- Cypher now supports an updated parameter syntax `$param` and it is no longer possible to start symbolic names (variables, property keys, parameter names) with a currency symbol [\#8931](https://github.com/neo4j/neo4j/pull/8931)
+- Update cost for filtering that uses property and label access. [\#8937](https://github.com/neo4j/neo4j/pull/8937)
+
+### Packaging
+
+- Fixed log rotation on Windows [\#8871](https://github.com/neo4j/neo4j/pull/8871)
+- Fixed location of logs on Windows [\#8884](https://github.com/neo4j/neo4j/pull/8884)
+- Fixed directories specified in Debian/RPM config [\#8895](https://github.com/neo4j/neo4j/pull/8895)
+
+### Security
+
+- Added support for whitelisting procedures. This allows a user to load only a specific procedures from a package of procedures. [\#8822](https://github.com/neo4j/neo4j/pull/8822)
+- Added a `ProcedureTransaction `, to terminate procedures that will allow procedures to terminate the transaction with out having access to the `KernelTransaction` API. [\#8831](https://github.com/neo4j/neo4j/pull/8831)
+- As a extension of #8753 we have now added sandboxing to user defined functions and user defined aggregation functions. [\#8915](https://github.com/neo4j/neo4j/pull/8915)
+
+### Causal Clustering
+
+- Fix issue recovering skips in raft log. [\#8866](https://github.com/neo4j/neo4j/pull/8866)
+- Core members can refuse to become leaders [\#8889](https://github.com/neo4j/neo4j/pull/8889)
+- Adds /db/server/core/read-only so load balancers can send reads to follower/candidate instances [\#8900](https://github.com/neo4j/neo4j/pull/8900)
+- Support tagging of servers and display it using the cluster overview procedure. [\#8908](https://github.com/neo4j/neo4j/pull/8908)
+- Update to hazelcast 3.7.5 [\#8910](https://github.com/neo4j/neo4j/pull/8910)
+- update to latest netty on 4.1 [\#8925](https://github.com/neo4j/neo4j/pull/8925)
+
+### Config
+
+- Log warnings about deprecated config settings [\#8924](https://github.com/neo4j/neo4j/pull/8924)
+
+### Misc
+
+- Fixes an issue where adding multiple key/value pairs for a node or relationship for a legacy index in separate transactions would duplicate some internal keys by mistake so that the lucene documents wouldn't be seen as empty when it really was empty later on. This would make such documents, which should have been removed, lingering in the index. [\#8862](https://github.com/neo4j/neo4j/pull/8862)
+- Fixes an issue where removing one key from a node or relationship which had multiple keys auto-indexed would remove all other keys for that entity from the auto-index too by mistake. [\#8863](https://github.com/neo4j/neo4j/pull/8863)
+- added admin command sections [\#8904](https://github.com/neo4j/neo4j/pull/8904)
+- `neo4j start` once again prints correct address on startup [\#8916](https://github.com/neo4j/neo4j/pull/8916)
+
 
 ## 3.2.0-alpha05
 
