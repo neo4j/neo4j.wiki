@@ -36,8 +36,8 @@
 - Improve robustness of hazelcast usage. [\#9014](https://github.com/neo4j/neo4j/pull/9014)
 - User-defined Upstream Selection Strategy for Multi-DC Configuration without code. [\#9018](https://github.com/neo4j/neo4j/pull/9018)
 - Only log changes in read replica topology rather than the whole thing [\#9024](https://github.com/neo4j/neo4j/pull/9024)
-- handle timers better in the raft machine [\#9049](https://github.com/neo4j/neo4j/pull/9049)
-- do not block on I/O in catchup channel pool [\#9074](https://github.com/neo4j/neo4j/pull/9074)
+- Reduce spurious re-elections by improved timer handling. [\#9049](https://github.com/neo4j/neo4j/pull/9049)
+- Fix deadlock in catchup pool. [\#9074](https://github.com/neo4j/neo4j/pull/9074)
 
 ### Tools
 
