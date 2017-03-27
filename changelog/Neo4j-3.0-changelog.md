@@ -3,10 +3,6 @@ Instead, if a change is edition-specific, this will be reflected by a sub-bullet
 
 NOTE: All 3.0.x versions and milestones require java 8
 
-## 3.0.10
-
-######Not yet released
-
 
 ## 3.0.9
 
