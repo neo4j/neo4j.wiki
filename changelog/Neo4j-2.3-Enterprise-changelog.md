@@ -1,6 +1,20 @@
-## 2.3.10
+## 2.3.11
 
 ######Not yet released
+
+## 2.3.10
+
+### Kernel
+
+- Fix an issue in batch importer where id duplication detection would miss some 1 in 10.000 ids [\#8731](https://github.com/neo4j/neo4j/pull/8731)
+
+### Cypher
+
+- Fixed bug with relationship direction in create unique with path variable [\#8678](https://github.com/neo4j/neo4j/pull/8678)
+
+### Misc
+
+- Improved hostname resolution for Graphite connections [\#8787](https://github.com/neo4j/neo4j/pull/8787)
 
 ## 2.3.9
 
