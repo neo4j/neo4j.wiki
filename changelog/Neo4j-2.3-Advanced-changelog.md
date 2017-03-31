@@ -1,6 +1,6 @@
 ## 2.3.11
 
-######Not yet released
+###### Not yet released
 
 ## 2.3.10
 
@@ -58,7 +58,7 @@
 
 - Listen on localhost only when setting credentials [\#53](https://github.com/neo4j/docker-neo4j/pull/53)
 
-###2.3.7
+### 2.3.7
 
 Kernel:
 
@@ -73,7 +73,7 @@ Cypher:
 Packaging:
 * Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7728](https://github.com/neo4j/neo4j/pull/7728) [#7188](https://github.com/neo4j/neo4j/issues/7188)
 
-###2.3.6
+### 2.3.6
 
 Cypher:
 * Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
@@ -82,7 +82,7 @@ Cypher:
 Kernel:
 * Disable short lived read locks. [#7477](https://github.com/neo4j/neo4j/pull/7477)
 
-###2.3.5
+### 2.3.5
 
 Cypher:
 * Miscellaneous improvements to LOAD CSV
@@ -102,7 +102,7 @@ Packaging:
 * Debian package allows behaviour on shutdown to be configured - [#7285](https://github.com/neo4j/neo4j/pull/7285)
 * Fix: `NEO4J_ULIMIT_NOFILE` is now respected on Debian package service restart [#7269](https://github.com/neo4j/neo4j/pull/7269)
 
-###2.3.4
+### 2.3.4
 
 Cypher:
 * Fixes #6488 - ensure that a modulo operation performed on a property does not lose precision - [#6756](https://github.com/neo4j/neo4j/pull/6756)
@@ -136,7 +136,7 @@ Packaging:
 * Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
 * Neo4j can now be started on OS X if *only* Java 8 is installed [#7113](https://github.com/neo4j/neo4j/pull/7113) [#6895](https://github.com/neo4j/neo4j/issues/6895)
 
-###2.3.3
+### 2.3.3
 
 Cypher:
 * Fixes an issue with the greedy planner where predicates were sometimes lost past horizons - [#6210](https://github.com/neo4j/neo4j/pull/6210)
@@ -179,7 +179,7 @@ Kernel:
 Consistency checker:
 * Fixes an issue where relationship inconsistencies would sometimes be overlooked, see [#6517] (https://github.com/neo4j/neo4j/pull/6517)
 
-###2.3.2
+### 2.3.2
 
 Import Tool:
 * `import-tool` can now configure custom characters for quoting and field delimiting, using `--quote` and `--delimiter` respectively. [#6034](https://github.com/neo4j/neo4j/pull/6034)
@@ -207,8 +207,8 @@ Packaging:
 * Fix a bug where `neo4j console` would mistakenly warn about file descriptor limits on OS X, fixing [#159](https://github.com/neo4j/neo4j/issues/159). [#6080](https://github.com/neo4j/neo4j/pull/6080)
 * `neo4j stop` now prints "done" when it completes successfully. [#5949](https://github.com/neo4j/neo4j/pull/5949)
 
-###2.3.1
-######Includes all changes from [[2.2.7|Neo4j-2.2-Advanced-changelog#227]]
+### 2.3.1
+###### Includes all changes from [[2.2.7|Neo4j-2.2-Advanced-changelog#227]]
 
 Browser:
 * :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)
@@ -230,14 +230,14 @@ Kernel:
 Packaging:
 * Adds more PowerShell scripts to common Neo4j Server tasks.
 
-###2.3.0
-######Includes all changes from [[2.2.6|Neo4j-2.2-Advanced-changelog#226]]
+### 2.3.0
+###### Includes all changes from [[2.2.6|Neo4j-2.2-Advanced-changelog#226]]
 
 Cypher:
 * Fixes #5653 - Reverted eagerness changes
 
-###2.3.0-RC1
-######Includes all changes from [[2.2.6|Neo4j-2.2-Advanced-changelog#226]]
+### 2.3.0-RC1
+###### Includes all changes from [[2.2.6|Neo4j-2.2-Advanced-changelog#226]]
 
 Browser:
 * New drawer for :config settings
@@ -289,8 +289,8 @@ Packaging:
 * Resolved Github Issue #5536: Added link documentation about the NEO4J_HOME variable
   in the online manual
 
-###2.3.0-M03
-######Includes all changes from [[2.2.5|Neo4j-2.2-Advanced-changelog#225]]
+### 2.3.0-M03
+###### Includes all changes from [[2.2.5|Neo4j-2.2-Advanced-changelog#225]]
 
 Cypher:
 * Allow arbitrary expressions for URL in LOAD CSV
@@ -348,8 +348,8 @@ Browser:
 * When disconnected from database, check for connection every two seconds
 * Show server edition on :play start frame
 
-###2.3.0-M02
-######Includes all changes from [[2.2.2|Neo4j-2.2-Advanced-changelog#222]]
+### 2.3.0-M02
+###### Includes all changes from [[2.2.2|Neo4j-2.2-Advanced-changelog#222]]
 
 Cypher:
 * Removed support for Cypher version 2.0 and 2.1, as announced
@@ -370,8 +370,8 @@ Browser:
 * Code view of Cypher request frames. It displays info about the frame requests
   made to the REST API.
 
-###2.3.0-M01
-######Includes all changes from [[2.2.1|Neo4j-2.2-Advanced-changelog#221]]
+### 2.3.0-M01
+###### Includes all changes from [[2.2.1|Neo4j-2.2-Advanced-changelog#221]]
 
 Cypher:
 * Added new warning mechanism. The first supported warning is generated for queries that contain a potentially

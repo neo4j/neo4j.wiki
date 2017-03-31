@@ -1,4 +1,4 @@
-###1.9.6 (2014-01-31)
+### 1.9.6 (2014-01-31)
 Kernel:
 * Fixes issue with batch inserter which could lead to record not in use exception
   when adding properties
@@ -7,7 +7,7 @@ Kernel:
 Server:
 * Fixes issue with transacions leaking when there is an exception while rendering the response
 
-###1.9.5 (2013-11-11)
+### 1.9.5 (2013-11-11)
 Kernel:
 * Fixed NPE in PersistenceWindowPool when concurrently loading non-mapped windows
 * Fixed potential deadlock in PersistenceWindowPool cause by negative mark count
@@ -23,12 +23,12 @@ Graph Algorithms:
 * Fixed potential suboptimal path finding in A* executions for particular graph topologies. Also
   improved performance and memory consumption of A*
 
-###1.9.4 (2013-09-19)
+### 1.9.4 (2013-09-19)
 Lucene index:
 * Fixed issue where querying an index for "*:*" while having removed entities
   from it in the same transaction might result in exceptions.
 
-###1.9.3 (2013-08-30)
+### 1.9.3 (2013-08-30)
 Logging in console is now consistent across modules and more informative
 
 Kernel:
@@ -49,7 +49,7 @@ Server:
 Index:
 * Stop keeping norms in Lucene indexes, saving space and memory
 
-###1.9.2 (2013-07-16)
+### 1.9.2 (2013-07-16)
 Kernel:
 * When flushing persistent windows, do so only if dirty. This is a performance improvement
   for certain scenarios.
@@ -64,7 +64,7 @@ Server:
 * Fixes concurrency issue with generation of JSON responses
 * HTTPS scheme is now properly propagated on batch requests
 
-###1.9.1 (2013-06-24)
+### 1.9.1 (2013-06-24)
 Kernel:
 * Fixes bug where creating an Index with an invalid configuration would not properly clean up
   the configuration for it.
@@ -85,11 +85,11 @@ Server:
 Packaging:
 * Improved handling of JAVA_HOME on OSX
 
-###1.9 (2013-05-13)
+### 1.9 (2013-05-13)
 Kernel:
 * Performance improvement on initial loading of relationship types during startup
 
-###1.9.RC2 (2013-04-30)
+### 1.9.RC2 (2013-04-30)
 Kernel:
 * Fixes race conditions on usage of persistence windows' byte buffers that occasionally led to buffer over/underflows.
 
@@ -100,7 +100,7 @@ Server:
 Cypher:
 * Fixes problem when sending down custom queries to index providers
 
-###1.9.RC1 (2013-04-15)
+### 1.9.RC1 (2013-04-15)
 Lucene Index:
 * Lucene upgraded to 3.6.2
 
@@ -118,7 +118,7 @@ Cypher:
 Packaging:
 * plugins/ subdirectory is searched recursively for server plugins
 
-###1.9.M05 (2013-03-05)
+### 1.9.M05 (2013-03-05)
 
 Now compiles and runs under JDK 7
 
@@ -151,7 +151,7 @@ Cypher:
 * Added experimental profiled query support
 * Fixes #489 - CREATE UNIQUE does not work as expected inside FOREACH
 
-###1.9.M04 (2013-01-17)
+### 1.9.M04 (2013-01-17)
 Kernel:
 * Start entries are now explicitly marked as written, solves a bug that might cause recovery to fail
 
@@ -166,7 +166,7 @@ Cypher:
 * Upgraded the Scala version to 2.10
 * Fixes #355 - Collections in collections are still Scala collections instead of Java collections
 
-###1.9.M03 (2012-12-21)
+### 1.9.M03 (2012-12-21)
 Server:
 * Pulled out Gremlin as separate plugin to support different versions
 
@@ -174,7 +174,7 @@ Cypher:
 * Fixes #336 - Patterns that re-use a pattern node can produce non-existing matches
 * Fixes #369 - The substring-function sometimes fails when no length is specified
 
-###1.9.M02 (2012-11-30)
+### 1.9.M02 (2012-11-30)
 Kernel:
 * Made sure that auto-indexing removed graph elements from indexes when they are delete
 * OrderByTypeExpander keeps ordering of type AND direction
@@ -210,7 +210,7 @@ Cypher:
 * Fix for problems when using patterns with multiple unnamed nodes
 * Fixes problems when doing ORDER BY ... LIMIT x. When x is larger than the input set, sorting was never done.
 
-###1.9.M01 (2012-10-23)
+### 1.9.M01 (2012-10-23)
 Kernel:
 * XaDatasources now implement lifecycle and their registration with XaDatasourceManager triggers TxManager recovery
   on startup.

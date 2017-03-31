@@ -167,7 +167,7 @@ NOTE: All 3.0.x versions and milestones require java 8
 - Listen on localhost only when setting credentials [\#53](https://github.com/neo4j/docker-neo4j/pull/53)
 
 
-###3.0.6
+### 3.0.6
 
 Packaging:
 * Debian packages now provide upgrade instructions when upgrading from 2.x to 3.x.
@@ -184,7 +184,7 @@ Kernel:
 HA:
 * Update ha component lifecycle to make sure we have only one active update puller on slaves. Fixes problem introduced in 3.0.5 [#7800](https://github.com/neo4j/neo4j/pull/7800)
 
-###3.0.5
+### 3.0.5
 
 Packaging:
 * The Docker image now exposes a `/logs` volume which can be used to access the Neo4j logs.
@@ -212,7 +212,7 @@ Kernel:
 Server:
 * Expanded key size used in the creation of server self-signed certificate from 1024 to 2048. Also expanded Diffie Hellman (DH) key size from default 1024 to 2048 for DH-RSA cipher suites that are used in server TLS handshakes [#7614](https://github.com/neo4j/neo4j/pull/7614)
 
-###3.0.4
+### 3.0.4
 
 Cypher:
 * Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
@@ -259,7 +259,7 @@ Packaging:
 - Allow Debian package users to configure shutdown parameters via defaults [#7323](https://github.com/neo4j/neo4j/pull/7323)
 
 
-###3.0.3
+### 3.0.3
 
 Packaging:
 * Fixes a bug where changes to the `NEO4J_ULIMIT_NOFILE` default is not used on restart. (Debian packages only.)
@@ -275,7 +275,7 @@ Kernel:
 * Tools like consistency checker and backup no longer need to explicitly specify store format, this is now automatically detected - [#7141](https://github.com/neo4j/neo4j/pull/7141)
 * Decrease default sampling size gathering statistics for non-unique indexes, and introduced configuration setting to tweak this value - [#7160](https://github.com/neo4j/neo4j/pull/7160)
 
-###3.0.2
+### 3.0.2
 
 Known Issues:
 * Property record ids may be reused twice after a role switch in HA potentially resulting in overwitten properties
@@ -339,7 +339,7 @@ Browser:
 * Fix: Don't display 0 ms for periodic commit queries.
 * Fix: Optimizations in text table rendering
 
-###3.0.1
+### 3.0.1
 
 Cypher:
 * Fixes concurrency errors on deleting nodes and relationships - [#6928](https://github.com/neo4j/neo4j/pull/6928)
@@ -361,7 +361,7 @@ Neo4j Desktop:
 * Configuration file can be specified as a command-line parameter, e.g. `neo4j-ce.exe --config-file my-neo4j.conf`
 * Fixed: The Options window now displays the correct location for the plugins folder.
 
-###3.0.0
+### 3.0.0
 
 Cypher:
 * Optimizes memory usage for aggregation queries - [#6948](https://github.com/neo4j/neo4j/pull/6948)
@@ -413,7 +413,7 @@ Known Problems:
  * The obsolete setting `dbms.querylog.filename` must not be present in the configuration file `neo4j.conf` or Neo4j will not start.
  * The settings to control GC logging (`dbms.logs.gc.*`) do not have any effect on Windows. On Windows GC logging can be configured by explicitly specifying JVM arguments using the setting `dbms.jvm.additional` in `neo4j-wrapper.conf`.
 
-###3.0.0-RC1
+### 3.0.0-RC1
 
 Server:
   * Changed some status codes for consistency [#7009](https://github.com/neo4j/neo4j/issues/7009). See [manual](http://neo4j.com/docs/developer-manual/current/#_status_codes) for current codes in use.
@@ -502,7 +502,7 @@ Neo4j Browser:
 * Fixed: Viz glitch when too many relationships on a node
 * Removed: Webadmin
 
-###3.0.0-M05
+### 3.0.0-M05
 
 Cypher:
  * Added `properties()` function to return graph entities as maps [#6581](https://github.com/neo4j/neo4j/pull/6581)
@@ -603,7 +603,7 @@ Bolt Protocol:
 * Better query logging with BOLT
 * Consolidation and clean up in status messages.
 
-###3.0.0-M04
+### 3.0.0-M04
 
 Cypher:
 * Support for calling procedures with `CALL`
@@ -664,7 +664,7 @@ Neo4j Browser:
   * Release/unlock sticky node
 * Fix broken slider in text table view
 
-###3.0.0-M03
+### 3.0.0-M03
 
 Known issues:
 * `neo4j` service cannot be started after installing RPM
@@ -707,7 +707,7 @@ Browser:
 Kernel:
 * Skip indexing of strings and arrays that are longer then maximum allowed term size. - [#6213] (https://github.com/neo4j/neo4j/pull/6213)
 
-###3.0.0-M02
+### 3.0.0-M02
 
 Known issues:
 * Write performance regressions have been noted under heavy load compared to 3.0.0-M01
@@ -748,7 +748,7 @@ Kernel:
 Shell: 
 * Fixed problem of neo4j-shell not starting as correct Neo4j edition. - [#5995] (https://github.com/neo4j/neo4j/pull/5995)
 
-###3.0.0-M01
+### 3.0.0-M01
 
 Browser:
 * :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)

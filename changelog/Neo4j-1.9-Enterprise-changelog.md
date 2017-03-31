@@ -1,4 +1,4 @@
-###1.9.6 (2014-01-31)
+### 1.9.6 (2014-01-31)
 HA:
 * Index delete now propagates properly across all cluster nodes
 * Slaves now retry switching, making possible overcoming temporary failures
@@ -28,7 +28,7 @@ Cluster:
 * Cluster join denial now includes cluster configuration
 * Fixes issues with proper Payload values passed around
 
-###1.9.5 (2013-11-11)
+### 1.9.5 (2013-11-11)
 HA:
 * Removed all usage of getHostName() that might lead to problems on instances with improperly
   configured DNS
@@ -68,7 +68,7 @@ Cluster:
 * Instances will now ignore suspicions from ex cluster members
 * Instances will now ignore suspicions for themselves
 
-###1.9.4 (2013-09-19)
+### 1.9.4 (2013-09-19)
 Backup:
 * Backup tool and command line utility now exit with status 1 in case the
   target store has mismatching store ID with the source.
@@ -87,7 +87,7 @@ Lucene index:
 * Fixed issue where querying an index for "*:*" while having removed entities
   from it in the same transaction might result in exceptions.
 
-###1.9.3 (2013-08-30)
+### 1.9.3 (2013-08-30)
 Logging in console is now consistent across modules and more informative
 
 HA:
@@ -119,7 +119,7 @@ Cluster:
 * Fixes issue which might lead to eternal elections
 * UUID for Available messages is now ignored, allowing for upgrades from 1.9.2
 
-###1.9.2 (2013-07-16)
+### 1.9.2 (2013-07-16)
 Cluster:
 * Fixes bug where a single instance cluster will perpetually try to perform elections
 
@@ -137,7 +137,7 @@ Server:
 * Fixes concurrency issue with generation of JSON responses
 * HTTPS scheme is now properly propagated on batch requests
 
-###1.9.1 (2013-06-24)
+### 1.9.1 (2013-06-24)
 HA:
 * Access guard is now raised during recovery
 * Properly throttle push notifications from the master, preventing an exhaustion of resources
@@ -170,7 +170,7 @@ Com:
 Packaging:
 * Improved handling of JAVA_HOME on OSX
 
-###1.9 (2013-05-13)
+### 1.9 (2013-05-13)
 Cluster:
 * Coordinator doesn't ask itself for snapshots, solving a bug where starting an arbiter first would make the
   cluster unresponsive.
@@ -181,7 +181,7 @@ Enterprise server:
 Kernel:
 * Performance improvement on initial loading of relationship types during startup
 
-###1.9.RC2 (2013-04-30)
+### 1.9.RC2 (2013-04-30)
 Backup:
 * Reverts default backup port to 6362
 
@@ -204,7 +204,7 @@ Server:
 Cypher:
 * Fixes problem when sending down custom queries to index providers
 
-###1.9.RC1 (2013-04-15)
+### 1.9.RC1 (2013-04-15)
 HA:
 * Introduction of pseudo quorum writes. If half or more of the instances are unreachable, the instance will stop
   accepting write requests and all transactions will timeout.
@@ -239,7 +239,7 @@ Cypher:
 Packaging:
 * plugins/ subdirectory is searched recursively for server plugins
 
-###1.9.M05 (2013-03-05)
+### 1.9.M05 (2013-03-05)
 
 Now compiles and runs under JDK 7
 Introduces arbiter script for cluster client instances
@@ -295,7 +295,7 @@ Cypher:
 * Added experimental profiled query support
 * Fixes #489 - CREATE UNIQUE does not work as expected inside FOREACH
 
-###1.9.M04 (2013-01-17)
+### 1.9.M04 (2013-01-17)
 HA:
 * Conflicting server IDs in a cluster will now make the latest joining instance to leave the cluster immediately and
   become non functional
@@ -327,7 +327,7 @@ Cypher:
 * Upgraded the Scala version to 2.10
 * Fixes #355 - Collections in collections are still Scala collections instead of Java collections
 
-###1.9.M03 (2012-12-21)
+### 1.9.M03 (2012-12-21)
 Server:
 * Pulled out Gremlin as separate plugin to support different versions
 
@@ -335,7 +335,7 @@ Cypher:
 * Fixes #336 - Patterns that re-use a pattern node can produce non-existing matches
 * Fixes #369 - The substring-function sometimes fails when no length is specified
 
-###1.9.M02 (2012-11-30)
+### 1.9.M02 (2012-11-30)
 HA:
 * Lifecycle improvements, with proper removal of listeners on shutdown
 * Cluster snapshot synchronization used for HA cluster membership
@@ -394,7 +394,7 @@ Cypher:
 * Fix for problems when using patterns with multiple unnamed nodes
 * Fixes problems when doing ORDER BY ... LIMIT x. When x is larger than the input set, sorting was never done.
 
-###1.9.M01 (2012-10-23)
+### 1.9.M01 (2012-10-23)
 Introduces consistency check and cluster components.
 
 HA:

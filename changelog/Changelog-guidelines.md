@@ -14,7 +14,7 @@ All other changelog statements are assumed to exist in all three editions.
 
 See the example below for reference:
 
-###2.3.4
+### 2.3.4
 Cypher:
 * A standard bugfix changelog statement
 * Fixes [#1234](broken-link) -- Summary of reported issue
@@ -25,7 +25,7 @@ Kernel:
 * Another standard bugfix changelog statement
 * This change was made to the 2.2 branch, but copied here since it was also forward-merged
 
-###2.3.3
+### 2.3.3
 Server:
 * An older change
   * This change does not apply to later minor releases

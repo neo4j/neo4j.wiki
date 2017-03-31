@@ -1,4 +1,4 @@
-###1.8.RC1 (2012-09-05)
+### 1.8.RC1 (2012-09-05)
 Kernel:
  o Removed contention around allocating and moving persistence windows so that a thread won't need to await
    another thread doing this refresh, instead just continue knowing that the windows will be optimally
@@ -26,7 +26,7 @@ Cypher:
  o Fixed #818: Problem where properties could only have scalar values (they can be arrays as well)
  o Fixed #834: Gives relevant syntax exception when properties are entered in MATCH
 
-###1.8.M07 (2012-08-08)
+### 1.8.M07 (2012-08-08)
 Kernel:
  o Traversal framework backwards compatibility
    + Cleaned up any breaking changes
@@ -48,7 +48,7 @@ UDC:
  o Changed precedence of database configuration over internal udc configuration
  o Added distribution information (dpkg, rpm, unknown)
 
-###1.8.M06 (2012-07-06)
+### 1.8.M06 (2012-07-06)
 Kernel:
  o Deprecated AbstractGraphDatabase.transactionRunning()
  o Changed synchronization of applying transactions to prevent a deadlock scenario
@@ -62,7 +62,7 @@ Cypher:
  o Fixes #625: Values passed through WITH have the wrong type
  o Fixes #654: Some paths are returned the wrong way
 
-###1.8.M05 (2012-06-25)
+### 1.8.M05 (2012-06-25)
 Kernel:
  o Configurable amount of logical logs to keep, by for example number of days or size on disk.
    keep_logical_logs configuration is extended to support values such as: "10 days", "200M size" a.s.o.
@@ -85,7 +85,7 @@ Cypher:
  o Fixes #613: Missing dependencies not reported correctly for queries with RELATE/SET/DELETE
  o Fixes around optional paths
 
-###1.8.M04 (2012-06-07)
+### 1.8.M04 (2012-06-07)
 Kernel:
  o Additions to the traversal framework:
     Bidirectional traversals (with BidirectionalTraversalDescription). AllPaths/AllSimplePaths
@@ -115,7 +115,7 @@ Cypher:
  o Fixes #563: COUNT(*) does not return 0 for empty result
  o Fixes #561: RELATE doesn't work as expected with map-parameters
 
-###1.8.M03 (2012-05-24)
+### 1.8.M03 (2012-05-24)
 Kernel:
  o Changed array map to CHM in property index manager, better multithreaded performance
 Shell:
@@ -136,7 +136,7 @@ Cypher:
  o Fixes #536: SQRT only returns an integer
  o Fixes #543: Appending elements to collections
 
-###1.8.M02 (2012-05-11)
+### 1.8.M02 (2012-05-11)
 Kernel:
  o Optimized short string and short array encoding algorithms
  o Fixed problem with SpringTransactionManager during HA master switch
@@ -150,7 +150,7 @@ Server:
 Cypher:
  o Added the possibility to create nodes from an iterable of maps
 
-###1.8.M01 (2012-04-26)
+### 1.8.M01 (2012-04-26)
 * Byte array properties are handled in a more optimized way, increasing performance by a couple of times at least.
 * Fix for an issue where update of cache when creating a relationship on a very dense node would take longer and longer time.
 * Fix for an issue where a recovery would sometimes fail with it reporting that a start record already had been injected.
@@ -163,7 +163,7 @@ Cypher:
   o Added CREATE, SET, DELETE, FOREACH, WITH
   o Fixes issue #432, #446
 
-###1.7 (2012-04-18)
+### 1.7 (2012-04-18)
 * Moved BatchInserter to a different package.
 * Fixed 'Record Not In Use' issue with creating and setting Node properties with the BatchInserter.
 Cypher:
@@ -183,19 +183,19 @@ UDC:
   o UDC now sends "tags" to Neo Technology, these contain information about the type of deployment, such as language,
     web-container, app-container, spring, ejb
 
-###1.7.M03 (2012-04-11)
+### 1.7.M03 (2012-04-11)
 * Removed old OSGi support in favor of the new and better one.
 * Added possibility to use logback for logging.
 * Renamed array cache to GC resistant cache (GCR) and moved it to enterprise.
 * Fixed problem with GCR cache that could cause it to calculate incorrect size.
 * Fixed problem with closing of messages.log on windows
 
-###1.7.M02 (2012-03-26)
+### 1.7.M02 (2012-03-26)
 * Added lock free atomic array cache that avoids triggering full GCs.
 * Added GC monitor that will keep track on how much the JVM blocks application threads.
 * Fix for an issue where upgrading indices with an unclean shutdown.
 
-###1.7.M01 (2012-03-12)
+### 1.7.M01 (2012-03-12)
 * Fixed bug in PropertyStore that during recovery would throw exception if the last record was incomplete.
 * Fixes to transaction log start position caching which mitigates a performance issue and fixes a caching issue during
   rotation.
@@ -232,7 +232,7 @@ Shell:
 UDC:
   o Added MAC address to pings.
 
-###1.6 (2012-01-19)
+### 1.6 (2012-01-19)
 * Fixed a ConcurrentModificationException problem in lucene index when rotating logs and listing store files.
 * Fixes issues #173, #118, #138, #103
 * Minor performance optimization in property handling code.
@@ -241,7 +241,7 @@ Cypher:
   o Queries can now be pre-pended with which parser version to use
   o Database configuration can now change which version of the parser to use as default
 
-###1.6.M03 (2012-01-12)
+### 1.6.M03 (2012-01-12)
 * Added a different aggregation logic. Makes aggregating on the same columns as sorting much faster
 * Made it possible to query on array properties
 * Fixed bugs #157,#140,#168,#170 and a bug which prevented a node sent in as a parameter unable to be returned in a
@@ -262,7 +262,7 @@ Cypher:
 * Exposes get-or-create-uniquely via REST in ex. POST /index/node/<name>?unique {...}
 * Added shell command mknode for creating new nodes w/o creating a relationship.
 
-###1.6.M02 (2011-12-16)
+### 1.6.M02 (2011-12-16)
 * [server] Webadmin data browser now supports cypher queries
 * [server] DEPRECATION: Cypher execution is now part of the core REST API, the cypher plugin is deprecated.
 * [server] Updated to gremlin 1.4
@@ -294,7 +294,7 @@ Cypher:
 * [cypher] BREAKING CHANGE: ExecutionResult is now a read-once, forward only iterator.
 * [cypher] Fixed problems with optional graph elements
 
-###1.6.M01 (2011-11-24)
+### 1.6.M01 (2011-11-24)
 * ImpermantentGraphDatabase now uses purely in-memory structures for speed during tests. It's done on a FileChannel level
   so that every other aspect of the database is intact, just that the bytes end up in ByteBuffers instead of files.
 * Fixed an issue with evaluators not executing correctly for the start node of a traversal.
@@ -317,13 +317,13 @@ Cypher:
 * Solved a bug when using multiple regular expressions in the same query
 * Added the extract function in Cypher
 
-###1.5 (2011-10-18)
+### 1.5 (2011-10-18)
 * More useful logging to messages.log to help investigating problems.
 * Fixed some issues with detection of version and the need to migrate a store.
 * In webadmin: visualization adds nodes/relationships to the view for each search and search is performed with CTRLENTER.
 * Added DISTINCT to all aggregate functions in Cypher.
 
-###1.5.M02 (2011-10-10)
+### 1.5.M02 (2011-10-10)
 * [STORE FORMAT CHANGE] New layout of the property store(s) which results in roughly a 30% reduction in size on disk as
   well as fewer I/O read operations for reading properties.
 * Significant performance improvements for extracting transactions from logical logs.
@@ -333,29 +333,29 @@ Cypher:
 * Adding to index via REST has changed to have the value in the JSON body.
 * Added simple security and authorization hooks and configuration in the server.
 
-###1.5.M01 (2011-08-31)
+### 1.5.M01 (2011-08-31)
 * Fixed file lock issues on an open database which could cause them to be released, making the database vulnerable.
 * Fixed several recovery issues which could leave the logical logs in an inconsistent state after a recovery.
 * Fixed some data visibility issue for relationships as well as some issues with committing relationships to NodeImpl.
 * Auto indexing follows tightly with each mutating operation, not per transaction commit.
 * Tighter integration with the manual in a lot of places.
 
-###1.4 (2011-06-27)
+### 1.4 (2011-06-27)
 * Fix for numerical values not being indexes properly in fulltext index.
 * More shell commands for deleting entities from the graph.
 
-###1.4.M04 (2011-06-09)
+### 1.4.M04 (2011-06-09)
 * First iteration of the Cypher Query Language included,
   with a section in the manual.
 * Experimental support for batch operations in REST
 * The Neo4j Manual now includes some examples, and the
   section on REST has been extended.
 
-###1.4.M01 (2011-04-28)
+### 1.4.M01 (2011-04-28)
 * Server logging has been changed, see the Server Configuration chapter in
   the manual for further information.
 
-###1.3 (2011-04-11)
+### 1.3 (2011-04-11)
 * Neo4j Community now licensed under GPL
 * All known Windows problems in Neo4j fixed.
 * rewritten Webadmin interface with graph visualization support
@@ -365,19 +365,19 @@ Cypher:
 * Better JMX and monitoring support (Neo4j Advanced)
 * New backup solution with support for both incremental and full online backup (Neo4j Enterprise)
 
-###1.3.M05 (2011-03-24)
+### 1.3.M05 (2011-03-24)
 * New look and feel of the webadmin
 * New visual data browser
 * Updated to Gremlin 0.8
 * Added docs for server plugin initialization.
 
-###1.3.M04 (2011-03-10)
+### 1.3.M04 (2011-03-10)
 * All manpages are included in the manual.
 * Some fixes to be more Windows friendly.
 * Added Dijkstra to the list of graph algorithms to be used when finding paths.
 * Support for advanced index queries through REST.
 
-###1.3.M03 (2011-02-24)
+### 1.3.M03 (2011-02-24)
 
 * Numerous updates to the Webadmin tool to make it more usable and to fix some visual bugs.
 * Removal of the properties service, replaced with a discovery service to allow third-party apps to bind to the server
@@ -387,14 +387,14 @@ Cypher:
 * Separated out the server plugin API for easier development, making only the only development dependency for server a
   very thin layer and small jar.
 
-###1.3.M02 (2011-02-10)
+### 1.3.M02 (2011-02-10)
 
 * Gremlin updated to 0.7 and trimmed down to bare bones dependencies.
 * Webadmin minor improvements in Console, Data browser and monitoring.
 * better REST JSON property support in Arrays.
 * server started in High Availability mode.
 
-###1.3.M01 (2011-01-27)
+### 1.3.M01 (2011-01-27)
 
 * Full online backup (no need to copy store files before hand) in HA and general support for requests with unlimited
   size.
@@ -409,7 +409,7 @@ Cypher:
 - Examples
 * Added an example of an ordered traversal.
 
-###1.2 (2010-12-29)
+### 1.2 (2010-12-29)
 
 - New components:
 * Neo4j Server, including Web Admin
@@ -429,7 +429,7 @@ Cypher:
 
 * All known bugs have been fixed. For more details see the individual milestone releases below.
 
-###1.2.M06 (2010-12-21)
+### 1.2.M06 (2010-12-21)
 
 - Kernel
 * Fixed an issues with PruneEvaluators getting invoked with the start node as argument.
@@ -499,7 +499,7 @@ Cypher:
 * updating to Gremlin 0.6
 * Updated the component site documentation with the new index API.
 
-###1.2.M05 (2010-12-02)
+### 1.2.M05 (2010-12-02)
 
 -New components
 * neo4j-ha, providing high availability
@@ -511,19 +511,19 @@ Cypher:
 * support for index hit scores in neo4j-lucene-index
 * index caching support added to BatchInserter
 
-###1.2.M04 (2010-11-18)
+### 1.2.M04 (2010-11-18)
 
 * added a server packaging as part of neo4j
 * added more configuration options to neo4j-lucene-index
 * generating javadocs for all components automatically to components.neo4j.org/{component-name}
 * Added ImpermanentGraphDatabase to aid in testing
 
-###1.2.M03 (2010-11-04)
+### 1.2.M03 (2010-11-04)
 
 * Monitoring/management over JMX was moved to the new neo4j-management component.
 * Added ability to get the name and configuration of existing integrated indexes.
 
-###1.2.M02 (2010-10-21)
+### 1.2.M02 (2010-10-21)
 
 -New components
 * Lucene index, an implementation of the integrated index framework
@@ -534,7 +534,7 @@ Cypher:
 * A new index framework integrated into the kernel API.
 * Getting relationships is faster due to less cache lookups.
 
-###1.2.M01 (2010-10-08)
+### 1.2.M01 (2010-10-08)
 
 -New components
 * Udc
@@ -553,13 +553,13 @@ Cypher:
    - Higher throughput/concurrency for reads
    - Common interface for loading kernel extensions (f.ex. shell)
 
-###1.1 (2010-07-29)
+### 1.1 (2010-07-29)
 
 -New components
 * Graph-algo
 * Online-backup
 
-###1.0 (2010-02-16)
+### 1.0 (2010-02-16)
 
 -Initial components
 * Kernel

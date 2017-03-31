@@ -1,4 +1,4 @@
-###2.0.3
+### 2.0.3
 Cypher:
 * MERGE must fail when trying to create 2 nodes with same id but different labels (e.g., MERGE (a: Foo)-[r:KNOWS]->(a: Bar))
 * Allow Cypher split() with empty separator
@@ -10,7 +10,7 @@ Kernel:
   tx manager marked as NOT_OK.
 * Performance improvements for concurrent reads
 
-###2.0.2
+### 2.0.2
 Cypher:
 * Fixes #1897 - goes into never ending loop for some aggregate queries
 * Add the functions toInt(...) and toFloat(...)
@@ -44,7 +44,7 @@ Server:
 * Server log and messages.log now share common formatting. Achieved
   through the use of the same logging framework
 
-###2.0.1 (2014-01-04)
+### 2.0.1 (2014-01-04)
 Kernel:
 * Improve speed of verifying unique constraints on constraint creation.
 * Improve speed of creating label scan store in BatchInserter.
@@ -70,7 +70,7 @@ Cypher:
 * Fixes MERGE without any identifier previously known
 * Corrects numerous inconsistencies when performing static type inference during compilation.
 
-###2.0.0 (2013-12-11)
+### 2.0.0 (2013-12-11)
 Cypher:
 * Fix for problem with index lookups against properties
 * Fix: MERGE should work when finding multiple elements
@@ -80,7 +80,7 @@ Cypher:
 * Allow MERGE to run inside FOREACH
 * Prevent the use of parameter maps in MATCH and MERGE
 
-###2.0.0-RC1 (2013-11-21)
+### 2.0.0-RC1 (2013-11-21)
 Kernel:
   o BREAKING CHANGE: Reference node has been removed.
   o BREAKING CHANGE: All classes under the org.neo4j.kernel package space, except
@@ -125,13 +125,13 @@ Server:
     in the 2.0.0 series, it is not considered a breaking change. It will, however, require modifying client code that depends
     on the numeric status codes.
 
-###2.0.0-M06 (2013-10-15)
+### 2.0.0-M06 (2013-10-15)
 * Windows desktop GUI added
 
 Cypher:
   o Parenthesis around nodes are now mandatory if a label is used on the node
 
-###2.0.0-M05 (2013-09-10)
+### 2.0.0-M05 (2013-09-10)
 Kernel:
   o BREAKING CHANGE: GraphDatabaseSettings now only exposes Setting, deprecated settings classes have been removed.
   o Fixed problems with array properties being updated multiple times in a single transaction
@@ -153,7 +153,7 @@ Cypher:
  Shell:
   o Adds support for RETURN only Cypher queries
 
-###2.0.0-M04 (2013-08-08)
+### 2.0.0-M04 (2013-08-08)
 Kernel:
   o BREAKING CHANGE: Require Java 7
   o BREAKING CHANGE: Transactions are now required for all operations throughout Java Core API,
@@ -173,7 +173,7 @@ Cypher:
 Server:
   o Added support for extracting and returning the graph structure from the result of a Cypher query executed via the transactional endpoint
 
-###2.0.0-M03 (2013-05-29)
+### 2.0.0-M03 (2013-05-29)
 Kernel:
   o Read-only index results are closed properly
 
@@ -188,7 +188,7 @@ Cypher:
 Server:
   o Added support for transaction keep-alive
 
-###2.0.0-M02 (2013-04-28)
+### 2.0.0-M02 (2013-04-28)
 * In server, added REST transaction support
 * In cypher, added MERGE clause
 * In cypher, MATCH now supports single-node patterns
@@ -202,7 +202,7 @@ Server:
 * BREAKING CHANGE: The BatchInserter and the BatchGraphDatabase are not binary compatible with 1.9 due to some methods
   now taking a varargs array of labels as last argument.  Please recompile any code that depends on the BatchInserter.
 
-###2.0.0-M01 (2013-04-08)
+### 2.0.0-M01 (2013-04-08)
 * Added support for labels across all APIs: Cypher, Core Java and REST
 * Added support for the new label-based indexes across all APIs: Cypher, Core Java and REST
 * Improvements to shell, including import/export of small graphs via cypher statements

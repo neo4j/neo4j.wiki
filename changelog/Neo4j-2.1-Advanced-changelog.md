@@ -1,5 +1,5 @@
-###2.1.8
-######Includes all changes from [[2.0.4|Neo4j-2.0-Advanced-changelog#204]]
+### 2.1.8
+###### Includes all changes from [[2.0.4|Neo4j-2.0-Advanced-changelog#204]]
 
 Kernel:
 * Fixes an issue in the batch inserter, where writing multiple labels would not
@@ -25,7 +25,7 @@ Consistency checker:
 Cypher:
 * Throw an exception when toInt() is used to parse a number too big to fit in 64 bits
 
-###2.1.7
+### 2.1.7
 Kernel:
 * It is now possible to define the amount of memory to dedicate to
   mapping portions of the relationship type storage
@@ -52,7 +52,7 @@ Server:
 * Improves performance of JSON serialization by flushing
   buffers only on HTTP stream flushing
 
-###2.1.6
+### 2.1.6
 Kernel:
 * Fixes issue with shutdown order for the store and the transaction log,
   which might result in record changes to not be applied in case of
@@ -74,7 +74,7 @@ Server:
 * Users of unmanaged extensions now have access to Cypher ExecutionEngine
 * ReST API now exposes node degree
 
-###2.1.5
+### 2.1.5
 Cypher:
 * Solves shortest path end points when they are missing
 * Removes eager loading of data for OPTIONAL MATCH
@@ -103,7 +103,7 @@ Consistency checker:
 * Added a consistency check for duplicate property names in a given
   node/relationship's property chain
 
-###2.1.4
+### 2.1.4
 Cypher:
 * Reduces memory usage for updating queries, in situations where eager loading of data is not necessary
 
@@ -127,7 +127,7 @@ Consistency check:
 UDC:
 * Disabling UDC through system properties now works as expected
 
-###2.1.3
+### 2.1.3
 Cypher:
 * Adds support for Octal literals (using a preceding 0, e.g. 03517)
 * Adds support for Hexadecimal literals (using a preceding 0x, e.g. 0xF0071E55)
@@ -148,7 +148,7 @@ Kernel:
 * Adds support for upgrading directly from 1.9 stores, in addition to the
   existing ability to upgrade from 2.0 stores.
 
-###2.1.2
+### 2.1.2
 Cypher:
 * Allow Cypher to use indexes to solve IN queries
 
@@ -165,7 +165,7 @@ Server:
 Browser:
 * Relaxes heartbeat to server
 
-###2.1.0
+### 2.1.0
 Kernel:
 * Fixes issue in ReferenceCache which could lead to excessive
   memory usage
@@ -185,7 +185,7 @@ Kernel:
 * Fixes issue where an exception during shutdown could lead
   to recovery not completing properly on next restart
 
-###1.9.8
+### 1.9.8
 Kernel:
 * Fixes potential leak of transaction state in entity locks that could
   lead to excess GC activity
@@ -216,12 +216,12 @@ Cypher:
 * Fixes problem where predicates are evaluated wrongly in NOT
 * Fixes problem when WITH introduces a symbol that shadows an existing identifier
 
-###2.1.0-RC2
+### 2.1.0-RC2
 Kernel:
 * Fixes issue where store upgrade could leave relationship ids to be reused by
   subsequent usage of the database
 
-###2.1.0-RC1
+### 2.1.0-RC1
 Kernel:
 * The traversal framework can now take Iterable<Node> as starting points
 * The Iterable returned from getRelationships(...) can now be iterated more than once
@@ -246,7 +246,7 @@ Cypher:
   - SortLimit
 * New planner is disabled by default
 
-###2.1.0-M02
+### 2.1.0-M02
 Kernel:
 * Widens recoverable failure scenarios for schema indexes
 * Fix for recovery of schema changes in the case of 2PC transactions
@@ -275,7 +275,7 @@ Cypher:
   - Named paths
 * Fix problem where LOAD CSV stops indexes from being used
 
-###2.1.0-M01
+### 2.1.0-M01
 Cypher:
 * Add LOAD CSV
 * Add USING PERIODIC COMMIT
