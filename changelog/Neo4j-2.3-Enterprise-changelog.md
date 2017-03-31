@@ -57,7 +57,7 @@
 
 - Listen on localhost only when setting credentials [\#53](https://github.com/neo4j/docker-neo4j/pull/53)
 
-###2.3.7
+### 2.3.7
 
 Kernel
 
@@ -76,7 +76,7 @@ Cypher:
 Packaging:
 * Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7728](https://github.com/neo4j/neo4j/pull/7728) [#7188](https://github.com/neo4j/neo4j/issues/7188)
 
-###2.3.6
+### 2.3.6
 
 Cypher:
 * Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
@@ -93,7 +93,7 @@ HA:
 * Partitioned instances revert to PENDING state while allowing read only operations [#7423](https://github.com/neo4j/neo4j/pull/7423)
 * Safe freeing of ids for HA slaves [#7477](https://github.com/neo4j/neo4j/pull/7477)
 
-###2.3.5
+### 2.3.5
 
 Cypher:
 * Miscellaneous improvements to LOAD CSV
@@ -116,7 +116,7 @@ Packaging:
 * Debian package allows behaviour on shutdown to be configured - [#7285](https://github.com/neo4j/neo4j/pull/7285)
 * Fix: `NEO4J_ULIMIT_NOFILE` is now respected on Debian package service restart [#7269](https://github.com/neo4j/neo4j/pull/7269)
 
-###2.3.4
+### 2.3.4
 
 Cypher:
 * Fixes #6488 - ensure that a modulo operation performed on a property does not lose precision - [#6756](https://github.com/neo4j/neo4j/pull/6756)
@@ -153,7 +153,7 @@ Packaging:
 HA: 
 * Introduced `ha.max_acceptors` property for increased stability with large clusters [#7011](https://github.com/neo4j/neo4j/pull/7011)
 
-###2.3.3
+### 2.3.3
 
 Cypher:
 * Fixes an issue with the greedy planner where predicates were sometimes lost past horizons - [#6210](https://github.com/neo4j/neo4j/pull/6210)
@@ -199,7 +199,7 @@ Consistency checker:
 HA:
 * Fixed an issue where a cluster member would send traffic from the wrong address, in case multiple IPs were available - [#6562](https://github.com/neo4j/neo4j/pull/6562)
 
-###2.3.2
+### 2.3.2
 
 Import Tool:
 * `import-tool` can now configure custom characters for quoting and field delimiting, using `--quote` and `--delimiter` respectively. [#6034](https://github.com/neo4j/neo4j/pull/6034)
@@ -246,8 +246,9 @@ HA:
 * Fix a problem where internal transaction pools would incorrectly hold on to the defunct lock manager from the previous epoch after a master switch, which would then cause arbitrary future transactions to fail with a "MasterClient214 could not connect" ComException. [#6075](https://github.com/neo4j/neo4j/pull/6075)
 * Fix numerous cases where the internal ComException could bubble out to user-land. We now throw more user-friendly exceptions instead, typically TransientTransactionFailureException. [#6102](https://github.com/neo4j/neo4j/pull/6102) [#6146](https://github.com/neo4j/neo4j/pull/6146)
 
-###2.3.1
-######Includes all changes from [[2.2.7|Neo4j-2.2-Enterprise-changelog#227]]
+### 2.3.1
+
+###### Includes all changes from [[2.2.7|Neo4j-2.2-Enterprise-changelog#227]]
 
 Browser:
 * :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)
@@ -277,14 +278,16 @@ HA:
   observed windows of cluster being temporarily without master.
 * Fixes a race condition where voting would fail if there was a concurrent role switch happening.
 
-###2.3.0
-######Includes all changes from [[2.2.6|Neo4j-2.2-Enterprise-changelog#226]]
+### 2.3.0
+
+###### Includes all changes from [[2.2.6|Neo4j-2.2-Enterprise-changelog#226]]
 
 Cypher:
 * Fixes #5653 - Reverted eagerness changes
 
-###2.3.0-RC1
-######Includes all changes from [[2.2.6|Neo4j-2.2-Enterprise-changelog#226]]
+### 2.3.0-RC1
+
+###### Includes all changes from [[2.2.6|Neo4j-2.2-Enterprise-changelog#226]]
 
 Browser:
 * New drawer for :config settings
@@ -359,8 +362,9 @@ Query-logging:
 Enterprise:
 * Add a metrics component to Neo4j Enterprise Edition, which can be configured to export metrics to Graphite, Ganglia and CSV files.
 
-###2.3.0-M03
-######Includes all changes from [[2.2.5|Neo4j-2.2-Enterprise-changelog#225]]
+### 2.3.0-M03
+
+###### Includes all changes from [[2.2.5|Neo4j-2.2-Enterprise-changelog#225]]
 
 Cluster:
 * Fixes bad assumption about all messages containing instance ID
@@ -426,8 +430,9 @@ Browser:
 * When disconnected from database, check for connection every two seconds
 * Show server edition on :play start frame
 
-###2.3.0-M02
-######Includes all changes from [[2.2.2|Neo4j-2.2-Enterprise-changelog#222]]
+### 2.3.0-M02
+
+###### Includes all changes from [[2.2.2|Neo4j-2.2-Enterprise-changelog#222]]
 
 Cypher:
 * Removed support for Cypher version 2.0 and 2.1, as announced
@@ -448,8 +453,9 @@ Browser:
 * Code view of Cypher request frames. It displays info about the frame requests
   made to the REST API.
 
-###2.3.0-M01
-######Includes all changes from [[2.2.1|Neo4j-2.2-Enterprise-changelog#221]]
+### 2.3.0-M01
+
+###### Includes all changes from [[2.2.1|Neo4j-2.2-Enterprise-changelog#221]]
 
 Cypher:
 * Added new warning mechanism. The first supported warning is generated for queries that contain a potentially
