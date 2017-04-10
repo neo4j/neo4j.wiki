@@ -1,4 +1,49 @@
 
+## 3.2.0-alpha08
+
+
+### Kernel
+
+- Overwriting property with same value no longer generates write command [\#9056](https://github.com/neo4j/neo4j/pull/9056)
+- More scalable index logging [\#9063](https://github.com/neo4j/neo4j/pull/9063)
+- Allow skip bad entries logging during import [\#9103](https://github.com/neo4j/neo4j/pull/9103)
+
+### Cypher
+
+- Improved cypher execution speed on variable length queries where only the distinct pairs of start and end node are of interest. One query to benefit would be `MATCH (a)-[*4..5]->(b) RETURN DISTINCT a, b`. [\#9062](https://github.com/neo4j/neo4j/pull/9062)
+- Allow more granular configuration of literals extraction [\#9093](https://github.com/neo4j/neo4j/pull/9093)
+- It is no longer possible to CREATE or DROP composite uniqueness constraints. To enforce composite uniqueness, we refer to the new NODE KEY constraint. [\#9135](https://github.com/neo4j/neo4j/pull/9135)
+- Use getDegree instead of expansion [\#9139](https://github.com/neo4j/neo4j/pull/9139)
+- Correct query type for procedures [\#9143](https://github.com/neo4j/neo4j/pull/9143)
+- Handle Ands with single value [\#9149](https://github.com/neo4j/neo4j/pull/9149)
+- Predicates on shortest path and optional match [\#9156](https://github.com/neo4j/neo4j/pull/9156)
+
+### Packaging
+
+- Removed `neo4j shared.sh`. Functionality is now included in all wrapper scripts directly [\#9083](https://github.com/neo4j/neo4j/pull/9083)
+
+### Security
+
+- Added new role `Editor` that is allowed to read and write data but not allowed to create new tokens. [\#9081](https://github.com/neo4j/neo4j/pull/9081)
+
+### Causal Clustering
+
+- Improve transaction streaming [\#9070](https://github.com/neo4j/neo4j/pull/9070)
+
+### Tools
+
+- Added `--version` argument to `neo4j-admin` and `neo4j` commands [\#9102](https://github.com/neo4j/neo4j/pull/9102)
+- Renamed `neo4j-admin version` to `neo4j-admin store-info` [\#9126](https://github.com/neo4j/neo4j/pull/9126)
+
+### Misc
+
+- Show allocated memory and page hits/faults in `dbms.listQueries` [\#9037](https://github.com/neo4j/neo4j/pull/9037)
+- Neo4j now exits with code 0 for SIGINT and SIGTERM [\#9108](https://github.com/neo4j/neo4j/pull/9108)
+
+    
+    - systemd will no longer report neo4j as `failed` after you do `systemctl stop neo4j`.
+    - Hitting Ctrl-C when running `neo4j console` will no longer exit with error if shutdown was performed gracefully.
+
 ## 3.2.0-alpha07
 
 
@@ -21,7 +66,7 @@
 
 - Add security headers when returning static assets [\#8816](https://github.com/neo4j/neo4j/pull/8816)
 - Added support for whitelisting user-defined function. This allows a user to load only a specific user-defined function from a package of functions. [\#8920](https://github.com/neo4j/neo4j/pull/8920)
-- Revert change in [#8621](https://github.com/neo4j/neo4j/pull/8621) to not allow `Publisher` to create new tokens. [\#9058](https://github.com/neo4j/neo4j/pull/9058)
+- Revert change in [#8621](https://github.com/neo4j/neo4j/pull/8621). `Publisher` will now be allowed to create new tokens. [\#9058](https://github.com/neo4j/neo4j/pull/9058)
 
 ### High Availability
 
@@ -177,6 +222,7 @@
 ### Causal Clustering
 
 - Block Device support in Causal Clustering [\#8657](https://github.com/neo4j/neo4j/pull/8657)
+- Move cluster state to data directory, was previously under graph.db. [\#8695](https://github.com/neo4j/neo4j/pull/8695)
 - Check-points can no longer run while store-copy is running, and vice versa. This to prevent a class of failures e.g. check-point pruning logs beyond starting point of store-copy and to better support native label indexing. [\#8698](https://github.com/neo4j/neo4j/pull/8698)
 - Fixes problem where running out of disk space when appending to the Raft log would cause recovery to fail. [\#8726](https://github.com/neo4j/neo4j/pull/8726)
 
