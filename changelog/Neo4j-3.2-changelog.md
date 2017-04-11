@@ -20,7 +20,7 @@
 
 ### Packaging
 
-- Removed `neo4j shared.sh`. Functionality is now included in all wrapper scripts directly [\#9083](https://github.com/neo4j/neo4j/pull/9083)
+- Removed `neo4j-shared.sh`. Functionality is now included in all wrapper scripts directly [\#9083](https://github.com/neo4j/neo4j/pull/9083)
 
 ### Security
 
