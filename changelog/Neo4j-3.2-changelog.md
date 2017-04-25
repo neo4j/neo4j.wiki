@@ -1,4 +1,43 @@
 
+## 3.2.0-rc1
+
+
+### Kernel
+
+- Resolves a deadlock scenario applying constraint [\#9110](https://github.com/neo4j/neo4j/pull/9110)
+- Utilizes available memory and imports multiple types at a time [\#9216](https://github.com/neo4j/neo4j/pull/9216)
+- Disable IOLimiter on checkpoint scheduler stop [\#9218](https://github.com/neo4j/neo4j/pull/9218)
+
+### Cypher
+
+- Deprecated syntax for legacy patterns: [\#9160](https://github.com/neo4j/neo4j/pull/9160)
+
+    
+    * Binding a variable in a variable length pattern
+    * Binding a variable when using colon for each relationship type in a pattern with multiple types
+    * Inlining a property predicate when using colon for each relationship type in a pattern with multiple types
+    * Using colon for each relationship type in a variable length pattern with multiple types
+- Only use online indexes in planning [\#9173](https://github.com/neo4j/neo4j/pull/9173)
+- LOAD CSV WITH HEADERS from empty file [\#9183](https://github.com/neo4j/neo4j/pull/9183)
+- Properly materialize maps in compiled runtime [\#9189](https://github.com/neo4j/neo4j/pull/9189)
+- Make sure floating point comparisons are consistent across runtime and indexes [\#9192](https://github.com/neo4j/neo4j/pull/9192)
+
+### Packaging
+
+- neo4j package now depends on cypher-shell package instead of bundling it [\#9208](https://github.com/neo4j/neo4j/pull/9208)
+
+### Browser
+
+- Pre-release of rewritten version of Neo4j Browser. [\#380](https://github.com/neo4j/neo4j-browser/pull/380)
+
+### Docker
+
+- Configuration can be set from environment variables [\#83](https://github.com/neo4j/docker-neo4j/pull/83)
+
+### Misc
+
+- Ability to configure import input data buffer size using `--read-buffer-size` [\#9107](https://github.com/neo4j/neo4j/pull/9107)
+
 ## 3.2.0-alpha08
 
 
@@ -274,10 +313,6 @@
 
 - Added procedure to list currently active config [\#8593](https://github.com/neo4j/neo4j/pull/8593)
 
-### Cypher Shell
-
-- empty password gives a more descriptive error message [\#74](https://github.com/neo4j/cypher-shell/pull/74)
-
 ## 3.2.0-alpha02
 
 
@@ -340,10 +375,6 @@
 
 - Make bookmark await timeout configurable [\#8556](https://github.com/neo4j/neo4j/pull/8556)
 - Close network channel on Bolt handshake failure [\#8564](https://github.com/neo4j/neo4j/pull/8564)
-
-### Cypher Shell
-
-- Fixed incorrect handling of bangs [!] in usernames/passwords [\#71](https://github.com/neo4j/cypher-shell/pull/71)
 
 ## 3.2.0-alpha01
 
@@ -433,18 +464,3 @@
 - Add support for the `bolt+routing` protocol when in a Causal Cluster [\#322](https://github.com/neo4j/neo4j-browser/pull/322)
 - Give users feedback when setting :param [\#334](https://github.com/neo4j/neo4j-browser/pull/334)
 - Reuse connections for heartbeat to not flood the security log with login items [\#335](https://github.com/neo4j/neo4j-browser/pull/335)
-
-### Cypher Shell
-
-- Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting [\#23](https://github.com/neo4j/cypher-shell/pull/23)
-- Added multiline statement support [\#25](https://github.com/neo4j/cypher-shell/pull/25)
-- Added option (`--encryption`) to choose between encrypted and unencrypted communication with the server [\#36](https://github.com/neo4j/cypher-shell/pull/36)
-- Added option `--debug` to get additional information in case of errors [\#41](https://github.com/neo4j/cypher-shell/pull/41)
-- Made semicolons optional for shell commands [\#55](https://github.com/neo4j/cypher-shell/pull/55)
-- Added version of connected Neo4j to welcome message [\#56](https://github.com/neo4j/cypher-shell/pull/56)
-- Fixed lack of interactive detection on Windows [\#57](https://github.com/neo4j/cypher-shell/pull/57)
-
-    - Now always uses interactive mode on Windows by default
-    - If non-interactive mode is desired (for scripting) then a new flag `--non-interactive` has been added
-- Insist that username is not empty [\#67](https://github.com/neo4j/cypher-shell/pull/67)
-- Fallback to plain `bolt://` when url scheme is `bolt+routing://` [\#69](https://github.com/neo4j/cypher-shell/pull/69)
