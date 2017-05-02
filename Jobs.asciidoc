@@ -1,12 +1,11 @@
-== We ARE looking for YOU in lovely Malmö, Sweden
+== We ARE looking for YOU
 
-Please apply via https://www.linkedin.com/jobs2/view/13457323?ref=neotech[LinkedIn].
+Please apply by following process required at our https://neo4j.com/jobs/[Job page] or via https://www.linkedin.com/jobs2/view/13457323?ref=neotech[LinkedIn].
 
-Currently open positions for developers in Malmö, Sweden only (you can commute, e.g. from Copenhagen)
+We have many open positions for developers in Malmö (Sweden) and London (you can of course commute from nearby cities, e.g. from Copenhagen for Malmö). Please checkout our https://neo4j.com/jobs/[Job page] for more detailed job descriptions.
 
 === Software Developer
 
-image:https://upload.wikimedia.org/wikipedia/commons/c/c9/Animated-Flag-Sweden.gif[alt="Swedish Flag",width="200"]
 
 ----
 MATCH (you:Developer)-[:HAS_EXP]->(exp:Experience), (you)-[:HAS_SKILL|HAS_INTEREST]->(s:Skill)
@@ -18,15 +17,13 @@ WHERE (team)-[:LIKES]->(you)
 RETURN you
 ----
 
-We're looking for a:
-
-- several Software Developers
-- a Frontend Developer
-- a QA Engineer
+We're looking for several Software Developers. Please checkout our https://neo4j.com/jobs/[Job page] for positions open and requirement for each position.
  
 Here at http://neotechnology.com[Neo Technology], makers of the world’s leading graph database http://neo4j.org[Neo4j], we’re looking for software engineers with a passion for computing science. If you’re a recent graduate with a Bachelor’s or Master’s degree in Computing Science (or similar) or have up to 3 years of software development experience under your belt, and if you enjoy data structures, algorithms, concurrent programming and want to help grow Neo4j into the world’s leading database then we should talk.
 
-As a software engineer at Neo Technology you’ll be working in the core of Neo4j. Based at our https://goo.gl/maps/mz3a1[engineering HQ in Malmö, Sweden], and with an exceptional international team that stretches from New Zealand to Silicon Valley you’ll be working with some of the smartest, most varied and fun people in the industry.
+As a software engineer at Neo Technology you’ll be working in the core of Neo4j. Mostly based at our https://goo.gl/maps/mz3a1[engineering HQ in Malmö, Sweden], and with an exceptional international team that stretches from New Zealand to Silicon Valley you’ll be working with some of the smartest, most varied and fun people in the industry.
+
+image:https://upload.wikimedia.org/wikipedia/commons/c/c9/Animated-Flag-Sweden.gif[alt="Swedish Flag",width="200"]
 
 ++++
 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2253.4740681833205!2d12.994036849999992!3d55.61116639999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4653a3f88fcb575b%3A0x258f6dde97c9cb49!2sMinc+I+Sverige+AB!5e0!3m2!1sen!2s!4v1395600222595" width="400" height="300" frameborder="0" style="border:0"></iframe>
@@ -44,14 +41,6 @@ You’ll be coding mostly in Java (with a little JavaScript and Scala) so reason
 You’ll need a warm and fun attitude and a sense of exploration since Neo4j is going places no software has gone before, and it’s going to be a thrilling ride.
 
 
-=== Other Positions
+=== Open Positions
 
-For other positions, please see our http://neotechnology.com/jobs[official jobs page]:
-
-* Support Engineering Manager (US)
-* (Inside) Sales Executive (US, London)
-* Director of Demand Generation (US)
-* Enterprise Sales Executives Major Accounts (US)
-* Director of Alliances and Professional Services (US)
-* Data Scientist (US)
-* Pre-sales Engineer (US)
+For open positions based in Malmö (Sweden), London, US and possibly other countries all over the world, please check out our http://neotechnology.com/jobs[official jobs page]
