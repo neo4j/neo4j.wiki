@@ -1,3 +1,43 @@
+## 3.1.4
+
+
+### Kernel
+
+- Cluster has ability to recover from half-applied constraint [\#9068](https://github.com/neo4j/neo4j/pull/9068)
+- Allow skip bad entries logging during import [\#9103](https://github.com/neo4j/neo4j/pull/9103)
+- Resolves a deadlock scenario applying constraint [\#9110](https://github.com/neo4j/neo4j/pull/9110)
+- Avoid multiple attempt to open same index on log summary in IndexingService [\#9188](https://github.com/neo4j/neo4j/pull/9188)
+- Utilizes available memory and imports multiple types at a time [\#9216](https://github.com/neo4j/neo4j/pull/9216)
+- Disable IOLimiter on checkpoint scheduler stop [\#9218](https://github.com/neo4j/neo4j/pull/9218)
+- listQueries displays startime in UTC [\#9238](https://github.com/neo4j/neo4j/pull/9238)
+- Allow concurrent index drops during indexes forcing operation [\#9263](https://github.com/neo4j/neo4j/pull/9263)
+
+### Cypher
+
+- Predicates on shortest path and optional match [\#9156](https://github.com/neo4j/neo4j/pull/9156)
+- LOAD CSV WITH HEADERS from empty file [\#9183](https://github.com/neo4j/neo4j/pull/9183)
+- Floating point comparisons by scaling up precision [\#9222](https://github.com/neo4j/neo4j/pull/9222)
+
+### Packaging
+
+- neo4j package now depends on cypher-shell package instead of bundling it [\#9208](https://github.com/neo4j/neo4j/pull/9208)
+
+### Causal Clustering
+
+- Improve transaction streaming [\#9070](https://github.com/neo4j/neo4j/pull/9070)
+
+### Tools
+
+- `neo4j-admin` commands can now be given additional heap by specifying the `HEAP_SIZE` variable. [\#9228](https://github.com/neo4j/neo4j/pull/9228)
+
+### Docker
+
+- Configuration can be set from environment variables [\#83](https://github.com/neo4j/docker-neo4j/pull/83)
+
+### Misc
+
+- Ability to configure import input data buffer size using `--read-buffer-size` [\#9107](https://github.com/neo4j/neo4j/pull/9107)
+
 
 ## 3.1.3
 
