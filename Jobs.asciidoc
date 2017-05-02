@@ -1,6 +1,6 @@
 == We ARE looking for YOU
 
-Please apply by following process required at our https://neo4j.com/jobs/[Job page] or via https://www.linkedin.com/jobs2/view/13457323?ref=neotech[LinkedIn].
+Please apply by following process required at our https://neo4j.com/jobs/[Job page] or via https://www.linkedin.com/company-beta/828370/jobs/[LinkedIn].
 
 We have many open positions for developers in Malmö (Sweden) and London (you can of course commute from nearby cities, e.g. from Copenhagen for Malmö). Please checkout our https://neo4j.com/jobs/[Job page] for more detailed job descriptions.
 
