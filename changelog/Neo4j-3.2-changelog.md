@@ -1,12 +1,17 @@
 
+## 3.2.0-rc3
+
+
+### Packaging
+
+- Inlcude cypher-enterprise-parent in ease manifest [\#9308](https://github.com/neo4j/neo4j/pull/9308)
+
 ## 3.2.0-rc2
 
 
 ### Kernel
 
-- Cluster has ability to recover from half-applied constraint [\#9068](https://github.com/neo4j/neo4j/pull/9068)
 - listQueries displays startime in UTC [\#9238](https://github.com/neo4j/neo4j/pull/9238)
-- Allow concurrent index drops during indexes forcing operation [\#9263](https://github.com/neo4j/neo4j/pull/9263)
 
 ### Security
 
