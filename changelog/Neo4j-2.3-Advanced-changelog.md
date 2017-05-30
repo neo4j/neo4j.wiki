@@ -1,6 +1,24 @@
-## 2.3.11
+## 2.3.12
 
 ###### Not yet released
+
+
+## 2.3.11
+
+
+### Kernel
+
+- Don't cache unchanged records in DirectRecordAccess [\#9386](https://github.com/neo4j/neo4j/pull/9386)
+
+### Cypher
+
+- Fixed an unnecessary error when loading an empty file using LOAD CSV WITH HEADERS [\#9183](https://github.com/neo4j/neo4j/pull/9183)
+- Fixed error with accessing maps and lists with null, so it now evaluates to null instead [\#9272](https://github.com/neo4j/neo4j/pull/9272)
+
+### Docker
+
+- Configuration can be set from environment variables [\#83](https://github.com/neo4j/docker-neo4j/pull/83)
+- Fixed issue which prevented `dbms.mode=ARBITER` from working [\#89](https://github.com/neo4j/docker-neo4j/pull/89)
 
 ## 2.3.10
 
