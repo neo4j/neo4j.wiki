@@ -1,3 +1,36 @@
+
+## 3.1.5
+
+
+### Kernel
+
+- Lowers batch size of input-reading stages in import [\#9341](https://github.com/neo4j/neo4j/pull/9341)
+- Don't cache unchanged records in DirectRecordAccess [\#9386](https://github.com/neo4j/neo4j/pull/9386)
+- Close statement acquired during getRelationshipTypeById call in StandardRelationshipActions [\#9399](https://github.com/neo4j/neo4j/pull/9399)
+- Fix out-of-bounds issue when applying fixed-reference high-limit format records during recovery or cluster store-copy. Bumps transaction log version. [\#9427](https://github.com/neo4j/neo4j/pull/9427)
+
+### Cypher
+
+- Fixed error with accessing maps and lists with null, so it now evaluates to null instead [\#9272](https://github.com/neo4j/neo4j/pull/9272)
+- Fixes bug which materializes as a `None.get` stacktrace, typically by Cypher queries involving nested list/map/pattern comprehensions. [\#9389](https://github.com/neo4j/neo4j/pull/9389)
+
+### Security
+
+- List correct roles for dbms procedures [\#9294](https://github.com/neo4j/neo4j/pull/9294)
+- Fixed so a user whose credentials have expired aren't allowed to call procedures apart from `changePassword` and `showCurrentUser` [\#9296](https://github.com/neo4j/neo4j/pull/9296)
+
+### High Availability
+
+- Internal restarts no longer break bolt connections [\#9451](https://github.com/neo4j/neo4j/pull/9451)
+
+### Causal Clustering
+
+- Fixes issue where a cluster seeded with an empty store would occasionally fail to start [\#9424](https://github.com/neo4j/neo4j/pull/9424)
+
+### Docker
+
+- Fixed issue which prevented `dbms.mode=ARBITER` from working [\#89](https://github.com/neo4j/docker-neo4j/pull/89)
+
 ## 3.1.4
 
 
@@ -7,7 +40,7 @@
 - Allow skip bad entries logging during import [\#9103](https://github.com/neo4j/neo4j/pull/9103)
 - Resolves a deadlock scenario applying constraint [\#9110](https://github.com/neo4j/neo4j/pull/9110)
 - Avoid multiple attempt to open same index on log summary in IndexingService [\#9188](https://github.com/neo4j/neo4j/pull/9188)
-- Utilizes available memory and imports multiple types at a time [\#9216](https://github.com/neo4j/neo4j/pull/9216)
+- Utilizes available off-heap memory and imports relationships for multiple types at a time. Maximum amount of memory is by default to use 90% of free memory on the machine, but can be explicitly overridden using `--max-memory` option in `neo4j-import`. [\#9216](https://github.com/neo4j/neo4j/pull/9216)
 - Disable IOLimiter on checkpoint scheduler stop [\#9218](https://github.com/neo4j/neo4j/pull/9218)
 - listQueries displays startime in UTC [\#9238](https://github.com/neo4j/neo4j/pull/9238)
 - Allow concurrent index drops during indexes forcing operation [\#9263](https://github.com/neo4j/neo4j/pull/9263)
@@ -15,7 +48,7 @@
 ### Cypher
 
 - Predicates on shortest path and optional match [\#9156](https://github.com/neo4j/neo4j/pull/9156)
-- LOAD CSV WITH HEADERS from empty file [\#9183](https://github.com/neo4j/neo4j/pull/9183)
+- Fixed an unnecessary error when loading an empty file using LOAD CSV WITH HEADERS [\#9183](https://github.com/neo4j/neo4j/pull/9183)
 - Floating point comparisons by scaling up precision [\#9222](https://github.com/neo4j/neo4j/pull/9222)
 
 ### Packaging
@@ -37,7 +70,6 @@
 ### Misc
 
 - Ability to configure import input data buffer size using `--read-buffer-size` [\#9107](https://github.com/neo4j/neo4j/pull/9107)
-
 
 ## 3.1.3
 
@@ -120,6 +152,7 @@
 ### Causal Clustering
 
 - Seeding a new member of an idle cluster using a backup from that idle cluster could fail. [\#8570](https://github.com/neo4j/neo4j/pull/8570)
+- Move cluster state to data directory, was previously under graph.db. [\#8695](https://github.com/neo4j/neo4j/pull/8695)
 - Fixes problem where running out of disk space when appending to the Raft log would cause recovery to fail. [\#8726](https://github.com/neo4j/neo4j/pull/8726)
 - Fix issue recovering skips in raft log. [\#8866](https://github.com/neo4j/neo4j/pull/8866)
 - Core members can refuse to become leaders [\#8889](https://github.com/neo4j/neo4j/pull/8889)
