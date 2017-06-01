@@ -13,6 +13,7 @@
 - Don't cache unchanged records in DirectRecordAccess [\#9386](https://github.com/neo4j/neo4j/pull/9386)
 - Close statement acquired during getRelationshipTypeById call in StandardRelationshipActions [\#9399](https://github.com/neo4j/neo4j/pull/9399)
 - Fix out-of-bounds issue when applying fixed-reference high-limit format records during recovery or cluster store-copy. Bumps transaction log version. [\#9427](https://github.com/neo4j/neo4j/pull/9427)
+- Additional log message and more verbose error message for count store. [\#9431](https://github.com/neo4j/neo4j/pull/9431)
 
 ### Cypher
 
@@ -29,10 +30,15 @@
 - List correct roles for dbms procedures [\#9294](https://github.com/neo4j/neo4j/pull/9294)
 - User with expired credentials can only call procedure to change password and show current user [\#9302](https://github.com/neo4j/neo4j/pull/9302)
 
+### High Availability
+
+- Internal restarts no longer break bolt connections [\#9451](https://github.com/neo4j/neo4j/pull/9451)
+
 ### Causal Clustering
 
 - Makes Hazelcast timeouts depend on leader_election_timeout [\#9396](https://github.com/neo4j/neo4j/pull/9396)
 - It is now possible to cleanly shutdown CC instances before they join the cluster [\#9423](https://github.com/neo4j/neo4j/pull/9423)
+- Fixes issue where a cluster seeded with an empty store would occasionally fail to start [\#9424](https://github.com/neo4j/neo4j/pull/9424)
 
 ### Tools
 
@@ -67,6 +73,7 @@
 - Fix unstable guide pagination [\#555](https://github.com/neo4j/neo4j-browser/pull/555)
 - Fix missing auth headers on local `:GET`, `:POST` etc command requests [\#559](https://github.com/neo4j/neo4j-browser/pull/559)
 - Fix cursor sometimes resetting to start position [\#561](https://github.com/neo4j/neo4j-browser/pull/561)
+- Parse server config duration strings correctly [\#563](https://github.com/neo4j/neo4j-browser/pull/563)
 
 ### Bolt Server
 
@@ -80,6 +87,10 @@
 ### Docker
 
 - Fixed issue which prevented `dbms.mode=ARBITER` from working [\#89](https://github.com/neo4j/docker-neo4j/pull/89)
+
+### Misc
+
+- Fixed output of 'time settings' in `dbms.listConfig` and JMX [\#9442](https://github.com/neo4j/neo4j/pull/9442)
 
 ## 3.2.0-rc2
 
