@@ -12,6 +12,7 @@
 ### Cypher
 
 - Fixed error with accessing maps and lists with null, so it now evaluates to null instead [\#9272](https://github.com/neo4j/neo4j/pull/9272)
+- Reverted a planner cost model calculation fix that was taking into account multiple predicates in a way that caused bad plans and worse performance for some queries [\#9383](https://github.com/neo4j/neo4j/pull/9383)
 - Fixes bug which materializes as a `None.get` stacktrace, typically by Cypher queries involving nested list/map/pattern comprehensions. [\#9389](https://github.com/neo4j/neo4j/pull/9389)
 
 ### Security
