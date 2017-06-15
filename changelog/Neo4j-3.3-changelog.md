@@ -8,7 +8,7 @@
 
 ### Cypher
 
-- Handle OR with indexes [\#9466](https://github.com/neo4j/neo4j/pull/9466)
+- Fix problem with the compiled runtime when solving OR predicates using two index seeks. [\#9466](https://github.com/neo4j/neo4j/pull/9466)
 
 ### High Availability
 
