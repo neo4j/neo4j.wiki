@@ -1,4 +1,39 @@
 
+## 3.3.0-alpha02
+
+
+### Kernel
+
+- Additional log message and more verbose error message for count store. [\#9431](https://github.com/neo4j/neo4j/pull/9431)
+
+### Cypher
+
+- Handle OR with indexes [\#9466](https://github.com/neo4j/neo4j/pull/9466)
+
+### High Availability
+
+- Internal restarts no longer break bolt connections [\#9451](https://github.com/neo4j/neo4j/pull/9451)
+
+### Causal Clustering
+
+- Fixes issue where a cluster seeded with an empty store would occasionally fail to start [\#9424](https://github.com/neo4j/neo4j/pull/9424)
+
+### Config
+
+- Added config settings to specify locations of individual log files [\#9439](https://github.com/neo4j/neo4j/pull/9439)
+
+### Browser
+
+- Parse server config duration strings correctly [\#563](https://github.com/neo4j/neo4j-browser/pull/563)
+
+### Docker
+
+- Fixed setting config values via environment values [\#91](https://github.com/neo4j/docker-neo4j/pull/91)
+
+### Misc
+
+- Fixed output of 'time settings' in `dbms.listConfig` and JMX [\#9442](https://github.com/neo4j/neo4j/pull/9442)
+
 ## 3.3.0-alpha01
 
 
@@ -32,7 +67,7 @@
 - Allow skip bad entries logging during import [\#9103](https://github.com/neo4j/neo4j/pull/9103)
 - Resolves a deadlock scenario applying constraint [\#9110](https://github.com/neo4j/neo4j/pull/9110)
 - Avoid multiple attempt to open same index on log summary in IndexingService [\#9188](https://github.com/neo4j/neo4j/pull/9188)
-- Utilizes available memory and imports multiple types at a time [\#9216](https://github.com/neo4j/neo4j/pull/9216)
+- Utilizes available off-heap memory and imports relationships for multiple types at a time. Maximum amount of memory is by default to use 90% of free memory on the machine, but can be explicitly overridden using `--max-memory` option in `neo4j-import`. [\#9216](https://github.com/neo4j/neo4j/pull/9216)
 - Disable IOLimiter on checkpoint scheduler stop [\#9218](https://github.com/neo4j/neo4j/pull/9218)
 - listQueries displays startime in UTC [\#9238](https://github.com/neo4j/neo4j/pull/9238)
 - Parallel I/O in importer [\#9273](https://github.com/neo4j/neo4j/pull/9273)
