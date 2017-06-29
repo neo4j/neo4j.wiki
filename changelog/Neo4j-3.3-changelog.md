@@ -1,4 +1,38 @@
 
+## 3.3.0-alpha03
+
+
+### Kernel
+
+- Consistency checker now check label scan store for missing entries [\#9513](https://github.com/neo4j/neo4j/pull/9513)
+- Added global page cache hit ratio to metrics [\#9515](https://github.com/neo4j/neo4j/pull/9515)
+- NativeLSS will redo population if did not complete first time [\#9516](https://github.com/neo4j/neo4j/pull/9516)
+- Speed up data linking in importer by increasing parallelism, and allowing out-of-order batch transfer. The linking of data used to account for about half the time of an import, importing the raw unlinked data the other half). Now it typically accounts for far less than that. [\#9542](https://github.com/neo4j/neo4j/pull/9542)
+
+### Cypher
+
+- Add procedures for reading data from manual indexes. Replaces `START n=node:index(...)` and `START r =relationship:index(...)`. [\#9501](https://github.com/neo4j/neo4j/pull/9501)
+- Extended isolateAggregations to handle all expressions with inner scopes [\#9504](https://github.com/neo4j/neo4j/pull/9504)
+- Fix bug around pattern comprehensions [\#9520](https://github.com/neo4j/neo4j/pull/9520)
+- Make sure to not use locking index seeks with read-only queries [\#9521](https://github.com/neo4j/neo4j/pull/9521)
+- Fix issue with the compiled runtimes handling of optional expand when the incoming bound node is null. This change removes support for optional expand entirely from the compiled runtime. [\#9524](https://github.com/neo4j/neo4j/pull/9524)
+- Fix issue with PruningVarExpander not checking for projected dependencies. [\#9532](https://github.com/neo4j/neo4j/pull/9532)
+- Fix issue where a combination of `DELETE`, `OPTIONAL MATCH` and `DISTINCT`, caused the query to fail. [\#9533](https://github.com/neo4j/neo4j/pull/9533)
+- Fix a null pointer error with InputPosition [\#9538](https://github.com/neo4j/neo4j/pull/9538)
+
+### Security
+
+- Enable support for logging in with sAMAccountName (`dbms.security.ldap.authentication.use_samaccountname=true`) instead of distinguished name to ldap server , requires setting `dbms.security.ldap.authorization.system_username` and `dbms.security.ldap.authorization.system_password` [\#9410](https://github.com/neo4j/neo4j/pull/9410)
+- Unified SSL support and secure cluster communications [\#9464](https://github.com/neo4j/neo4j/pull/9464)
+
+### Causal Clustering
+
+- Fix discovery listen address ignored [\#9530](https://github.com/neo4j/neo4j/pull/9530)
+
+### Misc
+
+- License Lucene Index Upgrade as GPL [\#9529](https://github.com/neo4j/neo4j/pull/9529)
+
 ## 3.3.0-alpha02
 
 
@@ -296,6 +330,7 @@
     - code `3`: backup succeeded but consistency check found inconsistencies
 - exit with error when unrecognized arguments are given to `neo4j-admin` [\#9038](https://github.com/neo4j/neo4j/pull/9038)
 - Added `--version` argument to `neo4j-admin` and `neo4j` commands [\#9102](https://github.com/neo4j/neo4j/pull/9102)
+- `neo4j-import`: Ability to configure import input data buffer size using `--read-buffer-size` [\#9107](https://github.com/neo4j/neo4j/pull/9107)
 - Renamed `neo4j-admin version` to `neo4j-admin store-info` [\#9126](https://github.com/neo4j/neo4j/pull/9126)
 - Added additional arguments to `neo4j-admin import` to match capabilities in `neo4j-import` [\#9360](https://github.com/neo4j/neo4j/pull/9360)
 
@@ -412,7 +447,6 @@
 - `neo4j-admin` help now has better formatting [\#8904](https://github.com/neo4j/neo4j/pull/8904)
 - removed extra space from log messages [\#8958](https://github.com/neo4j/neo4j/pull/8958)
 - Show allocated memory and page hits/faults in `dbms.listQueries` [\#9037](https://github.com/neo4j/neo4j/pull/9037)
-- Ability to configure import input data buffer size using `--read-buffer-size` [\#9107](https://github.com/neo4j/neo4j/pull/9107)
 - Neo4j now exits with code 0 for SIGINT and SIGTERM [\#9108](https://github.com/neo4j/neo4j/pull/9108)
 
     
