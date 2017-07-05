@@ -1,4 +1,66 @@
 
+## 3.2.2
+
+
+### Kernel
+
+- Reduce the probability of getting false positive deadlocks from the Forseti lock manager used by default in Enterprise Edition [\#9465](https://github.com/neo4j/neo4j/pull/9465)
+- Consistency checker now check label scan store for missing entries [\#9513](https://github.com/neo4j/neo4j/pull/9513)
+- Added global page cache hit ratio to metrics [\#9515](https://github.com/neo4j/neo4j/pull/9515)
+- NativeLSS will redo population if did not complete first time [\#9516](https://github.com/neo4j/neo4j/pull/9516)
+- Wait for open calls to finish on index drop and close [\#9569](https://github.com/neo4j/neo4j/pull/9569)
+- Cleanup confusing import tool config related options. [\#9574](https://github.com/neo4j/neo4j/pull/9574)
+- Fixes issue where large import would try to allocate array larger than Integer.MAX_VALUE and fail. IdMapper memory usage slightly reduced for large imports too. [\#9577](https://github.com/neo4j/neo4j/pull/9577)
+- Doesn't throw on removing non existent property in batch inserter. [\#9587](https://github.com/neo4j/neo4j/pull/9587)
+
+### Cypher
+
+- Fix problem with the compiled runtime when solving OR predicates using two index seeks. [\#9466](https://github.com/neo4j/neo4j/pull/9466)
+- Extended isolateAggregations to handle all expressions with inner scopes [\#9504](https://github.com/neo4j/neo4j/pull/9504)
+- Fix bug around pattern comprehensions [\#9520](https://github.com/neo4j/neo4j/pull/9520)
+- Make sure to not use locking index seeks with read-only queries [\#9521](https://github.com/neo4j/neo4j/pull/9521)
+- Fix issue with the compiled runtimes handling of optional expand when the incoming bound node is null. This change removes support for optional expand entirely from the compiled runtime. [\#9524](https://github.com/neo4j/neo4j/pull/9524)
+- Fix issue with PruningVarExpander not checking for projected dependencies. [\#9532](https://github.com/neo4j/neo4j/pull/9532)
+- Fix issue where a combination of `DELETE`, `OPTIONAL MATCH` and `DISTINCT`, caused the query to fail. [\#9533](https://github.com/neo4j/neo4j/pull/9533)
+- Fix a null pointer error with InputPosition [\#9538](https://github.com/neo4j/neo4j/pull/9538)
+- Fix for queries combining limit and aggregation in the compiled runtime. [\#9581](https://github.com/neo4j/neo4j/pull/9581)
+
+### Security
+
+- Enable support for logging in with sAMAccountName (`dbms.security.ldap.authentication.use_samaccountname=true`) instead of distinguished name to ldap server , requires setting `dbms.security.ldap.authorization.system_username` and `dbms.security.ldap.authorization.system_password` [\#9410](https://github.com/neo4j/neo4j/pull/9410)
+- Unified SSL support and secure cluster communications [\#9464](https://github.com/neo4j/neo4j/pull/9464)
+
+### High Availability
+
+- HA IPv6 support [\#9598](https://github.com/neo4j/neo4j/pull/9598)
+
+### Causal Clustering
+
+- Fix discovery listen address ignored [\#9530](https://github.com/neo4j/neo4j/pull/9530)
+
+### Browser
+
+- Introduce fetching client configuration from a remote JSON file [\#552](https://github.com/neo4j/neo4j-browser/pull/552)
+- Add cluster role, db filename and total store size to sidebar [\#566](https://github.com/neo4j/neo4j-browser/pull/566)
+- Add dark theme [\#581](https://github.com/neo4j/neo4j-browser/pull/581)
+- Only display truthy connection data in the browser title [\#585](https://github.com/neo4j/neo4j-browser/pull/585)
+- Save/Edit favorite in editor [\#593](https://github.com/neo4j/neo4j-browser/pull/593)
+- Add support for setting browser `:config` with objects [\#594](https://github.com/neo4j/neo4j-browser/pull/594)
+- Fix sluggish experience when having hundreds of thousands meta items [\#595](https://github.com/neo4j/neo4j-browser/pull/595)
+- Fix app break when no events in UDC state [\#598](https://github.com/neo4j/neo4j-browser/pull/598)
+- Fixes mapping issue when using :sysinfo with HA [\#599](https://github.com/neo4j/neo4j-browser/pull/599)
+- Honor url whitelist when fetching remote grass files [\#600](https://github.com/neo4j/neo4j-browser/pull/600)
+- Bring back `:style` command [\#602](https://github.com/neo4j/neo4j-browser/pull/602)
+- Don't add repeated executed commands to history [\#609](https://github.com/neo4j/neo4j-browser/pull/609)
+
+### Docker
+
+- Fixed setting config values via environment values [\#91](https://github.com/neo4j/docker-neo4j/pull/91)
+
+### Misc
+
+- License Lucene Index Upgrade as GPL [\#9529](https://github.com/neo4j/neo4j/pull/9529)
+
 ## 3.2.1
 
 
@@ -129,7 +191,7 @@
 
 - Resolves a deadlock scenario applying constraint [\#9110](https://github.com/neo4j/neo4j/pull/9110)
 - Avoid multiple attempt to open same index on log summary in IndexingService [\#9188](https://github.com/neo4j/neo4j/pull/9188)
-- Utilizes available memory and imports multiple types at a time [\#9216](https://github.com/neo4j/neo4j/pull/9216)
+- Utilizes available off-heap memory and imports relationships for multiple types at a time. Maximum amount of memory is by default to use 90% of free memory on the machine, but can be explicitly overridden using `--max-memory` option in `neo4j-import`. [\#9216](https://github.com/neo4j/neo4j/pull/9216)
 - Disable IOLimiter on checkpoint scheduler stop [\#9218](https://github.com/neo4j/neo4j/pull/9218)
 
 ### Cypher
@@ -150,6 +212,10 @@
 
 - neo4j package now depends on cypher-shell package instead of bundling it [\#9208](https://github.com/neo4j/neo4j/pull/9208)
 
+### Tools
+
+- `neo4j-import`: Ability to configure import input data buffer size using `--read-buffer-size` [\#9107](https://github.com/neo4j/neo4j/pull/9107)
+
 ### Browser
 
 - Pre-release of rewritten version of Neo4j Browser. [\#380](https://github.com/neo4j/neo4j-browser/pull/380)
@@ -157,10 +223,6 @@
 ### Docker
 
 - Configuration can be set from environment variables [\#83](https://github.com/neo4j/docker-neo4j/pull/83)
-
-### Misc
-
-- Ability to configure import input data buffer size using `--read-buffer-size` [\#9107](https://github.com/neo4j/neo4j/pull/9107)
 
 ## 3.2.0-alpha08
 
