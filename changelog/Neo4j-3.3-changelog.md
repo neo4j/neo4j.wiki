@@ -1,9 +1,60 @@
 
+## 3.3.0-alpha04
+
+
+### Kernel
+
+- Speed up data linking in importer by increasing parallelism, and allowing out-of-order batch transfer [\#9564](https://github.com/neo4j/neo4j/pull/9564)
+- Wait for open calls to finish on index drop and close [\#9569](https://github.com/neo4j/neo4j/pull/9569)
+- Improved JMX disk usage information [\#9572](https://github.com/neo4j/neo4j/pull/9572)
+- Cleanup confusing import tool config related options. [\#9574](https://github.com/neo4j/neo4j/pull/9574)
+- Fixes issue where large import would try to allocate array larger than Integer.MAX_VALUE and fail. IdMapper memory usage slightly reduced for large imports too. [\#9577](https://github.com/neo4j/neo4j/pull/9577)
+- Doesn't throw on removing non existent property in batch inserter. [\#9587](https://github.com/neo4j/neo4j/pull/9587)
+- Invokes afterRollback on tx event handlers with failing beforeCommit [\#9605](https://github.com/neo4j/neo4j/pull/9605)
+- The importer now accepts long values for the bad tolerance parameter. [\#9612](https://github.com/neo4j/neo4j/pull/9612)
+- Fix broken label scan store for read only slaves in HA [\#9650](https://github.com/neo4j/neo4j/pull/9650)
+
+### Cypher
+
+- Fix for queries combining limit and aggregation in the compiled runtime. [\#9581](https://github.com/neo4j/neo4j/pull/9581)
+- Fix an error that occurred for queries trying to query for an indexed list property in the compiled runtime. [\#9593](https://github.com/neo4j/neo4j/pull/9593)
+- Fixes bug which materializes as a None.get stacktrace, typically by Cypher queries involving nested distinct/list/map/pattern comprehensions. [\#9604](https://github.com/neo4j/neo4j/pull/9604)
+
+### High Availability
+
+- HA IPv6 support [\#9598](https://github.com/neo4j/neo4j/pull/9598)
+- Default HA pull interval should be 10 seconds [\#9639](https://github.com/neo4j/neo4j/pull/9639)
+
+### Causal Clustering
+
+- IPv6 support in causal clustering [\#9620](https://github.com/neo4j/neo4j/pull/9620)
+- Remove disabling of logs in core topology service [\#9633](https://github.com/neo4j/neo4j/pull/9633)
+
+### Browser
+
+- Introduce fetching client configuration from a remote JSON file [\#552](https://github.com/neo4j/neo4j-browser/pull/552)
+- Add cluster role, db filename and total store size to sidebar [\#566](https://github.com/neo4j/neo4j-browser/pull/566)
+- Add dark theme [\#581](https://github.com/neo4j/neo4j-browser/pull/581)
+- Only display truthy connection data in the browser title [\#585](https://github.com/neo4j/neo4j-browser/pull/585)
+- Save/Edit favorite in editor [\#593](https://github.com/neo4j/neo4j-browser/pull/593)
+- Add support for setting browser `:config` with objects [\#594](https://github.com/neo4j/neo4j-browser/pull/594)
+- Fix sluggish experience when having hundreds of thousands meta items [\#595](https://github.com/neo4j/neo4j-browser/pull/595)
+- Fix app break when no events in UDC state [\#598](https://github.com/neo4j/neo4j-browser/pull/598)
+- Fixes mapping issue when using :sysinfo with HA [\#599](https://github.com/neo4j/neo4j-browser/pull/599)
+- Honor url whitelist when fetching remote grass files [\#600](https://github.com/neo4j/neo4j-browser/pull/600)
+- Bring back `:style` command [\#602](https://github.com/neo4j/neo4j-browser/pull/602)
+- Don't add repeated executed commands to history [\#609](https://github.com/neo4j/neo4j-browser/pull/609)
+
+### Bolt Server
+
+- Mark UnavailableException with the correct status code [\#9628](https://github.com/neo4j/neo4j/pull/9628)
+
 ## 3.3.0-alpha03
 
 
 ### Kernel
 
+- Reduce the probability of getting false positive deadlocks from the Forseti lock manager used by default in Enterprise Edition [\#9465](https://github.com/neo4j/neo4j/pull/9465)
 - Consistency checker now check label scan store for missing entries [\#9513](https://github.com/neo4j/neo4j/pull/9513)
 - Added global page cache hit ratio to metrics [\#9515](https://github.com/neo4j/neo4j/pull/9515)
 - NativeLSS will redo population if did not complete first time [\#9516](https://github.com/neo4j/neo4j/pull/9516)
