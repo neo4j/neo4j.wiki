@@ -1,4 +1,45 @@
 
+## 3.1.6
+
+
+### Kernel
+
+- Reduce the probability of getting false positive deadlocks from the Forseti lock manager used by default in Enterprise Edition [\#9465](https://github.com/neo4j/neo4j/pull/9465)
+- Wait for open calls to finish on index drop and close [\#9569](https://github.com/neo4j/neo4j/pull/9569)
+- Fixes issue where large import would try to allocate array larger than Integer.MAX_VALUE and fail. IdMapper memory usage slightly reduced for large imports too. [\#9577](https://github.com/neo4j/neo4j/pull/9577)
+- Don't throw on removing non existent property in batch inserter. [\#9587](https://github.com/neo4j/neo4j/pull/9587)
+- Allow checkpoint finder to find transaction after checkpoint in large files [\#9682](https://github.com/neo4j/neo4j/pull/9682)
+- Open legacy index in writable mode for non single instance read only environments [\#9688](https://github.com/neo4j/neo4j/pull/9688)
+
+### Cypher
+
+- Extended isolateAggregations to handle all expressions with inner scopes [\#9504](https://github.com/neo4j/neo4j/pull/9504)
+- Fix bug around pattern comprehensions [\#9520](https://github.com/neo4j/neo4j/pull/9520)
+- Added Procedure for checking if all indexes are online. [\#9676](https://github.com/neo4j/neo4j/pull/9676)
+
+### High Availability
+
+- HA IPv6 support [\#9598](https://github.com/neo4j/neo4j/pull/9598)
+- Restore default HA pull interval to 10 seconds [\#9639](https://github.com/neo4j/neo4j/pull/9639)
+
+### Causal Clustering
+
+- IPv6 support in causal clustering [\#9620](https://github.com/neo4j/neo4j/pull/9620)
+- Remove disabling of logs in core topology service [\#9633](https://github.com/neo4j/neo4j/pull/9633)
+- Resolve on connect in NonBlockingChannel [\#9679](https://github.com/neo4j/neo4j/pull/9679)
+
+### Bolt Server
+
+- Mark UnavailableException with the correct status code [\#9628](https://github.com/neo4j/neo4j/pull/9628)
+
+### Docker
+
+- Fixed setting config values via environment values [\#91](https://github.com/neo4j/docker-neo4j/pull/91)
+
+### Misc
+
+- License Lucene Index Upgrade as GPL [\#9529](https://github.com/neo4j/neo4j/pull/9529)
+
 ## 3.1.5
 
 
@@ -62,15 +103,12 @@
 
 ### Tools
 
+- `neo4j-import`: Ability to configure import input data buffer size using `--read-buffer-size` [\#9107](https://github.com/neo4j/neo4j/pull/9107)
 - `neo4j-admin` commands can now be given additional heap by specifying the `HEAP_SIZE` variable. [\#9228](https://github.com/neo4j/neo4j/pull/9228)
 
 ### Docker
 
 - Configuration can be set from environment variables [\#83](https://github.com/neo4j/docker-neo4j/pull/83)
-
-### Misc
-
-- Ability to configure import input data buffer size using `--read-buffer-size` [\#9107](https://github.com/neo4j/neo4j/pull/9107)
 
 ## 3.1.3
 
