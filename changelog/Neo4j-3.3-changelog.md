@@ -1,4 +1,40 @@
 
+## 3.3.0-alpha05
+
+
+### Kernel
+
+- Add additional standard procedure dbms.getTXMetaData to access transactional metadata. [\#9652](https://github.com/neo4j/neo4j/pull/9652)
+- Remove Lucene label scan index [\#9657](https://github.com/neo4j/neo4j/pull/9657)
+- Fix bugs that prevented imports of more than 20 billion nodes from working, in environments where the amount of RAM available to the importer, was close to the amount of RAM required for the import. [\#9659](https://github.com/neo4j/neo4j/pull/9659)
+- The importer can now process datasets that are so big that even the external-to-internal ID map cannot fit in memory [\#9670](https://github.com/neo4j/neo4j/pull/9670)
+- Allow checkpoint finder to find transaction after checkpoint in large files [\#9682](https://github.com/neo4j/neo4j/pull/9682)
+- Open legacy index in writable mode for non single instance read only environments [\#9688](https://github.com/neo4j/neo4j/pull/9688)
+
+### Cypher
+
+- Updates behaviour of comparisons between NaN and other numbers to follow the standard as described in CIP2016-06-14 (Comparability & Equality). [\#9661](https://github.com/neo4j/neo4j/pull/9661)
+
+    
+    Instead of following the IEEE-754 standard, which specifies that any comparison against a NaN should return false, the Cypher behaviour is to return NULL.
+- Fix issue where a combination of SET, OPTIONAL MATCH and DISTINCT, caused the query to fail. [\#9671](https://github.com/neo4j/neo4j/pull/9671)
+- Added Procedure for checking if all indexes are online. [\#9676](https://github.com/neo4j/neo4j/pull/9676)
+- Make sure to LIMIT before EAGER [\#9687](https://github.com/neo4j/neo4j/pull/9687)
+- Removed unnecessary assertion in UNION [\#9730](https://github.com/neo4j/neo4j/pull/9730)
+
+### Security
+
+- Legacy SSL policy must have client_auth set to NONE [\#9681](https://github.com/neo4j/neo4j/pull/9681)
+
+### Causal Clustering
+
+- NoOp lock manager for read replicas [\#9651](https://github.com/neo4j/neo4j/pull/9651)
+- Resolve on connect in NonBlockingChannel [\#9679](https://github.com/neo4j/neo4j/pull/9679)
+
+### Browser
+
+- Make whitelist config for Browser not edition dependent [\#9615](https://github.com/neo4j/neo4j/pull/9615)
+
 ## 3.3.0-alpha04
 
 
@@ -9,7 +45,7 @@
 - Improved JMX disk usage information [\#9572](https://github.com/neo4j/neo4j/pull/9572)
 - Cleanup confusing import tool config related options. [\#9574](https://github.com/neo4j/neo4j/pull/9574)
 - Fixes issue where large import would try to allocate array larger than Integer.MAX_VALUE and fail. IdMapper memory usage slightly reduced for large imports too. [\#9577](https://github.com/neo4j/neo4j/pull/9577)
-- Doesn't throw on removing non existent property in batch inserter. [\#9587](https://github.com/neo4j/neo4j/pull/9587)
+- Don't throw on removing non existent property in batch inserter. [\#9587](https://github.com/neo4j/neo4j/pull/9587)
 - Invokes afterRollback on tx event handlers with failing beforeCommit [\#9605](https://github.com/neo4j/neo4j/pull/9605)
 - The importer now accepts long values for the bad tolerance parameter. [\#9612](https://github.com/neo4j/neo4j/pull/9612)
 - Fix broken label scan store for read only slaves in HA [\#9650](https://github.com/neo4j/neo4j/pull/9650)
@@ -23,7 +59,7 @@
 ### High Availability
 
 - HA IPv6 support [\#9598](https://github.com/neo4j/neo4j/pull/9598)
-- Default HA pull interval should be 10 seconds [\#9639](https://github.com/neo4j/neo4j/pull/9639)
+- Restore default HA pull interval to 10 seconds [\#9639](https://github.com/neo4j/neo4j/pull/9639)
 
 ### Causal Clustering
 
