@@ -1,4 +1,47 @@
 
+## 3.2.3
+
+
+### Kernel
+
+- The importer now accepts long values for the bad tolerance parameter. [\#9612](https://github.com/neo4j/neo4j/pull/9612)
+- Fix broken label scan store for read only slaves in HA [\#9650](https://github.com/neo4j/neo4j/pull/9650)
+- Add additional standard procedure dbms.getTXMetaData to access transactional metadata. [\#9652](https://github.com/neo4j/neo4j/pull/9652)
+- Fix bugs that prevented imports of more than 20 billion nodes from working, in environments where the amount of RAM available to the importer, was close to the amount of RAM required for the import. [\#9659](https://github.com/neo4j/neo4j/pull/9659)
+- The importer can now process datasets that are so big that even the external-to-internal ID map cannot fit in memory [\#9670](https://github.com/neo4j/neo4j/pull/9670)
+- Allow checkpoint finder to find transaction after checkpoint in large files [\#9682](https://github.com/neo4j/neo4j/pull/9682)
+- Open legacy index in writable mode for non single instance read only environments [\#9688](https://github.com/neo4j/neo4j/pull/9688)
+
+### Cypher
+
+- Fix an error that occurred for queries trying to query for an indexed list property in the compiled runtime. [\#9593](https://github.com/neo4j/neo4j/pull/9593)
+- Fixes bug which materializes as a None.get stacktrace, typically by Cypher queries involving nested distinct/list/map/pattern comprehensions. [\#9604](https://github.com/neo4j/neo4j/pull/9604)
+- Fix issue where a combination of SET, OPTIONAL MATCH and DISTINCT, caused the query to fail. [\#9671](https://github.com/neo4j/neo4j/pull/9671)
+- Added Procedure for checking if all indexes are online. [\#9676](https://github.com/neo4j/neo4j/pull/9676)
+- Make sure to LIMIT before EAGER [\#9687](https://github.com/neo4j/neo4j/pull/9687)
+
+### Security
+
+- Legacy SSL policy must have client_auth set to NONE [\#9681](https://github.com/neo4j/neo4j/pull/9681)
+
+### High Availability
+
+- Restore default HA pull interval to 10 seconds [\#9639](https://github.com/neo4j/neo4j/pull/9639)
+
+### Causal Clustering
+
+- IPv6 support in causal clustering [\#9620](https://github.com/neo4j/neo4j/pull/9620)
+- Remove disabling of logs in core topology service [\#9633](https://github.com/neo4j/neo4j/pull/9633)
+- Resolve on connect in NonBlockingChannel [\#9679](https://github.com/neo4j/neo4j/pull/9679)
+
+### Browser
+
+- Make whitelist config for Browser not edition dependent [\#9615](https://github.com/neo4j/neo4j/pull/9615)
+
+### Bolt Server
+
+- Mark UnavailableException with the correct status code [\#9628](https://github.com/neo4j/neo4j/pull/9628)
+
 ## 3.2.2
 
 
@@ -11,7 +54,7 @@
 - Wait for open calls to finish on index drop and close [\#9569](https://github.com/neo4j/neo4j/pull/9569)
 - Cleanup confusing import tool config related options. [\#9574](https://github.com/neo4j/neo4j/pull/9574)
 - Fixes issue where large import would try to allocate array larger than Integer.MAX_VALUE and fail. IdMapper memory usage slightly reduced for large imports too. [\#9577](https://github.com/neo4j/neo4j/pull/9577)
-- Doesn't throw on removing non existent property in batch inserter. [\#9587](https://github.com/neo4j/neo4j/pull/9587)
+- Don't throw on removing non existent property in batch inserter. [\#9587](https://github.com/neo4j/neo4j/pull/9587)
 
 ### Cypher
 
