@@ -1,4 +1,11 @@
 
+## 3.0.11
+
+
+### Kernel
+
+- Open legacy index in writable mode for non single instance read only environments [\#9688](https://github.com/neo4j/neo4j/pull/9688)
+
 ## 3.0.10
 
 
