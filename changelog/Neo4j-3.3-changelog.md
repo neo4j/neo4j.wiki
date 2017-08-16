@@ -1,4 +1,20 @@
 
+## 3.3.0-alpha06
+
+
+### Kernel
+
+- Close statement in node relationships iterable's [\#9752](https://github.com/neo4j/neo4j/pull/9752)
+- Importer option to disallow cache allocation on heap [\#9760](https://github.com/neo4j/neo4j/pull/9760)
+- Reduces peak memory required by importer by 40% [\#9762](https://github.com/neo4j/neo4j/pull/9762)
+- Importer doesn't allocate caches on heap by default [\#9769](https://github.com/neo4j/neo4j/pull/9769)
+- More efficient log rotation checking [\#9774](https://github.com/neo4j/neo4j/pull/9774)
+- Transaction timeout monitor [\#9779](https://github.com/neo4j/neo4j/pull/9779)
+
+### Cypher
+
+- TransactionBoundQueryContext no longer creates new statements [\#9790](https://github.com/neo4j/neo4j/pull/9790)
+
 ## 3.3.0-alpha05
 
 
