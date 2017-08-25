@@ -1,8 +1,32 @@
 
+## 3.3.0-alpha07
+
+
+### Browser
+
+- Use separate thread for running cypher queries [\#591](https://github.com/neo4j/neo4j-browser/pull/591)
+- Fix display of zero length paths [\#604](https://github.com/neo4j/neo4j-browser/pull/604)
+- Fix expand/collapse of plan results in all levels [\#610](https://github.com/neo4j/neo4j-browser/pull/610)
+- Fix cypher result exports [\#611](https://github.com/neo4j/neo4j-browser/pull/611)
+- Fix display of Neo4j integers in Cypher result frames [\#619](https://github.com/neo4j/neo4j-browser/pull/619)
+- Add ability to download a query plan as png [\#624](https://github.com/neo4j/neo4j-browser/pull/624)
+- Fix x overflow in frames with %-width in IE 11 [\#626](https://github.com/neo4j/neo4j-browser/pull/626)
+- Sort keys when inspecting nodes [\#630](https://github.com/neo4j/neo4j-browser/pull/630)
+
+### Misc
+
+- Procedures now close acquired KernelStatements [\#9764](https://github.com/neo4j/neo4j/pull/9764)
+- Importer collects relationships with missing data [\#9796](https://github.com/neo4j/neo4j/pull/9796)
+- Introduce `dbms.setConfigValue` to change dynamic configuration values [\#9812](https://github.com/neo4j/neo4j/pull/9812)
+
 ## 3.3.0-alpha06
 
 
-### Kernel
+### Cypher
+
+- TransactionBoundQueryContext no longer creates new statements [\#9790](https://github.com/neo4j/neo4j/pull/9790)
+
+### Misc
 
 - Close statement in node relationships iterable's [\#9752](https://github.com/neo4j/neo4j/pull/9752)
 - Importer option to disallow cache allocation on heap [\#9760](https://github.com/neo4j/neo4j/pull/9760)
@@ -11,24 +35,12 @@
 - More efficient log rotation checking [\#9774](https://github.com/neo4j/neo4j/pull/9774)
 - Transaction timeout monitor [\#9779](https://github.com/neo4j/neo4j/pull/9779)
 
-### Cypher
-
-- TransactionBoundQueryContext no longer creates new statements [\#9790](https://github.com/neo4j/neo4j/pull/9790)
-
 ## 3.3.0-alpha05
 
 
-### Kernel
-
-- Add additional standard procedure dbms.getTXMetaData to access transactional metadata. [\#9652](https://github.com/neo4j/neo4j/pull/9652)
-- Remove Lucene label scan index [\#9657](https://github.com/neo4j/neo4j/pull/9657)
-- Fix bugs that prevented imports of more than 20 billion nodes from working, in environments where the amount of RAM available to the importer, was close to the amount of RAM required for the import. [\#9659](https://github.com/neo4j/neo4j/pull/9659)
-- The importer can now process datasets that are so big that even the external-to-internal ID map cannot fit in memory [\#9670](https://github.com/neo4j/neo4j/pull/9670)
-- Allow checkpoint finder to find transaction after checkpoint in large files [\#9682](https://github.com/neo4j/neo4j/pull/9682)
-- Open legacy index in writable mode for non single instance read only environments [\#9688](https://github.com/neo4j/neo4j/pull/9688)
-
 ### Cypher
 
+- Add additional standard procedure dbms.getTXMetaData to access transactional metadata. [\#9652](https://github.com/neo4j/neo4j/pull/9652)
 - Updates behaviour of comparisons between NaN and other numbers to follow the standard as described in CIP2016-06-14 (Comparability & Equality). [\#9661](https://github.com/neo4j/neo4j/pull/9661)
 
     
@@ -51,20 +63,16 @@
 
 - Make whitelist config for Browser not edition dependent [\#9615](https://github.com/neo4j/neo4j/pull/9615)
 
+### Misc
+
+- Remove Lucene label scan index [\#9657](https://github.com/neo4j/neo4j/pull/9657)
+- Fix bugs that prevented imports of more than 20 billion nodes from working, in environments where the amount of RAM available to the importer, was close to the amount of RAM required for the import. [\#9659](https://github.com/neo4j/neo4j/pull/9659)
+- The importer can now process datasets that are so big that even the external-to-internal ID map cannot fit in memory [\#9670](https://github.com/neo4j/neo4j/pull/9670)
+- Allow checkpoint finder to find transaction after checkpoint in large files [\#9682](https://github.com/neo4j/neo4j/pull/9682)
+- Open legacy index in writable mode for non single instance read only environments [\#9688](https://github.com/neo4j/neo4j/pull/9688)
+
 ## 3.3.0-alpha04
 
-
-### Kernel
-
-- Speed up data linking in importer by increasing parallelism, and allowing out-of-order batch transfer [\#9564](https://github.com/neo4j/neo4j/pull/9564)
-- Wait for open calls to finish on index drop and close [\#9569](https://github.com/neo4j/neo4j/pull/9569)
-- Improved JMX disk usage information [\#9572](https://github.com/neo4j/neo4j/pull/9572)
-- Cleanup confusing import tool config related options. [\#9574](https://github.com/neo4j/neo4j/pull/9574)
-- Fixes issue where large import would try to allocate array larger than Integer.MAX_VALUE and fail. IdMapper memory usage slightly reduced for large imports too. [\#9577](https://github.com/neo4j/neo4j/pull/9577)
-- Don't throw on removing non existent property in batch inserter. [\#9587](https://github.com/neo4j/neo4j/pull/9587)
-- Invokes afterRollback on tx event handlers with failing beforeCommit [\#9605](https://github.com/neo4j/neo4j/pull/9605)
-- The importer now accepts long values for the bad tolerance parameter. [\#9612](https://github.com/neo4j/neo4j/pull/9612)
-- Fix broken label scan store for read only slaves in HA [\#9650](https://github.com/neo4j/neo4j/pull/9650)
 
 ### Cypher
 
@@ -81,6 +89,10 @@
 
 - IPv6 support in causal clustering [\#9620](https://github.com/neo4j/neo4j/pull/9620)
 - Remove disabling of logs in core topology service [\#9633](https://github.com/neo4j/neo4j/pull/9633)
+
+### Tools
+
+- Cleanup confusing import tool config related options. [\#9574](https://github.com/neo4j/neo4j/pull/9574)
 
 ### Browser
 
@@ -101,16 +113,19 @@
 
 - Mark UnavailableException with the correct status code [\#9628](https://github.com/neo4j/neo4j/pull/9628)
 
+### Misc
+
+- Speed up data linking in importer by increasing parallelism, and allowing out-of-order batch transfer [\#9564](https://github.com/neo4j/neo4j/pull/9564)
+- Wait for open calls to finish on index drop and close [\#9569](https://github.com/neo4j/neo4j/pull/9569)
+- Improved JMX disk usage information [\#9572](https://github.com/neo4j/neo4j/pull/9572)
+- Fixes issue where large import would try to allocate array larger than Integer.MAX_VALUE and fail. IdMapper memory usage slightly reduced for large imports too. [\#9577](https://github.com/neo4j/neo4j/pull/9577)
+- Don't throw on removing non existent property in batch inserter. [\#9587](https://github.com/neo4j/neo4j/pull/9587)
+- Invokes afterRollback on tx event handlers with failing beforeCommit [\#9605](https://github.com/neo4j/neo4j/pull/9605)
+- The importer now accepts long values for the bad tolerance parameter. [\#9612](https://github.com/neo4j/neo4j/pull/9612)
+- Fix broken label scan store for read only slaves in HA [\#9650](https://github.com/neo4j/neo4j/pull/9650)
+
 ## 3.3.0-alpha03
 
-
-### Kernel
-
-- Reduce the probability of getting false positive deadlocks from the Forseti lock manager used by default in Enterprise Edition [\#9465](https://github.com/neo4j/neo4j/pull/9465)
-- Consistency checker now check label scan store for missing entries [\#9513](https://github.com/neo4j/neo4j/pull/9513)
-- Added global page cache hit ratio to metrics [\#9515](https://github.com/neo4j/neo4j/pull/9515)
-- NativeLSS will redo population if did not complete first time [\#9516](https://github.com/neo4j/neo4j/pull/9516)
-- Speed up data linking in importer by increasing parallelism, and allowing out-of-order batch transfer. The linking of data used to account for about half the time of an import, importing the raw unlinked data the other half). Now it typically accounts for far less than that. [\#9542](https://github.com/neo4j/neo4j/pull/9542)
 
 ### Cypher
 
@@ -134,14 +149,15 @@
 
 ### Misc
 
+- Reduce the probability of getting false positive deadlocks from the Forseti lock manager used by default in Enterprise Edition [\#9465](https://github.com/neo4j/neo4j/pull/9465)
+- Consistency checker now check label scan store for missing entries [\#9513](https://github.com/neo4j/neo4j/pull/9513)
+- Added global page cache hit ratio to metrics [\#9515](https://github.com/neo4j/neo4j/pull/9515)
+- NativeLSS will redo population if did not complete first time [\#9516](https://github.com/neo4j/neo4j/pull/9516)
 - License Lucene Index Upgrade as GPL [\#9529](https://github.com/neo4j/neo4j/pull/9529)
+- Speed up data linking in importer by increasing parallelism, and allowing out-of-order batch transfer. The linking of data used to account for about half the time of an import, importing the raw unlinked data the other half). Now it typically accounts for far less than that. [\#9542](https://github.com/neo4j/neo4j/pull/9542)
 
 ## 3.3.0-alpha02
 
-
-### Kernel
-
-- Additional log message and more verbose error message for count store. [\#9431](https://github.com/neo4j/neo4j/pull/9431)
 
 ### Cypher
 
@@ -169,6 +185,7 @@
 
 ### Misc
 
+- Additional log message and more verbose error message for count store. [\#9431](https://github.com/neo4j/neo4j/pull/9431)
 - Fixed output of 'time settings' in `dbms.listConfig` and JMX [\#9442](https://github.com/neo4j/neo4j/pull/9442)
 
 ## 3.3.0-alpha01
@@ -176,46 +193,8 @@
 
 ### Kernel
 
-- Introduce lock acquisition timeout [\#8062](https://github.com/neo4j/neo4j/pull/8062)
-- Add validation of schema and legacy index values: do not allow nulls, values that over exceed lucene max term size, etc. [\#8404](https://github.com/neo4j/neo4j/pull/8404)
-- Use label scan store by default if possible for schema index population [\#8405](https://github.com/neo4j/neo4j/pull/8405)
-- Update legacy indexes to preserve documents sort fields on update [\#8462](https://github.com/neo4j/neo4j/pull/8462)
 - Lower default checkpoint system strain by changing checkpoint interval from 5m to 15m and iops limit from 1000 to 300. [\#8479](https://github.com/neo4j/neo4j/pull/8479)
-- Fix a bug that on rare occasions could lead to leaking paged memory. [\#8499](https://github.com/neo4j/neo4j/pull/8499)
-- Include CPU active time, lock wait time, and query status in ListQueries [\#8527](https://github.com/neo4j/neo4j/pull/8527)
-- Update metrics plugin to resolve all it's external dependency during instantiation. [\#8707](https://github.com/neo4j/neo4j/pull/8707)
 - Storage of labels are generally faster and uses less memory due to a new and native label index. This index is set as the default, but can be changed using `dbms.label_index` setting. No migration is required, but the new label index will be automatically built on the next start-up of a db. [\#8711](https://github.com/neo4j/neo4j/pull/8711)
-- Fix an issue in batch importer where id duplication detection would miss some 1 in 10.000 ids [\#8731](https://github.com/neo4j/neo4j/pull/8731)
-- Remove ability to configure page size. [\#8741](https://github.com/neo4j/neo4j/pull/8741)
-- Makes CSV backslash-escaped quotes parsing optional [\#8789](https://github.com/neo4j/neo4j/pull/8789)
-- 3.2 active queries improvements [\#8826](https://github.com/neo4j/neo4j/pull/8826)
-- Improve legacy index restoreSortFields speed. Fix for GH issue #8840 [\#8887](https://github.com/neo4j/neo4j/pull/8887)
-- dbms.listQueries would now report requestScheme as protocol. [\#8934](https://github.com/neo4j/neo4j/pull/8934)
-- Publish page cache hits metric via metrics plugin [\#8975](https://github.com/neo4j/neo4j/pull/8975)
-- Creating composite indexes or constraints where the same property occurs in more than one position is no longer allowed [\#9032](https://github.com/neo4j/neo4j/pull/9032)
-- Composite uniqueness and NODE KEY [\#9046](https://github.com/neo4j/neo4j/pull/9046)
-
-    
-    * The existing uniqueness constraint has been generalized to multiple properties
-    * A new NODE KEY constraint has been developed combining the features of a composite uniqueness constraint and property existence constraint over one or more properties
-- Overwriting property with same value no longer generates write command [\#9056](https://github.com/neo4j/neo4j/pull/9056)
-- More scalable index logging [\#9063](https://github.com/neo4j/neo4j/pull/9063)
-- Always use latest available commit for lucene index snapshoting [\#9064](https://github.com/neo4j/neo4j/pull/9064)
-- Allow skip bad entries logging during import [\#9103](https://github.com/neo4j/neo4j/pull/9103)
-- Resolves a deadlock scenario applying constraint [\#9110](https://github.com/neo4j/neo4j/pull/9110)
-- Avoid multiple attempt to open same index on log summary in IndexingService [\#9188](https://github.com/neo4j/neo4j/pull/9188)
-- Utilizes available off-heap memory and imports relationships for multiple types at a time. Maximum amount of memory is by default to use 90% of free memory on the machine, but can be explicitly overridden using `--max-memory` option in `neo4j-import`. [\#9216](https://github.com/neo4j/neo4j/pull/9216)
-- Disable IOLimiter on checkpoint scheduler stop [\#9218](https://github.com/neo4j/neo4j/pull/9218)
-- listQueries displays startime in UTC [\#9238](https://github.com/neo4j/neo4j/pull/9238)
-- Parallel I/O in importer [\#9273](https://github.com/neo4j/neo4j/pull/9273)
-- Removes import stage calculating dense nodes [\#9274](https://github.com/neo4j/neo4j/pull/9274)
-- Allow concurrent index drops during indexes forcing operation [\#9276](https://github.com/neo4j/neo4j/pull/9276)
-- Cluster has ability to recover from half-applied constraint [\#9290](https://github.com/neo4j/neo4j/pull/9290)
-- Lowers batch size of input-reading stages in import [\#9341](https://github.com/neo4j/neo4j/pull/9341)
-- Force count store rebuild during store migration [\#9359](https://github.com/neo4j/neo4j/pull/9359)
-- Don't cache unchanged records in DirectRecordAccess [\#9386](https://github.com/neo4j/neo4j/pull/9386)
-- Close statement acquired during getRelationshipTypeById call in StandardRelationshipActions [\#9399](https://github.com/neo4j/neo4j/pull/9399)
-- Fix out-of-bounds issue when applying fixed-reference high-limit format records during recovery or cluster store-copy. Bumps transaction log version. [\#9427](https://github.com/neo4j/neo4j/pull/9427)
 
 ### Cypher
 
@@ -261,6 +240,11 @@
 - Cypher now supports an updated parameter syntax `$param` and it is no longer possible to start symbolic names (variables, property keys, parameter names) with a currency symbol [\#8931](https://github.com/neo4j/neo4j/pull/8931)
 - Update cost for filtering that uses property and label access. [\#8937](https://github.com/neo4j/neo4j/pull/8937)
 - The Cypher planner now supports composite index seeks if there are equality predicates for all properties in the index [\#8977](https://github.com/neo4j/neo4j/pull/8977)
+- Composite uniqueness and NODE KEY [\#9046](https://github.com/neo4j/neo4j/pull/9046)
+
+    
+    * The existing uniqueness constraint has been generalized to multiple properties
+    * A new NODE KEY constraint has been developed combining the features of a composite uniqueness constraint and property existence constraint over one or more properties
 - Improved cypher execution speed on variable length queries where only the distinct pairs of start and end node are of interest. One query to benefit would be `MATCH (a)-[*4..5]->(b) RETURN DISTINCT a, b`. [\#9062](https://github.com/neo4j/neo4j/pull/9062)
 - Allow more granular configuration of literals extraction [\#9093](https://github.com/neo4j/neo4j/pull/9093)
 - It is no longer possible to CREATE or DROP composite uniqueness constraints. To enforce composite uniqueness, we refer to the new NODE KEY constraint. [\#9135](https://github.com/neo4j/neo4j/pull/9135)
@@ -340,6 +324,8 @@
 
 - The master of a two instance cluster will now serve writes on slave failure [\#8986](https://github.com/neo4j/neo4j/pull/8986)
 - Cluster formation decision depends on initial_hosts contents [\#9007](https://github.com/neo4j/neo4j/pull/9007)
+- Always use latest available commit for lucene index snapshoting [\#9064](https://github.com/neo4j/neo4j/pull/9064)
+- Resolves a deadlock scenario applying constraint [\#9110](https://github.com/neo4j/neo4j/pull/9110)
 
 ### Causal Clustering
 
@@ -544,16 +530,47 @@
 
 ### Misc
 
+- Introduce lock acquisition timeout [\#8062](https://github.com/neo4j/neo4j/pull/8062)
+- Add validation of schema and legacy index values: do not allow nulls, values that over exceed lucene max term size, etc. [\#8404](https://github.com/neo4j/neo4j/pull/8404)
+- Use label scan store by default if possible for schema index population [\#8405](https://github.com/neo4j/neo4j/pull/8405)
+- Update legacy indexes to preserve documents sort fields on update [\#8462](https://github.com/neo4j/neo4j/pull/8462)
+- Fix a bug that on rare occasions could lead to leaking paged memory. [\#8499](https://github.com/neo4j/neo4j/pull/8499)
+- Include CPU active time, lock wait time, and query status in ListQueries [\#8527](https://github.com/neo4j/neo4j/pull/8527)
+- Update metrics plugin to resolve all it's external dependency during instantiation. [\#8707](https://github.com/neo4j/neo4j/pull/8707)
+- Fix an issue in batch importer where id duplication detection would miss some 1 in 10.000 ids [\#8731](https://github.com/neo4j/neo4j/pull/8731)
+- Remove ability to configure page size. [\#8741](https://github.com/neo4j/neo4j/pull/8741)
 - Improved hostname resolution for Graphite connections [\#8787](https://github.com/neo4j/neo4j/pull/8787)
+- Makes CSV backslash-escaped quotes parsing optional [\#8789](https://github.com/neo4j/neo4j/pull/8789)
+- 3.2 active queries improvements [\#8826](https://github.com/neo4j/neo4j/pull/8826)
 - Fixes an issue where adding multiple key/value pairs for a node or relationship for a legacy index in separate transactions would duplicate some internal keys by mistake so that the lucene documents wouldn't be seen as empty when it really was empty later on. This would make such documents, which should have been removed, lingering in the index. [\#8862](https://github.com/neo4j/neo4j/pull/8862)
 - Fixes an issue where removing one key from a node or relationship which had multiple keys auto-indexed would remove all other keys for that entity from the auto-index too by mistake. [\#8863](https://github.com/neo4j/neo4j/pull/8863)
+- Improve legacy index restoreSortFields speed. Fix for GH issue #8840 [\#8887](https://github.com/neo4j/neo4j/pull/8887)
 - `neo4j-admin` help now has better formatting [\#8904](https://github.com/neo4j/neo4j/pull/8904)
+- dbms.listQueries would now report requestScheme as protocol. [\#8934](https://github.com/neo4j/neo4j/pull/8934)
 - removed extra space from log messages [\#8958](https://github.com/neo4j/neo4j/pull/8958)
+- Publish page cache hits metric via metrics plugin [\#8975](https://github.com/neo4j/neo4j/pull/8975)
+- Creating composite indexes or constraints where the same property occurs in more than one position is no longer allowed [\#9032](https://github.com/neo4j/neo4j/pull/9032)
 - Show allocated memory and page hits/faults in `dbms.listQueries` [\#9037](https://github.com/neo4j/neo4j/pull/9037)
+- Overwriting property with same value no longer generates write command [\#9056](https://github.com/neo4j/neo4j/pull/9056)
+- More scalable index logging [\#9063](https://github.com/neo4j/neo4j/pull/9063)
+- Allow skip bad entries logging during import [\#9103](https://github.com/neo4j/neo4j/pull/9103)
 - Neo4j now exits with code 0 for SIGINT and SIGTERM [\#9108](https://github.com/neo4j/neo4j/pull/9108)
 
     
     - systemd will no longer report neo4j as `failed` after you do `systemctl stop neo4j`.
     - Hitting Ctrl-C when running `neo4j console` will no longer exit with error if shutdown was performed gracefully.
+- Avoid multiple attempt to open same index on log summary in IndexingService [\#9188](https://github.com/neo4j/neo4j/pull/9188)
+- Utilizes available off-heap memory and imports relationships for multiple types at a time. Maximum amount of memory is by default to use 90% of free memory on the machine, but can be explicitly overridden using `--max-memory` option in `neo4j-import`. [\#9216](https://github.com/neo4j/neo4j/pull/9216)
+- Disable IOLimiter on checkpoint scheduler stop [\#9218](https://github.com/neo4j/neo4j/pull/9218)
+- listQueries displays startime in UTC [\#9238](https://github.com/neo4j/neo4j/pull/9238)
+- Parallel I/O in importer [\#9273](https://github.com/neo4j/neo4j/pull/9273)
+- Removes import stage calculating dense nodes [\#9274](https://github.com/neo4j/neo4j/pull/9274)
+- Allow concurrent index drops during indexes forcing operation [\#9276](https://github.com/neo4j/neo4j/pull/9276)
+- Cluster has ability to recover from half-applied constraint [\#9290](https://github.com/neo4j/neo4j/pull/9290)
+- Lowers batch size of input-reading stages in import [\#9341](https://github.com/neo4j/neo4j/pull/9341)
+- Force count store rebuild during store migration [\#9359](https://github.com/neo4j/neo4j/pull/9359)
 - 3.3 import feature parity [\#9372](https://github.com/neo4j/neo4j/pull/9372)
+- Don't cache unchanged records in DirectRecordAccess [\#9386](https://github.com/neo4j/neo4j/pull/9386)
+- Close statement acquired during getRelationshipTypeById call in StandardRelationshipActions [\#9399](https://github.com/neo4j/neo4j/pull/9399)
 - print environment variables usage as part of help [\#9420](https://github.com/neo4j/neo4j/pull/9420)
+- Fix out-of-bounds issue when applying fixed-reference high-limit format records during recovery or cluster store-copy. Bumps transaction log version. [\#9427](https://github.com/neo4j/neo4j/pull/9427)
