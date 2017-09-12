@@ -1,4 +1,26 @@
 
+## 3.3.0-beta01
+
+
+### Kernel
+
+- Fusion index enabled by default [\#9980](https://github.com/neo4j/neo4j/pull/9980)
+
+### Cypher
+
+- dbms.killQueries now shows if it failed to kill a query [\#9865](https://github.com/neo4j/neo4j/pull/9865)
+- Add procedures for manual indexes [\#9909](https://github.com/neo4j/neo4j/pull/9909)
+
+### Browser
+
+- Fix null not rendering in table view results [\#633](https://github.com/neo4j/neo4j-browser/pull/633)
+- Fix generated query for sidebar meta items named ‘*’ [\#634](https://github.com/neo4j/neo4j-browser/pull/634)
+- Update neo4j-driver to 1.4.0 [\#639](https://github.com/neo4j/neo4j-browser/pull/639)
+
+### Bolt Server
+
+- Bolt message log [\#9698](https://github.com/neo4j/neo4j/pull/9698)
+
 ## 3.3.0-alpha07
 
 
