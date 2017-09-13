@@ -1,4 +1,57 @@
 
+## 3.2.4
+
+
+### Kernel
+
+- Close statement in node relationships iterable's [\#9752](https://github.com/neo4j/neo4j/pull/9752)
+- Importer option to disallow cache allocation on heap [\#9760](https://github.com/neo4j/neo4j/pull/9760)
+- Reduces peak memory required by importer by 40% [\#9762](https://github.com/neo4j/neo4j/pull/9762)
+- Procedures now close acquired KernelStatements [\#9764](https://github.com/neo4j/neo4j/pull/9764)
+- Transaction timeout monitor [\#9779](https://github.com/neo4j/neo4j/pull/9779)
+- Importer collects relationships with missing data [\#9796](https://github.com/neo4j/neo4j/pull/9796)
+- Validate type of fields added to legacy index. [\#9926](https://github.com/neo4j/neo4j/pull/9926)
+- Heavily reduces contention on generating ids [\#9961](https://github.com/neo4j/neo4j/pull/9961)
+- Store highId backwards scan happens only when necessary [\#10022](https://github.com/neo4j/neo4j/pull/10022)
+
+### Cypher
+
+- Removed unnecessary assertion in UNION [\#9730](https://github.com/neo4j/neo4j/pull/9730)
+- TransactionBoundQueryContext no longer creates new statements [\#9790](https://github.com/neo4j/neo4j/pull/9790)
+- dbms.killQueries now shows if it failed to kill a query [\#9865](https://github.com/neo4j/neo4j/pull/9865)
+
+### Packaging
+
+- neo4j.service now waits until network is available before starting [\#9899](https://github.com/neo4j/neo4j/pull/9899)
+
+### Security
+
+- Upgraded shiro-core version to 1.4.0 and  commons-digester to  commons-digester3 3.2. [\#10019](https://github.com/neo4j/neo4j/pull/10019)
+
+    This upgrade is due to a security problem with commons-beanutils-1.8.3. See https://nvd.nist.gov/vuln/detail/CVE-2014-0114 for more details.
+
+### Causal Clustering
+
+- Introduce connect-randomly-to-server-group upstream selection strategy for read replicas. [\#9869](https://github.com/neo4j/neo4j/pull/9869)
+
+    If used this is configured using the causal_clustering.connect-randomly-to-server-group setting.
+- Replication throttling [\#9879](https://github.com/neo4j/neo4j/pull/9879)
+- Free id keeper enhancement [\#9954](https://github.com/neo4j/neo4j/pull/9954)
+
+### Browser
+
+- Use separate thread for running cypher queries [\#591](https://github.com/neo4j/neo4j-browser/pull/591)
+- Fix display of zero length paths [\#604](https://github.com/neo4j/neo4j-browser/pull/604)
+- Fix expand/collapse of plan results in all levels [\#610](https://github.com/neo4j/neo4j-browser/pull/610)
+- Fix cypher result exports [\#611](https://github.com/neo4j/neo4j-browser/pull/611)
+- Fix display of Neo4j integers in Cypher result frames [\#619](https://github.com/neo4j/neo4j-browser/pull/619)
+- Add ability to download a query plan as png [\#624](https://github.com/neo4j/neo4j-browser/pull/624)
+- Fix x overflow in frames with %-width in IE 11 [\#626](https://github.com/neo4j/neo4j-browser/pull/626)
+- Sort keys when inspecting nodes [\#630](https://github.com/neo4j/neo4j-browser/pull/630)
+- Fix null not rendering in table view results [\#633](https://github.com/neo4j/neo4j-browser/pull/633)
+- Fix generated query for sidebar meta items named ‘*’ [\#634](https://github.com/neo4j/neo4j-browser/pull/634)
+- Update neo4j-driver to 1.4.0 [\#639](https://github.com/neo4j/neo4j-browser/pull/639)
+
 ## 3.2.3
 
 
