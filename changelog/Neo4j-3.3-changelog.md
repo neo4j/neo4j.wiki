@@ -4,12 +4,27 @@
 
 ### Kernel
 
+- Validate type of fields added to legacy index. [\#9926](https://github.com/neo4j/neo4j/pull/9926)
+- Heavily reduces contention on generating ids [\#9961](https://github.com/neo4j/neo4j/pull/9961)
 - Fusion index enabled by default [\#9980](https://github.com/neo4j/neo4j/pull/9980)
+- Store highId backwards scan happens only when necessary [\#10022](https://github.com/neo4j/neo4j/pull/10022)
+- Defaults record id batch size to 20 [\#10040](https://github.com/neo4j/neo4j/pull/10040)
 
 ### Cypher
 
 - dbms.killQueries now shows if it failed to kill a query [\#9865](https://github.com/neo4j/neo4j/pull/9865)
 - Add procedures for manual indexes [\#9909](https://github.com/neo4j/neo4j/pull/9909)
+
+### Security
+
+- Upgraded shiro-core version to 1.4.0 and  commons-digester to  commons-digester3 3.2. [\#10019](https://github.com/neo4j/neo4j/pull/10019)
+
+    This upgrade is due to a security problem with commons-beanutils-1.8.3. See https://nvd.nist.gov/vuln/detail/CVE-2014-0114 for more details.
+
+### Causal Clustering
+
+- Replication throttling [\#9879](https://github.com/neo4j/neo4j/pull/9879)
+- Free id keeper enhancement [\#9954](https://github.com/neo4j/neo4j/pull/9954)
 
 ### Browser
 
