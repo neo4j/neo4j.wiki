@@ -1,6 +1,13 @@
 
 ## 3.2.4
 
+—Do not use this release—
+
+We have discovered, regrettably after its release and publish, that Neo4j 3.2.4 contains a bug that can have severe impacts. Neo4j 3.2.4 should not be used.
+
+If you have already upgraded to 3.2.4 – Downgrade to 3.2.3 ASAP.
+
+These changelogs are available for traceability.
 
 ### Kernel
 
