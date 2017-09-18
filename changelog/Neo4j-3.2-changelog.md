@@ -1,13 +1,18 @@
 
+## 3.2.5
+
+
+### Cypher
+
+- Make sure built-in procedures close resources when done [\#10071](https://github.com/neo4j/neo4j/pull/10071)
+
+### Browser
+
+- Fix various bugs in editor Cypher parsing [\#642](https://github.com/neo4j/neo4j-browser/pull/642)
+- Fix Browser not being able to run cypher queries when using TLS and self signed certs [\#644](https://github.com/neo4j/neo4j-browser/pull/644)
+
 ## 3.2.4
 
-—Do not use this release—
-
-We have discovered, regrettably after its release and publish, that Neo4j 3.2.4 contains a bug that can have severe impacts. Neo4j 3.2.4 should not be used.
-
-If you have already upgraded to 3.2.4 – Downgrade to 3.2.3 ASAP.
-
-These changelogs are available for traceability.
 
 ### Kernel
 
