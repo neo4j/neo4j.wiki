@@ -1,4 +1,21 @@
 
+## 3.1.7
+
+
+### Kernel
+
+- Close statement in node relationships iterable's [\#9752](https://github.com/neo4j/neo4j/pull/9752)
+- Procedures now close acquired KernelStatements [\#9764](https://github.com/neo4j/neo4j/pull/9764)
+- Transaction timeout monitor [\#9779](https://github.com/neo4j/neo4j/pull/9779)
+
+### Cypher
+
+- TransactionBoundQueryContext no longer creates new statements [\#9790](https://github.com/neo4j/neo4j/pull/9790)
+
+### Bolt Server
+
+- upgrade jetty server to 9.2 [\#10114](https://github.com/neo4j/neo4j/pull/10114)
+
 ## 3.1.6
 
 
