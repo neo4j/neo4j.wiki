@@ -1,17 +1,26 @@
 
-## 3.2.5
+## 3.2.6
 
 
 ### Cypher
 
-- Make sure built-in procedures close resources when done [\#10071](https://github.com/neo4j/neo4j/pull/10071)
+- Only perform check on conflicting mode when `@PerformsWrites` is present [\#10093](https://github.com/neo4j/neo4j/pull/10093)
+- Shade ASM library to avoid version conflicts in embedded deployments [\#10128](https://github.com/neo4j/neo4j/pull/10128)
 
-### Browser
+### Causal Clustering
 
-- Fix various bugs in editor Cypher parsing [\#642](https://github.com/neo4j/neo4j-browser/pull/642)
-- Fix Browser not being able to run cypher queries when using TLS and self signed certs [\#644](https://github.com/neo4j/neo4j-browser/pull/644)
+- Fix store copy of growing files [\#10105](https://github.com/neo4j/neo4j/pull/10105)
+- Make topology address exception checked [\#10135](https://github.com/neo4j/neo4j/pull/10135)
 
-## 3.2.4
+### Bolt Server
+
+- upgrade jetty server to 9.2 [\#10114](https://github.com/neo4j/neo4j/pull/10114)
+
+### Cypher Shell
+
+- Updated Bolt driver to 1.4.3 [\#104](https://github.com/neo4j/cypher-shell/pull/104)
+
+## 3.2.5
 
 
 ### Kernel
@@ -31,6 +40,7 @@
 - Removed unnecessary assertion in UNION [\#9730](https://github.com/neo4j/neo4j/pull/9730)
 - TransactionBoundQueryContext no longer creates new statements [\#9790](https://github.com/neo4j/neo4j/pull/9790)
 - dbms.killQueries now shows if it failed to kill a query [\#9865](https://github.com/neo4j/neo4j/pull/9865)
+- Make sure built-in procedures close resources when done [\#10071](https://github.com/neo4j/neo4j/pull/10071)
 
 ### Packaging
 
@@ -41,6 +51,7 @@
 - Upgraded shiro-core version to 1.4.0 and  commons-digester to  commons-digester3 3.2. [\#10019](https://github.com/neo4j/neo4j/pull/10019)
 
     This upgrade is due to a security problem with commons-beanutils-1.8.3. See https://nvd.nist.gov/vuln/detail/CVE-2014-0114 for more details.
+- Latest netty and support OpenSSL [\#10062](https://github.com/neo4j/neo4j/pull/10062)
 
 ### Causal Clustering
 
@@ -52,17 +63,8 @@
 
 ### Browser
 
-- Use separate thread for running cypher queries [\#591](https://github.com/neo4j/neo4j-browser/pull/591)
-- Fix display of zero length paths [\#604](https://github.com/neo4j/neo4j-browser/pull/604)
-- Fix expand/collapse of plan results in all levels [\#610](https://github.com/neo4j/neo4j-browser/pull/610)
-- Fix cypher result exports [\#611](https://github.com/neo4j/neo4j-browser/pull/611)
-- Fix display of Neo4j integers in Cypher result frames [\#619](https://github.com/neo4j/neo4j-browser/pull/619)
-- Add ability to download a query plan as png [\#624](https://github.com/neo4j/neo4j-browser/pull/624)
-- Fix x overflow in frames with %-width in IE 11 [\#626](https://github.com/neo4j/neo4j-browser/pull/626)
-- Sort keys when inspecting nodes [\#630](https://github.com/neo4j/neo4j-browser/pull/630)
-- Fix null not rendering in table view results [\#633](https://github.com/neo4j/neo4j-browser/pull/633)
-- Fix generated query for sidebar meta items named ‘*’ [\#634](https://github.com/neo4j/neo4j-browser/pull/634)
-- Update neo4j-driver to 1.4.0 [\#639](https://github.com/neo4j/neo4j-browser/pull/639)
+- Fix various bugs in editor Cypher parsing [\#642](https://github.com/neo4j/neo4j-browser/pull/642)
+- Fix Browser not being able to run cypher queries when using TLS and self signed certs [\#644](https://github.com/neo4j/neo4j-browser/pull/644)
 
 ## 3.2.3
 
