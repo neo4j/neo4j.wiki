@@ -1,4 +1,12 @@
 
+## 3.2.7
+
+
+### Causal Clustering
+
+- Enable hazelcast logging through custom factory [\#10169](https://github.com/neo4j/neo4j/pull/10169)
+- Hazelcast bind any [\#10171](https://github.com/neo4j/neo4j/pull/10171)
+
 ## 3.2.6
 
 
