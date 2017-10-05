@@ -1,4 +1,30 @@
 
+## 3.3.0-rc1
+
+
+### Cypher
+
+- Only perform check on conflicting mode when `@PerformsWrites` is present [\#10093](https://github.com/neo4j/neo4j/pull/10093)
+- Shade ASM library to avoid version conflicts in embedded deployments [\#10128](https://github.com/neo4j/neo4j/pull/10128)
+- Change the behaviour of min and max to not throw exceptions when aggregating values other than numbers and strings. [\#10167](https://github.com/neo4j/neo4j/pull/10167)
+
+### Causal Clustering
+
+- Fix store copy of growing files [\#10105](https://github.com/neo4j/neo4j/pull/10105)
+- Make topology address exception checked [\#10135](https://github.com/neo4j/neo4j/pull/10135)
+- Enable hazelcast logging through custom factory [\#10169](https://github.com/neo4j/neo4j/pull/10169)
+- Hazelcast bind any [\#10171](https://github.com/neo4j/neo4j/pull/10171)
+- Removing the multi-DC flag for refuse-to-be-leader. [\#10207](https://github.com/neo4j/neo4j/pull/10207)
+- Increase catchup client timeout to 20s [\#10208](https://github.com/neo4j/neo4j/pull/10208)
+
+### Tools
+
+- `neo4j-admin restore` now exits with error if directory is not a backup [\#10069](https://github.com/neo4j/neo4j/pull/10069)
+
+### Bolt Server
+
+- upgrade jetty server to 9.2 [\#10114](https://github.com/neo4j/neo4j/pull/10114)
+
 ## 3.3.0-beta02
 
 
@@ -6,6 +32,14 @@
 
 - Fixed planner issue involving distinct together with skip/limit [\#10066](https://github.com/neo4j/neo4j/pull/10066)
 - Make sure built-in procedures close resources when done [\#10071](https://github.com/neo4j/neo4j/pull/10071)
+
+### Security
+
+- Latest netty and support OpenSSL [\#10062](https://github.com/neo4j/neo4j/pull/10062)
+
+### Causal Clustering
+
+- Mark legacy SSL policy settings as deprecated [\#10084](https://github.com/neo4j/neo4j/pull/10084)
 
 ### Browser
 
