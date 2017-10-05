@@ -19,7 +19,7 @@
 
 ### Kernel
 
-- Fix issue https://github.com/neo4j/neo4j/issues/10132
+- Fix issue [\#10132](https://github.com/neo4j/neo4j/issues/10132)
 
 ### Tools
 
