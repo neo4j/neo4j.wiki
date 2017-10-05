@@ -17,6 +17,10 @@
 - Removing the multi-DC flag for refuse-to-be-leader. [\#10207](https://github.com/neo4j/neo4j/pull/10207)
 - Increase catchup client timeout to 20s [\#10208](https://github.com/neo4j/neo4j/pull/10208)
 
+### Kernel
+
+- Fix issue https://github.com/neo4j/neo4j/issues/10132
+
 ### Tools
 
 - `neo4j-admin restore` now exits with error if directory is not a backup [\#10069](https://github.com/neo4j/neo4j/pull/10069)
