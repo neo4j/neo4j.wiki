@@ -2,6 +2,10 @@
 ## 3.2.7
 
 
+### Cypher
+
+- Fix where multiple label predicates are combined with OR [\#10195](https://github.com/neo4j/neo4j/pull/10195)
+
 ### Causal Clustering
 
 - Enable hazelcast logging through custom factory [\#10169](https://github.com/neo4j/neo4j/pull/10169)
