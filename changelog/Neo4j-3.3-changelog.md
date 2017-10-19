@@ -1,6 +1,39 @@
 
+## 3.3.0
+
+
+### Kernel
+
+- Fix online backup of read-only instances with schema and legacy indexes. [\#10202](https://github.com/neo4j/neo4j/pull/10202)
+- Fix a bug that would cause exceptions with the message `The statement has been closed.` when using the traversal API from inside procedures. [\#10206](https://github.com/neo4j/neo4j/pull/10206)
+- Fix a bug where an entity could be temporarily excluded from some index query results if another key indexed on the same entity were removed. [\#10271](https://github.com/neo4j/neo4j/pull/10271)
+
+### Cypher
+
+- Fix where multiple label predicates are combined with OR [\#10195](https://github.com/neo4j/neo4j/pull/10195)
+- Fixes #8201 so shortestPath and allShortestPaths have the right type in WITH clauses [\#10249](https://github.com/neo4j/neo4j/pull/10249)
+- Fixes #9571 where a NullPointerException was thrown [\#10250](https://github.com/neo4j/neo4j/pull/10250)
+
+    when using ORDER BY with null values. Now we give a more comprehensive
+    error message.
+- Fixes #2556 so that a sensible error message is generated when "not" is parsed as a function. [\#10262](https://github.com/neo4j/neo4j/pull/10262)
+
+### Browser
+
+- Autologin to Browser Sync and obey server config `browser.allow_outgoing_connections` [\#641](https://github.com/neo4j/neo4j-browser/pull/641)
+- Fix setting initial password over officially trusted TLS certificates and when encryption is required [\#650](https://github.com/neo4j/neo4j-browser/pull/650)
+- Rename references to Neo4j Technology -> Neo4j, Inc [\#653](https://github.com/neo4j/neo4j-browser/pull/653)
+- In query plan: show signature of the procedure that got called [\#654](https://github.com/neo4j/neo4j-browser/pull/654)
+- In query plan: show the label that has been scanned [\#655](https://github.com/neo4j/neo4j-browser/pull/655)
+- Fix viz bug where boolean captions didn't show up on graph elements [\#657](https://github.com/neo4j/neo4j-browser/pull/657)
+- Add 3rd party LICENSES.txt and NOTICE.txt [\#659](https://github.com/neo4j/neo4j-browser/pull/659)
+
 ## 3.3.0-rc1
 
+
+### Kernel
+
+- Fix issue https://github.com/neo4j/neo4j/issues/10132 [\#10200](https://github.com/neo4j/neo4j/pull/10200)
 
 ### Cypher
 
@@ -16,10 +49,6 @@
 - Hazelcast bind any [\#10171](https://github.com/neo4j/neo4j/pull/10171)
 - Removing the multi-DC flag for refuse-to-be-leader. [\#10207](https://github.com/neo4j/neo4j/pull/10207)
 - Increase catchup client timeout to 20s [\#10208](https://github.com/neo4j/neo4j/pull/10208)
-
-### Kernel
-
-- Fix issue [\#10132](https://github.com/neo4j/neo4j/issues/10132)
 
 ### Tools
 
