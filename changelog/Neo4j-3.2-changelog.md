@@ -2,14 +2,48 @@
 ## 3.2.7
 
 
+### Kernel
+
+- Fix online backup of read-only instances with schema and legacy indexes. [\#10202](https://github.com/neo4j/neo4j/pull/10202)
+- Fix a bug that would cause exceptions with the message `The statement has been closed.` when using the traversal API from inside procedures. [\#10206](https://github.com/neo4j/neo4j/pull/10206)
+- Fix a bug where an entity could be temporarily excluded from some index query results if another key indexed on the same entity were removed. [\#10271](https://github.com/neo4j/neo4j/pull/10271)
+
 ### Cypher
 
 - Fix where multiple label predicates are combined with OR [\#10195](https://github.com/neo4j/neo4j/pull/10195)
+- Fixes #9685 so nested function calls in ELSE inside shorthand CASE works correctly [\#10235](https://github.com/neo4j/neo4j/pull/10235)
+- Fixes #8201 so shortestPath and allShortestPaths have the right type in WITH clauses [\#10249](https://github.com/neo4j/neo4j/pull/10249)
+- Fixes #2556 so that a sensible error message is generated when "not" is parsed as a function. [\#10262](https://github.com/neo4j/neo4j/pull/10262)
+- Fixes #3870 so that null values in a parameter map is ignored on CREATE. [\#10268](https://github.com/neo4j/neo4j/pull/10268)
+- Fixes #10021 so that we can concatenate and reverse lists of mixed types [\#10270](https://github.com/neo4j/neo4j/pull/10270)
+- Fixed bug in shortestPath with predicate depending on multiple patterns [\#10274](https://github.com/neo4j/neo4j/pull/10274)
+- Fixes #6568 so that the error message for missing a colon in the relationship type becomes more helpful. [\#10304](https://github.com/neo4j/neo4j/pull/10304)
+
+### Packaging
+
+- Have systemd treat exit code 143 as success [\#10322](https://github.com/neo4j/neo4j/pull/10322)
+
+    
+    Since java exits with code 143 when stopped the service should treat
+    this as a graceful exit.
 
 ### Causal Clustering
 
 - Enable hazelcast logging through custom factory [\#10169](https://github.com/neo4j/neo4j/pull/10169)
 - Hazelcast bind any [\#10171](https://github.com/neo4j/neo4j/pull/10171)
+
+### Browser
+
+- Autologin to Browser Sync and obey server config `browser.allow_outgoing_connections` [\#641](https://github.com/neo4j/neo4j-browser/pull/641)
+- Fix setting initial password over TLS when encryption is required [\#650](https://github.com/neo4j/neo4j-browser/pull/650)
+- In query plan: show signature of the procedure that got called [\#654](https://github.com/neo4j/neo4j-browser/pull/654)
+- In query plan: show the label that has been scanned [\#655](https://github.com/neo4j/neo4j-browser/pull/655)
+- Fix viz bug where boolean captions didn't show up on graph elements [\#657](https://github.com/neo4j/neo4j-browser/pull/657)
+- Add 3rd party LICENSES.txt and NOTICE.txt [\#659](https://github.com/neo4j/neo4j-browser/pull/659)
+- Remove escaping of characters in tables views [\#661](https://github.com/neo4j/neo4j-browser/pull/661)
+- Add visual feedback when adding new favourite, and enter 'edit favourite' mode. [\#663](https://github.com/neo4j/neo4j-browser/pull/663)
+- Integrate with desktop API [\#664](https://github.com/neo4j/neo4j-browser/pull/664)
+- Show Browser Sync banner when not accepted terms yet [\#669](https://github.com/neo4j/neo4j-browser/pull/669)
 
 ## 3.2.6
 
