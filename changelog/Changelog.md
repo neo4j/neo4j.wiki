@@ -4,12 +4,13 @@ You'll find relevant links to all of these resources on this index page.
 **NOTE:** Neo4j 3.0 and above require Java8.
 
 ### Under development
-* [[Neo4j 3.3|Neo4j-3.3-changelog]]
+* [[Neo4j 3.4|Neo4j-3.4-changelog]]
 
 ### Latest release
-* [[Neo4j 3.2|Neo4j-3.2-changelog]]
+* [[Neo4j 3.3|Neo4j-3.3-changelog]]
 
 ### Older releases
+* [[Neo4j 3.2|Neo4j-3.2-changelog]]
 * [[Neo4j 3.1|Neo4j-3.1-changelog]]
 * [[Neo4j 3.0|Neo4j-3.0-changelog]]
 * [[Neo4j 2.3|Neo4j-2.3-changelogs]]
