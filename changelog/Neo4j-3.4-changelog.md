@@ -10,6 +10,8 @@
 - Allow usage of system timezone for database logs [\#10217](https://github.com/neo4j/neo4j/pull/10217)
 - Enable metrics by default. Make reports csv files rotatable. [\#10267](https://github.com/neo4j/neo4j/pull/10267)
 - Fix a bug where an entity could be temporarily excluded from some index query results if another key indexed on the same entity were removed. [\#10271](https://github.com/neo4j/neo4j/pull/10271)
+- Make the `dbms.checkpoint.iops.limit` setting dynamic so it can be changed at runtime with the `dbms.setConfigValue(setting, value)` procedure [\#10313](https://github.com/neo4j/neo4j/pull/10313)
+- Fix a NullPointerException bug that could disrupt transactions if a transaction event handler was registered in between beforeCommit and afterCommit [\#10330](https://github.com/neo4j/neo4j/pull/10330)
 
 ### Cypher
 
