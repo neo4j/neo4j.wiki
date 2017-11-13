@@ -12,6 +12,7 @@
 - Fix a bug where an entity could be temporarily excluded from some index query results if another key indexed on the same entity were removed. [\#10271](https://github.com/neo4j/neo4j/pull/10271)
 - Make the `dbms.checkpoint.iops.limit` setting dynamic so it can be changed at runtime with the `dbms.setConfigValue(setting, value)` procedure [\#10313](https://github.com/neo4j/neo4j/pull/10313)
 - Fix a NullPointerException bug that could disrupt transactions if a transaction event handler was registered in between beforeCommit and afterCommit [\#10330](https://github.com/neo4j/neo4j/pull/10330)
+- Asynchronously terminated transactions now immediately release their locks, so others can make progress [\#10389](https://github.com/neo4j/neo4j/pull/10389)
 
 ### Cypher
 
@@ -43,6 +44,7 @@
     
     Since java exits with code 143 when stopped the service should treat
     this as a graceful exit.
+- Fixed broken service installation for paths with spaces on Windows [\#10407](https://github.com/neo4j/neo4j/pull/10407)
 
 ### Causal Clustering
 
