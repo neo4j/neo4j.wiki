@@ -1,4 +1,35 @@
 
+## 3.4.0-alpha02
+
+
+### Kernel
+
+- Fix a bug that prevented page cache metrics from the Causal Cluster replication from being reported [\#10347](https://github.com/neo4j/neo4j/pull/10347)
+- Asynchronously terminated transactions now immediately release their locks, so others can make progress [\#10389](https://github.com/neo4j/neo4j/pull/10389)
+- Fix bugs in neo4j-shell CALL and trav commands [\#10432](https://github.com/neo4j/neo4j/pull/10432)
+
+### Cypher
+
+- Fixes equality for lists in accordance with OpenCypher. [\#10411](https://github.com/neo4j/neo4j/pull/10411)
+
+    
+    Before this change, `[1,2,3] = [1,2,null]` returned `false`. Now, this comparison will return `null` which makes equality more consistent in it's behaviour.
+- Fixed an error in slotted runtime where a runtime failure happened when a reference node was being compared to a primitive node [\#10429](https://github.com/neo4j/neo4j/pull/10429)
+- Fixes #10387, `ArrayIndexOutOfBoundsException` for index scans in the slotted runtime for some queries. [\#10437](https://github.com/neo4j/neo4j/pull/10437)
+- Adds the ability to log which runtime that was used in query.log [\#10439](https://github.com/neo4j/neo4j/pull/10439)
+
+### Packaging
+
+- Fixed broken service installation for paths with spaces on Windows [\#10407](https://github.com/neo4j/neo4j/pull/10407)
+
+### Causal Clustering
+
+- New cache for in-flight Raft entries [\#10378](https://github.com/neo4j/neo4j/pull/10378)
+
+### Browser
+
+- Enable thread to execute cypher on (web worker) [\#670](https://github.com/neo4j/neo4j-browser/pull/670)
+
 ## 3.4.0-alpha01
 
 
@@ -12,7 +43,6 @@
 - Fix a bug where an entity could be temporarily excluded from some index query results if another key indexed on the same entity were removed. [\#10271](https://github.com/neo4j/neo4j/pull/10271)
 - Make the `dbms.checkpoint.iops.limit` setting dynamic so it can be changed at runtime with the `dbms.setConfigValue(setting, value)` procedure [\#10313](https://github.com/neo4j/neo4j/pull/10313)
 - Fix a NullPointerException bug that could disrupt transactions if a transaction event handler was registered in between beforeCommit and afterCommit [\#10330](https://github.com/neo4j/neo4j/pull/10330)
-- Asynchronously terminated transactions now immediately release their locks, so others can make progress [\#10389](https://github.com/neo4j/neo4j/pull/10389)
 
 ### Cypher
 
@@ -44,7 +74,6 @@
     
     Since java exits with code 143 when stopped the service should treat
     this as a graceful exit.
-- Fixed broken service installation for paths with spaces on Windows [\#10407](https://github.com/neo4j/neo4j/pull/10407)
 
 ### Causal Clustering
 
