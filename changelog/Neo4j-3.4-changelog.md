@@ -17,6 +17,7 @@
 - Fixed an error in slotted runtime where a runtime failure happened when a reference node was being compared to a primitive node [\#10429](https://github.com/neo4j/neo4j/pull/10429)
 - Fixes #10387, `ArrayIndexOutOfBoundsException` for index scans in the slotted runtime for some queries. [\#10437](https://github.com/neo4j/neo4j/pull/10437)
 - Adds the ability to log which runtime that was used in query.log [\#10439](https://github.com/neo4j/neo4j/pull/10439)
+- Report statistics for changing node key constraints [\#10451](https://github.com/neo4j/neo4j/pull/10451)
 
 ### Packaging
 
