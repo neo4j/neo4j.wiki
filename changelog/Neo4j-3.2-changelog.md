@@ -1,4 +1,32 @@
 
+## 3.2.8
+
+
+### Kernel
+
+- Fix a NullPointerException bug that could disrupt transactions if a transaction event handler was registered in between beforeCommit and afterCommit [\#10330](https://github.com/neo4j/neo4j/pull/10330)
+- Fix a bug that prevented page cache metrics from the Causal Cluster replication from being reported [\#10347](https://github.com/neo4j/neo4j/pull/10347)
+
+### Cypher
+
+- Properly handle filtering with empty properties map [\#10214](https://github.com/neo4j/neo4j/pull/10214)
+- Fixes bug in pattern matching around pruning var expand [\#10359](https://github.com/neo4j/neo4j/pull/10359)
+- Fixes #9492, so that PruningVarExpand after optional match will handle incoming null nodes [\#10366](https://github.com/neo4j/neo4j/pull/10366)
+- Fixes problem around equality and lists with single values [\#10386](https://github.com/neo4j/neo4j/pull/10386)
+- Improved error message for invalid regex syntax. [\#10391](https://github.com/neo4j/neo4j/pull/10391)
+
+### Packaging
+
+- Fixed broken service installation for paths with spaces on Windows [\#10407](https://github.com/neo4j/neo4j/pull/10407)
+
+### Causal Clustering
+
+- New cache for in-flight Raft entries [\#10378](https://github.com/neo4j/neo4j/pull/10378)
+
+### Bolt Server
+
+- Abandoned and timed out transactions are not released by bolt server [\#10406](https://github.com/neo4j/neo4j/pull/10406)
+
 ## 3.2.7
 
 
