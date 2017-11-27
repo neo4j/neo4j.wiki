@@ -7,6 +7,10 @@
 - Fix a bug that prevented page cache metrics from the Causal Cluster replication from being reported [\#10347](https://github.com/neo4j/neo4j/pull/10347)
 - Asynchronously terminated transactions now immediately release their locks, so others can make progress [\#10389](https://github.com/neo4j/neo4j/pull/10389)
 - Fix bugs in neo4j-shell CALL and trav commands [\#10432](https://github.com/neo4j/neo4j/pull/10432)
+- Avoid creating the query.log file if query logging is not actually enabled, make the `dbms.logs.query.rotation.size` and the `dbms.logs.query.rotation.keep_number` settings dynamic, so they can be updated at runtime. [\#10452](https://github.com/neo4j/neo4j/pull/10452)
+- Add `--pagecache` parameter to the `neo4j-admin backup` command, with a default value of 8 MiB that now overrides the page cache setting in `neo4j.conf`. [\#10463](https://github.com/neo4j/neo4j/pull/10463)
+- Keeps fewer transactions in memory during recovery [\#10471](https://github.com/neo4j/neo4j/pull/10471)
+- Fix an integer overflow bug that prevented allocation of 512 GiB or more for the page cache. [\#10473](https://github.com/neo4j/neo4j/pull/10473)
 
 ### Cypher
 
@@ -18,6 +22,11 @@
 - Fixes #10387, `ArrayIndexOutOfBoundsException` for index scans in the slotted runtime for some queries. [\#10437](https://github.com/neo4j/neo4j/pull/10437)
 - Adds the ability to log which runtime that was used in query.log [\#10439](https://github.com/neo4j/neo4j/pull/10439)
 - Report statistics for changing node key constraints [\#10451](https://github.com/neo4j/neo4j/pull/10451)
+- Add renaming of ambiguous variable name in property to semantic table [\#10481](https://github.com/neo4j/neo4j/pull/10481)
+
+    Fixes #10444
+- Fixes issue with medium and large databases that might change relatively slowly from never having their Cypher queries replanned. This has been achieved by having the database statistics divergence threshold set by `cypher.statistics_divergence_threshold` shrink over time, by default from 75% to 10% over 7 hours. The decay is modelled using an inverse function that tends toward zero over many days, and so ultimately all queries will get replanned if even small changes occur. [\#10489](https://github.com/neo4j/neo4j/pull/10489)
+- Only open an InputStream in LoadCSV when needed [\#10499](https://github.com/neo4j/neo4j/pull/10499)
 
 ### Packaging
 
@@ -30,6 +39,10 @@
 ### Browser
 
 - Enable thread to execute cypher on (web worker) [\#670](https://github.com/neo4j/neo4j-browser/pull/670)
+
+### Bolt Server
+
+- Abandoned and timed out transactions are not released by bolt server [\#10406](https://github.com/neo4j/neo4j/pull/10406)
 
 ## 3.4.0-alpha01
 
