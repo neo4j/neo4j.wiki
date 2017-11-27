@@ -8,7 +8,6 @@
 - Asynchronously terminated transactions now immediately release their locks, so others can make progress [\#10389](https://github.com/neo4j/neo4j/pull/10389)
 - Fix bugs in neo4j-shell CALL and trav commands [\#10432](https://github.com/neo4j/neo4j/pull/10432)
 - Avoid creating the query.log file if query logging is not actually enabled, make the `dbms.logs.query.rotation.size` and the `dbms.logs.query.rotation.keep_number` settings dynamic, so they can be updated at runtime. [\#10452](https://github.com/neo4j/neo4j/pull/10452)
-- Add `--pagecache` parameter to the `neo4j-admin backup` command, with a default value of 8 MiB that now overrides the page cache setting in `neo4j.conf`. [\#10463](https://github.com/neo4j/neo4j/pull/10463)
 - Keeps fewer transactions in memory during recovery [\#10471](https://github.com/neo4j/neo4j/pull/10471)
 - Fix an integer overflow bug that prevented allocation of 512 GiB or more for the page cache. [\#10473](https://github.com/neo4j/neo4j/pull/10473)
 
