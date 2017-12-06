@@ -1,4 +1,41 @@
 
+## 3.4.0-alpha03
+
+
+### Kernel
+
+- Ability to provide import arguments as -f argument [\#10269](https://github.com/neo4j/neo4j/pull/10269)
+
+### Cypher
+
+- Sensible error message/notification when running slotted/compiled with START/CREATE UNIQUE [\#10546](https://github.com/neo4j/neo4j/pull/10546)
+- Configuration parameter for db.index.explicit.forNodes [\#10561](https://github.com/neo4j/neo4j/pull/10561)
+- Fixed error when returning properties from deleted node [\#10577](https://github.com/neo4j/neo4j/pull/10577)
+
+### Security
+
+- [tls] disable client-initiated renegotiation [\#10525](https://github.com/neo4j/neo4j/pull/10525)
+- [tls] make version 1.2 the only default [\#10536](https://github.com/neo4j/neo4j/pull/10536)
+
+### Causal Clustering
+
+- Implement a pre-election stage in Raft protocol [\#10369](https://github.com/neo4j/neo4j/pull/10369)
+
+    This should reduce the incidence of unnecessary elections caused by a disruptive follower, for example rejoining the cluster after a network partition.
+    This is a breaking change and must be explicitly enabled with `causal_clustering.enable_pre_voting=true`.
+- Fix seeding from backups [\#10445](https://github.com/neo4j/neo4j/pull/10445)
+- Raft heartbeat messages refresh election timeouts on receive rather than on process. [\#10457](https://github.com/neo4j/neo4j/pull/10457)
+
+    This addresses unnecessary elections caused by the raft message processing being delayed and failing to reset election timeouts in a timely manner.
+
+### Browser
+
+- Fix issue where mapping cypher result to vis would break the app [\#677](https://github.com/neo4j/neo4j-browser/pull/677)
+
+### Bolt Server
+
+- Introduce network level write throttling for better use of memory in bolt server. [\#10433](https://github.com/neo4j/neo4j/pull/10433)
+
 ## 3.4.0-alpha02
 
 
@@ -34,6 +71,8 @@
 ### Causal Clustering
 
 - New cache for in-flight Raft entries [\#10378](https://github.com/neo4j/neo4j/pull/10378)
+- Add unified causal clustering REST endpoint [\#10416](https://github.com/neo4j/neo4j/pull/10416)
+- Upgrade to netty 4.1.17.Final [\#10422](https://github.com/neo4j/neo4j/pull/10422)
 
 ### Browser
 
