@@ -1,8 +1,21 @@
+
 ## 2.3.12
 
-###### Not yet released
+
+### Kernel
+
+- Close statement in node relationships iterable's [\#9752](https://github.com/neo4j/neo4j/pull/9752)
+
+### Cypher
+
+- TransactionBoundQueryContext no longer creates new statements [\#9790](https://github.com/neo4j/neo4j/pull/9790)
+
+### Docker
+
+- Fixed setting config values via environment values [\#91](https://github.com/neo4j/docker-neo4j/pull/91)
 
 ## 2.3.11
+
 
 ### Kernel
 
@@ -20,6 +33,7 @@
 
 ## 2.3.10
 
+
 ### Kernel
 
 - Fix an issue in batch importer where id duplication detection would miss some 1 in 10.000 ids [\#8731](https://github.com/neo4j/neo4j/pull/8731)
@@ -33,6 +47,7 @@
 - Improved hostname resolution for Graphite connections [\#8787](https://github.com/neo4j/neo4j/pull/8787)
 
 ## 2.3.9
+
 
 ### Kernel
 
@@ -50,6 +65,7 @@
 
 ## 2.3.8
 
+
 ### Kernel
 
 - Fixes [#7204](https://github.com/neo4j/neo4j/issues/7204) an issue where log rotation sometimes would cut a transaction in half making it problematic for recovery to read such transactions. Transactions are now never split into multiple log files. Any db experiencing this issue can now also start that db with this fix included due to improved log reading abilities. [\#7895](https://github.com/neo4j/neo4j/pull/7895)
@@ -61,9 +77,7 @@
 
 - Tweaks to query re-planning [\#7881](https://github.com/neo4j/neo4j/pull/7881)
 - Fix a bug where aliasing of aggregations caused queries to fail in semantic checking. [\#8278](https://github.com/neo4j/neo4j/pull/8278)
-- `RETURN *` with `ORDER BY` should not leak internal variable names in the final [\#8389](https://github.com/neo4j/neo4j/pull/8389)
-
-    result due to AST rewriting.
+- `RETURN *` with `ORDER BY` should not leak internal variable names in the final result due to AST rewriting. [\#8389](https://github.com/neo4j/neo4j/pull/8389)
 
 ### Browser
 
@@ -73,438 +87,196 @@
 
 - Listen on localhost only when setting credentials [\#53](https://github.com/neo4j/docker-neo4j/pull/53)
 
-### 2.3.7
-
-Kernel
-
-- Open lucene indexes in read only mode when database started in read only mode (not applicable to ha setup) to prevent cases when usage of interrupts will result in deleted index. [#7530](https://github.com/neo4j/neo4j/pull/7530)
-- Fixed exception thrown when iterating over `reverseNodes()` if `Path` was a single node long [#7609](https://github.com/neo4j/neo4j/issues/7609) [#7619](https://github.com/neo4j/neo4j/pull/7619)
-- Fixes an issue where failure during forcing of transaction log after multiple concurrent threads appending to it wouldn't have all threads notice the kernel panic before marking their transactions as committed. In rare cases the effect may be that there could be a skipped transaction id in the otherwise sequential gap-free transaction log. [#7621](https://github.com/neo4j/neo4j/pull/7621)
-- Automatically rebuild indexes that fail to open on startup. [#7745](https://github.com/neo4j/neo4j/pull/7745)
-
-Enterprise
-
-- Made possible to allow node id reuse using 'dbms.ids.reuse.types.override' setting. [#7600](https://github.com/neo4j/neo4j/pull/7600)
-
-Cypher: 
-* Fixes #7544 - resolves a bug with returning mutable map result values [#7729](https://github.com/neo4j/neo4j/pull/7729)
-
-Packaging:
-* Workaround for OpenJDK 9 being in the Ubuntu 16.04 repos [#7728](https://github.com/neo4j/neo4j/pull/7728) [#7188](https://github.com/neo4j/neo4j/issues/7188)
-
-### 2.3.6
-
-Cypher:
-* Better handling for large number of filters [#7415](https://github.com/neo4j/neo4j/issues/7415)
-* Preparsing option `runtime=compiled` is again valid but will use the interpreted runtime [#7418](https://github.com/neo4j/neo4j/issues/7418)
-
-Kernel:
-* Disable short lived read locks. [#7477](https://github.com/neo4j/neo4j/pull/7477)
-* Allow relationship ids to be reused.
-Introduce property 'dbms.ids.reuse.types.override' to specify names of id types (comma separated) that should be reused. Currently only 'RELATIONSHIP' type is supported. [#7242](https://github.com/neo4j/neo4j/pull/7242)
-* Panic in case of any unexpected problems during queued transaction apply on slave. [#7457](https://github.com/neo4j/neo4j/pull/7457) 
-
-HA:
-* Fixes a problem where deleted property record ids may be reused twice after a role switch in HA, causing properties to be overwritten [#7342](https://github.com/neo4j/neo4j/pull/7342)
-* Partitioned instances revert to PENDING state while allowing read only operations [#7423](https://github.com/neo4j/neo4j/pull/7423)
-* Safe freeing of ids for HA slaves [#7477](https://github.com/neo4j/neo4j/pull/7477)
-
-### 2.3.5
-
-Cypher:
-* Miscellaneous improvements to LOAD CSV
-* Remove the compiled runtime - [#7107](https://github.com/neo4j/neo4j/pull/7107)
-* Fixes the handling of null lists for the `IN` operator - [#7190](https://github.com/neo4j/neo4j/pull/7190)
-* Handles gracefully the accessing of properties of a newly-deleted node or relationship - [#7217](https://github.com/neo4j/neo4j/pull/7217)
-
-Kernel:
-* Less overhead of releasing forseti client locks. - [#7187](https://github.com/neo4j/neo4j/pull/7187)
-* Improve startup failure logging. - [#7302](https://github.com/neo4j/neo4j/pull/7302)
-* Setting `experimental.use_read_locks_on_property_reads` turned into a boolean system property `org.neo4j.kernel. NeoStoreDataSource.propertyReadLocks`. - [#7348](https://github.com/neo4j/neo4j/pull/7348)
-
-Import Tool:
-* Errors related to input data will not print stack trace unless supplying `--stacktrace`. - [#7263](https://github.com/neo4j/neo4j/pull/7263)
-
-Online backup tool:
-* Logging is improved - [7287](https://github.com/neo4j/neo4j/pull/7287)
-
-Packaging:
-* Debian package allows behaviour on shutdown to be configured - [#7285](https://github.com/neo4j/neo4j/pull/7285)
-* Fix: `NEO4J_ULIMIT_NOFILE` is now respected on Debian package service restart [#7269](https://github.com/neo4j/neo4j/pull/7269)
-
-### 2.3.4
-
-Cypher:
-* Fixes #6488 - ensure that a modulo operation performed on a property does not lose precision - [#6756](https://github.com/neo4j/neo4j/pull/6756)
-* Fixes #6809 - ensure that COLLECT(DISTINCT) handles null elements - [#6814](https://github.com/neo4j/neo4j/pull/6814)
-* Fixes #6956 and #6876 - resolves a bug when deleting entities in a FOREACH query - [#6896](https://github.com/neo4j/neo4j/pull/6896)
-* Optimizes memory usage for aggregation queries - [#6948](https://github.com/neo4j/neo4j/pull/6948)
-* Fixes rule planning issue regarding a bound relationship occurring multiple times in a pattern with unnamed start and end nodes - [#6922](https://github.com/neo4j/neo4j/pull/6922)
-* Fixes the logic around aggregations so that only variables in scope are used as grouping key expressions - [#6917](https://github.com/neo4j/neo4j/pull/6917)
-* Fixes the sampling of the Lucene index size - [#6963](https://github.com/neo4j/neo4j/pull/6963)
-* Fixes concurrency errors on deleting nodes and relationships [#6928](https://github.com/neo4j/neo4j/pull/6928)
-* Make detach delete atomic
-* Fixes two phase locking [#7061](https://github.com/neo4j/neo4j/pull/7061)
-* Fixes IDP solver configs to prevent unnecessary expansion [#7047](https://github.com/neo4j/neo4j/pull/7047)
-
-Kernel:
-* Optimized page size during import [#6611] (https://github.com/neo4j/neo4j/pull/6611)
-* Bug fixes
-   * Fix record counting in legacy Consistency Checker [#6697] (https://github.com/neo4j/neo4j/pull/6697)
-   * Fix bug where corrupted counts store may be interpreted as being valid [#6849] (https://github.com/neo4j/neo4j/pull/6849)
-   * Fixes issue with incremental backup failing with invalid high id [#6627] (https://github.com/neo4j/neo4j/pull/6627)
-   * Fix a bug in Windows with HA mode when connecting to self [#6667] (https://github.com/neo4j/neo4j/pull/6667)
-   * Fixed a bug where some properties could get dropped during large imports [#6692] (https://github.com/neo4j/neo4j/pull/6692)
-   * Safe release of outdated entries in TimedRepository [#6782](https://github.com/neo4j/neo4j/pull/6782)
-   * Separate checkpoint triggers for backup and store copy [#6981](https://github.com/neo4j/neo4j/pull/6981)
-   * Unlock relationship short-lived lock on failure [#7041](https://github.com/neo4j/neo4j/pull/7041)
-   * Fix NPE after Recovery [#7049](https://github.com/neo4j/neo4j/pull/7049)
-   * A little faster decoding of short string/array [#7054](https://github.com/neo4j/neo4j/pull/7054)
-   * Handling of unused records in property chain [#7060](https://github.com/neo4j/neo4j/pull/7060)
-   
-Packaging:
-* Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [#7095](https://github.com/neo4j/neo4j/pull/7095)
-* Neo4j can now be started on OS X if *only* Java 8 is installed [#7113](https://github.com/neo4j/neo4j/pull/7113) [#6895](https://github.com/neo4j/neo4j/issues/6895)
-
-HA: 
-* Introduced `ha.max_acceptors` property for increased stability with large clusters [#7011](https://github.com/neo4j/neo4j/pull/7011)
-
-### 2.3.3
-
-Cypher:
-* Fixes an issue with the greedy planner where predicates were sometimes lost past horizons - [#6210](https://github.com/neo4j/neo4j/pull/6210)
-* Now provides a better error message when encountering illegal unicode literals - [#6236](https://github.com/neo4j/neo4j/pull/6236)
-* Fixes #5598 - Deletion of paths broken - [#6237](https://github.com/neo4j/neo4j/pull/6237)
-* Fixes an issue related to planning disconnected patterns separated by horizons - [#6216](https://github.com/neo4j/neo4j/pull/6216)
-* Reduce exponentially long planning times on very long patterns by constraining the solution space - [#6269](https://github.com/neo4j/neo4j/pull/6269)
-* Fixes an issue where the relationship-by-id operator did not work with arguments - [#6333](https://github.com/neo4j/neo4j/pull/6333)
-* Fixes an issue where the planner did not correctly calculate connected components from previously matched relationships - [#6368](https://github.com/neo4j/neo4j/pull/6368)
-* Will no longer create new label tokens when executing `REMOVE` - [#6369](https://github.com/neo4j/neo4j/pull/6369)
-* `DISTINCT` and aggregation will now work properly with array properties nested inside lists and maps - [#6340](https://github.com/neo4j/neo4j/pull/6340)
-* Will no longer overflow integral values after using up the first 32 bits - [#6430](https://github.com/neo4j/neo4j/pull/6430)
-* `range()` function will now be able to work with integral values that require more than 32 bits - [#6430](https://github.com/neo4j/neo4j/pull/6430)
-* Fixed OOM errors on `count(*)` with `unwind` [#6463](https://github.com/neo4j/neo4j/pull/6463)
-* Fixed eagerness with deletes followed by reads [#6564](https://github.com/neo4j/neo4j/pull/6564)
-* Fixed inability to execute queries with query_cache_size=0 [#6569](https://github.com/neo4j/neo4j/pull/6569)
-* Fixed intermittent errors with stale plan cache query context [#6602](https://github.com/neo4j/neo4j/pull/6602)
-* Made Expand(Into) more deterministic [#6724](https://github.com/neo4j/neo4j/pull/6724)
-* Fixed planning issues with label cardinality when aliasing identifiers [#6751](https://github.com/neo4j/neo4j/pull/6751)
-* Fixed integer overflow error in sum() and avg() functions [#6745](https://github.com/neo4j/neo4j/pull/6745)
-
-Import Tool:
-* `import-tool` now accepts escaped ASCII-codes like `\123` for quoting and field delimiting (`--quote` and `--delimiter` respectively). [#6034](https://github.com/neo4j/neo4j/pull/6034), [#6221](https://github.com/neo4j/neo4j/pull/6221)
-* Fixes an int overflow issue when importing a big number of dense nodes - [#6253](https://github.com/neo4j/neo4j/pull/6253)
-* Ability to supply some store configuration in import tool. Considered configuration options are those affecting store at time of creation, such as `array_block_size` and `string_block_size` and are supplied via a configuration file specified using `--db-config` option. See [#6284](https://github.com/neo4j/neo4j/pull/6284)
-
-Kernel:
-* Fixes #6133 - Fix reading of properties with different block sizes - [#6141] (https://github.com/neo4j/neo4j/pull/6141)
-* Fixes #2987 - Fix AStar result in case End equals Start - [#6223](https://github.com/neo4j/neo4j/pull/6223)
-* Report error and starting line in import if quote is unbalanced - [#6217](https://github.com/neo4j/neo4j/pull/6217)
-* Slight performance improvement for imports in very property-heavy scenarios. - [#6225] (https://github.com/neo4j/neo4j/pull/6225)
-* Improved the import tool to better handle whitespace around numeric values. [#6321](https://github.com/neo4j/neo4j/pull/6321)
-* Fixes #6209 - Fix raw ASCII support in import tool - [#6221](https://github.com/neo4j/neo4j/pull/6221)
-* Ability to import > 2.4 billion nodes in import tool - [#6180] (https://github.com/neo4j/neo4j/pull/6180)
-* Log MasterClient errors in debug instead of info logs, and better logging of other ComExceptions- [#6146] (https://github.com/neo4j/neo4j/pull/6146)
-* Fixed a rare exception when reading records [#6712](https://github.com/neo4j/neo4j/pull/6712)
-* Fixed an issue with incremental backups and invalid high ids [#6627](https://github.com/neo4j/neo4j/pull/6627)
-
-
-Consistency checker:
-* Fixes an issue where relationship inconsistencies would sometimes be overlooked, see [#6517] (https://github.com/neo4j/neo4j/pull/6517)
-
-HA:
-* Fixed an issue where a cluster member would send traffic from the wrong address, in case multiple IPs were available - [#6562](https://github.com/neo4j/neo4j/pull/6562)
-
-### 2.3.2
-
-Import Tool:
-* `import-tool` can now configure custom characters for quoting and field delimiting, using `--quote` and `--delimiter` respectively. [#6034](https://github.com/neo4j/neo4j/pull/6034)
-
-Kernel:
-* Fix a bug where graph-global node and relationship scans would miss changes in the current transaction. [#5888](https://github.com/neo4j/neo4j/pull/5888)
-* Fix a bug where a particular sequence of mutually cancelling drops and creates of constraints would lead to effectively read-only transactions being erroneously considered as write transactions. [#5953](https://github.com/neo4j/neo4j/pull/5953)
-* Fix bug [#6133](https://github.com/neo4j/neo4j/issues/6133) where configuring `string_array_size` and `array_block_size` to different values would sometimes prevent the database from reading large string properties. [#6141](https://github.com/neo4j/neo4j/pull/6141)
-* Fix a bug with legacy index transaction state, that could lead to missing index entries, when a transaction involve both a node legacy index and a relationship legacy index, that both have the same name, and one of the indexes is dropped or relationships are removed from the relationship legacy index. [#6022](https://github.com/neo4j/neo4j/pull/6022)
-
-Metrics:
-* Collection of the metrics data is disabled by default, since there are no reporters (e.g., Graphite, Ganglia, CSV) enabled by default
-* No default for csv output directory. The old default (database store directory) was sub-optimal and confusing due to mixing of csv files with database files
-* Single-CSV-file metrics reporting has been deprecated, and will be removed in the next major release. [#5892](https://github.com/neo4j/neo4j/pull/5892)
-* Ganglia metrics reporting has been marked as deprecated. [#5993](https://github.com/neo4j/neo4j/pull/5993)
-
-Cypher:
-* Fixed planning issues around 'USING JOIN' - [#5927](https://github.com/neo4j/neo4j/pull/5927)
-* Fixed a bug with `CREATE UNIQUE` where it would sometimes fail in a concurrent scenario - [#5999](https://github.com/neo4j/neo4j/pull/5999)
-* Fixes #5986 - The planner incorrectly plans an index seek by range for `n.prop > m.prop` where `n` and `m` are nodes [#6063](https://github.com/neo4j/neo4j/pull/6063)
-* Improved performance of shortestPath with predicates involving all nodes in the path [#5974](https://github.com/neo4j/neo4j/pull/5974)
-* Equality should treat chars as strings - [#5909](https://github.com/neo4j/neo4j/pull/5909)
-* Fixes #5902 - Regression: NoSuchIndex is now a DatabaseError - [#5925](https://github.com/neo4j/neo4j/pull/5925)
-* Fixes #5921 - type expectation for `IN` being too specific
-* Fixes an issue with inner variables in `FOREACH`
-* Stop taking locks when reading from unique indexes, [#5988](https://github.com/neo4j/neo4j/pull/5988).
-
-Server:
-* The batch end-point now ignores unparsable placeholder marks, fixing [#5664](https://github.com/neo4j/neo4j/issues/5664). [#6032](https://github.com/neo4j/neo4j/pull/6032)
-
-Shell:
-* The `neo4j-shell` in the Enterprise distribution now supports Property Existence Constraints when opening Enterprise Edition databases with `-path`. [#5995](https://github.com/neo4j/neo4j/pull/5995)
-
-Packaging:
-* Fix a bug where `neo4j console` would mistakenly warn about file descriptor limits on OS X, fixing [#159](https://github.com/neo4j/neo4j/issues/159). [#6080](https://github.com/neo4j/neo4j/pull/6080)
-* `neo4j stop` now prints "done" when it completes successfully. [#5949](https://github.com/neo4j/neo4j/pull/5949)
-
-HA:
-* Fix a bug where HA instances could not join a cluster because they in certain cases could not resolve the addresses of other members of the cluster. [#5869](https://github.com/neo4j/neo4j/pull/5869) [#5930](https://github.com/neo4j/neo4j/pull/5930) [#5932](https://github.com/neo4j/neo4j/pull/5932)
-* Add a `fixed_asc` option for the `ha.tx_push_strategy` that makes HA failover a little more deterministic in which instance becomes the new master. [#5712](https://github.com/neo4j/neo4j/pull/5712)
-* Fix a bug that could cause slaves to never re-plan queries, regardless of how many commits and data changes they accept, which in turn could lead to bad query plans and slow Cypher execution. [#5935](https://github.com/neo4j/neo4j/pull/5935)
-* Improve cluster stability by making all logging in time-critical threads asynchronous and wait-free, and also by removing some unnecessary logging. [#5629](https://github.com/neo4j/neo4j/pull/5629)
-* Fix a problem where a master switch could put slave instances in a state, where they never re-planned queries. This could lead to slow query execution on the slave instances, due to bad execution plans. [#5935](https://github.com/neo4j/neo4j/pull/5935)
-* Fix a problem where internal transaction pools would incorrectly hold on to the defunct lock manager from the previous epoch after a master switch, which would then cause arbitrary future transactions to fail with a "MasterClient214 could not connect" ComException. [#6075](https://github.com/neo4j/neo4j/pull/6075)
-* Fix numerous cases where the internal ComException could bubble out to user-land. We now throw more user-friendly exceptions instead, typically TransientTransactionFailureException. [#6102](https://github.com/neo4j/neo4j/pull/6102) [#6146](https://github.com/neo4j/neo4j/pull/6146)
-
-### 2.3.1
-
-###### Includes all changes from [[2.2.7|Neo4j-2.2-Enterprise-changelog#227]]
-
-Browser:
-* :help for new cypher commands (STARTS WITH, ENDS WITH, CONTAINS, DETACH DELETE)
-* Adds tooltips to icons
-* Adds references to query plans
-
-Cypher:
-* Allow exists() to accept maps, enabling IS NOT NULL to work with LOAD CSV
-* Specifying `planner=cost` now gives the correct cost-based planner (IDP)
-* Fixes a bug where `MERGE` would create duplicate relationships if it had an array property
-* Functions `toInt()` and `toFloat()` will now accept arguments of type `CTNumber`
-* Fixes #5779 - false positive warnings about Cartesian products
-* Fixes #5745 - inability to `ORDER BY` boolean properties
-
-Kernel:
-* Fixes issue where exception would be thrown when trying to list relationships for dense node w/o any relationships left.
-* Fixes issue starting BatchInserter when run in enterprise edition.
-
-Packaging:
-* Adds more PowerShell scripts to common Neo4j Server tasks.
-
-Cluster:
-* Fixes issue where temporarily failed instance would, when it came back, pass around invalid suspicions potentially resulting in more instabilities
-
-HA:
-* Fixes issue where master could wait an unnecessarily long time to switch to master once it get elected as master. This fix should reduce
-  observed windows of cluster being temporarily without master.
-* Fixes a race condition where voting would fail if there was a concurrent role switch happening.
-
-### 2.3.0
-
-###### Includes all changes from [[2.2.6|Neo4j-2.2-Enterprise-changelog#226]]
-
-Cypher:
-* Fixes #5653 - Reverted eagerness changes
-
-### 2.3.0-RC1
-
-###### Includes all changes from [[2.2.6|Neo4j-2.2-Enterprise-changelog#226]]
-
-Browser:
-* New drawer for :config settings
-* :play remote guides
-* Handle 403 responses from server
-* Add config to control outgoing connections
-  (feature only active in Enterprise Edition)
-
-Consistency-checker:
-* Redesign of record access pattern and added parallelization for faster and more scalable
-  consistency checker. The previous behaviour can still be had by adding --experimental=false
-
-Cypher:
-* Fixed a MergeInto bug so that the direction of the relationship is considered when creating relationships
-* Generates a warning when a plan using LOAD CSV uses MATCH or MERGE on a large label without an index
-* Generates a warning when a plan using LOAD CSV also contains an EagerPipe
-* Introduce STARTS WITH, ENDS WITH and CONTAINS
-* ShortestPath no longer has a max limit of 15 steps
-* Generates a warning when using shortestPath without supplying an upper limit
-* Removes eagerness from query execution plans in cases where it is not necessary
-* CREATE from lists is now deprecated
-* Will now allow literals to be placed on the left-hand side of an inequality predicate also when using an index
-* MergeInto will now properly take direction into account when creating relationships
-
-Import-tool:
-* Prints help information if no arguments were given to the import tool.
-* Root cause like stack traces are printed for unexpected errors, regardless of the value of
-  --stacktrace that user supplied. That option still controls whether or not stack traces should
-  be printed for common errors, which are usually accompanied a more descriptive explanation.
-* Includes meta data about the store and stored transactions in diagnostics logging during startup.
-
-Kernel:
-* Change the default `dbms.pagecache.memory` setting from 75% to 50% of free system memory after the JVM heap.
-* Fix a bug that caused an incorrect page cache size to be reported when the `dump_configuration` setting was enabled.
-* Store files no longer have trailers in the end. They were an old artifact of how neo4j used to determine
-  version of store and whether or not there was a clean shutdown. Now there are other mechanisms doing both those checks.
-
-Server:
-* Client and transient errors cause transactions to be rolled back immediately,
-  instead of merely be marked as failed with the purpose to fail the upcoming commit.
-  This has a more expected behaviour to the user.
-
-Packaging:
-* Neo4j console does not fork a subprocess on Linux, enabling easier process management
-* Resolved Github Issue #5531: Added aliases for Host and Port.  This stops the
-  java command accidentally have multiple arguments on the command line e.g. -port 1337 -port 1337
-* Resolved Github Issue #5533: Added text in the example to explicitly state that the
-  Windows Service had already been installed
-* Resolved Github Issue #5536: Added link documentation about the NEO4J_HOME variable
-  in the online manual
-
-Cluster:
-* Force elect a demoted node if it is the only option. This happens predominantly in clusters where
-  some members are slave-only.
-* Protocol change: payload length is an int (change from byte) to cope with longer messages.
-* No longer logs heartbeat messages since logging may incur I/O waits, which in extension may
-  have an instance appear unavailable with the consequence that master switch happens.
-
-HA:
-* Fixes an issue where an error during store copy from master might result in instance being
-  forever unable to join cluster until manually restarted.
-
-Metrics:
-* Initial version. Cap capture bsic JVM/memory metric, network and transaction metrics and feed
-  to consumers like Graphite, Ganglia or CSV.
-
-Query-logging:
-* Adds configuration option for rotating the query log:
-  - dbms.querylog.rotation.threshold: Specifies at which file size the query log will auto-rotate
-  - dbms.querylog.max_archives: Specifies maximum number of history files to keep
-
-Enterprise:
-* Add a metrics component to Neo4j Enterprise Edition, which can be configured to export metrics to Graphite, Ganglia and CSV files.
-
-### 2.3.0-M03
-
-###### Includes all changes from [[2.2.5|Neo4j-2.2-Enterprise-changelog#225]]
-
-Cluster:
-* Fixes bad assumption about all messages containing instance ID
-* No longer resolves hostnames into IPs. This should help in data center installations where a hostname might resolve into different IPs depending on which center the server is running in
-
-Cypher:
-* Allow arbitrary expressions for URL in LOAD CSV
-* Support for using compressed data with LOAD CSV
-* Added reverse function for reversing strings
-* Unfulfillable index hints (e.g. on non-existing indices) will now produce a warning or throw an error as configured
-* Now supports dynamic property lookup (f.e. using n['property'])
-* Usage of bare node patterns is now deprecated
-* Range queries can now be solved using index seeks
-* Prefer size() over length() for collections and pattern predicates
-* Accept lower case 'e' in cypher exponent double literals
-* Added support for join hints: USING JOIN ON n
-* Added "DETACH DELETE" to Cypher
-* Fixes a bug where input positions could become wrong on Windows platforms
-* The compiler is now preloaded on db startup, minimizing delay of initial query
-* Triadic selection is now supported
-* Function exists() can now make use of index scans
-* LIMIT now properly influence planning costs
-* Generates a warning when dynamic property lookup makes index plans impossible
-* New constraint type: property existence for nodes and relationships
-* Inequality predicates can now be chained on the form 0 < n.prop < 10
-* LIKE and ILIKE has been removed
-* ShortestPath should now return paths that fulfil any predicates enforced upon it
-* The str() function is now deprecated
-* Cypher queries will no longer be logged in messages.log
-
-Graph-algo:
-* Correctness fixes to Dijkstra regarding floating point precision, which can now be supplied by user
-* Optimizations to Dijkstra where it didn't terminate as soon as it could have
-* Introducing bidirectional Dijkstra algorithm which often out-performs monodirectional Dijkstra
-* Shortest path algorithm supports result Path filtering
-
-HA:
-* Given ongoing transactions a bit of time (10 seconds default) to complete before making a required role switch
-
-IO:
-* Adds commons-lang3 dependency
-* Uses vectored I/O for better throughput for flushing pages to underlying storage
-
-Kernel:
-* Introducing cursors in Kernel API. Cursors will allow for less garbage (objects) created and more efficient usage of PageCursors
-* Status codes of the 'transient' classification now cause transactions to be rolled back. This resolves several
-  outstanding issues where deadlocks, network errors and other similar problems required clients to manually roll back
-  transactions. Only ClientError and ClientNotification classified status codes leave open transactions running.
-* Adds checkpoints to the log, decoupled from log rotation. This allows for asynchronous flushing of the page cache
-  down to storage, resulting in short-to-no pauses for write transactions that would previously occur around log rotation.
-* Adds PropertyContainer#getAllProperties(), returning a Map<String,Object> of all properties as a more convenient
-  and more performant way of getting all properties of a Node or Relationship.
-
-Packaging:
-* Adds a Windows PowerShell for managing a Neo4j server
-
-Browser:
-* Display cypher warnings in editor gutter
-* In database drawer: display only labels and rel types in use
-* Fetch labels / rel types / propertykeys at interval
-* On EXPLAIN and PROFILE frames, show cypher warnings view if warnings exists
-* Deprecate webadmin
-* When disconnected from database, check for connection every two seconds
-* Show server edition on :play start frame
-
-### 2.3.0-M02
-
-###### Includes all changes from [[2.2.2|Neo4j-2.2-Enterprise-changelog#222]]
-
-Cypher:
-* Removed support for Cypher version 2.0 and 2.1, as announced
-* Produces error or warning if a query cannot be solved using the specified planner
-* Switched to using a new planner based on Iterative Dynamic Programming (IDP)
-* Switched to using Scala 2.11
-* Cypher now supports two new operators for string pattern matching: LIKE and ILIKE
-* It is now possible to escape '_' and '%' in string literals using backslash (for use with LIKE)
-* Specifying a default Cypher planner in the settings now only applies to the default language version / parser
-
-Consistency Checker:
-* Consistency Checker now has an additional check for node label id arrays that are not sorted
-
-Shell:
-* Print warnings and/or errors (as configured) from Cypher
-
-Browser:
-* Code view of Cypher request frames. It displays info about the frame requests
-  made to the REST API.
-
-### 2.3.0-M01
-
-###### Includes all changes from [[2.2.1|Neo4j-2.2-Enterprise-changelog#221]]
-
-Cypher:
-* Added new warning mechanism. The first supported warning is generated for queries that contain a potentially
-  unintended catesian product
-* Cypher may now use full index scans to solve queries containing has(n.prop) if apropriate
-
-Server:
-* User has ability to configure jettys max header sizes with added configuration options:
-    - org.neo4j.server.webserver.max.request.header
-    - org.neo4j.server.webserver.max.response.header
-
-Kernel:
-* Object cache (i.e. node/relationship/property data cached as java objects in heap) has been removed.
-  This reduces heap usage as well as code complexity, while for most use cases maintaining or
-  surpassing performance levels of 2.2.x. The following settings have been removed:
-    - cache_type
-    - node_cache_size
-    - relationship_cache_size
-    - node_cache_array_fraction
-    - relationship_cache_array_fraction
-    - cache.memory_ratio
-    - high_performance_cache_min_log_interval
-* When setting properties on node/relationship existing property record chain is scanned for room
-  to fit the new property before creating a new property record. This will have writes pay
-  a small cost, but benefit readers as the property store will be more dense.
-
-Import tool:
-* Added ability to skip duplicate nodes, i.e. multiple nodes with the same ID in the same id space.
-  Maximum total number of bad entries (nodes and relationships) during an import is still controlled
-  using --bad-tolerance=<max bad entries>. Skipping of bad relationships/nodes can be enabled/disabled
-  individually with --skip-duplicate-nodes and --skip-bad-relationships.
-
-Harness:
-* Expose GraphDatabaseService to be used in assertions
-* Support fixtures based on `Function<GraphDatabaseService,Void>`
-* Support running `Neo4jRule`/`TestServerBuilder` with an existing database
+## 2.3.7
+
+
+### Kernel
+
+- Open lucene indexes in read only mode when database started in read only mode (not applicable to ha setup) to prevent cases when usage of interrupts will result in deleted index. [\#7530](https://github.com/neo4j/neo4j/pull/7530)
+- Fixed exception thrown when iterating over `reverseNodes()` if `Path` was a single node long [#7609](https://github.com/neo4j/neo4j/issues/7609) [\#7619](https://github.com/neo4j/neo4j/pull/7619)
+- Fixes an issue where failure during forcing of transaction log after multiple concurrent threads appending to it wouldn't have all threads notice the kernel panic before marking their transactions as committed. In rare cases the effect may be that there could be a skipped transaction id in the otherwise sequential gap-free transaction log. [\#7621](https://github.com/neo4j/neo4j/pull/7621)
+- Don't take locks for entities created in the same transaction. [\#7628](https://github.com/neo4j/neo4j/pull/7628)
+- Automatically rebuild indexes that fail to open on startup. [\#7745](https://github.com/neo4j/neo4j/pull/7745)
+
+### Misc
+
+- Made possible to allow node id reuse using 'dbms.ids.reuse.types.override' setting. [\#7600](https://github.com/neo4j/neo4j/pull/7600)
+
+## 2.3.6
+
+
+### Kernel
+
+- Transaction termination aware locks [\#7343](https://github.com/neo4j/neo4j/pull/7343)
+- Safe freeing of ids for HA slaves [\#7477](https://github.com/neo4j/neo4j/pull/7477)
+
+### Misc
+
+- Fixes a problem where deleted property record ids may be reused twice after a role switch in HA, causing properties to be overwritten [\#7342](https://github.com/neo4j/neo4j/pull/7342)
+- Partitioned instances revert to PENDING state while allowing read only operations [\#7423](https://github.com/neo4j/neo4j/pull/7423)
+
+## 2.3.5
+
+
+### Kernel
+
+- Safe freeing of aggressively reused ids [\#7072](https://github.com/neo4j/neo4j/pull/7072)
+- Prevents null from being added to legacy indexes [\#7097](https://github.com/neo4j/neo4j/pull/7097)
+- Reading properties scales better by no longer needing to acquire read locks. [\#7179](https://github.com/neo4j/neo4j/pull/7179)
+
+    This also removes `experimental.use_read_locks_on_property_reads` setting.
+- Fixes issue with map size in IndexDefineCommand [\#7213](https://github.com/neo4j/neo4j/pull/7213)
+- Reintroduced read locks on property reads until discovered issues have been resolved [\#7348](https://github.com/neo4j/neo4j/pull/7348)
+- Fixes issue with relationship group type overflow [\#7363](https://github.com/neo4j/neo4j/pull/7363)
+
+### Cypher
+
+- Misc improvements for LOAD CSV [\#7149](https://github.com/neo4j/neo4j/pull/7149)
+- Fix bug in the IN operator [\#7190](https://github.com/neo4j/neo4j/pull/7190)
+- Handle deleted entities in property operations [\#7217](https://github.com/neo4j/neo4j/pull/7217)
+
+### Packaging
+
+- Fix: `NEO4J_ULIMIT_NOFILE` is now respected on Debian package service restart [\#7269](https://github.com/neo4j/neo4j/pull/7269)
+- Allow Debian package users to configure shutdown parameters via defaults [\#7285](https://github.com/neo4j/neo4j/pull/7285)
+
+### Tools
+
+- Errors related to input data will not print stack trace unless supplying --stacktrace [\#7263](https://github.com/neo4j/neo4j/pull/7263)
+
+### Misc
+
+- Improved logging in online backup [\#7287](https://github.com/neo4j/neo4j/pull/7287)
+
+## 2.3.4
+
+
+### Kernel
+
+- Safe release of outdated entries in TimedRepository [\#6782](https://github.com/neo4j/neo4j/pull/6782)
+- Change counts store to write -1 as trailer when empty. [\#6849](https://github.com/neo4j/neo4j/pull/6849)
+- Fix deadlock caused by different lock ordering on nodes for relationships [\#6930](https://github.com/neo4j/neo4j/pull/6930)
+- Separate checkpoint triggers for backup and store copy [\#6981](https://github.com/neo4j/neo4j/pull/6981)
+- Fix NPE after Recovery [\#7049](https://github.com/neo4j/neo4j/pull/7049)
+- A little faster decoding of short string/array [\#7054](https://github.com/neo4j/neo4j/pull/7054)
+- Handling of unused records in property chain [\#7060](https://github.com/neo4j/neo4j/pull/7060)
+
+### Cypher
+
+- Modulo function cannot only use doubles [\#6756](https://github.com/neo4j/neo4j/pull/6756)
+- Fix NPEs in NiceHasher and NiceHasherValue [\#6814](https://github.com/neo4j/neo4j/pull/6814)
+- Fix computing effects in DeleteEntityAction [\#6896](https://github.com/neo4j/neo4j/pull/6896)
+- Fix the logic around isolating aggregations [\#6917](https://github.com/neo4j/neo4j/pull/6917)
+- Fix bug in rule planner pattern matcher [\#6922](https://github.com/neo4j/neo4j/pull/6922)
+- Deleting a node/relationship should never fail [\#6928](https://github.com/neo4j/neo4j/pull/6928)
+- Optimize Cypher aggregation memory usage [\#6948](https://github.com/neo4j/neo4j/pull/6948)
+- Fix sampling of lucene index size [\#6963](https://github.com/neo4j/neo4j/pull/6963)
+- Fix IDP solver configs [\#7047](https://github.com/neo4j/neo4j/pull/7047)
+- Add missing initialization of variables on each iteration [\#7061](https://github.com/neo4j/neo4j/pull/7061)
+- Remove compiled runtime from 2.3 [\#7107](https://github.com/neo4j/neo4j/pull/7107)
+
+### Packaging
+
+- Added ability to set max number of open files in `/etc/default/neo4j` (default behavior remains unchanged) [\#7095](https://github.com/neo4j/neo4j/pull/7095)
+- Neo4j can now be started on OS X if only Java 8 is installed [#6895](https://github.com/neo4j/neo4j/issues/6895) [\#7113](https://github.com/neo4j/neo4j/pull/7113)
+
+### High Availability
+
+- Introduce new parameter max_survivable_failed_members. [\#7011](https://github.com/neo4j/neo4j/pull/7011)
+
+### Misc
+
+- Added print of Neo4j version [\#7057](https://github.com/neo4j/neo4j/pull/7057)
+
+## 2.3.3
+
+
+### Kernel
+
+- Report error and starting line in import if quote is unbalanced [\#6217](https://github.com/neo4j/neo4j/pull/6217)
+- Fix raw ASCII support in import tool [\#6221](https://github.com/neo4j/neo4j/pull/6221)
+- Fix AStar result in case End equals Start [\#6223](https://github.com/neo4j/neo4j/pull/6223)
+- Adaptive work-ahead queue size in ParallelBatchImporter [\#6225](https://github.com/neo4j/neo4j/pull/6225)
+- Fix Integer overflow for large number of dense nodes [\#6253](https://github.com/neo4j/neo4j/pull/6253)
+- Ability to specify db config in import tool [\#6284](https://github.com/neo4j/neo4j/pull/6284)
+- Add a timer to arbiter's shutdown hook in case of deadlock [\#6293](https://github.com/neo4j/neo4j/pull/6293)
+- Handle leading/trailing whitespace in importer [\#6321](https://github.com/neo4j/neo4j/pull/6321)
+- Fixes CC issue where some relationship inconsistencies may be overlooked [\#6517](https://github.com/neo4j/neo4j/pull/6517)
+- Specify sender address for network communication [\#6562](https://github.com/neo4j/neo4j/pull/6562)
+- Bigger page size during import [\#6611](https://github.com/neo4j/neo4j/pull/6611)
+- Fixes issue with incremental backup failing with invalid high id [\#6627](https://github.com/neo4j/neo4j/pull/6627)
+- Fix record counting in legacy CC [\#6697](https://github.com/neo4j/neo4j/pull/6697)
+- Adversarial and Devious PageCacheRule [\#6712](https://github.com/neo4j/neo4j/pull/6712)
+- Fix for rare permanent self-deadlocks in the Enterprise lock manager [#6654](https://github.com/neo4j/neo4j/issues/6654) [\#6754](https://github.com/neo4j/neo4j/pull/6754)
+
+### Cypher
+
+- Fix delete operation in cypher 2.0 compatibility mode [\#6206](https://github.com/neo4j/neo4j/pull/6206)
+- Fix missing predicates from the solved query graph when using greedy [\#6210](https://github.com/neo4j/neo4j/pull/6210)
+- Fix bug around disconnected patterns after WITH [\#6216](https://github.com/neo4j/neo4j/pull/6216)
+- Improve error message for invalid unicode literal [\#6236](https://github.com/neo4j/neo4j/pull/6236)
+- Fix issue with deleting paths [\#6237](https://github.com/neo4j/neo4j/pull/6237)
+- 2.3 idp long chains [\#6269](https://github.com/neo4j/neo4j/pull/6269)
+- Relationship by id should work with arguments [\#6333](https://github.com/neo4j/neo4j/pull/6333)
+- Make DISTINCT work with arrays inside nested structures [\#6340](https://github.com/neo4j/neo4j/pull/6340)
+- Fix queries having multiple pattern sharing same rel names but different node names [\#6368](https://github.com/neo4j/neo4j/pull/6368)
+- Do not create label ids when removing non-existant labels via Cypher [\#6369](https://github.com/neo4j/neo4j/pull/6369)
+- Don't overflow on aggregation [\#6430](https://github.com/neo4j/neo4j/pull/6430)
+- Improve unwind to not materialize collections and avoid OOM [\#6463](https://github.com/neo4j/neo4j/pull/6463)
+- Fixed eagerness on reads after deletes [\#6564](https://github.com/neo4j/neo4j/pull/6564)
+- Cypher should be able to run queries when query cache size is 0 [\#6569](https://github.com/neo4j/neo4j/pull/6569)
+- Fixed eagerness with deletes followed by reads [\#6571](https://github.com/neo4j/neo4j/pull/6571)
+- Fix plan caching [\#6602](https://github.com/neo4j/neo4j/pull/6602)
+- Make ExpandIntoPipe deterministic [\#6724](https://github.com/neo4j/neo4j/pull/6724)
+- Using Kahan's algorithm to compute AvgFunction and SumFunction [\#6745](https://github.com/neo4j/neo4j/pull/6745)
+- Fix label cardinality estimation on the rhs of apply when projecting [\#6751](https://github.com/neo4j/neo4j/pull/6751)
+
+### Misc
+
+- Fixed a bug in Windows with HA mode when connecting to self [\#6667](https://github.com/neo4j/neo4j/pull/6667)
+- Fixes issue where some properties could get dropped during large imports [\#6692](https://github.com/neo4j/neo4j/pull/6692)
+
+## 2.3.2
+
+
+### Kernel
+
+- Log the first heartbeat after a series of missed [\#5629](https://github.com/neo4j/neo4j/pull/5629)
+- Introduce ascending-order fixed tx push strategy. [\#5712](https://github.com/neo4j/neo4j/pull/5712)
+- Fix cluster uri resolution [\#5869](https://github.com/neo4j/neo4j/pull/5869)
+- Add missing checks for tx changes before augmenting iterators [\#5888](https://github.com/neo4j/neo4j/pull/5888)
+- Deprecate metrics reporting into a single csv file [\#5892](https://github.com/neo4j/neo4j/pull/5892)
+- Fix Cluster Uri regression again [\#5932](https://github.com/neo4j/neo4j/pull/5932)
+- Fixed issue with last committed tx id in query planning [\#5935](https://github.com/neo4j/neo4j/pull/5935)
+- Add an echo " done" and newline to stdout on stop [\#5949](https://github.com/neo4j/neo4j/pull/5949)
+- Add check "hasTxStateWithChanges" when creating an unique constraint [\#5953](https://github.com/neo4j/neo4j/pull/5953)
+- ALL and NONE predicates evaluated during shortest path traversal [\#5974](https://github.com/neo4j/neo4j/pull/5974)
+- Deprecate untested code merged by mistake [\#5993](https://github.com/neo4j/neo4j/pull/5993)
+- Enable the use of enterprise edition from `neo4j-shell -path ...` [\#5995](https://github.com/neo4j/neo4j/pull/5995)
+- Fixed command aggregation for legacy indexes [\#6022](https://github.com/neo4j/neo4j/pull/6022)
+- More robust placeholder parser in batch endpoint, fixes #5664 [\#6032](https://github.com/neo4j/neo4j/pull/6032)
+- Accepts raw ascii code as delimiter in import tool [\#6034](https://github.com/neo4j/neo4j/pull/6034)
+- Release lock client in KTI [\#6075](https://github.com/neo4j/neo4j/pull/6075)
+- Make SlaveLockClient cope better with ComExceptions [\#6102](https://github.com/neo4j/neo4j/pull/6102)
+- Add the option to trace ComExceptions [\#6117](https://github.com/neo4j/neo4j/pull/6117)
+- Fix reading of props with different block sizes [\#6141](https://github.com/neo4j/neo4j/pull/6141)
+- 2.2 update pull and coms [\#6146](https://github.com/neo4j/neo4j/pull/6146)
+- Ability to import > 2.4 billion nodes in import tool [\#6180](https://github.com/neo4j/neo4j/pull/6180)
+
+### Cypher
+
+- Equality should treat chars as strings [\#5909](https://github.com/neo4j/neo4j/pull/5909)
+- Correct status code when using hint with no index [\#5925](https://github.com/neo4j/neo4j/pull/5925)
+- Fix plans generated with USING JOIN hints [\#5927](https://github.com/neo4j/neo4j/pull/5927)
+- Fix bug with cost planner NodeIndexSeekByRange [\#6063](https://github.com/neo4j/neo4j/pull/6063)
+
+### Misc
+
+- Don't show a file limit warning on OS X when running `neo4j console` [\#6080](https://github.com/neo4j/neo4j/pull/6080)
+
+## 2.3.1
+
+
+### Cypher
+
+- Abort rewriting of predicates with too large DNF [\#5821](https://github.com/neo4j/neo4j/pull/5821)
