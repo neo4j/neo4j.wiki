@@ -1,4 +1,26 @@
 
+## 3.4.0-alpha04
+
+
+### Kernel
+
+- Better progress monitor in importer [\#10549](https://github.com/neo4j/neo4j/pull/10549)
+- Introduce volumetric check-pointing, where the check-point frequency is adjusted to avoid the transaction log retention policy falling too far behind. [\#10550](https://github.com/neo4j/neo4j/pull/10550)
+- Prometheus endpoint for metrics [\#10613](https://github.com/neo4j/neo4j/pull/10613)
+- Lower memory requirement of recovery [\#10629](https://github.com/neo4j/neo4j/pull/10629)
+- Reworked transaction batching during recovery [\#10647](https://github.com/neo4j/neo4j/pull/10647)
+- Removes accidental limitation of number of reltypes to 64K for high_limit format [\#10674](https://github.com/neo4j/neo4j/pull/10674)
+
+### Cypher
+
+- Solves problem around queries with many optional matches [\#10526](https://github.com/neo4j/neo4j/pull/10526)
+
+### Causal Clustering
+
+- Monitoring of Raft message processing performance [\#10574](https://github.com/neo4j/neo4j/pull/10574)
+- Improved timer service [\#10580](https://github.com/neo4j/neo4j/pull/10580)
+- Release the storecopy mutex after the store copy [\#10589](https://github.com/neo4j/neo4j/pull/10589)
+
 ## 3.4.0-alpha03
 
 
@@ -23,7 +45,6 @@
 
     This should reduce the incidence of unnecessary elections caused by a disruptive follower, for example rejoining the cluster after a network partition.
     This is a breaking change and must be explicitly enabled with `causal_clustering.enable_pre_voting=true`.
-- Fix seeding from backups [\#10445](https://github.com/neo4j/neo4j/pull/10445)
 - Raft heartbeat messages refresh election timeouts on receive rather than on process. [\#10457](https://github.com/neo4j/neo4j/pull/10457)
 
     This addresses unnecessary elections caused by the raft message processing being delayed and failing to reset election timeouts in a timely manner.
