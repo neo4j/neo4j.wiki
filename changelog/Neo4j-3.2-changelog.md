@@ -1,4 +1,45 @@
 
+## 3.2.9
+
+
+### Kernel
+
+- Fix bugs in neo4j-shell CALL and trav commands [\#10432](https://github.com/neo4j/neo4j/pull/10432)
+- Add `--pagecache` parameter to the `neo4j-admin backup` command, with a default value of 8 MiB that now overrides the page cache setting in `neo4j.conf`. [\#10463](https://github.com/neo4j/neo4j/pull/10463)
+- Keeps fewer transactions in memory during recovery [\#10471](https://github.com/neo4j/neo4j/pull/10471)
+- Introduce volumetric check-pointing, where the check-point frequency is adjusted to avoid the transaction log retention policy falling too far behind. [\#10550](https://github.com/neo4j/neo4j/pull/10550)
+- Lower memory requirement of recovery [\#10629](https://github.com/neo4j/neo4j/pull/10629)
+
+### Cypher
+
+- Report statistics for changing node key constraints [\#10451](https://github.com/neo4j/neo4j/pull/10451)
+- Fixes issue with medium and large databases that might change relatively slowly from never having their Cypher queries replanned. This has been achieved by having the database statistics divergence threshold set by `cypher.statistics_divergence_threshold` shrink over time, by default from 75% to 10% over 7 hours. The decay is modelled using an inverse function that tends toward zero over many days, and so ultimately all queries will get replanned if even small changes occur. [\#10489](https://github.com/neo4j/neo4j/pull/10489)
+- Only open an InputStream in LoadCSV when needed [\#10499](https://github.com/neo4j/neo4j/pull/10499)
+- Solves problem around queries with many optional matches [\#10526](https://github.com/neo4j/neo4j/pull/10526)
+
+### Security
+
+- [tls] disable client-initiated renegotiation [\#10525](https://github.com/neo4j/neo4j/pull/10525)
+
+### Causal Clustering
+
+- Implement a pre-election stage in Raft protocol [\#10369](https://github.com/neo4j/neo4j/pull/10369)
+
+    This should reduce the incidence of unnecessary elections caused by a disruptive follower, for example rejoining the cluster after a network partition.
+    This is a breaking change and must be explicitly enabled with `causal_clustering.enable_pre_voting=true`.
+- Upgrade to netty 4.1.17.Final [\#10422](https://github.com/neo4j/neo4j/pull/10422)
+- Raft heartbeat messages refresh election timeouts on receive rather than on process. [\#10457](https://github.com/neo4j/neo4j/pull/10457)
+
+    This addresses unnecessary elections caused by the raft message processing being delayed and failing to reset election timeouts in a timely manner.
+- Monitoring of Raft message processing performance [\#10574](https://github.com/neo4j/neo4j/pull/10574)
+- Improved timer service [\#10580](https://github.com/neo4j/neo4j/pull/10580)
+- Release the storecopy mutex after the store copy [\#10589](https://github.com/neo4j/neo4j/pull/10589)
+
+### Browser
+
+- Enable thread to execute cypher on (web worker) [\#670](https://github.com/neo4j/neo4j-browser/pull/670)
+- Fix issue where mapping cypher result to vis would break the app [\#677](https://github.com/neo4j/neo4j-browser/pull/677)
+
 ## 3.2.8
 
 
@@ -22,6 +63,7 @@
 ### Causal Clustering
 
 - New cache for in-flight Raft entries [\#10378](https://github.com/neo4j/neo4j/pull/10378)
+- Add unified causal clustering REST endpoint [\#10416](https://github.com/neo4j/neo4j/pull/10416)
 
 ### Bolt Server
 
