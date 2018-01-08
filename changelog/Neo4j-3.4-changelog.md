@@ -1,4 +1,16 @@
 
+## 3.4.0-alpha05
+
+
+### Kernel
+
+- Fixes a concurrency issue creating constraints [\#10632](https://github.com/neo4j/neo4j/pull/10632)
+- More detailed message on MultipleFoundException during findNode operation. [\#10707](https://github.com/neo4j/neo4j/pull/10707)
+
+### Cypher
+
+- Do not return Object[] when querying for array property in Cypher. [\#10676](https://github.com/neo4j/neo4j/pull/10676)
+
 ## 3.4.0-alpha04
 
 
