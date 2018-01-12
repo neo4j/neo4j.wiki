@@ -11,13 +11,13 @@ If you have foo secrets that all Neo4j devs should know, please add them here so
 .Quick commands:
 [source,maven]
 ----
-mvn clean install -Doverwrite=true -DskipTests // top level
+mvn clean install -Doverwrite -DskipTests // top level
 ----
 
-- [A]: Run `mvn clean install -Doverwrite=true -DskipTests` on the _top-level_ module.
+- [A]: Run `mvn clean install -Doverwrite -DskipTests` on the _top-level_ module.
 
 * This will update the license files of all modules as required. (Don't forget to commit them.)
 
-* If all you did was to _add_ or _update version of_ (see below) a dependency, and you think the above command is too slow, you get off by doing slightly less. Run `mvn clean install -Doverwrite=true -DskipTests` in the module with the added dependency. This will produce updated files (that you'll need to commit) and install the module with updated dependencies in your local maven repo. Then run `mvn clean _compile_ -Doverwrite=true -DskipTests` on the _top level_ of the repository. This will produce updated files (that needs comitting) for all dependent modules.
+* If all you did was to _add_ or _update version of_ (see below) a dependency, and you think the above command is too slow, you get off by doing slightly less. Run `mvn clean install -Doverwrite -DskipTests` in the module with the added dependency. This will produce updated files (that you'll need to commit) and install the module with updated dependencies in your local maven repo. Then run `mvn clean _compile_ -Doverwrite -DskipTests` on the _top level_ of the repository. This will produce updated files (that needs committing) for all dependent modules.
 
 * Some version updates will change the name of the library, which requires updating our files.
