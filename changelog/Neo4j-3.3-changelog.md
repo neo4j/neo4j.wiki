@@ -1,4 +1,41 @@
 
+## 3.3.2
+
+
+### Kernel
+
+- Introduce volumetric check-pointing, where the check-point frequency is adjusted to avoid the transaction log retention policy falling too far behind. [\#10550](https://github.com/neo4j/neo4j/pull/10550)
+- Lower memory requirement of recovery [\#10629](https://github.com/neo4j/neo4j/pull/10629)
+- Fixes a concurrency issue creating constraints [\#10632](https://github.com/neo4j/neo4j/pull/10632)
+- Reworked transaction batching during recovery [\#10647](https://github.com/neo4j/neo4j/pull/10647)
+- CSV parser do not trim quoted strings [\#10654](https://github.com/neo4j/neo4j/pull/10654)
+- More detailed message on MultipleFoundException during findNode operation. [\#10707](https://github.com/neo4j/neo4j/pull/10707)
+- Ability to drop a broken uniqueness constraint [\#10777](https://github.com/neo4j/neo4j/pull/10777)
+- Cleanup accidental Path exposure as a Resource. [\#10815](https://github.com/neo4j/neo4j/pull/10815)
+
+### Cypher
+
+- Solves problem around queries with many optional matches [\#10526](https://github.com/neo4j/neo4j/pull/10526)
+- Configuration parameter for db.index.explicit.forNodes [\#10561](https://github.com/neo4j/neo4j/pull/10561)
+- Fixed error when returning properties from deleted node [\#10577](https://github.com/neo4j/neo4j/pull/10577)
+- Don't throw error for `n.prop = null` [\#10669](https://github.com/neo4j/neo4j/pull/10669)
+- Fixes #10607 by explicitly checking that all parameters present in the query are also provided in the parameter list [\#10675](https://github.com/neo4j/neo4j/pull/10675)
+- Do not return Object[] when querying for array property in Cypher. [\#10676](https://github.com/neo4j/neo4j/pull/10676)
+- Proper handling of plan descriptions for queries running with older versions of Cypher. [\#10725](https://github.com/neo4j/neo4j/pull/10725)
+- Fixes problem where Cypher would sometimes run out of stack space for really large queries. [\#10768](https://github.com/neo4j/neo4j/pull/10768)
+- Fix that MERGE did not enforce relationship uniqueness. [\#10771](https://github.com/neo4j/neo4j/pull/10771)
+- Handle creating plan descriptions for big plans without `StackOverflow`. [\#10790](https://github.com/neo4j/neo4j/pull/10790)
+
+### Security
+
+- [tls] disable client-initiated renegotiation [\#10525](https://github.com/neo4j/neo4j/pull/10525)
+
+### Causal Clustering
+
+- Monitoring of Raft message processing performance [\#10574](https://github.com/neo4j/neo4j/pull/10574)
+- Improved timer service [\#10580](https://github.com/neo4j/neo4j/pull/10580)
+- Release the storecopy mutex after the store copy [\#10589](https://github.com/neo4j/neo4j/pull/10589)
+
 ## 3.3.1
 
 
@@ -57,6 +94,8 @@
     This should reduce the incidence of unnecessary elections caused by a disruptive follower, for example rejoining the cluster after a network partition.
     This is a breaking change and must be explicitly enabled with `causal_clustering.enable_pre_voting=true`.
 - New cache for in-flight Raft entries [\#10378](https://github.com/neo4j/neo4j/pull/10378)
+- Add unified causal clustering REST endpoint [\#10416](https://github.com/neo4j/neo4j/pull/10416)
+- Upgrade to netty 4.1.17.Final [\#10422](https://github.com/neo4j/neo4j/pull/10422)
 - Raft heartbeat messages refresh election timeouts on receive rather than on process. [\#10457](https://github.com/neo4j/neo4j/pull/10457)
 
     This addresses unnecessary elections caused by the raft message processing being delayed and failing to reset election timeouts in a timely manner.
