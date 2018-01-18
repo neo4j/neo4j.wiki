@@ -1,4 +1,38 @@
 
+## 3.4.0-alpha06
+
+
+### Kernel
+
+- Add `--pagecache` parameter to the `neo4j-admin backup` command, with a default value of 8 MiB that now overrides the page cache setting in `neo4j.conf`. [\#10498](https://github.com/neo4j/neo4j/pull/10498)
+- CSV parser do not trim quoted strings [\#10654](https://github.com/neo4j/neo4j/pull/10654)
+- Bump lucene to latest 5.5.5 version [\#10730](https://github.com/neo4j/neo4j/pull/10730)
+- `dbms.track_query_allocation` and `dbms.track_query_cpu_time` are now dynamic settings [\#10743](https://github.com/neo4j/neo4j/pull/10743)
+- Upgrade metrics version from 3.1.2 to 4.0.2 [\#10744](https://github.com/neo4j/neo4j/pull/10744)
+- Ability to drop a broken uniqueness constraint [\#10777](https://github.com/neo4j/neo4j/pull/10777)
+- Remove not used TransactionTerminated state in favor of `Status.Transaction.Terminated` [\#10793](https://github.com/neo4j/neo4j/pull/10793)
+- Cleanup accidental Path exposure as a Resource. [\#10815](https://github.com/neo4j/neo4j/pull/10815)
+
+### Cypher
+
+- Don't throw error for `n.prop = null` [\#10669](https://github.com/neo4j/neo4j/pull/10669)
+
+    
+    Builds on top of https://github.com/neo4j/neo4j/pull/10668, so start there.
+- Fixes #10607 by explicitly checking that all parameters present in the query are also provided in the parameter list [\#10675](https://github.com/neo4j/neo4j/pull/10675)
+- Proper handling of plan descriptions for queries running with older versions of Cypher. [\#10725](https://github.com/neo4j/neo4j/pull/10725)
+- Fixes problem where Cypher would sometimes run out of stack space for really large queries. [\#10768](https://github.com/neo4j/neo4j/pull/10768)
+- Fix that MERGE did not enforce relationship uniqueness. [\#10771](https://github.com/neo4j/neo4j/pull/10771)
+- Handle creating plan descriptions for big plans without `StackOverflow`. [\#10790](https://github.com/neo4j/neo4j/pull/10790)
+
+### Security
+
+- 3.4 dependency check [\#10187](https://github.com/neo4j/neo4j/pull/10187)
+
+### Bolt Server
+
+- Upgrade bouncycastle from 1.53 to 1.59 [\#10742](https://github.com/neo4j/neo4j/pull/10742)
+
 ## 3.4.0-alpha05
 
 
