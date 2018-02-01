@@ -1,4 +1,39 @@
 
+## 3.4.0-alpha07
+
+
+### Kernel
+
+- Much reduced memory usage of collision values in importer [\#10723](https://github.com/neo4j/neo4j/pull/10723)
+- Rename setting dbms.logs.timezone to dbms.db.timezone [\#10782](https://github.com/neo4j/neo4j/pull/10782)
+- Make `dbms.tx_log.rotation.*` settings dynamic [\#10819](https://github.com/neo4j/neo4j/pull/10819)
+- Add "Page cache usage" metric [\#10861](https://github.com/neo4j/neo4j/pull/10861)
+
+### Cypher
+
+- Fixes bug where optional match or pattern comprehension with relationship created earlier in the same query did produce too few results. [\#10842](https://github.com/neo4j/neo4j/pull/10842)
+- Bugfix so that the cost planner can now plan the following: [\#10863](https://github.com/neo4j/neo4j/pull/10863)
+
+    REMOVE CASE WHEN ... THEN a ELSE b END.prop
+- Queries such as match (n),(m) return m as m2, n as m order by m [\#10867](https://github.com/neo4j/neo4j/pull/10867)
+
+    were rewritten incorrectly to sort by the wrong column `m as m2`. Now,
+    the result is correctly ordered by `n as m`.
+- Fixes planner bug with join hints on optional matches. [\#10895](https://github.com/neo4j/neo4j/pull/10895)
+
+### Security
+
+- Remove deprecation annotation for legacy ssl settings [\#10762](https://github.com/neo4j/neo4j/pull/10762)
+
+### Tools
+
+- Added a `neo4j-admin memrec` command, which can print recommendations for the Neo4j heap and pagecache memory settings. [\#10821](https://github.com/neo4j/neo4j/pull/10821)
+
+### Misc
+
+- Fix a bug where Causal Cluster store-copy or online backup would occasionally get stuck in an infinite loop during recovery of the temporary store. Also makes store copy faster in HA, CC and online backup. [\#10843](https://github.com/neo4j/neo4j/pull/10843)
+- remove initial heapsize settings for neo4j scripts [\#10851](https://github.com/neo4j/neo4j/pull/10851)
+
 ## 3.4.0-alpha06
 
 
@@ -16,9 +51,6 @@
 ### Cypher
 
 - Don't throw error for `n.prop = null` [\#10669](https://github.com/neo4j/neo4j/pull/10669)
-
-    
-    Builds on top of https://github.com/neo4j/neo4j/pull/10668, so start there.
 - Fixes #10607 by explicitly checking that all parameters present in the query are also provided in the parameter list [\#10675](https://github.com/neo4j/neo4j/pull/10675)
 - Proper handling of plan descriptions for queries running with older versions of Cypher. [\#10725](https://github.com/neo4j/neo4j/pull/10725)
 - Fixes problem where Cypher would sometimes run out of stack space for really large queries. [\#10768](https://github.com/neo4j/neo4j/pull/10768)
