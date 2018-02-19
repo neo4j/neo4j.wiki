@@ -1,4 +1,37 @@
 
+## 3.4.0-alpha08
+
+
+### Kernel
+
+- Index-backed support for spatial point equality and range searches from Cypher. [\#10702](https://github.com/neo4j/neo4j/pull/10702)
+
+    
+    For example, the following query will return all points in the specified range:
+    
+        WITH point({latitude: 56.5, longitude: 12.5}) as bottomLeft, point({latitude: 57.5, longitude: 13.5}) as topRight
+        MATCH (c:City) WHERE c.location > bottomLeft AND c.location < topRight
+    
+    This also includes support for storing points and arrays of points as node properties.
+- Any temporal value can be stored in a property. This includes Date, Time, DateTime, LocalTime, LocalDateTime, and Duration. [\#10992](https://github.com/neo4j/neo4j/pull/10992)
+
+### Cypher
+
+- Fix bug in bytecode generation for multiple ands and ors [\#10943](https://github.com/neo4j/neo4j/pull/10943)
+- dbms.procedures() which lists all built-in procedures now also list their mode [\#10973](https://github.com/neo4j/neo4j/pull/10973)
+- Fix bug where shortestPath unnecessarily required named nodes [\#10995](https://github.com/neo4j/neo4j/pull/10995)
+- Fixes incorrect planning of pattern comprehension inside unwind [\#11008](https://github.com/neo4j/neo4j/pull/11008)
+- Fix offset bug in periodic commit [\#11027](https://github.com/neo4j/neo4j/pull/11027)
+
+### Causal Clustering
+
+- Cluster seeding [\#10956](https://github.com/neo4j/neo4j/pull/10956)
+
+### Bolt Server
+
+- Upgrade to jetty 9.4 [\#10927](https://github.com/neo4j/neo4j/pull/10927)
+- Enforce TLSv1.2 for HTTPS and Bolt server [\#10984](https://github.com/neo4j/neo4j/pull/10984)
+
 ## 3.4.0-alpha07
 
 
@@ -11,14 +44,13 @@
 
 ### Cypher
 
-- Fixes bug where optional match or pattern comprehension with relationship created earlier in the same query did produce too few results. [\#10842](https://github.com/neo4j/neo4j/pull/10842)
+- Fixes bug with missing results when a relationship created in the same transaction was not found by optional match or pattern comprehension [\#10842](https://github.com/neo4j/neo4j/pull/10842)
 - Bugfix so that the cost planner can now plan the following: [\#10863](https://github.com/neo4j/neo4j/pull/10863)
 
     REMOVE CASE WHEN ... THEN a ELSE b END.prop
-- Queries such as match (n),(m) return m as m2, n as m order by m [\#10867](https://github.com/neo4j/neo4j/pull/10867)
+- Fixes bug with incorrect ordering when aliasing. [\#10867](https://github.com/neo4j/neo4j/pull/10867)
 
-    were rewritten incorrectly to sort by the wrong column `m as m2`. Now,
-    the result is correctly ordered by `n as m`.
+    Queries such as `match (n),(m) return m as m2, n as m order by m` were rewritten incorrectly to sort by the wrong column `m as m2`. Now, the result is correctly ordered by `n as m`.
 - Fixes planner bug with join hints on optional matches. [\#10895](https://github.com/neo4j/neo4j/pull/10895)
 
 ### Security
@@ -31,7 +63,6 @@
 
 ### Misc
 
-- Fix a bug where Causal Cluster store-copy or online backup would occasionally get stuck in an infinite loop during recovery of the temporary store. Also makes store copy faster in HA, CC and online backup. [\#10843](https://github.com/neo4j/neo4j/pull/10843)
 - remove initial heapsize settings for neo4j scripts [\#10851](https://github.com/neo4j/neo4j/pull/10851)
 
 ## 3.4.0-alpha06
