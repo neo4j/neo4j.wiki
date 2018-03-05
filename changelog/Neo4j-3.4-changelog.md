@@ -1,4 +1,38 @@
 
+## 3.4.0-alpha09
+
+
+### Kernel
+
+- Active page cache warmup [\#10957](https://github.com/neo4j/neo4j/pull/10957)
+- Fixes as issue with applying index updates to unique indexes [\#11009](https://github.com/neo4j/neo4j/pull/11009)
+- Implement new VM pause monitor [\#11010](https://github.com/neo4j/neo4j/pull/11010)
+- Traversal endpoint script execution is now disabled by default, by introducing the `unsupported.dbms.security.script_enabled` setting, and making it `false` by default. [\#11078](https://github.com/neo4j/neo4j/pull/11078)
+- 3.1 Resolved inc backup debug.logs wrong location [\#11104](https://github.com/neo4j/neo4j/pull/11104)
+- 3.2 Resolved inc backup debug.logs wrong location [\#11106](https://github.com/neo4j/neo4j/pull/11106)
+- 3.3 Resolved inc backup debug.logs wrong location [\#11107](https://github.com/neo4j/neo4j/pull/11107)
+- 3.4 Resolved inc backup debug.logs wrong location [\#11108](https://github.com/neo4j/neo4j/pull/11108)
+
+### Cypher
+
+- Close procedure streams on failures [\#11036](https://github.com/neo4j/neo4j/pull/11036)
+- Added support for 3D cartesian and 3D WGS84 (GPS) points [\#11037](https://github.com/neo4j/neo4j/pull/11037)
+- Solves nested pattern comprehension bug in slotted runtime [\#11061](https://github.com/neo4j/neo4j/pull/11061)
+- Fixes bug with unsupported default value for explicit.remove procedures [\#11113](https://github.com/neo4j/neo4j/pull/11113)
+- Fix `Node X not found` exceptions arising when searching an explicit index which contains nodes that have been deleted. [\#11133](https://github.com/neo4j/neo4j/pull/11133)
+
+### Packaging
+
+- Fixed error during upgrade from 3.1 on Debian [\#11077](https://github.com/neo4j/neo4j/pull/11077)
+
+### Security
+
+- Fix ssl protocol config for ssl context [\#11090](https://github.com/neo4j/neo4j/pull/11090)
+
+### Causal Clustering
+
+- Disable hazelcast shutdown hook [\#11148](https://github.com/neo4j/neo4j/pull/11148)
+
 ## 3.4.0-alpha08
 
 
