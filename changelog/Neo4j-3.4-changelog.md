@@ -15,6 +15,15 @@
 
 ### Cypher
 
+- Index-backed support for spatial point distance searches from Cypher. [\#11021](https://github.com/neo4j/neo4j/pull/11021)
+
+    
+    For example, the following query will return all points within 10km of the point `here`:
+    
+        WITH point({latitude: 56.5, longitude: 12.5}) as here
+        MATCH (c:CoffeeShop) WHERE distance(c.location, here) < 10000
+        RETURN c.name as CoffeeShop, c.address as Address, distance(c.location, here) as distance
+        ORDER BY distance
 - Close procedure streams on failures [\#11036](https://github.com/neo4j/neo4j/pull/11036)
 - Added support for 3D cartesian and 3D WGS84 (GPS) points [\#11037](https://github.com/neo4j/neo4j/pull/11037)
 - Solves nested pattern comprehension bug in slotted runtime [\#11061](https://github.com/neo4j/neo4j/pull/11061)
