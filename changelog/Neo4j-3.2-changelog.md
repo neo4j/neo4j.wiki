@@ -1,4 +1,47 @@
 
+## 3.2.10
+
+
+### Kernel
+
+- CSV parser do not trim quoted strings [\#10654](https://github.com/neo4j/neo4j/pull/10654)
+- More detailed message on MultipleFoundException during findNode operation. [\#10707](https://github.com/neo4j/neo4j/pull/10707)
+- Traversal endpoint script execution is now disabled by default, by introducing the `unsupported.dbms.security.script_enabled` setting, and making it `false` by default. [\#11078](https://github.com/neo4j/neo4j/pull/11078)
+- 3.1 Resolved inc backup debug.logs wrong location [\#11104](https://github.com/neo4j/neo4j/pull/11104)
+- 3.2 Resolved inc backup debug.logs wrong location [\#11106](https://github.com/neo4j/neo4j/pull/11106)
+
+### Cypher
+
+- Don't throw error for `n.prop = null` [\#10669](https://github.com/neo4j/neo4j/pull/10669)
+- Do not return Object[] when querying for array property in Cypher. [\#10676](https://github.com/neo4j/neo4j/pull/10676)
+- Fix that MERGE did not enforce relationship uniqueness. [\#10771](https://github.com/neo4j/neo4j/pull/10771)
+- Fixes bug with missing results when a relationship created in the same transaction was not found by optional match or pattern comprehension [\#10842](https://github.com/neo4j/neo4j/pull/10842)
+- Bugfix so that the cost planner can now plan the following: [\#10863](https://github.com/neo4j/neo4j/pull/10863)
+
+    REMOVE CASE WHEN ... THEN a ELSE b END.prop
+- Fixes planner bug with join hints on optional matches. [\#10895](https://github.com/neo4j/neo4j/pull/10895)
+- Fix bug in bytecode generation for multiple ands and ors [\#10943](https://github.com/neo4j/neo4j/pull/10943)
+- Fix offset bug in periodic commit [\#11027](https://github.com/neo4j/neo4j/pull/11027)
+- Close procedure streams on failures [\#11036](https://github.com/neo4j/neo4j/pull/11036)
+- Fix `Node X not found` exceptions arising when searching an explicit index which contains nodes that have been deleted. [\#11133](https://github.com/neo4j/neo4j/pull/11133)
+
+### Packaging
+
+- Fixed error during upgrade from 3.1 on Debian [\#11077](https://github.com/neo4j/neo4j/pull/11077)
+
+### Security
+
+- Fix ssl protocol config for ssl context [\#11090](https://github.com/neo4j/neo4j/pull/11090)
+
+### High Availability
+
+- Elector identification now happens more reliably [\#11017](https://github.com/neo4j/neo4j/pull/11017)
+
+### Causal Clustering
+
+- Cluster seeding [\#10956](https://github.com/neo4j/neo4j/pull/10956)
+- Disable hazelcast shutdown hook [\#11148](https://github.com/neo4j/neo4j/pull/11148)
+
 ## 3.2.9
 
 
