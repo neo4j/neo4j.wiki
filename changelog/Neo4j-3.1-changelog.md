@@ -1,4 +1,34 @@
 
+## 3.1.8
+
+
+### Kernel
+
+- Fix a bug that would cause exceptions with the message `The statement has been closed.` when using the traversal API from inside procedures. [\#10206](https://github.com/neo4j/neo4j/pull/10206)
+- 3.1 Resolved inc backup debug.logs wrong location [\#11104](https://github.com/neo4j/neo4j/pull/11104)
+
+### Cypher
+
+- Fixes #8201 so shortestPath and allShortestPaths have the right type in WITH clauses [\#10249](https://github.com/neo4j/neo4j/pull/10249)
+- Fixes #9571 where a NullPointerException was thrown [\#10250](https://github.com/neo4j/neo4j/pull/10250)
+
+    when using ORDER BY with null values. Now we give a more comprehensive
+    error message.
+- Fixes #2556 so that a sensible error message is generated when "not" is parsed as a function. [\#10262](https://github.com/neo4j/neo4j/pull/10262)
+- Fixes #3870 so that null values in a parameter map is ignored on CREATE. [\#10268](https://github.com/neo4j/neo4j/pull/10268)
+- Fixed bug in shortestPath with predicate depending on multiple patterns [\#10274](https://github.com/neo4j/neo4j/pull/10274)
+- Fixes #6568 so that the error message for missing a colon in the relationship type becomes more helpful. [\#10304](https://github.com/neo4j/neo4j/pull/10304)
+- Only open an InputStream in LoadCSV when needed [\#10499](https://github.com/neo4j/neo4j/pull/10499)
+- Upgrade scala to 2.11.12 [\#10616](https://github.com/neo4j/neo4j/pull/10616)
+- Fix that MERGE did not enforce relationship uniqueness. [\#10771](https://github.com/neo4j/neo4j/pull/10771)
+- Fix offset bug in periodic commit [\#11027](https://github.com/neo4j/neo4j/pull/11027)
+- Close procedure streams on failures [\#11036](https://github.com/neo4j/neo4j/pull/11036)
+
+### Causal Clustering
+
+- Upgrade to netty 4.1.17.Final [\#10422](https://github.com/neo4j/neo4j/pull/10422)
+- Improved timer service [\#10580](https://github.com/neo4j/neo4j/pull/10580)
+
 ## 3.1.7
 
 
