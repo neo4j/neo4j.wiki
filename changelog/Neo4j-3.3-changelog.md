@@ -18,6 +18,7 @@
 - Close procedure streams on failures [\#11036](https://github.com/neo4j/neo4j/pull/11036)
 - Fixes bug with unsupported default value for explicit.remove procedures [\#11113](https://github.com/neo4j/neo4j/pull/11113)
 - Fix `Node X not found` exceptions arising when searching an explicit index which contains nodes that have been deleted. [\#11133](https://github.com/neo4j/neo4j/pull/11133)
+- Fixed performance regression with user-defined functions that expand paths [\#11162](https://github.com/neo4j/neo4j/pull/11162)
 
 ### Packaging
 
