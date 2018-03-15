@@ -1,17 +1,61 @@
 
-## 3.3.3
+## 3.3.4
 
+
+### Kernel
+
+- Fixes as issue with applying index updates to unique indexes [\#11009](https://github.com/neo4j/neo4j/pull/11009)
+- Traversal endpoint script execution is now disabled by default, by introducing the `unsupported.dbms.security.script_enabled` setting, and making it `false` by default. [\#11078](https://github.com/neo4j/neo4j/pull/11078)
+- 3.1 Resolved inc backup debug.logs wrong location [\#11104](https://github.com/neo4j/neo4j/pull/11104)
+- 3.2 Resolved inc backup debug.logs wrong location [\#11106](https://github.com/neo4j/neo4j/pull/11106)
+- 3.3 Resolved inc backup debug.logs wrong location [\#11107](https://github.com/neo4j/neo4j/pull/11107)
 
 ### Cypher
 
-- Fixes bug where optional match or pattern comprehension with relationship created earlier in the same query did produce too few results. [\#10842](https://github.com/neo4j/neo4j/pull/10842)
+- Fix bug where shortestPath unnecessarily required named nodes [\#10995](https://github.com/neo4j/neo4j/pull/10995)
+- Fixes incorrect planning of pattern comprehension inside unwind [\#11008](https://github.com/neo4j/neo4j/pull/11008)
+- Fix offset bug in periodic commit [\#11027](https://github.com/neo4j/neo4j/pull/11027)
+- Close procedure streams on failures [\#11036](https://github.com/neo4j/neo4j/pull/11036)
+- Fixes bug with unsupported default value for explicit.remove procedures [\#11113](https://github.com/neo4j/neo4j/pull/11113)
+- Fix `Node X not found` exceptions arising when searching an explicit index which contains nodes that have been deleted. [\#11133](https://github.com/neo4j/neo4j/pull/11133)
+
+### Packaging
+
+- Fixed error during upgrade from 3.1 on Debian [\#11077](https://github.com/neo4j/neo4j/pull/11077)
+
+### Security
+
+- Fix ssl protocol config for ssl context [\#11090](https://github.com/neo4j/neo4j/pull/11090)
+
+### High Availability
+
+- Elector identification now happens more reliably [\#11017](https://github.com/neo4j/neo4j/pull/11017)
+
+### Causal Clustering
+
+- Fix cluster seeding failing in certain scenarios [\#10956](https://github.com/neo4j/neo4j/pull/10956)
+- Disable hazelcast shutdown hook [\#11148](https://github.com/neo4j/neo4j/pull/11148)
+
+### Cypher Shell
+
+- upgrading to latest version of driver [\#111](https://github.com/neo4j/cypher-shell/pull/111)
+
+## 3.3.3
+
+
+### Kernel
+
+- Data snapshot query execution [\#10650](https://github.com/neo4j/neo4j/pull/10650)
+
+### Cypher
+
+- Fixes bug with missing results when a relationship created in the same transaction was not found by optional match or pattern comprehension [\#10842](https://github.com/neo4j/neo4j/pull/10842)
 - Bugfix so that the cost planner can now plan the following: [\#10863](https://github.com/neo4j/neo4j/pull/10863)
 
     REMOVE CASE WHEN ... THEN a ELSE b END.prop
-- Queries such as match (n),(m) return m as m2, n as m order by m [\#10867](https://github.com/neo4j/neo4j/pull/10867)
+- Fixes bug with incorrect ordering when aliasing. [\#10867](https://github.com/neo4j/neo4j/pull/10867)
 
-    were rewritten incorrectly to sort by the wrong column `m as m2`. Now,
-    the result is correctly ordered by `n as m`.
+    Queries such as `match (n),(m) return m as m2, n as m order by m` were rewritten incorrectly to sort by the wrong column `m as m2`. Now, the result is correctly ordered by `n as m`.
 - Fixes planner bug with join hints on optional matches. [\#10895](https://github.com/neo4j/neo4j/pull/10895)
 - Fix bug in bytecode generation for multiple ands and ors [\#10943](https://github.com/neo4j/neo4j/pull/10943)
 
@@ -46,6 +90,7 @@
 - Solves problem around queries with many optional matches [\#10526](https://github.com/neo4j/neo4j/pull/10526)
 - Configuration parameter for db.index.explicit.forNodes [\#10561](https://github.com/neo4j/neo4j/pull/10561)
 - Fixed error when returning properties from deleted node [\#10577](https://github.com/neo4j/neo4j/pull/10577)
+- Upgrade scala to 2.11.12 [\#10616](https://github.com/neo4j/neo4j/pull/10616)
 - Don't throw error for `n.prop = null` [\#10669](https://github.com/neo4j/neo4j/pull/10669)
 - Fixes #10607 by explicitly checking that all parameters present in the query are also provided in the parameter list [\#10675](https://github.com/neo4j/neo4j/pull/10675)
 - Do not return Object[] when querying for array property in Cypher. [\#10676](https://github.com/neo4j/neo4j/pull/10676)
@@ -311,6 +356,7 @@
 
 ### Kernel
 
+- Split global schema lock [\#9484](https://github.com/neo4j/neo4j/pull/9484)
 - Add additional standard procedure dbms.getTXMetaData to access transactional metadata. [\#9652](https://github.com/neo4j/neo4j/pull/9652)
 - Remove Lucene label scan index [\#9657](https://github.com/neo4j/neo4j/pull/9657)
 - Fix bugs that prevented imports of more than 20 billion nodes from working, in environments where the amount of RAM available to the importer, was close to the amount of RAM required for the import. [\#9659](https://github.com/neo4j/neo4j/pull/9659)
