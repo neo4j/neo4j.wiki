@@ -1,4 +1,116 @@
 
+## 3.4.0-alpha10
+
+
+### Kernel
+
+- Resumable store copy [\#10830](https://github.com/neo4j/neo4j/pull/10830)
+- Support uniqueness constraints for spatial points [\#11279](https://github.com/neo4j/neo4j/pull/11279)
+
+### Cypher
+
+- Fixed performance regression with user-defined functions that expand paths [\#11162](https://github.com/neo4j/neo4j/pull/11162)
+- Temporal functions from Cypher. One example query for each function category follows below: [\#11174](https://github.com/neo4j/neo4j/pull/11174)
+
+    
+    **1. Create**
+    
+    ```
+    WITH localdatetime({year:1984, week:41, dayOfWeek:4, hour:12, minute:31, second:14}) as d
+    RETURN d
+    ```
+    
+    will return `localdatetime("1984-10-11T12:31:14")`
+    
+    ```
+    WITH duration({days: 2.5, hours:5, minutes: -12, seconds: 70.5, nanoseconds: 3}) as d
+    RETURN d
+    ```
+    
+    will return `P2DT17H-11M10.500000003S`
+    
+    **2. Select**
+    
+    ```
+    WITH date("1984-06-24") as d
+    RETURN localdatetime({date:d, day:21, hour:12, minute:34})
+    ```
+    
+    will return `localdatetime("1984-06-21T12:34")`
+    
+    **3. toString**
+    
+    ```
+    WITH localtime({hour:12, minute:31, second:14, nanosecond:645000000})
+    RETURN toString(d), date(toString(d)) == d
+    ```
+    
+    will return `"12:34:14.645", true`
+    
+    **4. Comparison**
+    
+    ```
+    WITH localtime({hour:12, minute: 31}) as x, localtime({hour:13}) as y
+    RETURN x > y, x < y, x >= y, x <= y, x = y  
+    ```
+    
+    will return `false, true, false, true, false`
+    
+    **5. Arithmetics**
+    
+    ```
+    WITH date("2017-04-13") as date, duration({weeks:2, days:3}) as dur
+    RETURN date - dur, date + dur
+    ```
+    
+    will return `date("2017-03-27"), date("2017-04-30")`
+    
+    **6. Truncation**
+    
+    ```
+    WITH date({year: 1984, month: 10, day:3}) as d
+    RETURN datetime.truncate('decade', d, {day:2, timezone:'Europe/Stockholm'})
+    ```
+    
+    will return `datetime("1980-01-02T00:00+01:00[Europe/Stockholm]")`
+    
+    **7. Accessors**
+    
+    ```
+    WITH date({year: 1984, month: 10, day:11) as d
+    RETURN d.year, d.month, d.day, d.weekYear, d.week, d.weekDay, d.ordinalDay, 
+    d.quarter, d.dayOfQuarter
+    ```
+    
+    will return `1984, 10, 11, 1984, 41, 4, 285, 4, 42`
+    
+    **8. Duration between**
+    
+    ```
+    RETURN duration.between(datetime("2014-07-21T21:40:36.143+0200"), date("2015-06-24"))
+    ```
+    
+    will return `P11M3DT-21H-40M-36.143S`
+- Accessors for Points are now available: p.crs, p.x, p.y, p.z (for 3D points). For WGS84 points the aliases p.longitude, p.lattitude and p.height for p.x, p.y and p.z are also valid. [\#11175](https://github.com/neo4j/neo4j/pull/11175)
+- Fix bug with identical join hints on different optional matches [\#11240](https://github.com/neo4j/neo4j/pull/11240)
+
+### High Availability
+
+- Elector identification now happens more reliably [\#11017](https://github.com/neo4j/neo4j/pull/11017)
+
+### Browser
+
+- Sync styling with Browser sync [\#678](https://github.com/neo4j/neo4j-browser/pull/678)
+- Disable editor highlighting with config option [\#703](https://github.com/neo4j/neo4j-browser/pull/703)
+- Add more detailed error messages for known Browser/OS issues [\#706](https://github.com/neo4j/neo4j-browser/pull/706)
+- Fix issue of some queries getting stuck because of the shape of the result [\#708](https://github.com/neo4j/neo4j-browser/pull/708)
+- Use latest released neo4j-driver [\#711](https://github.com/neo4j/neo4j-browser/pull/711)
+- Update :sysinfo to display 'Store sizes' jmx values [\#715](https://github.com/neo4j/neo4j-browser/pull/715)
+
+### Cypher Shell
+
+- upgrading to latest version of driver [\#111](https://github.com/neo4j/cypher-shell/pull/111)
+
 ## 3.4.0-alpha09
 
 
@@ -68,7 +180,7 @@
 
 ### Causal Clustering
 
-- Cluster seeding [\#10956](https://github.com/neo4j/neo4j/pull/10956)
+- Fix cluster seeding failing in certain scenarios [\#10956](https://github.com/neo4j/neo4j/pull/10956)
 
 ### Bolt Server
 
@@ -80,6 +192,7 @@
 
 ### Kernel
 
+- Data snapshot query execution [\#10650](https://github.com/neo4j/neo4j/pull/10650)
 - Much reduced memory usage of collision values in importer [\#10723](https://github.com/neo4j/neo4j/pull/10723)
 - Rename setting dbms.logs.timezone to dbms.db.timezone [\#10782](https://github.com/neo4j/neo4j/pull/10782)
 - Make `dbms.tx_log.rotation.*` settings dynamic [\#10819](https://github.com/neo4j/neo4j/pull/10819)
@@ -166,6 +279,7 @@
 ### Cypher
 
 - Solves problem around queries with many optional matches [\#10526](https://github.com/neo4j/neo4j/pull/10526)
+- Upgrade scala to 2.11.12 [\#10616](https://github.com/neo4j/neo4j/pull/10616)
 
 ### Causal Clustering
 
