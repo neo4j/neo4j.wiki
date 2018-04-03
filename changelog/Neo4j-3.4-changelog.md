@@ -1,11 +1,13 @@
 
-## 3.4.0-alpha10
+## 3.4.0-beta01
 
 
 ### Kernel
 
 - Resumable store copy [\#10830](https://github.com/neo4j/neo4j/pull/10830)
+- Extended Core API with more variants of findNodes: String prefix, suffix and contains queries on single property indexes, and exact seeks in composite indexes. [\#11239](https://github.com/neo4j/neo4j/pull/11239)
 - Support uniqueness constraints for spatial points [\#11279](https://github.com/neo4j/neo4j/pull/11279)
+- Strings are indexed with native implementation instead of in Lucene. [\#11311](https://github.com/neo4j/neo4j/pull/11311)
 
 ### Cypher
 
@@ -93,6 +95,8 @@
     will return `P11M3DT-21H-40M-36.143S`
 - Accessors for Points are now available: p.crs, p.x, p.y, p.z (for 3D points). For WGS84 points the aliases p.longitude, p.lattitude and p.height for p.x, p.y and p.z are also valid. [\#11175](https://github.com/neo4j/neo4j/pull/11175)
 - Fix bug with identical join hints on different optional matches [\#11240](https://github.com/neo4j/neo4j/pull/11240)
+- Under some circumstances Cypher queries using `extract()` would hang indefinitely when accessed over bolt, if the result of extract was returned. This issue has been fixed. [\#11347](https://github.com/neo4j/neo4j/pull/11347)
+- Fix problem with UNWIND of nodes in compiled runtime [\#11352](https://github.com/neo4j/neo4j/pull/11352)
 
 ### High Availability
 
@@ -106,6 +110,8 @@
 - Fix issue of some queries getting stuck because of the shape of the result [\#708](https://github.com/neo4j/neo4j-browser/pull/708)
 - Use latest released neo4j-driver [\#711](https://github.com/neo4j/neo4j-browser/pull/711)
 - Update :sysinfo to display 'Store sizes' jmx values [\#715](https://github.com/neo4j/neo4j-browser/pull/715)
+- Fix for clearing local data when not signed in to browser sync [\#719](https://github.com/neo4j/neo4j-browser/pull/719)
+- Fix memory leak in background job [\#723](https://github.com/neo4j/neo4j-browser/pull/723)
 
 ### Cypher Shell
 
