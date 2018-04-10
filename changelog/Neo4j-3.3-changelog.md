@@ -1,4 +1,36 @@
 
+## 3.3.5
+
+
+### Kernel
+
+- Fixes a CSV trim issue with fields containing only whitespace [\#11383](https://github.com/neo4j/neo4j/pull/11383)
+- Fixed visibility of LDAP system password in debug.log through new `@Secret` annotation. [\#11401](https://github.com/neo4j/neo4j/pull/11401)
+
+    
+    Marking config settings as `@Secret` will cause them to be printed as `##########` in debug.log as well as the output of `CALL dbms.listConfig`.
+
+### Cypher
+
+- Fix bug with identical join hints on different optional matches [\#11240](https://github.com/neo4j/neo4j/pull/11240)
+- Under some circumstances Cypher queries using `extract()` would hang indefinitely when accessed over bolt, if the result of extract was returned. This issue has been fixed. [\#11347](https://github.com/neo4j/neo4j/pull/11347)
+- Fix problem with UNWIND of nodes in compiled runtime [\#11352](https://github.com/neo4j/neo4j/pull/11352)
+
+### Causal Clustering
+
+- Synchronous download [\#11470](https://github.com/neo4j/neo4j/pull/11470)
+
+### Browser
+
+- Sync styling with Browser sync [\#678](https://github.com/neo4j/neo4j-browser/pull/678)
+- Disable editor highlighting with config option [\#703](https://github.com/neo4j/neo4j-browser/pull/703)
+- Add more detailed error messages for known Browser/OS issues [\#706](https://github.com/neo4j/neo4j-browser/pull/706)
+- Fix issue of some queries getting stuck because of the shape of the result [\#708](https://github.com/neo4j/neo4j-browser/pull/708)
+- Use latest released neo4j-driver [\#711](https://github.com/neo4j/neo4j-browser/pull/711)
+- Update :sysinfo to display 'Store sizes' jmx values [\#715](https://github.com/neo4j/neo4j-browser/pull/715)
+- Fix for clearing local data when not signed in to browser sync [\#719](https://github.com/neo4j/neo4j-browser/pull/719)
+- Fix memory leak in background job [\#723](https://github.com/neo4j/neo4j-browser/pull/723)
+
 ## 3.3.4
 
 
