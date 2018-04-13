@@ -1,13 +1,68 @@
 
+## 3.4.0-beta02
+
+
+### Kernel
+
+- Fixes a CSV trim issue with fields containing only whitespace [\#11383](https://github.com/neo4j/neo4j/pull/11383)
+- Fixed visibility of LDAP system password in debug.log through new `@Secret` annotation. [\#11401](https://github.com/neo4j/neo4j/pull/11401)
+
+    
+    Marking config settings as `@Secret` will cause them to be printed as `##########` in debug.log as well as the output of `CALL dbms.listConfig`.
+
+### Cypher
+
+- Support byte[] as valid input and output types for procedures, user defined functions and aggregation functions [\#11182](https://github.com/neo4j/neo4j/pull/11182)
+
+### Causal Clustering
+
+- Separate backup SSL policy [\#11232](https://github.com/neo4j/neo4j/pull/11232)
+- Upgrade netty to 4.1.23.Final [\#11464](https://github.com/neo4j/neo4j/pull/11464)
+- Synchronous download [\#11470](https://github.com/neo4j/neo4j/pull/11470)
+
+### Cypher Shell
+
+- upgrading to latest version of driver [\#111](https://github.com/neo4j/cypher-shell/pull/111)
+
 ## 3.4.0-beta01
 
 
 ### Kernel
 
-- Resumable store copy [\#10830](https://github.com/neo4j/neo4j/pull/10830)
 - Extended Core API with more variants of findNodes: String prefix, suffix and contains queries on single property indexes, and exact seeks in composite indexes. [\#11239](https://github.com/neo4j/neo4j/pull/11239)
-- Support uniqueness constraints for spatial points [\#11279](https://github.com/neo4j/neo4j/pull/11279)
 - Strings are indexed with native implementation instead of in Lucene. [\#11311](https://github.com/neo4j/neo4j/pull/11311)
+
+### Cypher
+
+- Under some circumstances Cypher queries using `extract()` would hang indefinitely when accessed over bolt, if the result of extract was returned. This issue has been fixed. [\#11347](https://github.com/neo4j/neo4j/pull/11347)
+- Fix problem with UNWIND of nodes in compiled runtime [\#11352](https://github.com/neo4j/neo4j/pull/11352)
+
+### Security
+
+- Replication benchmark security [\#11276](https://github.com/neo4j/neo4j/pull/11276)
+
+### Causal Clustering
+
+- Configurable store copy upstream strategy [\#11264](https://github.com/neo4j/neo4j/pull/11264)
+
+### Browser
+
+- Sync styling with Browser sync [\#678](https://github.com/neo4j/neo4j-browser/pull/678)
+- Disable editor highlighting with config option [\#703](https://github.com/neo4j/neo4j-browser/pull/703)
+- Add more detailed error messages for known Browser/OS issues [\#706](https://github.com/neo4j/neo4j-browser/pull/706)
+- Fix issue of some queries getting stuck because of the shape of the result [\#708](https://github.com/neo4j/neo4j-browser/pull/708)
+- Use latest released neo4j-driver [\#711](https://github.com/neo4j/neo4j-browser/pull/711)
+- Update :sysinfo to display 'Store sizes' jmx values [\#715](https://github.com/neo4j/neo4j-browser/pull/715)
+- Fix for clearing local data when not signed in to browser sync [\#719](https://github.com/neo4j/neo4j-browser/pull/719)
+- Fix memory leak in background job [\#723](https://github.com/neo4j/neo4j-browser/pull/723)
+
+## 3.4.0-alpha10
+
+
+### Kernel
+
+- Resumable store copy [\#10830](https://github.com/neo4j/neo4j/pull/10830)
+- Support uniqueness constraints for spatial points [\#11279](https://github.com/neo4j/neo4j/pull/11279)
 
 ### Cypher
 
@@ -95,27 +150,16 @@
     will return `P11M3DT-21H-40M-36.143S`
 - Accessors for Points are now available: p.crs, p.x, p.y, p.z (for 3D points). For WGS84 points the aliases p.longitude, p.lattitude and p.height for p.x, p.y and p.z are also valid. [\#11175](https://github.com/neo4j/neo4j/pull/11175)
 - Fix bug with identical join hints on different optional matches [\#11240](https://github.com/neo4j/neo4j/pull/11240)
-- Under some circumstances Cypher queries using `extract()` would hang indefinitely when accessed over bolt, if the result of extract was returned. This issue has been fixed. [\#11347](https://github.com/neo4j/neo4j/pull/11347)
-- Fix problem with UNWIND of nodes in compiled runtime [\#11352](https://github.com/neo4j/neo4j/pull/11352)
 
 ### High Availability
 
 - Elector identification now happens more reliably [\#11017](https://github.com/neo4j/neo4j/pull/11017)
 
-### Browser
+### Causal Clustering
 
-- Sync styling with Browser sync [\#678](https://github.com/neo4j/neo4j-browser/pull/678)
-- Disable editor highlighting with config option [\#703](https://github.com/neo4j/neo4j-browser/pull/703)
-- Add more detailed error messages for known Browser/OS issues [\#706](https://github.com/neo4j/neo4j-browser/pull/706)
-- Fix issue of some queries getting stuck because of the shape of the result [\#708](https://github.com/neo4j/neo4j-browser/pull/708)
-- Use latest released neo4j-driver [\#711](https://github.com/neo4j/neo4j-browser/pull/711)
-- Update :sysinfo to display 'Store sizes' jmx values [\#715](https://github.com/neo4j/neo4j-browser/pull/715)
-- Fix for clearing local data when not signed in to browser sync [\#719](https://github.com/neo4j/neo4j-browser/pull/719)
-- Fix memory leak in background job [\#723](https://github.com/neo4j/neo4j-browser/pull/723)
-
-### Cypher Shell
-
-- upgrading to latest version of driver [\#111](https://github.com/neo4j/cypher-shell/pull/111)
+- 3.4 modifier protocols [\#10986](https://github.com/neo4j/neo4j/pull/10986)
+- 3.4 Multiclustering server-side [\#11156](https://github.com/neo4j/neo4j/pull/11156)
+- Legacy policy create under synchronized [\#11268](https://github.com/neo4j/neo4j/pull/11268)
 
 ## 3.4.0-alpha09
 
@@ -158,6 +202,7 @@
 
 ### Causal Clustering
 
+- Netty 4.1.21.Final [\#11014](https://github.com/neo4j/neo4j/pull/11014)
 - Disable hazelcast shutdown hook [\#11148](https://github.com/neo4j/neo4j/pull/11148)
 
 ## 3.4.0-alpha08
@@ -186,6 +231,8 @@
 
 ### Causal Clustering
 
+- Handshaking protocol [\#10874](https://github.com/neo4j/neo4j/pull/10874)
+- Raft pre elections should be compatible with refuse_to_be_leader [\#10931](https://github.com/neo4j/neo4j/pull/10931)
 - Fix cluster seeding failing in certain scenarios [\#10956](https://github.com/neo4j/neo4j/pull/10956)
 
 ### Bolt Server
@@ -218,6 +265,10 @@
 ### Security
 
 - Remove deprecation annotation for legacy ssl settings [\#10762](https://github.com/neo4j/neo4j/pull/10762)
+
+### Causal Clustering
+
+- Separate initial cluster size from runtime raft member set [\#10716](https://github.com/neo4j/neo4j/pull/10716)
 
 ### Tools
 
@@ -317,6 +368,7 @@
 
     This should reduce the incidence of unnecessary elections caused by a disruptive follower, for example rejoining the cluster after a network partition.
     This is a breaking change and must be explicitly enabled with `causal_clustering.enable_pre_voting=true`.
+- Fix seeding from backups [\#10445](https://github.com/neo4j/neo4j/pull/10445)
 - Raft heartbeat messages refresh election timeouts on receive rather than on process. [\#10457](https://github.com/neo4j/neo4j/pull/10457)
 
     This addresses unnecessary elections caused by the raft message processing being delayed and failing to reset election timeouts in a timely manner.
