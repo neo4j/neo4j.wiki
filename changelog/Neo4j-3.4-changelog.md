@@ -18,7 +18,6 @@
 
 - Separate backup SSL policy [\#11232](https://github.com/neo4j/neo4j/pull/11232)
 - Upgrade netty to 4.1.23.Final [\#11464](https://github.com/neo4j/neo4j/pull/11464)
-- Synchronous download [\#11470](https://github.com/neo4j/neo4j/pull/11470)
 
 ### Cypher Shell
 
