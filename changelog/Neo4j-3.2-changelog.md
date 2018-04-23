@@ -1,9 +1,46 @@
 
+## 3.2.11
+
+
+### Kernel
+
+- Fixes a CSV trim issue with fields containing only whitespace [\#11383](https://github.com/neo4j/neo4j/pull/11383)
+
+### Cypher
+
+- Fix bug with identical join hints on different optional matches [\#11240](https://github.com/neo4j/neo4j/pull/11240)
+- Fix issue with cost planning index seeks [\#11555](https://github.com/neo4j/neo4j/pull/11555)
+
+### Security
+
+- Replication benchmark security [\#11276](https://github.com/neo4j/neo4j/pull/11276)
+
+### Causal Clustering
+
+- Legacy policy create under synchronized [\#11268](https://github.com/neo4j/neo4j/pull/11268)
+- Synchronous download [\#11470](https://github.com/neo4j/neo4j/pull/11470)
+
+### Browser
+
+- Sync styling with Browser sync [\#678](https://github.com/neo4j/neo4j-browser/pull/678)
+- Disable editor highlighting with config option [\#703](https://github.com/neo4j/neo4j-browser/pull/703)
+- Add more detailed error messages for known Browser/OS issues [\#706](https://github.com/neo4j/neo4j-browser/pull/706)
+- Fix issue of some queries getting stuck because of the shape of the result [\#708](https://github.com/neo4j/neo4j-browser/pull/708)
+- Use latest released neo4j-driver [\#711](https://github.com/neo4j/neo4j-browser/pull/711)
+- Update :sysinfo to display 'Store sizes' jmx values [\#715](https://github.com/neo4j/neo4j-browser/pull/715)
+- Fix for clearing local data when not signed in to browser sync [\#719](https://github.com/neo4j/neo4j-browser/pull/719)
+- Fix memory leak in background job [\#723](https://github.com/neo4j/neo4j-browser/pull/723)
+
+### Cypher Shell
+
+- upgrading to latest version of driver [\#111](https://github.com/neo4j/cypher-shell/pull/111)
+
 ## 3.2.10
 
 
 ### Kernel
 
+- Data snapshot query execution [\#10650](https://github.com/neo4j/neo4j/pull/10650)
 - CSV parser do not trim quoted strings [\#10654](https://github.com/neo4j/neo4j/pull/10654)
 - More detailed message on MultipleFoundException during findNode operation. [\#10707](https://github.com/neo4j/neo4j/pull/10707)
 - Traversal endpoint script execution is now disabled by default, by introducing the `unsupported.dbms.security.script_enabled` setting, and making it `false` by default. [\#11078](https://github.com/neo4j/neo4j/pull/11078)
@@ -39,7 +76,9 @@
 
 ### Causal Clustering
 
-- Cluster seeding [\#10956](https://github.com/neo4j/neo4j/pull/10956)
+- Raft pre elections should be compatible with refuse_to_be_leader [\#10931](https://github.com/neo4j/neo4j/pull/10931)
+- Fix cluster seeding failing in certain scenarios [\#10956](https://github.com/neo4j/neo4j/pull/10956)
+- Netty 4.1.21.Final [\#11014](https://github.com/neo4j/neo4j/pull/11014)
 - Disable hazelcast shutdown hook [\#11148](https://github.com/neo4j/neo4j/pull/11148)
 
 ## 3.2.9
@@ -59,6 +98,7 @@
 - Fixes issue with medium and large databases that might change relatively slowly from never having their Cypher queries replanned. This has been achieved by having the database statistics divergence threshold set by `cypher.statistics_divergence_threshold` shrink over time, by default from 75% to 10% over 7 hours. The decay is modelled using an inverse function that tends toward zero over many days, and so ultimately all queries will get replanned if even small changes occur. [\#10489](https://github.com/neo4j/neo4j/pull/10489)
 - Only open an InputStream in LoadCSV when needed [\#10499](https://github.com/neo4j/neo4j/pull/10499)
 - Solves problem around queries with many optional matches [\#10526](https://github.com/neo4j/neo4j/pull/10526)
+- Upgrade scala to 2.11.12 [\#10616](https://github.com/neo4j/neo4j/pull/10616)
 
 ### Security
 
@@ -71,6 +111,7 @@
     This should reduce the incidence of unnecessary elections caused by a disruptive follower, for example rejoining the cluster after a network partition.
     This is a breaking change and must be explicitly enabled with `causal_clustering.enable_pre_voting=true`.
 - Upgrade to netty 4.1.17.Final [\#10422](https://github.com/neo4j/neo4j/pull/10422)
+- Fix seeding from backups [\#10445](https://github.com/neo4j/neo4j/pull/10445)
 - Raft heartbeat messages refresh election timeouts on receive rather than on process. [\#10457](https://github.com/neo4j/neo4j/pull/10457)
 
     This addresses unnecessary elections caused by the raft message processing being delayed and failing to reset election timeouts in a timely manner.
