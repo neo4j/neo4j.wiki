@@ -1,4 +1,30 @@
 
+## 3.4.0-rc01
+
+
+### Cypher
+
+- Fix issue with cost planning index seeks [\#11555](https://github.com/neo4j/neo4j/pull/11555)
+- Fix bug in query cache key. [\#11584](https://github.com/neo4j/neo4j/pull/11584)
+
+### Browser
+
+- Add page cache hit ratio to :sysinfo frame [\#713](https://github.com/neo4j/neo4j-browser/pull/713)
+- Make every type of Bolt transactions use web workers [\#724](https://github.com/neo4j/neo4j-browser/pull/724)
+- Display driver result summary in code view [\#729](https://github.com/neo4j/neo4j-browser/pull/729)
+- Support new Neo4j types (Neo4j 3.4) [\#735](https://github.com/neo4j/neo4j-browser/pull/735)
+- Fix Cypher warning position in Warnings View [\#736](https://github.com/neo4j/neo4j-browser/pull/736)
+- Display more store sizes if they exist (Neo4j > 3.2) [\#737](https://github.com/neo4j/neo4j-browser/pull/737)
+- Add new param syntax to evaluate against the server [\#740](https://github.com/neo4j/neo4j-browser/pull/740)
+
+### Cypher Shell
+
+- adding spatial and temporal datatype [\#119](https://github.com/neo4j/cypher-shell/pull/119)
+
+### Misc
+
+- Add update service command to PowerShell scripts [\#11613](https://github.com/neo4j/neo4j/pull/11613)
+
 ## 3.4.0-beta02
 
 
@@ -21,7 +47,9 @@
 
 ### Cypher Shell
 
-- upgrading to latest version of driver [\#111](https://github.com/neo4j/cypher-shell/pull/111)
+- Assigning cypher expressions to parameters [\#116](https://github.com/neo4j/cypher-shell/pull/116)
+- update params display to show new params setting [\#117](https://github.com/neo4j/cypher-shell/pull/117)
+- Upgrade to 1.6.0-beta01 [\#118](https://github.com/neo4j/cypher-shell/pull/118)
 
 ## 3.4.0-beta01
 
@@ -54,6 +82,11 @@
 - Update :sysinfo to display 'Store sizes' jmx values [\#715](https://github.com/neo4j/neo4j-browser/pull/715)
 - Fix for clearing local data when not signed in to browser sync [\#719](https://github.com/neo4j/neo4j-browser/pull/719)
 - Fix memory leak in background job [\#723](https://github.com/neo4j/neo4j-browser/pull/723)
+
+### Cypher Shell
+
+- upgrading to latest version of driver [\#111](https://github.com/neo4j/cypher-shell/pull/111)
+- making version numbers consistent with neo4j packages [\#112](https://github.com/neo4j/cypher-shell/pull/112)
 
 ## 3.4.0-alpha10
 
