@@ -1,4 +1,27 @@
 
+## 3.4.0-rc02
+
+
+### Kernel
+
+- Adds the configuration option `db.temporal.timezone` to configure a default time zone affecting the creation of all temporal  values. [\#11721](https://github.com/neo4j/neo4j/pull/11721)
+
+### Cypher
+
+- Make CompatibilityCache concurrency-safe [\#11660](https://github.com/neo4j/neo4j/pull/11660)
+
+### Browser
+
+- Upgrade neo4j-driver to 1.6.0 [\#747](https://github.com/neo4j/neo4j-browser/pull/747)
+- Render new types correctly in visualization [\#748](https://github.com/neo4j/neo4j-browser/pull/748)
+- Show more information on operators in plan output [\#749](https://github.com/neo4j/neo4j-browser/pull/749)
+- Fix docs links in sidebar to point to the connected version [\#752](https://github.com/neo4j/neo4j-browser/pull/752)
+- Upgrade neo4j-driver to 1.6.1 [\#754](https://github.com/neo4j/neo4j-browser/pull/754)
+
+### Cypher Shell
+
+- update to 1.6 driver [\#120](https://github.com/neo4j/cypher-shell/pull/120)
+
 ## 3.4.0-rc01
 
 
