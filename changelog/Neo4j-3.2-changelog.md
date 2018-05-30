@@ -1,4 +1,44 @@
 
+## 3.2.12
+
+
+### Cypher
+
+- Fix bug in query cache key. [\#11584](https://github.com/neo4j/neo4j/pull/11584)
+- Make CompatibilityCache concurrency-safe [\#11660](https://github.com/neo4j/neo4j/pull/11660)
+- Fix bug in un-directed ProjectEndPoints when both end points are in scope [\#11689](https://github.com/neo4j/neo4j/pull/11689)
+- Fixes bug that caused the Unknown value type: STRUCT error with queries that use PERIODIC COMMIT over bolt and return whole nodes or relationships [\#11732](https://github.com/neo4j/neo4j/pull/11732)
+
+### Browser
+
+- Add page cache hit ratio to :sysinfo frame [\#713](https://github.com/neo4j/neo4j-browser/pull/713)
+- Make every type of Bolt transactions use web workers [\#724](https://github.com/neo4j/neo4j-browser/pull/724)
+- Display driver result summary in code view [\#729](https://github.com/neo4j/neo4j-browser/pull/729)
+- Support new Neo4j types (Neo4j 3.4) [\#735](https://github.com/neo4j/neo4j-browser/pull/735)
+- Fix Cypher warning position in Warnings View [\#736](https://github.com/neo4j/neo4j-browser/pull/736)
+- Display more store sizes if they exist (Neo4j > 3.2) [\#737](https://github.com/neo4j/neo4j-browser/pull/737)
+- Add new param syntax to evaluate against the server [\#740](https://github.com/neo4j/neo4j-browser/pull/740)
+- Upgrade neo4j-driver to 1.6.0 [\#747](https://github.com/neo4j/neo4j-browser/pull/747)
+- Render new types correctly in visualization [\#748](https://github.com/neo4j/neo4j-browser/pull/748)
+- Show more information on operators in plan output [\#749](https://github.com/neo4j/neo4j-browser/pull/749)
+- Fix docs links in sidebar to point to the connected version [\#752](https://github.com/neo4j/neo4j-browser/pull/752)
+- Upgrade neo4j-driver to 1.6.1 [\#754](https://github.com/neo4j/neo4j-browser/pull/754)
+- Add auto refresh to sysinfo frame [\#757](https://github.com/neo4j/neo4j-browser/pull/757)
+- Fix [object Object] output when returning paths with new types [\#762](https://github.com/neo4j/neo4j-browser/pull/762)
+- Fix missing inspector items when spread over more than one line [\#764](https://github.com/neo4j/neo4j-browser/pull/764)
+- Word break long values in db info drawer [\#766](https://github.com/neo4j/neo4j-browser/pull/766)
+- Don’t add type hinting quotes on strings in CSV export [\#767](https://github.com/neo4j/neo4j-browser/pull/767)
+
+### Cypher Shell
+
+- making version numbers consistent with neo4j packages [\#112](https://github.com/neo4j/cypher-shell/pull/112)
+- Assigning cypher expressions to parameters [\#116](https://github.com/neo4j/cypher-shell/pull/116)
+- update params display to show new params setting [\#117](https://github.com/neo4j/cypher-shell/pull/117)
+- Upgrade to 1.6.0-beta01 [\#118](https://github.com/neo4j/cypher-shell/pull/118)
+- adding support for spatial and temporal datatype [\#119](https://github.com/neo4j/cypher-shell/pull/119)
+- update to 1.6 driver [\#120](https://github.com/neo4j/cypher-shell/pull/120)
+- upgrading to driver 1.6.1 [\#121](https://github.com/neo4j/cypher-shell/pull/121)
+
 ## 3.2.11
 
 
