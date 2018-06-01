@@ -12,25 +12,6 @@
 
 - Failure to switch to master is no longer terminal [\#11705](https://github.com/neo4j/neo4j/pull/11705)
 
-### Cypher Shell
-
-- Fixed handling of pipes on Windows [\#78](https://github.com/neo4j/cypher-shell/pull/78)
-- updated to neo4j java driver 1.2 [\#79](https://github.com/neo4j/cypher-shell/pull/79)
-- cypher-shell now available in standalone Debian and RPM packages [\#82](https://github.com/neo4j/cypher-shell/pull/82)
-- Added tabular output format [\#83](https://github.com/neo4j/cypher-shell/pull/83)
-- automatically select output format when terminal is interactive or not [\#86](https://github.com/neo4j/cypher-shell/pull/86)
-- Fix periodic commit statements [\#91](https://github.com/neo4j/cypher-shell/pull/91)
-- Fixed startup crash on Alpine Linux [\#92](https://github.com/neo4j/cypher-shell/pull/92)
-- Updated Bolt driver to 1.4.3 [\#104](https://github.com/neo4j/cypher-shell/pull/104)
-- upgrading to latest version of driver [\#111](https://github.com/neo4j/cypher-shell/pull/111)
-- making version numbers consistent with neo4j packages [\#112](https://github.com/neo4j/cypher-shell/pull/112)
-- Assigning cypher expressions to parameters [\#116](https://github.com/neo4j/cypher-shell/pull/116)
-- update params display to show new params setting [\#117](https://github.com/neo4j/cypher-shell/pull/117)
-- Upgrade to 1.6.0-beta01 [\#118](https://github.com/neo4j/cypher-shell/pull/118)
-- adding support for spatial and temporal datatype [\#119](https://github.com/neo4j/cypher-shell/pull/119)
-- update to 1.6 driver [\#120](https://github.com/neo4j/cypher-shell/pull/120)
-- upgrading to driver 1.6.1 [\#121](https://github.com/neo4j/cypher-shell/pull/121)
-
 ## 3.1.8
 
 
