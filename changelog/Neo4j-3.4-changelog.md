@@ -15,7 +15,7 @@
 - Disable tracking of CPU time and memory allocation by default [\#11841](https://github.com/neo4j/neo4j/pull/11841)
 - Built in procedures: db.createIndex and db.createUniquePropertyConstraint allow user to specify schema index provider upon creating index or constraint backed by index.
 
-Enterprise-only: Built in procedure db.createNodeKey allow user to specify schema index provider for index backing nodeKey constraint.
+- Enterprise-only: Built in procedure db.createNodeKey allow user to specify schema index provider for index backing nodeKey constraint.
 - Restore ability to handle directories on database restore
 
 ### Cypher
@@ -31,11 +31,7 @@ Enterprise-only: Built in procedure db.createNodeKey allow user to specify schem
 - VarExpand: Detect dependencies on path in inner predicates [\#11817](https://github.com/neo4j/neo4j/pull/11817)
 - Fix locking seeks with NO_VALUE [\#11851](https://github.com/neo4j/neo4j/pull/11851)
 - Fix problems with semantic analysis [\#11887](https://github.com/neo4j/neo4j/pull/11887)
-- Fix error where the wrong result were returned for some allShortestPath-queries. [\#11905](https://github.com/neo4j/neo4j/pull/11905)
-
-
-In some situations, arithmetic expressions were type wrongly,
-leading to queries failing early in the execution phase
+- Fix error where the wrong result were returned for some allShortestPath-queries. In some situations, arithmetic expressions were type wrongly, leading to queries failing early in the execution phase [\#11905](https://github.com/neo4j/neo4j/pull/11905)
 - Fix bug where an inequality `a <> b` would give different results depending on whether it was entered as `a <> b` or `b <> a`.[\#11873](https://github.com/neo4j/neo4j/pull/11873)
 
 ### High Availability
