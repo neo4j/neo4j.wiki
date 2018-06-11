@@ -1,4 +1,66 @@
-## 3.4.0
+
+## 3.4.1
+
+
+### Kernel
+
+- Increase swapper id limit, allowing more files (like indexes) to be opened by the page cache, and fix a MemoryManager bug around alignment handling. [\#11674](https://github.com/neo4j/neo4j/pull/11674)
+- When writing WHERE n.str CONTAINS 'x' [\#11769](https://github.com/neo4j/neo4j/pull/11769)
+
+              or WHERE n.str ENDS WITH 'x'
+    Cypher will issue a warning, if n.str is backed by a native String index
+    which is suboptimal for these index scans.
+- Add db-setting: `dbms.import.csv.buffer_size` allowing for increasing the internal buffer in order to handle csv-files with huge fields. [\#11801](https://github.com/neo4j/neo4j/pull/11801)
+- Update CSV file rotation threshold in metrics to be 10m instead of 100m by default [\#11839](https://github.com/neo4j/neo4j/pull/11839)
+- Disable tracking of CPU time and memory allocation by default [\#11841](https://github.com/neo4j/neo4j/pull/11841)
+- Built in procedures: db.createIndex and db.createUniquePropertyConstraint allow user to specify schema index provider upon creating index or constraint backed by index.
+
+Enterprise-only: Built in procedure db.createNodeKey allow user to specify schema index provider for index backing nodeKey constraint.
+- Restore ability to handle directories on database restore
+
+### Cypher
+
+- Fix bug in un-directed ProjectEndPoints when both end points are in scope [\#11689](https://github.com/neo4j/neo4j/pull/11689)
+- Fixes bug that caused the Unknown value type: STRUCT error with queries that use PERIODIC COMMIT over bolt and return whole nodes or relationships [\#11732](https://github.com/neo4j/neo4j/pull/11732)
+- Add missing accessors to duration [\#11748](https://github.com/neo4j/neo4j/pull/11748)
+- Return null when trying to access a non-existing property from [\#11795](https://github.com/neo4j/neo4j/pull/11795)
+
+    a string instead of throwing error.
+- fixes #11663, Using percentileDisc with empty data should return null [\#11796](https://github.com/neo4j/neo4j/pull/11796)
+- Fixes problems where variables were displayed as `ReferenceFromSlot` in plan descriptions. [\#11809](https://github.com/neo4j/neo4j/pull/11809)
+- VarExpand: Detect dependencies on path in inner predicates [\#11817](https://github.com/neo4j/neo4j/pull/11817)
+- Fix locking seeks with NO_VALUE [\#11851](https://github.com/neo4j/neo4j/pull/11851)
+- Fix problems with semantic analysis [\#11887](https://github.com/neo4j/neo4j/pull/11887)
+- Fix error where the wrong result were returned for some allShortestPath-queries. [\#11905](https://github.com/neo4j/neo4j/pull/11905)
+
+
+In some situations, arithmetic expressions were type wrongly,
+leading to queries failing early in the execution phase
+- Fix bug where an inequality `a <> b` would give different results depending on whether it was entered as `a <> b` or `b <> a`.[\#11873](https://github.com/neo4j/neo4j/pull/11873)
+
+### High Availability
+
+- Failure to switch to master is no longer terminal [\#11705](https://github.com/neo4j/neo4j/pull/11705)
+
+### Causal Clustering
+
+- Abort replication on missing leader or leader switch [\#11743](https://github.com/neo4j/neo4j/pull/11743)
+- Cache local topology information and various minor cleanup [\#11781](https://github.com/neo4j/neo4j/pull/11781)
+
+### Browser
+
+- Add auto refresh to sysinfo frame [\#757](https://github.com/neo4j/neo4j-browser/pull/757)
+- Fix [object Object] output when returning paths with new types [\#762](https://github.com/neo4j/neo4j-browser/pull/762)
+- Fix missing inspector items when spread over more than one line [\#764](https://github.com/neo4j/neo4j-browser/pull/764)
+- Word break long values in db info drawer [\#766](https://github.com/neo4j/neo4j-browser/pull/766)
+- Don’t add type hinting quotes on strings in CSV export [\#767](https://github.com/neo4j/neo4j-browser/pull/767)
+- In guides allow one dynamic field to update multiple elements [\#771](https://github.com/neo4j/neo4j-browser/pull/771)
+- Fix :style / GraSS regressions [\#772](https://github.com/neo4j/neo4j-browser/pull/772)
+
+### Misc
+
+- Configurable CORS header [\#11580](https://github.com/neo4j/neo4j/pull/11580)
+- Couple security-related improvements for server [\#11616](https://github.com/neo4j/neo4j/pull/11616)
 
 ## 3.4.0-rc02
 
@@ -22,6 +84,7 @@
 ### Cypher Shell
 
 - update to 1.6 driver [\#120](https://github.com/neo4j/cypher-shell/pull/120)
+- upgrading to driver 1.6.1 [\#121](https://github.com/neo4j/cypher-shell/pull/121)
 
 ## 3.4.0-rc01
 
@@ -43,7 +106,7 @@
 
 ### Cypher Shell
 
-- adding spatial and temporal datatype [\#119](https://github.com/neo4j/cypher-shell/pull/119)
+- adding support for spatial and temporal datatype [\#119](https://github.com/neo4j/cypher-shell/pull/119)
 
 ### Misc
 
