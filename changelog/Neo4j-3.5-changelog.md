@@ -1,13 +1,57 @@
 
+## 3.5.0-alpha02
+
+
+### Kernel
+
+- Restore ability to handle directories on database restore
+- Fix incorrect index validity check for lucene indexes (Backport of PR #11150)
+- Update logging messages around indexes and constraints population.
+- Diagnostic reporter handel spaces in destination path
+- Add db-setting: `dbms.import.csv.buffer_size` allowing for increasing the internal buffer in order to handle csv-files with huge fields.
+- Update CSV file rotation threshold in metrics to be 10m instead of 100m by default
+- Disable tracking of CPU time and memory allocation by default
+- Add missing hits and unpins metrics to page cache statistics JMX bean.
+
+### Cypher
+
+- Allow index hints on point distance expressions.
+- Plan consecutive CREATE clauses as one Create operator instead of multiple CreateNode and CreateRelationship. This improves performance of big create queries, and avoid stack overflow problems for extreme cases.
+- Fix: revert to ignoring erroneous parameter values if they are not used
+- Fixes bug that caused the Unknown value type: STRUCT error with queries that use PERIODIC COMMIT over bolt and return whole nodes or relationships
+- Aggregation (SUM, AVG) for Durations
+- Fixes problems where variables were displayed as `ReferenceFromSlot` in plan descriptions.
+- VarExpand: Detect dependencies on path in inner predicates
+- Fix locking seeks with NO_VALUE
+- Clean up of QueryGraph
+- Add support for using compiled expressions.
+
+### Causal Clustering
+
+- Streamed replicated content
+- Abort replication on missing leader or leader switch
+
+### Browser
+
+- Add auto refresh to sysinfo frame
+- Fix [object Object] output when returning paths with new types
+- Fix missing inspector items when spread over more than one line
+- Word break long values in db info drawer
+- Don’t add type hinting quotes on strings in CSV export
+- In guides allow one dynamic field to update multiple elements
+- Fix :style / GraSS regressions
+- Show the total number of nodes and relationships in db meta sidebar
+- Fix issue where neo4j-browser kept allocating more and more disk space
+
 ## 3.5.0-alpha01
 
 
 ### Kernel
 
-- Increase swapper id limit, allowing more files (like indexes) to be opened by the page cache, and fix a MemoryManager bug around alignment handling. [\#11674](https://github.com/neo4j/neo4j/pull/11674)
-- Adds the configuration option `db.temporal.timezone` to configure a default time zone affecting the creation of all temporal  values. [\#11721](https://github.com/neo4j/neo4j/pull/11721)
-- Remove the traversal endpoints. [\#11744](https://github.com/neo4j/neo4j/pull/11744)
-- When writing WHERE n.str CONTAINS 'x' [\#11769](https://github.com/neo4j/neo4j/pull/11769)
+- Increase swapper id limit, allowing more files (like indexes) to be opened by the page cache, and fix a MemoryManager bug around alignment handling.
+- Adds the configuration option `db.temporal.timezone` to configure a default time zone affecting the creation of all temporal  values.
+- Remove the traversal endpoints.
+- When writing WHERE n.str CONTAINS 'x'
 
               or WHERE n.str ENDS WITH 'x'
     Cypher will issue a warning, if n.str is backed by a native String index
@@ -15,161 +59,170 @@
 
 ### Cypher
 
-- Fix bug in un-directed ProjectEndPoints when both end points are in scope [\#11689](https://github.com/neo4j/neo4j/pull/11689)
-- Add missing accessors to duration [\#11748](https://github.com/neo4j/neo4j/pull/11748)
-- Return null when trying to access a non-existing property from [\#11795](https://github.com/neo4j/neo4j/pull/11795)
+- Fix bug in un-directed ProjectEndPoints when both end points are in scope
+- Add missing accessors to duration
+- Return null when trying to access a non-existing property from
 
     a string instead of throwing error.
-- fixes #11663, Using percentileDisc with empty data should return null [\#11796](https://github.com/neo4j/neo4j/pull/11796)
+- fixes #11663, Using percentileDisc with empty data should return null
+
+### High Availability
+
+- Failure to switch to master is no longer terminal
 
 ### Causal Clustering
 
-- Cache local topology information and various minor cleanup [\#11781](https://github.com/neo4j/neo4j/pull/11781)
+- Cache local topology information and various minor cleanup
 
 ### Browser
 
-- Update JS driver to 1.0.0 [\#105](https://github.com/neo4j/neo4j-browser/pull/105)
-- Update Neo4j JS Driver to 1.0.2 [\#179](https://github.com/neo4j/neo4j-browser/pull/179)
-- Update neo4j js driver to 1.0.3 [\#189](https://github.com/neo4j/neo4j-browser/pull/189)
-- Get Bolt address from server discovery service [\#199](https://github.com/neo4j/neo4j-browser/pull/199)
-- Query parameter support added [\#218](https://github.com/neo4j/neo4j-browser/pull/218)
-- Persist visualization auto-complete of relationships and add it to Settings Drawer. [\#220](https://github.com/neo4j/neo4j-browser/pull/220)
-- Cypher frame now only loads ascii table results when required [\#225](https://github.com/neo4j/neo4j-browser/pull/225)
-- Enable Bolt setting by default [\#229](https://github.com/neo4j/neo4j-browser/pull/229)
-- List and kill running queries with the new command `:qs` [\#240](https://github.com/neo4j/neo4j-browser/pull/240)
-- See Core-Edge cluster in `:sysinfo` and connect to individual members [\#249](https://github.com/neo4j/neo4j-browser/pull/249)
-- Update neo4j-driver to 1.1.0 [\#250](https://github.com/neo4j/neo4j-browser/pull/250)
-- Bolt query execution time is now timed on the server side. [\#254](https://github.com/neo4j/neo4j-browser/pull/254)
-- Update links to docs on pre-releases to 'beta' [\#260](https://github.com/neo4j/neo4j-browser/pull/260)
-- Rename command :qs -> :queries [\#270](https://github.com/neo4j/neo4j-browser/pull/270)
-- Include the server version in the beta docs url [\#282](https://github.com/neo4j/neo4j-browser/pull/282)
-- Show 'beta' welcome frame for pre-releases to promote new features and how users can send us feedback. [\#288](https://github.com/neo4j/neo4j-browser/pull/288)
-- Enable :queries command only when procedure is available [\#301](https://github.com/neo4j/neo4j-browser/pull/301)
-- Sort user roles alphabetically in user admin frame [\#302](https://github.com/neo4j/neo4j-browser/pull/302)
-- Add support for the `bolt+routing` protocol when in a Causal Cluster [\#322](https://github.com/neo4j/neo4j-browser/pull/322)
-- Give users feedback when setting :param [\#334](https://github.com/neo4j/neo4j-browser/pull/334)
-- Reuse connections for heartbeat to not flood the security log with login items [\#335](https://github.com/neo4j/neo4j-browser/pull/335)
-- Pre-release of rewritten version of Neo4j Browser. [\#380](https://github.com/neo4j/neo4j-browser/pull/380)
-- Try to fetch guide remotely if not found locally [\#483](https://github.com/neo4j/neo4j-browser/pull/483)
-- Fix slow loading of user and system info in database drawer [\#497](https://github.com/neo4j/neo4j-browser/pull/497)
-- Read and act on server config retain_connection_credentials [\#498](https://github.com/neo4j/neo4j-browser/pull/498)
-- Define URL to connect to with URL param 'connectURL' [\#500](https://github.com/neo4j/neo4j-browser/pull/500)
-- Style table view and just show relevant information [\#516](https://github.com/neo4j/neo4j-browser/pull/516)
-- Fix editor error when writing Cypher LOAD CSV or referencing non existing indexes [\#517](https://github.com/neo4j/neo4j-browser/pull/517)
-- Fix failure to parse server config browser.remote_content_hostname_whitelist [\#521](https://github.com/neo4j/neo4j-browser/pull/521)
-- Fix missing scrollbars in left drawer in some web browsers [\#523](https://github.com/neo4j/neo4j-browser/pull/523)
-- Make the Browser commands case insensitive [\#524](https://github.com/neo4j/neo4j-browser/pull/524)
-- Fix for collected graph items now showing up in viz [\#531](https://github.com/neo4j/neo4j-browser/pull/531)
-- Bring back `:server status` command. [\#532](https://github.com/neo4j/neo4j-browser/pull/532)
-- Present total db hits and time stats in PROFILE View [\#534](https://github.com/neo4j/neo4j-browser/pull/534)
-- Backtick meta items in auto generated queries from drawer [\#536](https://github.com/neo4j/neo4j-browser/pull/536)
-- Fix login for restricted users [\#537](https://github.com/neo4j/neo4j-browser/pull/537)
-- Fix broken elapsed time in :queries frame [\#538](https://github.com/neo4j/neo4j-browser/pull/538)
-- Add slider to text view statusbar [\#540](https://github.com/neo4j/neo4j-browser/pull/540)
-- Listen for config maxFrames and enforce that limit in stream [\#541](https://github.com/neo4j/neo4j-browser/pull/541)
-- Fix indicator being at start of line in error messages [\#544](https://github.com/neo4j/neo4j-browser/pull/544)
-- Fix for sensitive dropdown menu closing too easy [\#545](https://github.com/neo4j/neo4j-browser/pull/545)
-- Update document title with connected username and host [\#546](https://github.com/neo4j/neo4j-browser/pull/546)
-- Add support for handling multiple commands from browser.post_connect_cmd [\#548](https://github.com/neo4j/neo4j-browser/pull/548)
-- Escape backticks in meta item queries [\#549](https://github.com/neo4j/neo4j-browser/pull/549)
-- Limit number of meta items shown in db drawer [\#550](https://github.com/neo4j/neo4j-browser/pull/550)
-- Introduce fetching client configuration from a remote JSON file [\#552](https://github.com/neo4j/neo4j-browser/pull/552)
-- Fix :help input with space [\#554](https://github.com/neo4j/neo4j-browser/pull/554)
-- Fix unstable guide pagination [\#555](https://github.com/neo4j/neo4j-browser/pull/555)
-- Fix missing auth headers on local `:GET`, `:POST` etc command requests [\#559](https://github.com/neo4j/neo4j-browser/pull/559)
-- Fix cursor sometimes resetting to start position [\#561](https://github.com/neo4j/neo4j-browser/pull/561)
-- Parse server config duration strings correctly [\#563](https://github.com/neo4j/neo4j-browser/pull/563)
-- Add cluster role, db filename and total store size to sidebar [\#566](https://github.com/neo4j/neo4j-browser/pull/566)
-- Add dark theme [\#581](https://github.com/neo4j/neo4j-browser/pull/581)
-- Only display truthy connection data in the browser title [\#585](https://github.com/neo4j/neo4j-browser/pull/585)
-- Use separate thread for running cypher queries [\#591](https://github.com/neo4j/neo4j-browser/pull/591)
-- Save/Edit favorite in editor [\#593](https://github.com/neo4j/neo4j-browser/pull/593)
-- Add support for setting browser `:config` with objects [\#594](https://github.com/neo4j/neo4j-browser/pull/594)
-- Fix sluggish experience when having hundreds of thousands meta items [\#595](https://github.com/neo4j/neo4j-browser/pull/595)
-- Fix app break when no events in UDC state [\#598](https://github.com/neo4j/neo4j-browser/pull/598)
-- Fixes mapping issue when using :sysinfo with HA [\#599](https://github.com/neo4j/neo4j-browser/pull/599)
-- Honor url whitelist when fetching remote grass files [\#600](https://github.com/neo4j/neo4j-browser/pull/600)
-- Bring back `:style` command [\#602](https://github.com/neo4j/neo4j-browser/pull/602)
-- Fix display of zero length paths [\#604](https://github.com/neo4j/neo4j-browser/pull/604)
-- Don't add repeated executed commands to history [\#609](https://github.com/neo4j/neo4j-browser/pull/609)
-- Fix expand/collapse of plan results in all levels [\#610](https://github.com/neo4j/neo4j-browser/pull/610)
-- Fix cypher result exports [\#611](https://github.com/neo4j/neo4j-browser/pull/611)
-- Fix display of Neo4j integers in Cypher result frames [\#619](https://github.com/neo4j/neo4j-browser/pull/619)
-- Add ability to download a query plan as png [\#624](https://github.com/neo4j/neo4j-browser/pull/624)
-- Fix x overflow in frames with %-width in IE 11 [\#626](https://github.com/neo4j/neo4j-browser/pull/626)
-- Sort keys when inspecting nodes [\#630](https://github.com/neo4j/neo4j-browser/pull/630)
-- Fix null not rendering in table view results [\#633](https://github.com/neo4j/neo4j-browser/pull/633)
-- Fix generated query for sidebar meta items named ‘*’ [\#634](https://github.com/neo4j/neo4j-browser/pull/634)
-- Update neo4j-driver to 1.4.0 [\#639](https://github.com/neo4j/neo4j-browser/pull/639)
-- Autologin to Browser Sync and obey server config `browser.allow_outgoing_connections` [\#641](https://github.com/neo4j/neo4j-browser/pull/641)
-- Fix various bugs in editor Cypher parsing [\#642](https://github.com/neo4j/neo4j-browser/pull/642)
-- Fix Browser not being able to run cypher queries when using TLS and self signed certs [\#644](https://github.com/neo4j/neo4j-browser/pull/644)
-- Fix setting initial password over TLS when encryption is required [\#650](https://github.com/neo4j/neo4j-browser/pull/650)
-- In query plan: show signature of the procedure that got called [\#654](https://github.com/neo4j/neo4j-browser/pull/654)
-- In query plan: show the label that has been scanned [\#655](https://github.com/neo4j/neo4j-browser/pull/655)
-- Fix viz bug where boolean captions didn't show up on graph elements [\#657](https://github.com/neo4j/neo4j-browser/pull/657)
-- Add 3rd party LICENSES.txt and NOTICE.txt [\#659](https://github.com/neo4j/neo4j-browser/pull/659)
-- Remove escaping of characters in tables views [\#661](https://github.com/neo4j/neo4j-browser/pull/661)
-- Add visual feedback when adding new favourite, and enter 'edit favourite' mode. [\#663](https://github.com/neo4j/neo4j-browser/pull/663)
-- Integrate with desktop API [\#664](https://github.com/neo4j/neo4j-browser/pull/664)
-- Show Browser Sync banner when not accepted terms yet [\#669](https://github.com/neo4j/neo4j-browser/pull/669)
-- Enable thread to execute cypher on (web worker) [\#670](https://github.com/neo4j/neo4j-browser/pull/670)
-- Fix issue where mapping cypher result to vis would break the app [\#677](https://github.com/neo4j/neo4j-browser/pull/677)
-- Sync styling with Browser sync [\#678](https://github.com/neo4j/neo4j-browser/pull/678)
-- Disable editor highlighting with config option [\#703](https://github.com/neo4j/neo4j-browser/pull/703)
-- Add more detailed error messages for known Browser/OS issues [\#706](https://github.com/neo4j/neo4j-browser/pull/706)
-- Fix issue of some queries getting stuck because of the shape of the result [\#708](https://github.com/neo4j/neo4j-browser/pull/708)
-- Use latest released neo4j-driver [\#711](https://github.com/neo4j/neo4j-browser/pull/711)
-- Add page cache hit ratio to :sysinfo frame [\#713](https://github.com/neo4j/neo4j-browser/pull/713)
-- Update :sysinfo to display 'Store sizes' jmx values [\#715](https://github.com/neo4j/neo4j-browser/pull/715)
-- Fix for clearing local data when not signed in to browser sync [\#719](https://github.com/neo4j/neo4j-browser/pull/719)
-- Fix memory leak in background job [\#723](https://github.com/neo4j/neo4j-browser/pull/723)
-- Make every type of Bolt transactions use web workers [\#724](https://github.com/neo4j/neo4j-browser/pull/724)
-- Display driver result summary in code view [\#729](https://github.com/neo4j/neo4j-browser/pull/729)
-- Support new Neo4j types (Neo4j 3.4) [\#735](https://github.com/neo4j/neo4j-browser/pull/735)
-- Fix Cypher warning position in Warnings View [\#736](https://github.com/neo4j/neo4j-browser/pull/736)
-- Display more store sizes if they exist (Neo4j > 3.2) [\#737](https://github.com/neo4j/neo4j-browser/pull/737)
-- Add new param syntax to evaluate against the server [\#740](https://github.com/neo4j/neo4j-browser/pull/740)
-- Upgrade neo4j-driver to 1.6.0 [\#747](https://github.com/neo4j/neo4j-browser/pull/747)
-- Render new types correctly in visualization [\#748](https://github.com/neo4j/neo4j-browser/pull/748)
-- Show more information on operators in plan output [\#749](https://github.com/neo4j/neo4j-browser/pull/749)
-- Fix docs links in sidebar to point to the connected version [\#752](https://github.com/neo4j/neo4j-browser/pull/752)
-- Upgrade neo4j-driver to 1.6.1 [\#754](https://github.com/neo4j/neo4j-browser/pull/754)
+- Update JS driver to 1.0.0
+- Update Neo4j JS Driver to 1.0.2
+- Update neo4j js driver to 1.0.3
+- Get Bolt address from server discovery service
+- Query parameter support added
+- Persist visualization auto-complete of relationships and add it to Settings Drawer.
+- Cypher frame now only loads ascii table results when required
+- Enable Bolt setting by default
+- List and kill running queries with the new command `:qs`
+- See Core-Edge cluster in `:sysinfo` and connect to individual members
+- Update neo4j-driver to 1.1.0
+- Bolt query execution time is now timed on the server side.
+- Update links to docs on pre-releases to 'beta'
+- Rename command :qs -> :queries
+- Include the server version in the beta docs url
+- Show 'beta' welcome frame for pre-releases to promote new features and how users can send us feedback.
+- Enable :queries command only when procedure is available
+- Sort user roles alphabetically in user admin frame
+- Add support for the `bolt+routing` protocol when in a Causal Cluster
+- Give users feedback when setting :param
+- Reuse connections for heartbeat to not flood the security log with login items
+- Pre-release of rewritten version of Neo4j Browser.
+- Try to fetch guide remotely if not found locally
+- Fix slow loading of user and system info in database drawer
+- Read and act on server config retain_connection_credentials
+- Define URL to connect to with URL param 'connectURL'
+- Style table view and just show relevant information
+- Fix editor error when writing Cypher LOAD CSV or referencing non existing indexes
+- Fix failure to parse server config browser.remote_content_hostname_whitelist
+- Fix missing scrollbars in left drawer in some web browsers
+- Make the Browser commands case insensitive
+- Fix for collected graph items now showing up in viz
+- Bring back `:server status` command.
+- Present total db hits and time stats in PROFILE View
+- Backtick meta items in auto generated queries from drawer
+- Fix login for restricted users
+- Fix broken elapsed time in :queries frame
+- Add slider to text view statusbar
+- Listen for config maxFrames and enforce that limit in stream
+- Fix indicator being at start of line in error messages
+- Fix for sensitive dropdown menu closing too easy
+- Update document title with connected username and host
+- Add support for handling multiple commands from browser.post_connect_cmd
+- Escape backticks in meta item queries
+- Limit number of meta items shown in db drawer
+- Introduce fetching client configuration from a remote JSON file
+- Fix :help input with space
+- Fix unstable guide pagination
+- Fix missing auth headers on local `:GET`, `:POST` etc command requests
+- Fix cursor sometimes resetting to start position
+- Parse server config duration strings correctly
+- Add cluster role, db filename and total store size to sidebar
+- Add dark theme
+- Only display truthy connection data in the browser title
+- Use separate thread for running cypher queries
+- Save/Edit favorite in editor
+- Add support for setting browser `:config` with objects
+- Fix sluggish experience when having hundreds of thousands meta items
+- Fix app break when no events in UDC state
+- Fixes mapping issue when using :sysinfo with HA
+- Honor url whitelist when fetching remote grass files
+- Bring back `:style` command
+- Fix display of zero length paths
+- Don't add repeated executed commands to history
+- Fix expand/collapse of plan results in all levels
+- Fix cypher result exports
+- Fix display of Neo4j integers in Cypher result frames
+- Add ability to download a query plan as png
+- Fix x overflow in frames with %-width in IE 11
+- Sort keys when inspecting nodes
+- Fix null not rendering in table view results
+- Fix generated query for sidebar meta items named ‘*’
+- Update neo4j-driver to 1.4.0
+- Autologin to Browser Sync and obey server config `browser.allow_outgoing_connections`
+- Fix various bugs in editor Cypher parsing
+- Fix Browser not being able to run cypher queries when using TLS and self signed certs
+- Fix setting initial password over TLS when encryption is required
+- In query plan: show signature of the procedure that got called
+- In query plan: show the label that has been scanned
+- Fix viz bug where boolean captions didn't show up on graph elements
+- Add 3rd party LICENSES.txt and NOTICE.txt
+- Remove escaping of characters in tables views
+- Add visual feedback when adding new favourite, and enter 'edit favourite' mode.
+- Integrate with desktop API
+- Show Browser Sync banner when not accepted terms yet
+- Enable thread to execute cypher on (web worker)
+- Fix issue where mapping cypher result to vis would break the app
+- Sync styling with Browser sync
+- Disable editor highlighting with config option
+- Add more detailed error messages for known Browser/OS issues
+- Fix issue of some queries getting stuck because of the shape of the result
+- Use latest released neo4j-driver
+- Add page cache hit ratio to :sysinfo frame
+- Update :sysinfo to display 'Store sizes' jmx values
+- Fix for clearing local data when not signed in to browser sync
+- Fix memory leak in background job
+- Make every type of Bolt transactions use web workers
+- Display driver result summary in code view
+- Support new Neo4j types (Neo4j 3.4)
+- Fix Cypher warning position in Warnings View
+- Display more store sizes if they exist (Neo4j > 3.2)
+- Add new param syntax to evaluate against the server
+- Upgrade neo4j-driver to 1.6.0
+- Render new types correctly in visualization
+- Show more information on operators in plan output
+- Fix docs links in sidebar to point to the connected version
+- Upgrade neo4j-driver to 1.6.1
 
 ### Cypher Shell
 
-- Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting [\#23](https://github.com/neo4j/cypher-shell/pull/23)
-- Added multiline statement support [\#25](https://github.com/neo4j/cypher-shell/pull/25)
-- Added option (`--encryption`) to choose between encrypted and unencrypted communication with the server [\#36](https://github.com/neo4j/cypher-shell/pull/36)
-- Added option `--debug` to get additional information in case of errors [\#41](https://github.com/neo4j/cypher-shell/pull/41)
-- Made semicolons optional for shell commands [\#55](https://github.com/neo4j/cypher-shell/pull/55)
-- Added version of connected Neo4j to welcome message [\#56](https://github.com/neo4j/cypher-shell/pull/56)
-- Fixed lack of interactive detection on Windows [\#57](https://github.com/neo4j/cypher-shell/pull/57)
+- Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting
+- Added multiline statement support
+- Added option (`--encryption`) to choose between encrypted and unencrypted communication with the server
+- Added option `--debug` to get additional information in case of errors
+- Made semicolons optional for shell commands
+- Added version of connected Neo4j to welcome message
+- Fixed lack of interactive detection on Windows
 
     - Now always uses interactive mode on Windows by default
     - If non-interactive mode is desired (for scripting) then a new flag `--non-interactive` has been added
-- Insist that username is not empty [\#67](https://github.com/neo4j/cypher-shell/pull/67)
-- Fallback to plain `bolt://` when url scheme is `bolt+routing://` [\#69](https://github.com/neo4j/cypher-shell/pull/69)
-- Fixed incorrect handling of bangs [!] in usernames/passwords [\#71](https://github.com/neo4j/cypher-shell/pull/71)
-- empty password gives a more descriptive error message [\#74](https://github.com/neo4j/cypher-shell/pull/74)
-- Fixed handling of pipes on Windows [\#78](https://github.com/neo4j/cypher-shell/pull/78)
-- updated to neo4j java driver 1.2 [\#79](https://github.com/neo4j/cypher-shell/pull/79)
-- cypher-shell now available in standalone Debian and RPM packages [\#82](https://github.com/neo4j/cypher-shell/pull/82)
-- Added tabular output format [\#83](https://github.com/neo4j/cypher-shell/pull/83)
-- automatically select output format when terminal is interactive or not [\#86](https://github.com/neo4j/cypher-shell/pull/86)
-- Fix periodic commit statements [\#91](https://github.com/neo4j/cypher-shell/pull/91)
-- Fixed startup crash on Alpine Linux [\#92](https://github.com/neo4j/cypher-shell/pull/92)
-- Updated Bolt driver to 1.4.3 [\#104](https://github.com/neo4j/cypher-shell/pull/104)
-- upgrading to latest version of driver [\#111](https://github.com/neo4j/cypher-shell/pull/111)
-- making version numbers consistent with neo4j packages [\#112](https://github.com/neo4j/cypher-shell/pull/112)
-- Assigning cypher expressions to parameters [\#116](https://github.com/neo4j/cypher-shell/pull/116)
-- update params display to show new params setting [\#117](https://github.com/neo4j/cypher-shell/pull/117)
-- Upgrade to 1.6.0-beta01 [\#118](https://github.com/neo4j/cypher-shell/pull/118)
-- adding spatial and temporal datatype [\#119](https://github.com/neo4j/cypher-shell/pull/119)
-- update to 1.6 driver [\#120](https://github.com/neo4j/cypher-shell/pull/120)
+- Insist that username is not empty
+- Fallback to plain `bolt://` when url scheme is `bolt+routing://`
+- Fixed incorrect handling of bangs [!] in usernames/passwords
+- empty password gives a more descriptive error message
+- Fixed handling of pipes on Windows
+- updated to neo4j java driver 1.2
+- cypher-shell now available in standalone Debian and RPM packages
+- Added tabular output format
+- automatically select output format when terminal is interactive or not
+- Fix periodic commit statements
+- Fixed startup crash on Alpine Linux
+- Updated Bolt driver to 1.4.3
+- upgrading to latest version of driver
+- Assigning cypher expressions to parameters
+- update params display to show new params setting
+- Upgrade to 1.6.0-beta01
+-  adding support for spatial and temporal datatype
+- update to 1.6 driver
+- upgrading to driver 1.6.1
 
 ### Docker
 
-- Configuration can be set from environment variables [\#83](https://github.com/neo4j/docker-neo4j/pull/83)
-- Fixed issue which prevented `dbms.mode=ARBITER` from working [\#89](https://github.com/neo4j/docker-neo4j/pull/89)
-- Fixed setting config values via environment values [\#91](https://github.com/neo4j/docker-neo4j/pull/91)
+- Configuration can be set from environment variables
+- Fixed issue which prevented `dbms.mode=ARBITER` from working
+- Fixed setting config values via environment values
+
+### Misc
+
+- Configurable CORS header
+- Couple security-related improvements for server
