@@ -1,4 +1,26 @@
 
+## 3.5.0-alpha04
+
+
+### Kernel
+
+- Parallel flushing and forcing of pages
+- This fixes a bug whereby once a spatial index exists, all future spatial indexes of the same CRS will inherit the same settings, regardless of what the neo4j.conf settings say.
+- Disable prometheus during backup to fix port conflict issues
+- This fixes a bug whereby once a spatial index exists, all future spatial indexes of the same CRS will inherit the same settings, regardless of what the neo4j.conf settings say.
+
+### Cypher
+
+- Fix a bug where predicates inside pattern comprehensions could end up not being correctly planned which could lead to incorrect results
+
+### Browser
+
+- Add support for multi-statement execution
+- Switch to React 16.4
+- Fix meta query to be more performant
+- Handle changelog url building in disconnected state
+- Fix crashing favorites sidebar when using non latin1 characters
+
 ## 3.5.0-alpha02
 
 
@@ -7,7 +29,7 @@
 - Restore ability to handle directories on database restore
 - Fix incorrect index validity check for lucene indexes (Backport of PR #11150)
 - Update logging messages around indexes and constraints population.
-- Diagnostic reporter handel spaces in destination path
+- Fix issue where the diagnostic reporter did not support paths with spaces in the destination file.
 - Add db-setting: `dbms.import.csv.buffer_size` allowing for increasing the internal buffer in order to handle csv-files with huge fields.
 - Update CSV file rotation threshold in metrics to be 10m instead of 100m by default
 - Disable tracking of CPU time and memory allocation by default
@@ -17,7 +39,7 @@
 
 - Allow index hints on point distance expressions.
 - Plan consecutive CREATE clauses as one Create operator instead of multiple CreateNode and CreateRelationship. This improves performance of big create queries, and avoid stack overflow problems for extreme cases.
-- Fix: revert to ignoring erroneous parameter values if they are not used
+- Core API users used to be allowed to pass in arbitrary objects as parameters. If these were not used by Cypher, we would silently ignore them. In `3.4.0` this was changed to always fail the query if any parameter was not convertible to a cypher type. This commits reverts to the previous lenient behavior, as this change caused problems for some users.
 - Fixes bug that caused the Unknown value type: STRUCT error with queries that use PERIODIC COMMIT over bolt and return whole nodes or relationships
 - Aggregation (SUM, AVG) for Durations
 - Fixes problems where variables were displayed as `ReferenceFromSlot` in plan descriptions.
@@ -42,6 +64,10 @@
 - Fix :style / GraSS regressions
 - Show the total number of nodes and relationships in db meta sidebar
 - Fix issue where neo4j-browser kept allocating more and more disk space
+
+### Misc
+
+- Upgrade to jetty 9.4.11.v20180605
 
 ## 3.5.0-alpha01
 
