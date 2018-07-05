@@ -20,6 +20,21 @@
 
 - Core API users used to be allowed to pass in arbitrary objects as parameters. If these were not used by Cypher, we would silently ignore them. In `3.4.0` this was changed to always fail the query if any parameter was not convertible to a cypher type. This commits reverts to the previous lenient behavior, as this change caused problems for some users.
 - Fix a bug where predicates inside pattern comprehensions could end up not being correctly planned which could lead to incorrect results
+- Don't use exact division in selectivity estimation
+
+    
+    We were using `BigDecimal#divide` without rounding mode when computing
+    the selectivity. It uses exact division and does thus not handle numbers with
+    non-terminating decimal expansions, e.g. `1/3` and `1/6`.
+
+### Causal Clustering
+
+- Nicer store copy logging.
+
+    
+    Avoid logging stack trace on:
+    - connection refused
+    - topology lookup exception
 
 ### Browser
 
