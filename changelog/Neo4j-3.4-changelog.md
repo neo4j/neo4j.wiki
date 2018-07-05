@@ -1,4 +1,11 @@
 
+## 3.4.3
+
+
+### Browser
+
+- Add support for multi-statement execution
+
 ## 3.4.2
 
 
