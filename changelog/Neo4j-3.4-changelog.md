@@ -1,12 +1,5 @@
 
-## 3.4.3
-
-
-### Browser
-
-- Add support for multi-statement execution
-
-## 3.4.2
+## 3.4.4
 
 
 ### Kernel
@@ -38,12 +31,7 @@
 
 ### Browser
 
-- Show the total number of nodes and relationships in db meta sidebar
-- Fix issue where neo4j-browser kept allocating more and more disk space
-- Switch to React 16.4
-- Fix meta query to be more performant
-- Handle changelog url building in disconnected state
-- Fix crashing favorites sidebar when using non latin1 characters
+- Add support for multi-statement execution
 
 ### Misc
 
