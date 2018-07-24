@@ -1,4 +1,29 @@
 
+## 3.5.0-alpha05
+
+
+### Kernel
+
+- Index provider for the fulltext index
+
+### Cypher
+
+- Take Query Parameters over default arguments. If you don't provide actual arguments, but query parameters instead (like in `CALL org.neo4j.aNodeWithLabel` params = `Map("label" -> "Cat")` ) this will from now on use the provided parameters and override any default arguments. It was preferring default arguments before, if they existed.
+- Take Query Parameters over default arguments. If you don't provide actual arguments, but query parameters instead (like in `CALL org.neo4j.aNodeWithLabel` params = `Map("label" -> "Cat")` ) this will from now on use the provided parameters and override any default arguments. It was preferring default arguments before, if they existed.
+- Improve error message on non-node input in LockNodesPipe
+
+### Causal Clustering
+
+- Fix log warning of replication retry attempts
+
+### Browser
+
+- Fix editor to handle string literals that contain new lines
+
+### Misc
+
+- Make authentication rate limits configurable
+
 ## 3.5.0-alpha04
 
 
@@ -12,6 +37,22 @@
 ### Cypher
 
 - Fix a bug where predicates inside pattern comprehensions could end up not being correctly planned which could lead to incorrect results
+- Fix duration between bug for not whole days and simplify code
+- Don't use exact division in selectivity estimation
+
+    
+    We were using `BigDecimal#divide` without rounding mode when computing
+    the selectivity. It uses exact division and does thus not handle numbers with
+    non-terminating decimal expansions, e.g. `1/3` and `1/6`.
+
+### Causal Clustering
+
+- Nicer store copy logging.
+
+    
+    Avoid logging stack trace on:
+    - connection refused
+    - topology lookup exception
 
 ### Browser
 
@@ -37,7 +78,13 @@
 
 ### Cypher
 
-- Allow index hints on point distance expressions.
+- Such hints in spatial indexes when querying by distance are now allowed:
+
+    ```
+    MATCH (b:Business)<-[:REVIEWS]-(r:Review)
+    USING INDEX b:Business(location)
+    WHERE distance(b.location, point({latitude: 33.3288, longitude: -111.977})) < 6500
+    ```
 - Plan consecutive CREATE clauses as one Create operator instead of multiple CreateNode and CreateRelationship. This improves performance of big create queries, and avoid stack overflow problems for extreme cases.
 - Core API users used to be allowed to pass in arbitrary objects as parameters. If these were not used by Cypher, we would silently ignore them. In `3.4.0` this was changed to always fail the query if any parameter was not convertible to a cypher type. This commits reverts to the previous lenient behavior, as this change caused problems for some users.
 - Fixes bug that caused the Unknown value type: STRUCT error with queries that use PERIODIC COMMIT over bolt and return whole nodes or relationships
