@@ -1,11 +1,37 @@
 
+## 3.4.5
+
+
+### Kernel
+
+- Add support for attaching to running neo4j instance on Windows servers
+
+### Cypher
+
+- Take Query Parameters over default arguments. If you don't provide actual arguments, but query parameters instead (like in `CALL org.neo4j.aNodeWithLabel` params = `Map("label" -> "Cat")` ) this will from now on use the provided parameters and override any default arguments. It was preferring default arguments before, if they existed.
+- Improve error message on non-node input in LockNodesPipe
+- Compiled `ExpandInto` respects relationship type
+- Give sensible error message for merge on null node.
+
+### Causal Clustering
+
+- Fix log warning of replication retry attempts
+
+### Browser
+
+- Fix editor to handle string literals that contain new lines
+
+### Misc
+
+- Make authentication rate limits configurable
+
 ## 3.4.4
 
 
 ### Kernel
 
 - Update logging messages around indexes and constraints population.
-- This fixes a bug whereby once a spatial index exists, all future spatial indexes of the same CRS will inherit the same settings, regardless of what the neo4j.conf settings say.
+- Fix a bug whereby once a spatial index exists, all future spatial indexes of the same CRS will inherit the same settings, regardless of what the neo4j.conf settings say.
 - Fix issue where the diagnostic reporter did not support paths with spaces in the destination file.
 - Disable prometheus during backup to fix port conflict issues
 
@@ -13,6 +39,7 @@
 
 - Core API users used to be allowed to pass in arbitrary objects as parameters. If these were not used by Cypher, we would silently ignore them. In `3.4.0` this was changed to always fail the query if any parameter was not convertible to a cypher type. This commits reverts to the previous lenient behavior, as this change caused problems for some users.
 - Fix a bug where predicates inside pattern comprehensions could end up not being correctly planned which could lead to incorrect results
+- Fix bug in duration.between() that would calculate wrong time difference for date times if the total difference was less than a whole day.
 - Don't use exact division in selectivity estimation
 
     
@@ -56,7 +83,13 @@
 
 ### Cypher
 
-- Allow index hints on point distance expressions.
+- Such hints in spatial indexes when querying by distance are now allowed:
+
+    ```
+    MATCH (b:Business)<-[:REVIEWS]-(r:Review)
+    USING INDEX b:Business(location)
+    WHERE distance(b.location, point({latitude: 33.3288, longitude: -111.977})) < 6500
+    ```
 - Fix bug in un-directed ProjectEndPoints when both end points are in scope
 - Fixes bug that caused the Unknown value type: STRUCT error with queries that use PERIODIC COMMIT over bolt and return whole nodes or relationships
 - Add missing accessors to duration
