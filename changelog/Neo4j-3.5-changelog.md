@@ -1,15 +1,39 @@
 
+## 3.5.0-alpha06
+
+
+### Kernel
+
+- Constraint index violation won't fail BatchInserter#shutdown()
+- Fix issue https://github.com/neo4j/neo4j/issues/11993
+
+### Cypher
+
+- Port okapi.schema() procedure to 3.4
+- `date(null)` used to falsely return the current date. Now it returns `null` instead. The same is true for all other temporal functions.
+- Give sensible error message for merge on null node.
+- Reverts the restriction on passing unknown keys to the point function. Behaviour is now as it was before, allowing complex maps. Users need to take note of the fact that this means a map like `{x:1,y:2,z:3}` will create a 2D point in Neo4j 3.1-3.3, but a 3D point in Neo4j 3.4 and later.
+- Pattern comprehensions in other expressions were not planned correctly. Example:
+
+     size([ (a)-->(b:B) WHERE (b)-->(:C)  b.foo ]). This is now fixed.
+
+### Misc
+
+- Procedures to list and kill network connections
+
 ## 3.5.0-alpha05
 
 
 ### Kernel
 
 - Index provider for the fulltext index
+- Add support for attaching to running neo4j instance on Windows servers
 
 ### Cypher
 
 - Take Query Parameters over default arguments. If you don't provide actual arguments, but query parameters instead (like in `CALL org.neo4j.aNodeWithLabel` params = `Map("label" -> "Cat")` ) this will from now on use the provided parameters and override any default arguments. It was preferring default arguments before, if they existed.
 - Improve error message on non-node input in LockNodesPipe
+- Compiled `ExpandInto` respects relationship type
 
 ### Causal Clustering
 
@@ -29,14 +53,13 @@
 ### Kernel
 
 - Parallel flushing and forcing of pages
-- This fixes a bug whereby once a spatial index exists, all future spatial indexes of the same CRS will inherit the same settings, regardless of what the neo4j.conf settings say.
 - Disable prometheus during backup to fix port conflict issues
-- This fixes a bug whereby once a spatial index exists, all future spatial indexes of the same CRS will inherit the same settings, regardless of what the neo4j.conf settings say.
+- Fix a bug whereby once a spatial index exists, all future spatial indexes of the same CRS will inherit the same settings, regardless of what the neo4j.conf settings say.
 
 ### Cypher
 
 - Fix a bug where predicates inside pattern comprehensions could end up not being correctly planned which could lead to incorrect results
-- Fix duration between bug for not whole days and simplify code
+- Fix bug in duration.between() that would calculate wrong time difference for date times if the total difference was less than a whole day.
 - Don't use exact division in selectivity estimation
 
     
