@@ -18,6 +18,15 @@
      size([ (a)-->(b:B) WHERE (b)-->(:C)  b.foo ]). This is now fixed.
 - Fixed issues with WRITE procedures interacting badly with their enclosing Cypher read queries by allowing authors to add an `eager` attribute to the `@Procedure` annotation.
 
+### Packaging
+
+- Add support for Powershell ConstrainedLanguage mode
+
+### Misc
+
+- Fix connection stop from failing because of rejected execution errors
+- Removing the stracktrace of login errors in user log (neo4j.log)
+
 ## 3.4.5
 
 
