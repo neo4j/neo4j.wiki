@@ -1,4 +1,22 @@
 
+## 3.5.0-alpha07
+
+
+### Kernel
+
+- Add an eventually consistent update mode for the fulltext indexes.
+- All APIs, surfaces and features related to explicit/auto/manual/legacy indexes are now deprecated for removal in the next major release. People are encouraged to switch to schema indexes, and the new full-text indexes, instead.
+- Avoid ConcurrentModificationException in the SchemaCacheState copy-constructor.
+- Allow disabling the FileWatcher
+
+### Cypher
+
+- Fixed issues with WRITE procedures interacting badly with their enclosing Cypher read queries by allowing authors to add an `eager` attribute to the `@Procedure` annotation.
+
+### Causal Clustering
+
+- Akka discovery
+
 ## 3.5.0-alpha06
 
 
@@ -16,6 +34,10 @@
 - Pattern comprehensions in other expressions were not planned correctly. Example:
 
      size([ (a)-->(b:B) WHERE (b)-->(:C)  b.foo ]). This is now fixed.
+
+### Causal Clustering
+
+- ICE hostname verification
 
 ### Misc
 
