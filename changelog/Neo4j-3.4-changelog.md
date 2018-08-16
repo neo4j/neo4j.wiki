@@ -1,4 +1,23 @@
 
+## 3.4.6
+
+
+### Kernel
+
+- Fix issue https://github.com/neo4j/neo4j/issues/11993
+- Avoid ConcurrentModificationException in the SchemaCacheState copy-constructor.
+- Allow disabling the FileWatcher
+
+### Cypher
+
+- Port okapi.schema() procedure to 3.4
+- `date(null)` used to falsely return the current date. Now it returns `null` instead. The same is true for all other temporal functions.
+- Reverts the restriction on passing unknown keys to the point function. Behaviour is now as it was before, allowing complex maps. Users need to take note of the fact that this means a map like `{x:1,y:2,z:3}` will create a 2D point in Neo4j 3.1-3.3, but a 3D point in Neo4j 3.4 and later.
+- Pattern comprehensions in other expressions were not planned correctly. Example:
+
+     size([ (a)-->(b:B) WHERE (b)-->(:C)  b.foo ]). This is now fixed.
+- Fixed issues with WRITE procedures interacting badly with their enclosing Cypher read queries by allowing authors to add an `eager` attribute to the `@Procedure` annotation.
+
 ## 3.4.5
 
 
