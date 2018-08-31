@@ -1,4 +1,24 @@
 
+## 3.4.7
+
+
+### Kernel
+
+- Fix bug causing property values that where too large for an index to slip through during population.  This will later cause readers to fail upon reading from index with `org.neo4j.io.pagecache.CursorException: Read unreliable key`. For further information on how to handle this issue, please see release notes.
+- Reuse threads between cleanup jobs during recovery. This fixes an issue where user would see `java.lang.OutOfMemoryError: unable to create new native thread` caused by Neo violating the number of allowed tasks per process, set by system.
+- Remove objenesis from the dependencies and from libraries included into distribution.
+- Fixes an issue calculating pos for leaf split
+- Remove com.google.code.findbugs:jsr305 from distribution libraries.
+
+### Cypher
+
+- Fixed a bug where spatial range queries with inequalities would return points on the axes defined by the search points
+- Made error messages for functions applied to incompatible types more consistent
+- : Fixes $12017 so when solving an OR predicate, other predicates are only
+
+    considered solved if they were solved in both underlying operators.
+- Fix broken ON MATCH SET in PERIODIC COMMIT. This bug would show up as a problem to read properties in all the PERIODIC COMMIT commits except the first.
+
 ## 3.4.6
 
 
@@ -21,6 +41,10 @@
 ### Packaging
 
 - Add support for Powershell ConstrainedLanguage mode
+
+### Causal Clustering
+
+- Fix hostname regression
 
 ### Misc
 
@@ -47,6 +71,7 @@
 
 ### Browser
 
+- Add toggle for multi statement cypher editor
 - Fix editor to handle string literals that contain new lines
 
 ### Misc
