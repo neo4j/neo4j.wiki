@@ -1,4 +1,25 @@
 
+## 3.5.0-alpha08
+
+
+### Kernel
+
+- Fix bug causing property values that where too large for an index to slip through during population.  This will later cause readers to fail upon reading from index with `org.neo4j.io.pagecache.CursorException: Read unreliable key`. For further information on how to handle this issue, please see release notes.
+- Reuse threads between cleanup jobs during recovery. This fixes an issue where user would see `java.lang.OutOfMemoryError: unable to create new native thread` caused by Neo violating the number of allowed tasks per process, set by system.
+- Remove objenesis from the dependencies and from libraries included into distribution.
+- Fixes a native index issue where inserting large values, although within size limit, could result in attempt to write out of bounds on page. Any transaction experiencing this would be allowed to commit, but run into this issue when applying the changes to the index.
+- Remove com.google.code.findbugs:jsr305 from distribution libraries.
+
+### Cypher
+
+- Fixed a bug where spatial range queries with inequalities would return points on the axes defined by the search points
+- Made error messages for functions applied to incompatible types more consistent
+- If the index can provide exact property values, they will be used starting of now. Indexes can always provide the values for equality predicates and all native indexes except the spatial index can also return the property values for other predicates. Lucene and spatial indexes cannot provide the values.
+
+    An example of what improves: `MATCH (n:N) WHERE n.prop > 10 RETURN n.prop`used to planned with a Projection. Now, the property values are obtained directly from the NodeIndexSeek. This will avoid additional lookups in the PropertyStore.
+- Fixes https://github.com/neo4j/neo4j/issues/12017 so when solving an OR predicate, other predicates are only considered solved if they were solved in both underlying operators.
+- Fix broken ON MATCH SET in PERIODIC COMMIT. This bug would show up as a problem to read properties in all the PERIODIC COMMIT commits except the first.
+
 ## 3.5.0-alpha07
 
 
@@ -16,6 +37,11 @@
 ### Causal Clustering
 
 - Akka discovery
+- Fix hostname regression
+
+### Misc
+
+- Removing the stracktrace of login errors in user log (neo4j.log)
 
 ## 3.5.0-alpha06
 
@@ -35,6 +61,10 @@
 
      size([ (a)-->(b:B) WHERE (b)-->(:C)  b.foo ]). This is now fixed.
 
+### Packaging
+
+- Add support for Powershell ConstrainedLanguage mode
+
 ### Causal Clustering
 
 - ICE hostname verification
@@ -42,6 +72,7 @@
 ### Misc
 
 - Procedures to list and kill network connections
+- Fix connection stop from failing because of rejected execution errors
 
 ## 3.5.0-alpha05
 
@@ -63,6 +94,7 @@
 
 ### Browser
 
+- Add toggle for multi statement cypher editor
 - Fix editor to handle string literals that contain new lines
 
 ### Misc
