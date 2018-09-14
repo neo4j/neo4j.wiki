@@ -1,4 +1,33 @@
 
+## 3.5.0-alpha09
+
+
+### Kernel
+
+- Upgrade the Bouncy Castle dependency to version 1.60.
+- Deprecate High Availability Edition.
+
+### Cypher
+
+- Fix [$12011](https://github.com/neo4j/neo4j/issues/12011) by providing the wanted functionality under a feature toggle.
+- No browser warnings when using temporal and spatial property accessors e.g. `.year`, `.x`.
+- Fix [12029](https://github.com/neo4j/neo4j/issues/12029) where combining multiple `a IN` with AND and OR could lead to the wrong result.
+
+### Causal Clustering
+
+- Cluster instances display additional information on availability endpoints to help in rolling upgrades
+- Unbind from cluster successful if already unbound
+- Revert mistakenly enabling NEO4J_DEBUG by default for neo4j-admin
+
+### Browser
+
+- Add `:history clear` command
+- Add pagecache hits and misses to plan output
+- Add complete support for bolt+routing://
+- Add Neo4j Community Forum link to sidebar
+- Enable users with non reader roles to connect
+- Fix `:server switch` bug in Neo4j Desktop environment
+
 ## 3.5.0-alpha08
 
 
@@ -37,6 +66,7 @@
 ### Causal Clustering
 
 - Akka discovery
+- Bounded queue and batching for Raft content
 - Fix hostname regression
 
 ### Misc
