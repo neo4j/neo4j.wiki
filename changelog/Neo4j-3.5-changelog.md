@@ -1,4 +1,45 @@
 
+## 3.5.0-beta01
+
+
+### Kernel
+
+- Remove cursor pooling on a page cache level.
+- Uses order from index seeks in Cypher instead of planning Sort operators, where possible. This will work only for a very limited set of queries and only for ascending order. Example `MATCH (n:B) WHERE n.prop STARTS WITH 'foo' RETURN n.prop ORDER BY n.prop`. In order to trigger index-backed ordering, it is currently always necessary to provide a Range predicate (`n.prop STARTS WITH 'foo'` or `n.prop > 0` or ...).
+
+    
+    This also adds a new column to the ASCII art plan description: Order. The column describes the order of the outgoing rows of that operator.
+
+### Cypher
+
+- Augment Cypher to support index-backed order on `CONTAINS` and `ENDS WITH` predicates. This is possible because all current indexes that support ordering solve these queries by a scan and filter, and therefore provide results in order.
+- Enable Index-backed order by in descending order from Cypher.
+- This changes the planner to use index provided properties (instead of going to the property store) in the following two cases:
+
+    
+    `MATCH (n:L) WHERE n.prop <= 42 AND n.prop % 2 = 0` (usage in another predicate)
+    
+    `MATCH (n:L) WHERE n.prop = 42 WITH n as m MATCH (m)-[r]-(o) RETURN m.prop` (usage after a WITH)
+- Ensure renamed timezones are always returned the same way.
+
+    ```
+    RETURN datetime("2018-04-05T12:34:00[Canada/East-Saskatchewan]")
+    MATCH (n) WHERE n.date = datetime("2018-04-05T12:34:00[Canada/East-Saskatchewan]") RETURN n.date
+    ```
+    Will now return the same object with timezone set to `Canada/Saskatchewan`, which `Canada/East-Saskatchewan` has been renamed to. Previously only the value read from store would be `Canada/Saskatchewan`
+- Fix bug in queries containing `RETURN` or `WITH` clauses including both a star and a pattern comprehesion (e.g. `... RETURN *, [ (a)-[:HAS_BUREAU]->(bureau:Bureau) | bureau.CREDIT_ACTIVE = "Active"] AS bureauStatus`), which would previously fail with `WITH/RETURN should note its Scope in the SemanticState`.
+- Fix bug which would cause `FunctionInvocation(...) has to type from semantic analysis` errors for some complex `WITH`-clauses in a write query.
+
+### Browser
+
+- Fix username not updating in sidebar when disconnecting
+- Improve Cypher result rendering performance
+- Prepare for Neo4j Desktop distribution
+
+### Misc
+
+- Allow disabling HTTP in Neo4j server and harness. Embedded Jetty server is not started when both HTTP and HTTPS are disabled. REST endpoints will not be available and server plugins / extensions will never be loaded or executed.
+
 ## 3.5.0-alpha09
 
 
