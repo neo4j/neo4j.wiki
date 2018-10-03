@@ -12,7 +12,7 @@
 ### Cypher
 
 - Fix [$12011](https://github.com/neo4j/neo4j/issues/12011) by providing the wanted functionality under a feature toggle.
-- No browser warnings when using temporal and spatial property accessors e.g. `.year`, `.x`.
+- Remove browser warnings when using temporal and spatial property accessors e.g. `.year`, `.x`.
 - Fix [12029](https://github.com/neo4j/neo4j/issues/12029) where combining multiple `a IN` with AND and OR could lead to the wrong result.
 - Ensure renamed timezones are always returned the same way.
 
