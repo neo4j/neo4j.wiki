@@ -6,6 +6,7 @@
 
 - Remove cursor pooling on a page cache level.
 - Upgrade the Bouncy Castle dependency to version 1.60.
+- Consistency-checker PropertyReader detects circular property chains
 - Fixes an issue in IndexHits#getSingle() where it would miss an item when called after a previous call to IndexHits#hasNext().
 - Remove property key tokens limit from BatchInserterImpl.
 
@@ -50,6 +51,8 @@
 - Fix username not updating in sidebar when disconnecting
 - Improve Cypher result rendering performance
 - Prepare for Neo4j Desktop distribution
+- Fix issue where editor buttons would overflow the viewport
+- Fetch fresh version of remote guides on every request
 
 ## 3.4.7
 
