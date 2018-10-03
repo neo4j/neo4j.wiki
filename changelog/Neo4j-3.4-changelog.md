@@ -1,4 +1,56 @@
 
+## 3.4.8
+
+
+### Kernel
+
+- Remove cursor pooling on a page cache level.
+- Upgrade the Bouncy Castle dependency to version 1.60.
+- Fixes an issue in IndexHits#getSingle() where it would miss an item when called after a previous call to IndexHits#hasNext().
+- Remove property key tokens limit from BatchInserterImpl.
+
+### Cypher
+
+- Fix [$12011](https://github.com/neo4j/neo4j/issues/12011) by providing the wanted functionality under a feature toggle.
+- No browser warnings when using temporal and spatial property accessors e.g. `.year`, `.x`.
+- Fix [12029](https://github.com/neo4j/neo4j/issues/12029) where combining multiple `a IN` with AND and OR could lead to the wrong result.
+- Ensure renamed timezones are always returned the same way.
+
+    ```
+    RETURN datetime("2018-04-05T12:34:00[Canada/East-Saskatchewan]")
+    MATCH (n) WHERE n.date = datetime("2018-04-05T12:34:00[Canada/East-Saskatchewan]") RETURN n.date
+    ```
+    Will now return the same object with timezone set to `Canada/Saskatchewan`, which `Canada/East-Saskatchewan` has been renamed to. Previously only the value read from store would be `Canada/Saskatchewan`
+- Fix bug in queries containing `RETURN` or `WITH` clauses including both a star and a pattern comprehesion (e.g. `... RETURN *, [ (a)-[:HAS_BUREAU]->(bureau:Bureau) | bureau.CREDIT_ACTIVE = "Active"] AS bureauStatus`), which would previously fail with `WITH/RETURN should note its Scope in the SemanticState`.
+- Fix bug which would cause `FunctionInvocation(...) has to type from semantic analysis` errors for some complex `WITH`-clauses in a write query.
+- Fix planner regression in which HashJoin + AllNodeScan was preferred
+
+    over OptionalExpand in certain cases.
+
+### Security
+
+- Properly handle multiple authorization providers. Fixes an issue where if one provider failed (e.g. connection to ldap failed) the user would end up un-authorized even though another provider had succeeded.
+
+### Causal Clustering
+
+- Check recovery status of store when bootstrapping cluster
+
+### Tools
+
+- Revert mistakenly enabling NEO4J_DEBUG by default for neo4j-admin
+
+### Browser
+
+- Add `:history clear` command
+- Add pagecache hits and misses to plan output
+- Add complete support for bolt+routing://
+- Add Neo4j Community Forum link to sidebar
+- Enable users with non reader roles to connect
+- Fix `:server switch` bug in Neo4j Desktop environment
+- Fix username not updating in sidebar when disconnecting
+- Improve Cypher result rendering performance
+- Prepare for Neo4j Desktop distribution
+
 ## 3.4.7
 
 
@@ -7,16 +59,14 @@
 - Fix bug causing property values that where too large for an index to slip through during population.  This will later cause readers to fail upon reading from index with `org.neo4j.io.pagecache.CursorException: Read unreliable key`. For further information on how to handle this issue, please see release notes.
 - Reuse threads between cleanup jobs during recovery. This fixes an issue where user would see `java.lang.OutOfMemoryError: unable to create new native thread` caused by Neo violating the number of allowed tasks per process, set by system.
 - Remove objenesis from the dependencies and from libraries included into distribution.
-- Fixes an issue calculating pos for leaf split
+- Fixes a native index issue where inserting large values, although within size limit, could result in attempt to write out of bounds on page. Any transaction experiencing this would be allowed to commit, but run into this issue when applying the changes to the index.
 - Remove com.google.code.findbugs:jsr305 from distribution libraries.
 
 ### Cypher
 
 - Fixed a bug where spatial range queries with inequalities would return points on the axes defined by the search points
 - Made error messages for functions applied to incompatible types more consistent
-- : Fixes $12017 so when solving an OR predicate, other predicates are only
-
-    considered solved if they were solved in both underlying operators.
+- Fixes https://github.com/neo4j/neo4j/issues/12017 so when solving an OR predicate, other predicates are only considered solved if they were solved in both underlying operators.
 - Fix broken ON MATCH SET in PERIODIC COMMIT. This bug would show up as a problem to read properties in all the PERIODIC COMMIT commits except the first.
 
 ## 3.4.6
