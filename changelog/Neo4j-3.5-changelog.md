@@ -1,4 +1,45 @@
 
+## 3.5.0-beta02
+
+
+### Kernel
+
+- Consistency-checker PropertyReader detects circular property chains
+- Fixes an issue in IndexHits#getSingle() where it would miss an item when called after a previous call to IndexHits#hasNext().
+- Remove property key tokens limit from BatchInserterImpl.
+- Server plugins are now deprecated for removal in the next major release. We recommend that unmanaged extensions are used instead.
+- The `neo4j-shell` command, and the shell server, have been removed. We recommend using `cypher-shell` instead.
+
+### Cypher
+
+- Fixes issue with index planning around predicates with dependencies. In particular, spatial bounding box queries can now be index backed even if the min and/or max expressions include variables.
+- Fix planner regression in which HashJoin + AllNodeScan was preferred
+
+    over OptionalExpand in certain cases.
+- Fix ORDER BY + LIMIT 0 in slotted runtime
+
+### Packaging
+
+- garbage collector log location is changed to be logs directory instead of neo4j home.
+
+### Security
+
+- Properly handle multiple authorization providers. Fixes an issue where if one provider failed (e.g. connection to ldap failed) the user would end up un-authorized even though another provider had succeeded.
+- Fixes an authentication bug when using startTLS
+
+### Causal Clustering
+
+- Read replica copy store from single source
+
+### Browser
+
+- Fix issue where editor buttons would overflow the viewport
+- Fetch fresh version of remote guides on every request
+- Fix neo4j-browser not working properly when db auth is disabled
+- Future proof Neo4j Desktop integration by using the `url` field in connection info.
+- Fix rare neo4j-browser crash when clicking on yellow Cypher warning triangle
+- Fix crashing `:queries` frame in clustered environments when all members couldn't be reached
+
 ## 3.5.0-beta01
 
 
@@ -30,6 +71,10 @@
 - Fix bug in queries containing `RETURN` or `WITH` clauses including both a star and a pattern comprehesion (e.g. `... RETURN *, [ (a)-[:HAS_BUREAU]->(bureau:Bureau) | bureau.CREDIT_ACTIVE = "Active"] AS bureauStatus`), which would previously fail with `WITH/RETURN should note its Scope in the SemanticState`.
 - Fix bug which would cause `FunctionInvocation(...) has to type from semantic analysis` errors for some complex `WITH`-clauses in a write query.
 
+### Causal Clustering
+
+- Check recovery status of store when bootstrapping cluster
+
 ### Browser
 
 - Fix username not updating in sidebar when disconnecting
@@ -51,13 +96,16 @@
 ### Cypher
 
 - Fix [$12011](https://github.com/neo4j/neo4j/issues/12011) by providing the wanted functionality under a feature toggle.
-- No browser warnings when using temporal and spatial property accessors e.g. `.year`, `.x`.
+- Remove browser warnings when using temporal and spatial property accessors e.g. `.year`, `.x`.
 - Fix [12029](https://github.com/neo4j/neo4j/issues/12029) where combining multiple `a IN` with AND and OR could lead to the wrong result.
 
 ### Causal Clustering
 
 - Cluster instances display additional information on availability endpoints to help in rolling upgrades
 - Unbind from cluster successful if already unbound
+
+### Tools
+
 - Revert mistakenly enabling NEO4J_DEBUG by default for neo4j-admin
 
 ### Browser
