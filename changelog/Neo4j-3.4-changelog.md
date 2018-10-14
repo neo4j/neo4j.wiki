@@ -1,4 +1,46 @@
 
+## 3.4.9
+
+
+### Kernel
+
+- Consistency-checker PropertyReader detects circular property chains
+- In some cases, label would be left out when printing index description in logs. This is now fixed. Partly addresses $12038
+- In the case where an index ended up in a failed state, it is now possible to get the cause of the failure from procedure `db.indexes`. Partly addresses $12038
+
+### Cypher
+
+- Fix [issue](https://github.com/neo4j/neo4j/issues/12044) where missing headers caused a `NullPointerException` to occur.
+- Fix ORDER BY + LIMIT 0 in slotted runtime
+- Fixes [issue](https://github.com/neo4j/neo4j/issues/12036) where spatial and temporal properties wasn't handled correctly when using  `"resultDataContents": ["rest"]` in REST API.
+
+### Packaging
+
+- Garbage collector log location is changed to be logs directory instead of neo4j home.
+
+### Security
+
+- Fixes an authentication bug when using startTLS and System Account
+
+### Causal Clustering
+
+- Fix issue where concurrent log pruning could potentially cause cluster members not to receive all transactions.
+- Read replicas now copy the store from a single other member of the cluster.
+- Incremental online backup now leaves the resulting backed up store in a fully recovered state. This fixes problems with seeding a Causal Cluster with a store from an incremental online backup.
+
+### Browser
+
+- Fix issue where editor buttons would overflow the viewport
+- Fetch fresh version of remote guides on every request
+- Fix neo4j-browser not working properly when db auth is disabled
+- Future proof Neo4j Desktop integration by using the `url` field in connection info.
+- Fix rare neo4j-browser crash when clicking on yellow Cypher warning triangle
+- Fix crashing `:queries` frame in clustered environments when all members couldn't be reached
+
+### Misc
+
+- Rotate transaction logs during incremental backup.
+
 ## 3.4.8
 
 
@@ -6,7 +48,6 @@
 
 - Remove cursor pooling on a page cache level.
 - Upgrade the Bouncy Castle dependency to version 1.60.
-- Consistency-checker PropertyReader detects circular property chains
 - Fixes an issue in IndexHits#getSingle() where it would miss an item when called after a previous call to IndexHits#hasNext().
 - Remove property key tokens limit from BatchInserterImpl.
 
@@ -51,8 +92,6 @@
 - Fix username not updating in sidebar when disconnecting
 - Improve Cypher result rendering performance
 - Prepare for Neo4j Desktop distribution
-- Fix issue where editor buttons would overflow the viewport
-- Fetch fresh version of remote guides on every request
 
 ## 3.4.7
 
