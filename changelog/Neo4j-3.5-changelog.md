@@ -1,4 +1,25 @@
 
+## 3.5.0-beta03
+
+
+### Kernel
+
+- Index providers lucene-1.0, lucene+native-1.0 and lucene+native-2.0 are deprecated and will eventually be removed. The recommended index provider to use is native-btree-1.0. The only reason to use any of the deprecated providers should be the limitations described in detail in the operations manual. For those limitations there are currently no replacement and deprecated providers will not be removed until there is.
+- In some cases, label would be left out when printing index description in logs. This is now fixed. Partly addresses https://github.com/neo4j/neo4j/issues/12038
+- In the case where an index ends up in a failed state, it is now possible to get the cause of the failure from procedure `db.indexes`. Partly addresses https://github.com/neo4j/neo4j/issues/12038
+- Avoids legacy index removed-entity-repair if no write allowed
+
+### Cypher
+
+- Fix [issue](https://github.com/neo4j/neo4j/issues/12044) where missing headers caused a `NullPointerException` to occur.
+- Fix ORDER BY + LIMIT 0 in slotted runtime
+- Fixes [issue](https://github.com/neo4j/neo4j/issues/12036) where spatial and temporal properties wasn't handled correctly when using  `"resultDataContents": ["rest"]` in REST API.
+- Fixed a bug with alphabetical ordering of indexes from db.indexes
+
+### Causal Clustering
+
+- Incremental online backup now leaves the resulting backed up store in a fully recovered state. This fixes problems with seeding a Causal Cluster with a store from an incremental online backup.
+
 ## 3.5.0-beta02
 
 
@@ -20,16 +41,16 @@
 
 ### Packaging
 
-- garbage collector log location is changed to be logs directory instead of neo4j home.
+- Garbage collector log location is changed to be logs directory instead of neo4j home.
 
 ### Security
 
 - Properly handle multiple authorization providers. Fixes an issue where if one provider failed (e.g. connection to ldap failed) the user would end up un-authorized even though another provider had succeeded.
-- Fixes an authentication bug when using startTLS
+- Fixes an authentication bug when using startTLS and System Account
 
 ### Causal Clustering
 
-- Read replica copy store from single source
+- Read replicas now copy the store from a single other member of the cluster.
 
 ### Browser
 
@@ -39,6 +60,10 @@
 - Future proof Neo4j Desktop integration by using the `url` field in connection info.
 - Fix rare neo4j-browser crash when clicking on yellow Cypher warning triangle
 - Fix crashing `:queries` frame in clustered environments when all members couldn't be reached
+
+### Misc
+
+- Rotate transaction logs during incremental backup.
 
 ## 3.5.0-beta01
 
@@ -74,6 +99,10 @@
 ### Causal Clustering
 
 - Check recovery status of store when bootstrapping cluster
+
+### Config
+
+- User log can written directly to neo4j.log. neo4j.log can be configured to use log rotation.
 
 ### Browser
 
