@@ -1,4 +1,30 @@
 
+## 3.3.8
+
+
+### Kernel
+
+- Consistency-checker PropertyReader detects circular property chains
+- Remove property key tokens limit from BatchInserterImpl.
+
+### Causal Clustering
+
+- Check recovery status of store when bootstrapping cluster
+-  Make sure we stream transactions as far as is required or fail.
+
+### Browser
+
+- Fix `:server switch` bug in Neo4j Desktop environment
+- Fix username not updating in sidebar when disconnecting
+- Improve Cypher result rendering performance
+- Prepare for Neo4j Desktop distribution
+- Fix issue where editor buttons would overflow the viewport
+- Fetch fresh version of remote guides on every request
+- Fix neo4j-browser not working properly when db auth is disabled
+- Future proof Neo4j Desktop integration by using the `url` field in connection info.
+- Fix rare neo4j-browser crash when clicking on yellow Cypher warning triangle
+- Fix crashing `:queries` frame in clustered environments when all members couldn't be reached
+
 ## 3.3.7
 
 
