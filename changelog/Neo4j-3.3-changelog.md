@@ -1,4 +1,29 @@
 
+## 3.3.9
+
+
+### Cypher
+
+- Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
+
+### Browser
+
+- Update icons
+- Introduce experimental features section in Settings
+- Enable fullscreen ability for `:queries` frame
+- Fix auto-completed relationships not showing in viz legend on first render
+- Fix nested :params bug
+- Update neo4j-driver to 1.7 and send transaction metadata with Cypher queries
+- Let the configuration initCmd be empty
+- Fix stream rendering issues in IE 11
+- Add `Order` to plan output if it exists
+- Update links to documentation in the docs sidebar
+- Show message if neo4j-browser is opened without an active graph in a Neo4j Desktop environment
+
+### Misc
+
+- Fix queue size update race in Bolt read limiter
+
 ## 3.3.8
 
 
@@ -20,21 +45,10 @@
 - Prepare for Neo4j Desktop distribution
 - Fix issue where editor buttons would overflow the viewport
 - Fetch fresh version of remote guides on every request
-- Update icons
 - Fix neo4j-browser not working properly when db auth is disabled
 - Future proof Neo4j Desktop integration by using the `url` field in connection info.
 - Fix rare neo4j-browser crash when clicking on yellow Cypher warning triangle
 - Fix crashing `:queries` frame in clustered environments when all members couldn't be reached
-- Introduce experimental features section in Settings
-- Enable fullscreen ability for `:queries` frame
-- Fix auto-completed relationships not showing in viz legend on first render
-- Fix nested :params bug
-- Update neo4j-driver to 1.7 and send transaction metadata with Cypher queries
-- Let the configuration initCmd be empty
-- Fix stream rendering issues in IE 11
-- Add `Order` to plan output if it exists
-- Update links to documentation in the docs sidebar
-- Show message if neo4j-browser is opened without an active graph in a Neo4j Desktop environment
 
 ## 3.3.7
 
