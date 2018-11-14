@@ -1,12 +1,54 @@
 
+## 3.4.10
+
+
+### Kernel
+
+- Adds IndexReader#distinctValues
+- Add original cause of failure to failed index stack trace. Partly addresses https://github.com/neo4j/neo4j/issues/12038
+- Avoids legacy index removed-entity-repair if no write allowed
+- The `continuous` checkpoint policy (the `dbms.checkpoint` setting) has been made less aggressive. It will now only requests checkpoints if any write transactions has committed since last check, and it now only checks at most once every 100 milliseconds, instead of in a busy loop. This reduces the CPU overhead of the policy on systems that don't do many writes.
+- Throttle StoreSizeMBean calls to prevent excessive resources consumption
+
+### Cypher
+
+- Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
+- Fixed a bug with alphabetical ordering of indexes from db.indexes
+- Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
+- Fixes $12051 so that more complex IN predicates (containing AND/OR together with NOT) are rewritten correctly.
+- Fixes bug with cypher.lenient_create_relationship. It would
+
+    not work with under some circumstances with MERGE in interpreted.
+
+### Browser
+
+- Update icons
+- Introduce experimental features section in Settings
+- Enable fullscreen ability for `:queries` frame
+- Fix auto-completed relationships not showing in viz legend on first render
+- Fix nested :params bug
+- Update neo4j-driver to 1.7 and send transaction metadata with Cypher queries
+- Let the configuration initCmd be empty
+- Fix stream rendering issues in IE 11
+- Add `Order` to plan output if it exists
+- Update links to documentation in the docs sidebar
+- Show message if neo4j-browser is opened without an active graph in a Neo4j Desktop environment
+- Add support for GraSS selectors (node labels and rel types) containing a `.`
+- Remote guides - resovle config ’*’ to default whitelist
+
+### Misc
+
+- Fix queue size update race in Bolt read limiter
+- "Connection reset by peer" errors will be logged on warning level without stack traces to avoid log pollution.
+
 ## 3.4.9
 
 
 ### Kernel
 
 - Consistency-checker PropertyReader detects circular property chains
-- In some cases, label would be left out when printing index description in logs. This is now fixed. Partly addresses $12038
-- In the case where an index ended up in a failed state, it is now possible to get the cause of the failure from procedure `db.indexes`. Partly addresses $12038
+- In some cases, label would be left out when printing index description in logs. This is now fixed. Partly addresses https://github.com/neo4j/neo4j/issues/12038
+- In the case where an index ends up in a failed state, it is now possible to get the cause of the failure from procedure `db.indexes`. Partly addresses https://github.com/neo4j/neo4j/issues/12038
 
 ### Cypher
 
@@ -519,10 +561,6 @@
 - Fixes bug with unsupported default value for explicit.remove procedures
 - Fix `Node X not found` exceptions arising when searching an explicit index which contains nodes that have been deleted.
 
-### Packaging
-
--  Fixed error during upgrade from 3.1 on Debian
-
 ### Security
 
 - Fix ssl protocol config for ssl context
@@ -531,6 +569,10 @@
 
 - Netty 4.1.21.Final
 - Disable hazelcast shutdown hook
+
+### Misc
+
+-  Fixed error during upgrade from 3.1 on Debian
 
 ## 3.4.0-alpha08
 
@@ -736,10 +778,6 @@
 - Fixes issue with medium and large databases that might change relatively slowly from never having their Cypher queries replanned. This has been achieved by having the database statistics divergence threshold set by `cypher.statistics_divergence_threshold` shrink over time, by default from 75% to 10% over 7 hours. The decay is modelled using an inverse function that tends toward zero over many days, and so ultimately all queries will get replanned if even small changes occur.
 - Only open an InputStream in LoadCSV when needed
 
-### Packaging
-
-- Fixed broken service installation for paths with spaces on Windows
-
 ### Causal Clustering
 
 - New cache for in-flight Raft entries
@@ -753,6 +791,10 @@
 ### Bolt Server
 
 - Abandoned and timed out transactions are not released by bolt server
+
+### Misc
+
+- Fixed broken service installation for paths with spaces on Windows
 
 ## 3.4.0-alpha01
 
@@ -790,14 +832,6 @@
 - Added procedure to clear query caches.
 - Fixes problem around equality and lists with single values
 - Improved error message for invalid regex syntax.
-
-### Packaging
-
-- Have systemd treat exit code 143 as success
-
-    
-    Since java exits with code 143 when stopped the service should treat
-    this as a graceful exit.
 
 ### Causal Clustering
 
@@ -935,3 +969,11 @@
 - Configuration can be set from environment variables
 - Fixed issue which prevented `dbms.mode=ARBITER` from working
 - Fixed setting config values via environment values
+
+### Misc
+
+- Have systemd treat exit code 143 as success
+
+    
+    Since java exits with code 143 when stopped the service should treat
+    this as a graceful exit.
