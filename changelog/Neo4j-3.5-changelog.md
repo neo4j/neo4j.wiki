@@ -1,4 +1,11 @@
 
+## 3.5.0
+
+
+### Cypher
+
+- Fix issue where queries with many disjunctive index seeks (`... n.age = 3 OR n.name = 'George' ...`) would plan forever.
+
 ## 3.5.0-rc01
 
 
