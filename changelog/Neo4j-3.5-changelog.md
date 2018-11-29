@@ -18,12 +18,8 @@
 
 ### Cypher
 
-- Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
-- Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
-- Fixes $12051 so that more complex IN predicates (containing AND/OR together with NOT) are rewritten correctly.
-- Fixes bug with cypher.lenient_create_relationship. It would
-
-    not work with under some circumstances with MERGE in interpreted.
+- Fixes [12051](https://github.com/neo4j/neo4j/issues/12051) so that more complex IN predicates (containing AND/OR together with NOT) are rewritten correctly.
+- Fixes bug with cypher.lenient\_create\_relationship. It would not work under some circumstances with MERGE in interpreted.
 
 ### Browser
 
@@ -59,6 +55,7 @@
 ### Cypher
 
 - Fix [issue](https://github.com/neo4j/neo4j/issues/12044) where missing headers caused a `NullPointerException` to occur.
+- Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
 - Fix ORDER BY + LIMIT 0 in slotted runtime
 - Fixes [issue](https://github.com/neo4j/neo4j/issues/12036) where spatial and temporal properties wasn't handled correctly when using  `"resultDataContents": ["rest"]` in REST API.
 - Fixed a bug with alphabetical ordering of indexes from db.indexes
