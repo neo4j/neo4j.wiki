@@ -1,4 +1,27 @@
 
+## 3.4.11
+
+
+### Kernel
+
+- Removes explicit neo4j-admin import db existence check
+- Fix VM pause monitor logging
+
+### Cypher
+
+- Fix issue where queries with many disjunctive index seeks (`... n.age = 3 OR n.name = 'George' ...`) would plan forever.
+- Fix issue with compiled runtime and `count()`, where transient entity inconsistencies would make some aggregating queries (e.g. `MATCH (n:Artist) WHERE n.name = 'Madonna' RETURN count(n)`) return fewer rows than expected.
+
+### Browser
+
+- New format for tx metadata for logs
+- Fix application crash when killing a query from `:queries` frame
+- Fix (extremely) slow data parsing in certain cases
+- Collapse manually expanded nodes in the viz
+- Replace and add more viz styling colors
+- Upgrade neo4j-driver to 1.7.2
+- Support deep links via Neo4j Desktop
+
 ## 3.4.10
 
 
@@ -14,11 +37,8 @@
 
 - Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
 - Fixed a bug with alphabetical ordering of indexes from db.indexes
-- Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
-- Fixes $12051 so that more complex IN predicates (containing AND/OR together with NOT) are rewritten correctly.
-- Fixes bug with cypher.lenient_create_relationship. It would
-
-    not work with under some circumstances with MERGE in interpreted.
+- Fixes [12051](https://github.com/neo4j/neo4j/issues/12051) so that more complex IN predicates (containing AND/OR together with NOT) are rewritten correctly.
+- Fixes bug with cypher.lenient_create_relationship. It would not work under some circumstances with MERGE in interpreted.
 
 ### Browser
 
