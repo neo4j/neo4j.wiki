@@ -5,7 +5,8 @@
 ### Kernel
 
 - Removes explicit neo4j-admin import db existence check
-- Fix VM pause monitor logging
+- VM pause monitor log level changed from DEBUG to WARN, as it was in previous versions
+- VM pause monitor log message changed to `Detected VM stop-the-world pause: {pauseTime=123, gcTime=0, gcCount=0}`
 
 ### Cypher
 
