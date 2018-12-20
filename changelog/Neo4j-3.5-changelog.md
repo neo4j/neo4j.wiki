@@ -1,4 +1,40 @@
 
+## 3.5.1
+
+
+### Kernel
+
+- Introduce procedures that able to kill transactions.
+- Neo4j will now log warnings if there are duplicate settings in the `neo4j.conf` file.
+- Update reported metrics types to correctly represent nature of reported event.
+- Removes explicit neo4j-admin import db existence check
+- Improves the error message when a kernel extension cannot be loaded for various reasons, such as version mismatches between extensions like APOC, and Neo4j itself.
+- Fix public api: revive legacy iterators
+- Fix VM pause monitor logging
+
+### Cypher
+
+- Fix issue with compiled runtime and `count()`, where transient entity inconsistencies would make some aggregating queries (e.g. `MATCH (n:Artist) WHERE n.name = 'Madonna' RETURN count(n)`) return fewer rows than expected.
+- Fixes an issue with having a DISTINCT (that is on the node instead of the property) between an index read and the usage of the property.
+
+    E.g `MATCH (n:Label) WHERE n.prop = 42 WITH DISTINCT n RETURN n.prop`
+- Fix an error that made the timestamp function case sensitive, https://github.com/neo4j/neo4j/issues/12097
+- Solve a bug where a variable reused after a WITH ORDER BY (e.g. `MATCH (n) WITH n.prop1 AS prop ORDER BY n.prop2 MATCH (n) ...`), meant the variable use in the ORDER BY was not picked up in semantic checking.
+
+### Browser
+
+- New format for tx metadata for logs
+- Fix application crash when killing a query from `:queries` frame
+- Fix (extremely) slow data parsing in certain cases
+- Collapse manually expanded nodes in the viz
+- Replace and add more viz styling colors
+- Upgrade neo4j-driver to 1.7.2
+- Support deep links via Neo4j Desktop
+
+### Misc
+
+- Fixed an issue where discovery document construction did not consider request URI for `bolt` entries and always pointed to `localhost` when no `advertised_address` is not configured for the connector.
+
 ## 3.5.0
 
 
@@ -19,7 +55,7 @@
 ### Cypher
 
 - Fixes [12051](https://github.com/neo4j/neo4j/issues/12051) so that more complex IN predicates (containing AND/OR together with NOT) are rewritten correctly.
-- Fixes bug with cypher.lenient\_create\_relationship. It would not work under some circumstances with MERGE in interpreted.
+- Fixes bug with cypher.lenient_create_relationship. It would not work under some circumstances with MERGE in interpreted.
 
 ### Browser
 
@@ -55,9 +91,10 @@
 ### Cypher
 
 - Fix [issue](https://github.com/neo4j/neo4j/issues/12044) where missing headers caused a `NullPointerException` to occur.
-- Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
 - Fix ORDER BY + LIMIT 0 in slotted runtime
+- Added new property schema procedures `db.schema.nodeTypeProperties` and `db.schema.relTypeProperties`
 - Fixes [issue](https://github.com/neo4j/neo4j/issues/12036) where spatial and temporal properties wasn't handled correctly when using  `"resultDataContents": ["rest"]` in REST API.
+- Fix PeRiOdiC COmmIT being case sensitive
 - Fixed a bug with alphabetical ordering of indexes from db.indexes
 
 ### Causal Clustering
