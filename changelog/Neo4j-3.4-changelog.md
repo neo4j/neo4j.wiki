@@ -7,11 +7,13 @@
 - When a native memory allocation fails, Neo4j will now include helpful debugging information in all such cases, instead of just some of them.
 - Fix node set property to not lock unrelated constraints
 - Fixes a race updating the label index, where e.g. a node CREATE followed by DELETE could be reordered into DELETE followed by CREATE, and vice versa.
+- Properly prints FAILED on import failure
 - Close all index readers opened during lockingNodeUniqueIndexSeek
 
 ### Cypher
 
 - Obsfucate LDAP system password in debug log
+- Updating after undirected match with predicate
 
 ### Browser
 
