@@ -1,12 +1,35 @@
 
+## 3.4.12
+
+
+### Kernel
+
+- When a native memory allocation fails, Neo4j will now include helpful debugging information in all such cases, instead of just some of them.
+- Fix node set property to not lock unrelated constraints
+- Fixes a race updating the label index, where e.g. a node CREATE followed by DELETE could be reordered into DELETE followed by CREATE, and vice versa.
+- Close all index readers opened during lockingNodeUniqueIndexSeek
+
+### Cypher
+
+- Obsfucate LDAP system password in debug log
+
+### Browser
+
+- Support Neo4j Kerberos auth when in a Neo4j Desktop environment
+- Keep bolt connections alive in web workers
+- Fix hidden error on re-run when going from success -> error result
+- Fix `:help keys` in dark mode
+
+    fixes: https://github.com/neo4j/neo4j-browser/issues/889
+- Add link `:server user list` to admin section of db sidebar
+
 ## 3.4.11
 
 
 ### Kernel
 
 - Removes explicit neo4j-admin import db existence check
-- VM pause monitor log level changed from DEBUG to WARN, as it was in previous versions
-- VM pause monitor log message changed to `Detected VM stop-the-world pause: {pauseTime=123, gcTime=0, gcCount=0}`
+- Fix VM pause monitor logging
 
 ### Cypher
 
