@@ -1,4 +1,47 @@
 
+## 3.5.2
+
+
+### Kernel
+
+- A new `db.index.fulltext.awaitIndex` procedure has been added, which can await indexes specified by _name_, instead of the label/property pattern it supported so far by the `db.awaitIndex` procedure. Specifically, this means that you can now wait for specific named fulltext indexes to come online. Previously it was only possible to wait for fulltext indexes to come online, by calling the `db.awaitIndexes` procedure, which waits for _all_ schema indexes. The behaviour of the existing `db.awaitIndex` procedure has _not_ been changed, in order to preserve compatibility.
+- When a native memory allocation fails, Neo4j will now include helpful debugging information in all such cases, instead of just some of them.
+- Deprecate JMX beans in favour of metrics that can be exposed over multiple providers (including JMX) or procedures.
+- Fix node set property to not lock unrelated constraints
+- Fix a problem where if a fulltext schema index and a normal schema has the same schema (e.g. the same label and property combination) then the fulltext schema index could not be dropped. It is now possible to drop fulltext schema indexes, even when the schema of the fulltext index matches that of a normal schema index.
+- Fixes a race updating the label index, where e.g. a node CREATE followed by DELETE could be reordered into DELETE followed by CREATE, and vice versa.
+- The result of the `db.index.fulltext.listAvailableAnalyzers` procedure now includes a description of each analyzer. The `simple`, `classic`, and `stop` analyzers from the standard Lucene analyzer suite have also been added.
+- Properly prints FAILED on import failure
+- Close all index readers opened during lockingNodeUniqueIndexSeek
+- Restore possibility to use BranchedStoreBean.
+- Prevent fulltext indexes from being created via db.createIndex procedure.
+
+### Cypher
+
+- Obsfucate LDAP system password in debug log
+- When ordering both by aliased (`var01`) and unaliased (`p.name`)
+
+    columns, we would possibly swap them. This is now fixed.
+
+### Packaging
+
+- Pass command line arguments to powershell scripts using proper parameter passing rather than injection into a script block.
+
+### Causal Clustering
+
+- Netty 4.1.32.Final
+- Remove ID-files if instance was unbound
+
+### Browser
+
+- Support Neo4j Kerberos auth when in a Neo4j Desktop environment
+- Keep bolt connections alive in web workers
+- Fix hidden error on re-run when going from success -> error result
+- Fix `:help keys` in dark mode
+
+    fixes: https://github.com/neo4j/neo4j-browser/issues/889
+- Add link `:server user list` to admin section of db sidebar
+
 ## 3.5.1
 
 
