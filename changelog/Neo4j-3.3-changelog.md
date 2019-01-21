@@ -1,4 +1,30 @@
 
+## 3.3.10
+
+
+### Cypher
+
+- Updating after undirected match with predicate
+
+### Browser
+
+- Add support for GraSS selectors (node labels and rel types) containing a `.`
+- Remote guides - resovle config ’*’ to default whitelist
+- New format for tx metadata for logs
+- Fix application crash when killing a query from `:queries` frame
+- Support Neo4j Kerberos auth when in a Neo4j Desktop environment
+- Fix (extremely) slow data parsing in certain cases
+- Collapse manually expanded nodes in the viz
+- Replace and add more viz styling colors
+- Upgrade neo4j-driver to 1.7.2
+- Support deep links via Neo4j Desktop
+- Keep bolt connections alive in web workers
+- Fix hidden error on re-run when going from success -> error result
+- Fix `:help keys` in dark mode
+
+    fixes: https://github.com/neo4j/neo4j-browser/issues/889
+- Add link `:server user list` to admin section of db sidebar
+
 ## 3.3.9
 
 
@@ -209,10 +235,6 @@
 - Fix `Node X not found` exceptions arising when searching an explicit index which contains nodes that have been deleted.
 - Fixed performance regression with user-defined functions that expand paths
 
-### Packaging
-
--  Fixed error during upgrade from 3.1 on Debian
-
 ### Security
 
 - Fix ssl protocol config for ssl context
@@ -231,6 +253,10 @@
 ### Cypher Shell
 
 - upgrading to latest version of driver
+
+### Misc
+
+-  Fixed error during upgrade from 3.1 on Debian
 
 ## 3.3.3
 
@@ -344,15 +370,6 @@
 - Fixes issue with medium and large databases that might change relatively slowly from never having their Cypher queries replanned. This has been achieved by having the database statistics divergence threshold set by `cypher.statistics_divergence_threshold` shrink over time, by default from 75% to 10% over 7 hours. The decay is modelled using an inverse function that tends toward zero over many days, and so ultimately all queries will get replanned if even small changes occur.
 - Only open an InputStream in LoadCSV when needed
 
-### Packaging
-
-- Have systemd treat exit code 143 as success
-
-    
-    Since java exits with code 143 when stopped the service should treat
-    this as a graceful exit.
-- Fixed broken service installation for paths with spaces on Windows
-
 ### Causal Clustering
 
 - Implement a pre-election stage in Raft protocol
@@ -378,6 +395,15 @@
 ### Bolt Server
 
 - Abandoned and timed out transactions are not released by bolt server
+
+### Misc
+
+- Have systemd treat exit code 143 as success
+
+    
+    Since java exits with code 143 when stopped the service should treat
+    this as a graceful exit.
+- Fixed broken service installation for paths with spaces on Windows
 
 ## 3.3.0
 
@@ -507,10 +533,6 @@
 
 - Update scala to 2.11.11 (minor version change)
 
-### Packaging
-
-- neo4j.service now waits until network is available before starting
-
 ### Causal Clustering
 
 - Introduce connect-randomly-to-server-group upstream selection strategy for read replicas.
@@ -527,6 +549,10 @@
 - Add ability to download a query plan as png
 - Fix x overflow in frames with %-width in IE 11
 - Sort keys when inspecting nodes
+
+### Misc
+
+- neo4j.service now waits until network is available before starting
 
 ## 3.3.0-alpha06
 
