@@ -1,4 +1,25 @@
 
+## 3.5.3
+
+
+### Kernel
+
+- Fixes an issue where a large amount of bad data items encountered during an import could use an excessive amount of heap and slow down the import as a whole. The report queue is now bounded and applies back-pressure.
+- Improvements to total mapped size calculations
+- Programatic invocations of online backup now respects the page cache tuning parameters that they are given.
+- Adds IndexReader#distinctValues() able to access all distinct values in an index with number of indexed entries for each value. Values are materialized if user requests it and the index supports materialization of actual values.
+- Backport: Removes accidental limitation of number of reltypes to 64K for high_limit format
+
+### Cypher
+
+- Updating after undirected match with predicate
+- Fix issue with PROFILE and EXPLAIN of queries with unusual variable names
+- Fix bug in slotted NodeRightOuterHashJoin, which would lead to wrong results.
+
+### Causal Clustering
+
+- Delete spammy log line.
+
 ## 3.5.2
 
 
@@ -636,12 +657,6 @@
 -  adding support for spatial and temporal datatype
 - update to 1.6 driver
 - upgrading to driver 1.6.1
-
-### Docker
-
-- Configuration can be set from environment variables
-- Fixed issue which prevented `dbms.mode=ARBITER` from working
-- Fixed setting config values via environment values
 
 ### Misc
 
