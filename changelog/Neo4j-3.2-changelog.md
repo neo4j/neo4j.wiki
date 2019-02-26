@@ -1,4 +1,45 @@
 
+## 3.2.14
+
+
+### Kernel
+
+- Backport: Removes accidental limitation of number of reltypes to 64K for high_limit format
+
+### Browser
+
+- Update icons
+- Introduce experimental features section in Settings
+- Enable fullscreen ability for `:queries` frame
+- Fix auto-completed relationships not showing in viz legend on first render
+- Fix nested :params bug
+- Update neo4j-driver to 1.7 and send transaction metadata with Cypher queries
+- Let the configuration initCmd be empty
+- Fix stream rendering issues in IE 11
+- Add `Order` to plan output if it exists
+- Update links to documentation in the docs sidebar
+- Show message if neo4j-browser is opened without an active graph in a Neo4j Desktop environment
+- Add support for GraSS selectors (node labels and rel types) containing a `.`
+- Remote guides - resovle config ’*’ to default whitelist
+- New format for tx metadata for logs
+- Fix application crash when killing a query from `:queries` frame
+- Support Neo4j Kerberos auth when in a Neo4j Desktop environment
+- Fix (extremely) slow data parsing in certain cases
+- Collapse manually expanded nodes in the viz
+- Replace and add more viz styling colors
+- Upgrade neo4j-driver to 1.7.2
+- Support deep links via Neo4j Desktop
+- Keep bolt connections alive in web workers
+- Fix hidden error on re-run when going from success -> error result
+- Fix `:help keys` in dark mode
+
+    fixes: https://github.com/neo4j/neo4j-browser/issues/889
+- Add link `:server user list` to admin section of db sidebar
+
+### Misc
+
+- Updated Jetty version to 9.2.26.v20180806
+
 ## 3.2.13
 
 
@@ -151,10 +192,6 @@
 - Close procedure streams on failures
 - Fix `Node X not found` exceptions arising when searching an explicit index which contains nodes that have been deleted.
 
-### Packaging
-
--  Fixed error during upgrade from 3.1 on Debian
-
 ### Security
 
 - Fix ssl protocol config for ssl context
@@ -169,6 +206,10 @@
 - Fix cluster seeding failing in certain scenarios
 - Netty 4.1.21.Final
 - Disable hazelcast shutdown hook
+
+### Misc
+
+-  Fixed error during upgrade from 3.1 on Debian
 
 ## 3.2.9
 
@@ -229,10 +270,6 @@
 - Fixes problem around equality and lists with single values
 - Improved error message for invalid regex syntax.
 
-### Packaging
-
-- Fixed broken service installation for paths with spaces on Windows
-
 ### Causal Clustering
 
 - New cache for in-flight Raft entries
@@ -241,6 +278,10 @@
 ### Bolt Server
 
 - Abandoned and timed out transactions are not released by bolt server
+
+### Misc
+
+- Fixed broken service installation for paths with spaces on Windows
 
 ## 3.2.7
 
@@ -262,14 +303,6 @@
 - Fixed bug in shortestPath with predicate depending on multiple patterns
 - Fixes #6568 so that the error message for missing a colon in the relationship type becomes more helpful.
 
-### Packaging
-
-- Have systemd treat exit code 143 as success
-
-    
-    Since java exits with code 143 when stopped the service should treat
-    this as a graceful exit.
-
 ### Causal Clustering
 
 - Enable hazelcast logging through custom factory
@@ -287,6 +320,14 @@
 - Add visual feedback when adding new favourite, and enter 'edit favourite' mode.
 - Integrate with desktop API
 - Show Browser Sync banner when not accepted terms yet
+
+### Misc
+
+- Have systemd treat exit code 143 as success
+
+    
+    Since java exits with code 143 when stopped the service should treat
+    this as a graceful exit.
 
 ## 3.2.6
 
@@ -331,10 +372,6 @@
 - dbms.killQueries now shows if it failed to kill a query
 - Make sure built-in procedures close resources when done
 
-### Packaging
-
-- neo4j.service now waits until network is available before starting
-
 ### Security
 
 - Upgraded shiro-core version to 1.4.0 and  commons-digester to  commons-digester3 3.2. 
@@ -354,6 +391,10 @@
 
 - Fix various bugs in editor Cypher parsing
 - Fix Browser not being able to run cypher queries when using TLS and self signed certs
+
+### Misc
+
+- neo4j.service now waits until network is available before starting
 
 ## 3.2.3
 
@@ -452,10 +493,6 @@
 - Bring back `:style` command
 - Don't add repeated executed commands to history
 
-### Docker
-
-- Fixed setting config values via environment values
-
 ### Misc
 
 - License Lucene Index Upgrade as GPL
@@ -545,10 +582,6 @@
 - Fix periodic commit statements
 - Fixed startup crash on Alpine Linux
 
-### Docker
-
-- Fixed issue which prevented `dbms.mode=ARBITER` from working
-
 ### Misc
 
 - Fixed output of 'time settings' in `dbms.listConfig` and JMX
@@ -607,10 +640,6 @@
 - Properly materialize maps in compiled runtime
 - Make sure floating point comparisons are consistent across runtime and indexes
 
-### Packaging
-
-- neo4j package now depends on cypher-shell package instead of bundling it
-
 ### Tools
 
 - `neo4j-import`: Ability to configure import input data buffer size using `--read-buffer-size`
@@ -619,9 +648,9 @@
 
 - Pre-release of rewritten version of Neo4j Browser.
 
-### Docker
+### Misc
 
-- Configuration can be set from environment variables
+- neo4j package now depends on cypher-shell package instead of bundling it
 
 ## 3.2.0-alpha08
 
@@ -642,10 +671,6 @@
 - Handle Ands with single value
 - Predicates on shortest path and optional match
 
-### Packaging
-
-- Removed `neo4j-shared.sh`. Functionality is now included in all wrapper scripts directly
-
 ### Security
 
 - Added new role `Editor` that is allowed to read and write data but not allowed to create new tokens.
@@ -662,6 +687,7 @@
 ### Misc
 
 - Show allocated memory and page hits/faults in `dbms.listQueries`
+- Removed `neo4j-shared.sh`. Functionality is now included in all wrapper scripts directly
 - Neo4j now exits with code 0 for SIGINT and SIGTERM
 
     
@@ -749,12 +775,6 @@
 - Cypher now supports an updated parameter syntax `$param` and it is no longer possible to start symbolic names (variables, property keys, parameter names) with a currency symbol
 - Update cost for filtering that uses property and label access.
 
-### Packaging
-
-- Fixed log rotation on Windows
-- Fixed location of logs on Windows
-- Fixed directories specified in Debian/RPM config
-
 ### Security
 
 - Added support for whitelisting procedures. This allows a user to load only a specific procedures from a package of procedures. The setting is to use is  `dbms.security.procedures.white_list`
@@ -782,6 +802,9 @@
 
 - Fixes an issue where adding multiple key/value pairs for a node or relationship for a legacy index in separate transactions would duplicate some internal keys by mistake so that the lucene documents wouldn't be seen as empty when it really was empty later on. This would make such documents, which should have been removed, lingering in the index.
 - Fixes an issue where removing one key from a node or relationship which had multiple keys auto-indexed would remove all other keys for that entity from the auto-index too by mistake.
+- Fixed log rotation on Windows
+- Fixed location of logs on Windows
+- Fixed directories specified in Debian/RPM config
 - `neo4j-admin` help now has better formatting
 
 ## 3.2.0-alpha05
@@ -798,10 +821,6 @@
 - Solves parsing bug for pattern comprehensions
 - Re-enable relationship counts from count store
 - Fix bug with combined aggregation and sorting
-
-### Packaging
-
-- Package installation now creates a neo4j group
 
 ### Security
 
@@ -820,6 +839,7 @@
 ### Misc
 
 - Improved hostname resolution for Graphite connections
+- Package installation now creates a neo4j group
 
 ## 3.2.0-alpha04
 
@@ -868,11 +888,6 @@
 - Fixes [#8606](https://github.com/neo4j/neo4j/issues/8606) - resolves a bug when using pattern comprehension and `OPTIONAL MATCH`
 - Fixed bug with relationship direction in create unique with path variable
 
-### Packaging
-
-- Added native systemd service
-- Added RPM package
-
 ### Security
 
 - Fix erroneous LDAP authorization cache expiry in multi-provider setup
@@ -901,6 +916,11 @@
 ### Cypher Shell
 
 - empty password gives a more descriptive error message
+
+### Misc
+
+- Added native systemd service
+- Added RPM package
 
 ## 3.2.0-alpha02
 
@@ -994,10 +1014,6 @@
 - Upgrade Cypher compiler dependency to 2.3.8
 - Teach the cost planner how to use legacy relationship indexes
 
-### Packaging
-
-- Print a helpful message if JAVA_HOME is incorrectly defined
-
 ### Causal Clustering
 
 - Fix bug where network thread worker would stop if inbound channel queue was full
@@ -1072,3 +1088,7 @@
     - If non-interactive mode is desired (for scripting) then a new flag `--non-interactive` has been added
 - Insist that username is not empty
 - Fallback to plain `bolt://` when url scheme is `bolt+routing://`
+
+### Misc
+
+- Print a helpful message if JAVA_HOME is incorrectly defined
