@@ -9,6 +9,8 @@
 - Improvements to total mapped size calculations
 - Programatic invocations of online backup now respects the page cache tuning parameters that they are given.
 - Backport: Removes accidental limitation of number of reltypes to 64K for high_limit format
+- Failed index sampling doesn't prevent index drop. Previously if index sampling failed for some reason, this could prevent index from being dropped because sampler didn't clean up after itself.
+- Fix delay calculation in IO limiter
 
 ### Cypher
 
