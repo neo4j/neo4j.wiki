@@ -1,4 +1,33 @@
 
+## 3.5.5
+
+
+### Kernel
+
+- Performance of making changes to nodes and relationships are no longer affected by the presence of indexes and/or constraints that are not related to the actual changes. Before these changes a large number of indexes and/or constraints could affect performance of write transactions negatively, even if the actual changes were unrelated to the changes made.
+- Fix a number of cases where unhelpful exceptions were thrown, when a committed write transaction that perform deletes or removals cause conflicts in an overlapping read transaction. We now throw `IllegalStateException` from the embedded API, and `TransientException` (which tells clients to retry their transactions) from the driver (Bolt) API.
+- Failed index sampling doesn't prevent index drop. Previously if index sampling failed for some reason, this could prevent index from being dropped because sampler didn't clean up after itself.
+- The `neo4j-admin dump` now uses a new archive format. This makes the `dump` and `load` commands significantly faster, while also making the archives slightly smaller. Additionally, the `dump` and `load` commands now also prints their progress to the console.
+- Fix delay calculation in IO limiter
+- Always close reader from RecordingConflictDetector
+
+### Cypher
+
+- fix runtime=slotted any() on rhs of NodeHashJoin
+- fix `scala.MatchError` crash on `DELETE last(col)`
+- Fix bug in planner where queries with many OR:ed exact predicates would plan slowly or never complete, if they where solvable with a uniqueness constraint (or Node Key) index.
+- Fix missing register-owning-pipe on expression in some pipes
+
+### Causal Clustering
+
+- Partially order routers in accordance with filtering policies
+
+### Cypher Shell
+
+- Don't send parameter lambdas to server
+- Upgrade to java 11
+- Stream results of autocommit queries
+
 ## 3.5.4
 
 
@@ -9,8 +38,8 @@
 - Internal annotation processors are now in a separate module so they can run from a cleaner annotation path, rather than the classpath. This makes it easier to convince build tools to not complain about them, when building applications that embed Neo4j.
 - `neo4j-admin memrec` now makes better suggestions for systems that have memory capacities in the 512 MiB to 1 GiB range.
 - Deprecate for removal dbms.active_database and unsupported.dbms.directories.database.
-- Only print number of commands in toString() of PhysicalTransactionRepresentation
-- BlockBasedIndexPopulator uniqueness check handle false negatives
+- The Causal Cluster Raft Replicator will no longer print (potentially enormous) textual transaction log segments to the `debug.log`.
+- Index population backed by "block based index populator" could report false negatives for duplicate property values. This happened if, while scanning the store to provide updates for the populating index, property values changed such that the scan would see the same value twice even though no duplication existed in any point in time. This is mitigated by verifying suspected duplicates after population is finished.
 
 ### Cypher
 
