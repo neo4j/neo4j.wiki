@@ -1,4 +1,22 @@
 
+## 3.4.14
+
+
+### Cypher
+
+- Fix missing register-owning-pipe on expression in some pipes
+- Fix bug in slot allocation of aliased variable names
+- Fix bug where adding nodes to the graph would not cause a query replan
+- Fix rounding error in DurationValue approximate
+
+### Browser
+
+- Block background queries until the prev is finished
+- Updates to dark theme
+- Fix retain credentials info on connect frame
+- Escape auto-completed labels, types and property keys in editor.
+- Upgrade to neo4j-driver version 1.7.4
+
 ## 3.4.13
 
 
@@ -303,6 +321,13 @@
 ## 3.4.4
 
 
+### Browser
+
+- Add support for multi-statement execution
+
+## 3.4.2
+
+
 ### Kernel
 
 - Update logging messages around indexes and constraints population.
@@ -333,7 +358,12 @@
 
 ### Browser
 
-- Add support for multi-statement execution
+- Show the total number of nodes and relationships in db meta sidebar
+- Fix issue where neo4j-browser kept allocating more and more disk space
+- Switch to React 16.4
+- Fix meta query to be more performant
+- Handle changelog url building in disconnected state
+- Fix crashing favorites sidebar when using non latin1 characters
 
 ### Misc
 
