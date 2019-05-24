@@ -1,4 +1,43 @@
 
+## 3.5.6
+
+
+### Kernel
+
+- A new `dbms.checkpoint` procedure has been added. This is useful for when you change the log pruning configuration, and you want the changes to take effect quickly. Note that calling this procedure can have a negative effect on transaction throughput because it temporarily disables the `dbms.checkpoint.iops.limit` setting.
+- Fixes a problem where the recovery that happened after an incremental catchup in a Causal Cluster, would put the write the wrong starting transaction to the `debug.log`. The starting transaction was cached from the first recovery, and wasn't cleared for subsequent recoveries. This only influenced the logging output -- the recovery process itself always picked the correct starting transaction to recovery from.
+- Full-text schema index queries can now start with a leading "*" wildcard, such that, for instance, the token "abcdef" in a property value, can be matched by the query "*def".
+- Print process priority as part of neo4j admin report instead of start time.
+- Better handling of OutOfMemoryErrors during log flushing
+
+### Cypher
+
+- Solve bug with the error message `This expression should not be added to a logical plan` that would only occur in test environments.
+- Fix bug in slot allocation of aliased variable names
+- Fix bug with node reference leaking to bolt server
+- Fix bug where adding nodes to the graph would not cause a query replan
+- Fix rounding error in DurationValue approximate
+- Fix memory hogging query collector
+- Fixes bug with the message "Tried to map bad logical plan. LHS and RHS must never be the same".
+
+### Causal Clustering
+
+- Partially order routers in accordance with filtering policies
+
+### Browser
+
+- Block background queries until the prev is finished
+- Updates to dark theme
+- Fix retain credentials info on connect frame
+- Escape auto-completed labels, types and property keys in editor.
+- Upgrade to neo4j-driver version 1.7.4
+
+### Misc
+
+- Backup no longer logs in running server debug.log
+- Reset last message timer monitor on leader stepping down.
+- Failure message is not flushed when no free work thread is available
+
 ## 3.5.5
 
 
@@ -17,10 +56,6 @@
 - fix `scala.MatchError` crash on `DELETE last(col)`
 - Fix bug in planner where queries with many OR:ed exact predicates would plan slowly or never complete, if they where solvable with a uniqueness constraint (or Node Key) index.
 - Fix missing register-owning-pipe on expression in some pipes
-
-### Causal Clustering
-
-- Partially order routers in accordance with filtering policies
 
 ### Cypher Shell
 
