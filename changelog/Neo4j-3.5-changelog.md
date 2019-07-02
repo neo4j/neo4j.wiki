@@ -1,4 +1,20 @@
 
+## 3.5.7
+
+
+### Kernel
+
+- Fix bug where an eventually consistent fulltext index after db restart not be not be eventually consistent anymore.
+- The `db.labels` and `db.indexes` procedures now no longer take shared schema locks, which means that they no longer conflict with, nor wait for the completion of, schema mutating transactions.
+
+### Cypher
+
+- Fixes bug with the message "Expressions need to be registered with it's owning Pipe, so the profiling knows where to report db-hits". This should now never happen when assertions are disabled.
+- Spatial distance queries will now be solved by a NodeUniqueIndexSeekByRange instead of a NodeByLabelScan when an uniqueness constraint exists.
+- Fix planning bug with pattern-predicates on var-length-expand patterns, which would get overly expensive plans including RollUpApplies. This bug is only present in 3.5.6.
+- Rarely the planner was not able to find a join between two perfectly joinable plans which would then result in a "Found no solution for block with size 0" error. This is fixed now.
+- Fix a rewriter issue which caused too many predicates to be rewritten away for certain queries with optional match and distinct.
+
 ## 3.5.6
 
 
@@ -6,7 +22,7 @@
 
 - A new `dbms.checkpoint` procedure has been added. This is useful for when you change the log pruning configuration, and you want the changes to take effect quickly. Note that calling this procedure can have a negative effect on transaction throughput because it temporarily disables the `dbms.checkpoint.iops.limit` setting.
 - Fixes a problem where the recovery that happened after an incremental catchup in a Causal Cluster, would put the write the wrong starting transaction to the `debug.log`. The starting transaction was cached from the first recovery, and wasn't cleared for subsequent recoveries. This only influenced the logging output -- the recovery process itself always picked the correct starting transaction to recovery from.
-- Full-text schema index queries can now start with a leading "*" wildcard, such that, for instance, the token "abcdef" in a property value, can be matched by the query "*def".
+- Full-text schema index queries can now start with a leading `"*"` wildcard, such that, for instance, the token "abcdef" in a property value, can be matched by the query `"*def"`.
 - Print process priority as part of neo4j admin report instead of start time.
 - Better handling of OutOfMemoryErrors during log flushing
 
