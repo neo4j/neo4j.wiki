@@ -1,4 +1,16 @@
 
+## 3.5.8
+
+
+### Kernel
+
+- LabelScanStore is always store copied under StoreCopyCheckpointMutex
+- GenericKey only keep entityId if strictly needed to differentiate keys in minimalSplitter
+
+### Cypher
+
+- Less logging of `Discarded stale query...`
+
 ## 3.5.7
 
 
