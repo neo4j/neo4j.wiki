@@ -1,4 +1,37 @@
 
+## 3.5.9
+
+
+### Kernel
+
+- The consistency checker no longer logs DEBUG messages about the full text indexes failing to register transaction state providers or procedures. These were harmless to begin with, so now they are gone.
+- Improve error message for returning relationships that are deleted in the same transaction.
+- Fix bug that broke settings that used relative paths when using `neo4j-admin backup`.
+-  Monotonic time tracking for transaction termination monitor
+
+### Cypher
+
+- : Solves a bug that produced wrong results for queries with `VarExpand` and a predicate that qualifies for solving during expansion containing a `PatternComprehension`. An example query looks like this:
+
+    
+    ```
+    MATCH path = ( (a) -[r1:REL*0..]- (b) )
+    WHERE
+        ALL(n in nodes(path) WHERE
+          some.predicate( [ (n)<-[r2]-(c) | c.foo ] )
+        )
+    ```
+- Fixes bug in slotted runtime, when a property is read from index and then a node property of the same name is updated later in the query.
+
+    E.g. `MATCH (n:Label) WHERE n.prop > 0 WITH collect(n.prop) AS ns MATCH (n:Label) SET n.prop = 0`
+- Solved a bug in slotted runtime where complex NodeHashJoins sometimes led to wrong result.
+- Bound calculated selectivity of range seek to exact match selectivity...
+- Adding ProcedureCallContext to Context that can be used by procedures. This will give procedures information about the context in which they were called, specifically which return items were requested via yield. Based on this, the procedure can safely decide to skip calculating values that are not yielded anyway. The procedures db.labels and db.relationshipTypes have taken advantage of this for performance optimizations.
+
+### High Availability
+
+- Resets HA slave state on InvalidEpochException
+
 ## 3.5.8
 
 
