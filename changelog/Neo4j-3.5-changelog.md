@@ -1,4 +1,30 @@
 
+## 3.5.10
+
+
+### Kernel
+
+- Starting a database that needs recovery will no longer wait for a uniqueness index to be rebuilt if the uniqueness index has no uniqueness constraint associated with it
+- Consistency check now verify structural consistency of indexes
+- Fulltext procedure can not create index with duplicate entity tokens
+- Fixed a bug where `Distinct` combined with `MapProjection` could cause some results to be removed because they were incorrectly seen as not distinct.
+- Upgrade commons-compress due to security fix
+
+### Cypher
+
+- Upgrade Apache Shiro to 1.4.1 to mitigate DoS vulnerability
+- Queries with variables defined before optional matches that contain `OR` predicates and can be planned as `UNION` queries were failing to retain the incoming variables.
+- Allows queries like `MATCH (n) WHERE id(n)=20.0 RETURN n` to return the node with the id 20.
+
+### Causal Clustering
+
+- Load external config file for akka.
+
+### Misc
+
+- Optionally use jdk.serialFilter to avoid java serialization exploits
+- Fix leak in akka distributed metadata
+
 ## 3.5.9
 
 
