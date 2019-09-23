@@ -1,5 +1,5 @@
 
-## 3.5.10
+## 3.5.11
 
 
 ### Kernel
@@ -19,11 +19,13 @@
 ### Causal Clustering
 
 - Load external config file for akka.
+- No longer try to connect to members which are long gone.
 
 ### Misc
 
 - Optionally use jdk.serialFilter to avoid java serialization exploits
 - Fix leak in akka distributed metadata
+- Startup script has been fixed to run on java11 in all bash variants.
 
 ## 3.5.9
 
