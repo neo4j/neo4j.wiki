@@ -1,4 +1,20 @@
 
+## 3.4.16
+
+
+### Kernel
+
+-  Monotonic time tracking for transaction termination monitor
+
+### Cypher
+
+- Upgrade Apache Shiro to 1.4.1 to mitigate DoS vulnerability
+- Allows queries like `MATCH (n) WHERE id(n)=20.0 RETURN n` to return the node with the id 20.
+
+### Misc
+
+- Optionally use jdk.serialFilter to avoid java serialization exploits
+
 ## 3.4.15
 
 
