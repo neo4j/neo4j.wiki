@@ -1,4 +1,36 @@
 
+## 3.5.12
+
+
+### Kernel
+
+- Fix a problem where exceptions can occur in the metrics component during HA mode switch.
+
+### Cypher
+
+- Fix a planning problem where the planner wasn't using the
+
+    index after nodes have been deleted.
+- Combining index read, DISTINCT, and MERGE could in some
+
+    situations end up with an error saying `Uh oh... There was no slot for...`
+
+### Packaging
+
+- Fixed parsing of neo4j.conf on Windows to allow users to specify additional jvm arguments such as jdk.serialFilter.
+
+### Cypher Shell
+
+- Fixes issue where cypher-shell would hang if it was run with
+
+    the timeout command from inside a shell script.
+    
+    - Only prompt if interactive input is available
+    - Prompt directly to `/dev/tty` if `stdout` is redirected
+    - Prompt to `/dev/null` if no tty is available
+    - If only username is given, but not password, prompt directly
+    before attempting to connect
+
 ## 3.5.11
 
 
