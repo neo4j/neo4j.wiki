@@ -1,9 +1,57 @@
 
+## 3.5.13
+
+
+### Kernel
+
+- Upgrade commons-compress to 1.19
+- Fix a bug that would sometimes cause a NullPointerException to be thrown when generating index update commands for transaction changes that partially matched a full-text index.
+- Transaction id is now available for transaction event handles, even for "zero-change write transactions."
+- Fix a bug in internal relationship traversal.
+
+### Cypher
+
+- Solved a bug in compiled runtime where complex NodeHashJoins sometimes led to wrong result.
+- Decrease the chance of getting `Found no solution for block with size 0` by reducing the number of solutions considered
+- When calling procedures with parameters of the wrong type, the error message has been improved to make this clear.
+- Fixed an IDP planner edge case where complex joins fail to find a solution due to the presence of ignored argument variables
+- Fixes regressions with PatternComprehensions inside of `head` or single element accesses/list slices . Expamples `head([ (a)-->(b) | b.prop ])`, `[ (a)-->(b) | b.prop ][1]`, `[ (a)-->(b) | b.prop ][..5]`
+- Fixes bug where queries with a pattern comprehension in an `ORDER BY` could get wrong results.
+
+    
+    PR for 3.6: https://github.com/neo-technology/neo4j/pull/3830
+    PR for 4.0: https://github.com/neo-technology/neo4j/pull/3772
+- Improve error message for procedure calls
+- Added a nicer error message if the planner fails to find a plan
+
+### Browser
+
+- Drag and drop cypher and grass files anywhere to import
+- Detect operating enviromentments more generically
+- Upgrade neo4j-driver to 1.7.5
+- Handle Infinity and -Infinity results correctly 
+- Now displaying clickable urls in table and graph views
+- Export :history
+- Give user more connection feedback + add connection timeout configuration
+- Export query result records as JSON
+- Support additional `:param` definition. See `:help params` in neo4j-browser for instructions.
+- Use GraphQL version of Relate-API when available (in Neo4j Desktop)
+- UI fixes on `:server user add` and `:server user list` commands
+- Fix regression in `write-code` guide name
+- Revert "Use GraphQL version of Relate-API when available (in Neo4j Desktop)"
+- More robust `:server change-password` in a clustered system
+- Request discovery endpoint in cloud env
+- Fix various UI glitches
+- Don’t auto-connect without credentials
+- Bring back JSON data export
+- Fix "Force password change" on `:server user add`
+
+### Misc
+
+- Fix handling of IPv6 addresses in the backup command.
+
 ## 3.5.12
 
-### Cypher Shell version
-
-1.1.12
 
 ### Kernel
 
@@ -11,9 +59,7 @@
 
 ### Cypher
 
-- Fix a planning problem where the planner wasn't using the
-
-    index after nodes have been deleted.
+- Fix a planning problem where the planner wasn't using the index after nodes have been deleted.
 - Combining index read, DISTINCT, and MERGE could in some
 
     situations end up with an error saying `Uh oh... There was no slot for...`
