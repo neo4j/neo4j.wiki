@@ -20,10 +20,6 @@
 - Fixed an IDP planner edge case where complex joins fail to find a solution due to the presence of ignored argument variables
 - Fixes regressions with PatternComprehensions inside of `head` or single element accesses/list slices . Expamples `head([ (a)-->(b) | b.prop ])`, `[ (a)-->(b) | b.prop ][1]`, `[ (a)-->(b) | b.prop ][..5]`
 - Fixes bug where queries with a pattern comprehension in an `ORDER BY` could get wrong results.
-
-    
-    PR for 3.6: https://github.com/neo-technology/neo4j/pull/3830
-    PR for 4.0: https://github.com/neo-technology/neo4j/pull/3772
 - Improve error message for procedure calls
 - Added a nicer error message if the planner fails to find a plan
 
