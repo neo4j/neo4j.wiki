@@ -236,13 +236,13 @@
 ### Cypher Shell
 
 - Turn encryption off by default
-- Support for providing Cypher parameters as command line arguments with `-P` or `--param "name => value"`.
-- Support for providing a Cypher input file with `-f` or `--file`.
+- Support for providing Cypher parameters from the command line with `-P` or `--param "name => value"`.
+- Support for providing a Cypher input file from the command line with `-f` or `--file`.
 - Support for interactively executing Cypher statements from a file with `:source statements.cypher`.
 - Show active database name in the prompt in interactive mode.
 - Support for interactively switching database with `:use <database name>` (or just `:use` for the default database).
 - Support for selecting database from the command line with `-d` or `--database`.
-- Support for changing an expired password from an interactive password prompt.
+- Support for changing an expired password from the interactive password prompt.
 
 ### Misc
 
