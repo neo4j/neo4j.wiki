@@ -235,42 +235,14 @@
 
 ### Cypher Shell
 
-- Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting
-- Added multiline statement support
-- Added option (`--encryption`) to choose between encrypted and unencrypted communication with the server
-- Added option `--debug` to get additional information in case of errors
-- Made semicolons optional for shell commands
-- Added version of connected Neo4j to welcome message
-- Fixed lack of interactive detection on Windows
-
-    - Now always uses interactive mode on Windows by default
-    - If non-interactive mode is desired (for scripting) then a new flag `--non-interactive` has been added
-- Insist that username is not empty
-- Fallback to plain `bolt://` when url scheme is `bolt+routing://`
-- Fixed incorrect handling of bangs [!] in usernames/passwords
-- empty password gives a more descriptive error message
-- Fixed handling of pipes on Windows
-- updated to neo4j java driver 1.2
-- cypher-shell now available in standalone Debian and RPM packages
-- Added tabular output format
-- automatically select output format when terminal is interactive or not
-- Fix periodic commit statements
-- Fixed startup crash on Alpine Linux
-- Updated Bolt driver to 1.4.3
-- upgrading to latest version of driver
-- Assigning cypher expressions to parameters
-- update params display to show new params setting
-- Upgrade to 1.6.0-beta01
--  adding support for spatial and temporal datatype
-- update to 1.6 driver
-- upgrading to driver 1.6.1
-- Don't send parameter lambdas to server
-- Upgrade to java 11
-- Stream results of autocommit queries
 - Turn encryption off by default
-- Allows  providing Cypher parameters as command line arguments with `--param "name => value"`.
-- Support for passing a cypher file via `-f` or `--file` to cypher-shell
-- Support interactively executing Cypher statements from a file via `:source statements.cypher`.
+- Support for providing Cypher parameters as command line arguments with `-P` or `--param "name => value"`.
+- Support for providing a Cypher input file with `-f` or `--file`.
+- Support for interactively executing Cypher statements from a file with `:source statements.cypher`.
+- Show active database name in the prompt in interactive mode.
+- Support for interactively switching database with `:use <database name>` (or just `:use` for the default database).
+- Support for selecting database from the command line with `-d` or `--database`.
+- Support for changing an expired password from an interactive password prompt.
 
 ### Misc
 
