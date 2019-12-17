@@ -16,8 +16,8 @@
 - Support for interactively executing Cypher statements from a file with `:source statements.cypher`.
 - Show active database name in the prompt in interactive mode.
 - Support for interactively switching database with `:use <database name>` (or just `:use` for the default database).
-    - Support for selecting database from the command line with `-d` or `--database`.
-    - Support for changing an expired password from the interactive password prompt.
+- Support for selecting database from the command line with `-d` or `--database`.
+- Support for changing an expired password from the interactive password prompt.
 
 ## 4.0.0-rc01
 
