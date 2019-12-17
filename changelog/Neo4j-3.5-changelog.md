@@ -1,9 +1,19 @@
 
+## 3.5.14
+
+
+### Kernel
+
+- A bug has been fixed where recovery of large stores with the `high_limit` format would sometimes fail with an `Access to record <...> went out of bounds of the page` error.
+- Fix a bug where a ClassCastException would be thrown when querying a full-text index, from a transaction that has uncommitted changes.
+- Fix race between index drop and checkpoint
+
+### Misc
+
+- Upgrade netty to 4.1.43.Final
+
 ## 3.5.13
 
-### Cypher-shell version
-
-- 1.1.12
 
 ### Kernel
 
@@ -11,6 +21,7 @@
 - Fix a bug that would sometimes cause a NullPointerException to be thrown when generating index update commands for transaction changes that partially matched a full-text index.
 - Transaction id is now available for transaction event handles, even for "zero-change write transactions."
 - Fix a bug in internal relationship traversal.
+- Neo4j utility scripts respects HEAP_SIZE over setting from neo4j.conf
 
 ### Cypher
 
