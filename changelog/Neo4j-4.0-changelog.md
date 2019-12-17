@@ -1,9 +1,25 @@
 
+## 4.0.0
+
+
+### Kernel
+
+- Bump store format versions to SF4.0.0 for standard and HL4.0.0 for high limit.
+
+### Cypher Shell
+
+- - Turn encryption off by default
+
+    - Support for providing Cypher parameters from the command line with `-P` or `--param "name => value"`.
+    - Support for providing a Cypher input file from the command line with `-f` or `--file`.
+    - Support for interactively executing Cypher statements from a file with `:source statements.cypher`.
+    - Show active database name in the prompt in interactive mode.
+    - Support for interactively switching database with `:use <database name>` (or just `:use` for the default database).
+    - Support for selecting database from the command line with `-d` or `--database`.
+    - Support for changing an expired password from the interactive password prompt.
+
 ## 4.0.0-rc01
 
-### Cypher-shell version
-
-- 4.0.0-rc1
 
 ### Kernel
 
@@ -11,7 +27,7 @@
 - The `listAvailableAnalyzers()` procedure now includes the stop-word list used by each analyzer.
 - Backport of query logging at start of query
 - Transaction id is now available for transaction event handles, even for "zero-change write transactions."
-- Fix a bug in internal relationship traversal.
+- Fix a bug in internal relationship traversal that could lead to a dense node that does not have any relationships of a sought after relationship type, would appear to have a relationship of that type if the iteration occurred immediately after another non-empty relationship iteration.
 
 ### Cypher
 
@@ -29,35 +45,12 @@
 
 ### Browser
 
-- Now displaying clickable urls in table and graph views
-- Export :history
-- Give user more connection feedback + add connection timeout configuration
-- Export query result records as JSON
-- Support additional `:param` definition. See `:help params` in neo4j-browser for instructions.
-- UI fixes on `:server user add` and `:server user list` commands
-- Various small improvements to sysinfo
-- Fix regression in `write-code` guide name
-- More robust `:server change-password` in a clustered system
-- Fix various UI glitches
-- Don’t auto-connect without credentials
-- Fix "Force password change" on `:server user add`
 - Enable database switching with `:use xx` in multi-statement command
 - Fix errors in community edition
 - Make neo4j-browser compatible with future versions of Neo4j
 - Only show each database once in :dbs output
 - Check if db exists before switching to it, throw if not
 - Update neo4j-driver to 4.0.0
-
-### Cypher Shell
-
-- Turn encryption off by default
-- Support for providing Cypher parameters from the command line with `-P` or `--param "name => value"`.
-- Support for providing a Cypher input file from the command line with `-f` or `--file`.
-- Support for interactively executing Cypher statements from a file with `:source statements.cypher`.
-- Show active database name in the prompt in interactive mode.
-- Support for interactively switching database with `:use <database name>` (or just `:use` for the default database).
-- Support for selecting database from the command line with `-d` or `--database`.
-- Support for changing an expired password from the interactive password prompt.
 
 ### Misc
 
