@@ -1,30 +1,4 @@
 
-## 3.3.10
-
-
-### Cypher
-
-- Updating after undirected match with predicate
-
-### Browser
-
-- Add support for GraSS selectors (node labels and rel types) containing a `.`
-- Remote guides - resovle config ’*’ to default whitelist
-- New format for tx metadata for logs
-- Fix application crash when killing a query from `:queries` frame
-- Support Neo4j Kerberos auth when in a Neo4j Desktop environment
-- Fix (extremely) slow data parsing in certain cases
-- Collapse manually expanded nodes in the viz
-- Replace and add more viz styling colors
-- Upgrade neo4j-driver to 1.7.2
-- Support deep links via Neo4j Desktop
-- Keep bolt connections alive in web workers
-- Fix hidden error on re-run when going from success -> error result
-- Fix `:help keys` in dark mode
-
-    fixes: https://github.com/neo4j/neo4j-browser/issues/889
-- Add link `:server user list` to admin section of db sidebar
-
 ## 3.3.9
 
 
