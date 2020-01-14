@@ -1,8 +1,6 @@
 
 ## 3.5.14
-### Cypher-shell version
 
-- 1.1.12
 
 ### Kernel
 
@@ -21,8 +19,9 @@
 
 - Upgrade commons-compress to 1.19
 - Fix a bug that would sometimes cause a NullPointerException to be thrown when generating index update commands for transaction changes that partially matched a full-text index.
+- The consistency-checker now no longer report NullPointerExceptions when a node or relationship does not have all properties declared in a full-text index. Mismatches between the properties and what is indexed are also properly reported.
 - Transaction id is now available for transaction event handles, even for "zero-change write transactions."
-- Fix a bug in internal relationship traversal.
+- Fix a bug in internal relationship traversal that could lead to a dense node that does not have any relationships of a sought after relationship type, would appear to have a relationship of that type if the iteration occurred immediately after another non-empty relationship iteration.
 - Neo4j utility scripts respects HEAP_SIZE over setting from neo4j.conf
 
 ### Cypher
