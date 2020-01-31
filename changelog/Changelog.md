@@ -1,7 +1,8 @@
 The Neo4j changelog is divided into different changelogs for different editions and releases.
 You'll find relevant links to all of these resources on this index page.
 
-**NOTE:** Neo4j 3.0 and above require Java8.
+**NOTE:** Neo4j 3.0 and above require Java 8.
+**NOTE:** Neo4j 4.0 and above require Java 11.
 
 ### Under development
 * [[Neo4j 4.0|Neo4j-4.0-changelog]]
