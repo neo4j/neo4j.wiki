@@ -1,4 +1,59 @@
 
+## 4.0.1
+
+
+### Kernel
+
+- Fix race between index drop and checkpoint
+- Bump dependencies to address security issue
+- The Neo4j Community Edition now includes the slf4j-nop jar, and no longer prints an SLF4J warning to the `neo4j.log`.
+
+### Cypher
+
+- Switching between CYPHER 3.5 and CYPHER 4.0 now works correctly.
+- Fixed the case where an existential subquery would fail after a WITH clause that introduces new variables, renames a variable or uses DISTINCT.
+- The role name "PUBLIC" is reserved for the system thus cannot be used. If the system detects that this role exists (at startup or migration), you will be asked to remove it before the system can be started.
+- Disallow un-named return items in subqueries, such as `CALL { MATCH (m) RETURN m.title } ...`. This syntax would lead to confusing errors when the implicitly named variable `m.title` would have to be escaped to be used later in the query, which was easy to forget, and would lead to confusing error messages.
+- Removed deprecated legacy separator syntax
+- Fix bug which could lead to `Can't coerce `([nodeId])` to Map` in some situations. Fixes $12399.
+
+### Security
+
+- Fixed bug where you got access when it was both granted and denied.
+
+### Browser
+
+- Add URL param support for populating editor with Cypher and parameters
+- Use GraphQL version of Relate-API when available (in Neo4j Desktop)
+- Format node/relationship counts in sidebar, inspector and legend
+- Suggest strong passwords in change-password frame
+- Prefer `bolt_routing` URL from discovery if it exists
+- Update SchemaFrame styling
+- User feedback running system commands
+- Fix versioned links to external docs
+- Query plans view expanded by default
+- Update neo4j-driver to 4.0.1
+- Fix bug where `NaN` was displayed as `null` in result view
+- Add new Cypher syntax to `:help cypher`
+- Fixes viz bug when expand -> dismiss -> expand nodes.
+- Fix `:param` when returning an implicit object with newlines
+- Fix indexes not showing on 4.0 with the `:schema` command
+- Allow database names to be escaped with back ticks with the `:use` command
+- Use best practices driver transaction functions by default
+- Fix HTML rendering issues on query results
+- Correct tab order in change password form
+- Add `:help auto` + link to it from relevant errors and docs
+- Make node 12 the default (using .nvmrc file) build env
+
+### Cypher Shell
+
+- Fix issue with connecting to system db with auth disabled.
+- Fix a bug where a user attempting to update an expired password non-interactively still was prompted for new password.
+
+### Misc
+
+- Remove ClusterSystemGraphDbmsModel NPE
+
 ## 4.0.0
 
 
@@ -8,16 +63,15 @@
 
 ### Cypher Shell
 
-- Cypher-shell version: 4.0.0
+- - Turn encryption off by default
 
-- Turn encryption off by default
-- Support for providing Cypher parameters from the command line with `-P` or `--param "name => value"`.
-- Support for providing a Cypher input file from the command line with `-f` or `--file`.
-- Support for interactively executing Cypher statements from a file with `:source statements.cypher`.
-- Show active database name in the prompt in interactive mode.
-- Support for interactively switching database with `:use <database name>` (or just `:use` for the default database).
-- Support for selecting database from the command line with `-d` or `--database`.
-- Support for changing an expired password from the interactive password prompt.
+    - Support for providing Cypher parameters from the command line with `-P` or `--param "name => value"`.
+    - Support for providing a Cypher input file from the command line with `-f` or `--file`.
+    - Support for interactively executing Cypher statements from a file with `:source statements.cypher`.
+    - Show active database name in the prompt in interactive mode.
+    - Support for interactively switching database with `:use <database name>` (or just `:use` for the default database).
+    - Support for selecting database from the command line with `-d` or `--database`.
+    - Support for changing an expired password from the interactive password prompt.
 
 ## 4.0.0-rc01
 
@@ -25,6 +79,7 @@
 ### Kernel
 
 - Fix a bug that would sometimes cause a NullPointerException to be thrown when generating index update commands for transaction changes that partially matched a full-text index.
+- The consistency-checker now no longer report NullPointerExceptions when a node or relationship does not have all properties declared in a full-text index. Mismatches between the properties and what is indexed are also properly reported.
 - The `listAvailableAnalyzers()` procedure now includes the stop-word list used by each analyzer.
 - Backport of query logging at start of query
 - Transaction id is now available for transaction event handles, even for "zero-change write transactions."
