@@ -1,3 +1,4 @@
+
 ## 4.0.1
 
 
@@ -9,10 +10,12 @@
 
 ### Cypher
 
+- Less wrapping of errors caused by system commands against followers
 - Switching between CYPHER 3.5 and CYPHER 4.0 now works correctly.
 - Fixed the case where an existential subquery would fail after a WITH clause that introduces new variables, renames a variable or uses DISTINCT.
 - The role name "PUBLIC" is reserved for the system thus cannot be used. If the system detects that this role exists (at startup or migration), you will be asked to remove it before the system can be started.
 - Disallow un-named return items in subqueries, such as `CALL { MATCH (m) RETURN m.title } ...`. This syntax would lead to confusing errors when the implicitly named variable `m.title` would have to be escaped to be used later in the query, which was easy to forget, and would lead to confusing error messages.
+- Fix null predicates in compiled all/any/none/single
 - Removed deprecated legacy separator syntax
 - Fix bug which could lead to `Can't coerce `([nodeId])` to Map` in some situations. Fixes $12399.
 
