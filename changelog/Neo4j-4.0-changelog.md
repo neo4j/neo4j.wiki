@@ -1,15 +1,16 @@
 
 ## 4.0.1
 
-### Cypher-shell version
-
-- 4.0.2
 
 ### Kernel
 
 - Fix race between index drop and checkpoint
 - Bump dependencies to address security issue
 - The Neo4j Community Edition now includes the slf4j-nop jar, and no longer prints an SLF4J warning to the `neo4j.log`.
+- The `neo4j-admin copy` command now correctly ignores indexes and constraints that cannot be correctly read from the schema store.
+- The `neo4j-admin load` command now has an `--info` option that will make the command print information about the archive, instead of loading it.
+- Pass through exception message in transaction event handlers
+- Fix a problem where the combination of parallel `apoc.periodic.iterate`, and `dbms.logs.query.parameter_logging_enabled=true`, could lead to a JVM crash.
 
 ### Cypher
 
@@ -21,10 +22,19 @@
 - Fix null predicates in compiled all/any/none/single
 - Removed deprecated legacy separator syntax
 - Fix bug which could lead to `Can't coerce `([nodeId])` to Map` in some situations. Fixes $12399.
+- Fix a bug that could cause a class cast exception when accessing a cached property on a node value that was null.
+- Fix issue that could lead to errors when using map projections with projections that evaluates to `null`.
+
+    $fixes: 2398
+- Fixed a bug where outer hash join would be incorrectly planned to solve `OPTIONAL MATCH` with non-join dependencies.
 
 ### Security
 
 - Fixed bug where you got access when it was both granted and denied.
+
+### Causal Clustering
+
+- Fix initialisation race in reconciliation tracker.
 
 ### Browser
 
