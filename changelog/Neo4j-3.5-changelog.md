@@ -1,9 +1,23 @@
 
+## 3.5.15
+
+
+### Kernel
+
+- Bump dependencies to address security issue
+- Pass through exception message in transaction event handlers
+
+### Cypher
+
+- Fix bug with negative intervals such as `RETURN range(1, 2, -1)`
+- Fixed a bug where outer hash join would be incorrectly planned to solve `OPTIONAL MATCH` with non-join dependencies.
+
+### Misc
+
+- Upgrade jackson to 2.10
+
 ## 3.5.14
 
-### Cypher-shell version
-
-- 1.1.12
 
 ### Kernel
 
