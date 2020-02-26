@@ -16,6 +16,10 @@
 
 - Upgrade jackson to 2.10
 
+### Cypher-shell version
+
+- 1.1.13
+
 ## 3.5.14
 
 
