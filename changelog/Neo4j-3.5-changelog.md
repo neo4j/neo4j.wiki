@@ -18,7 +18,7 @@
 
 ### Kernel
 
-- Bump dependencies to address security issue
+- Upgrade the Bouncy Castle dependency to version 1.64
 - Pass through exception message in transaction event handlers
 
 ### Cypher
