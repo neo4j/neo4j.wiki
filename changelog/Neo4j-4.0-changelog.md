@@ -1,18 +1,70 @@
 
+## 4.0.2
+
+
+### Kernel
+
+- Fixed bug where getDegree would leak blocked relationships
+
+    
+    This call was used in Cypher to answer queries like `RETURN size((a)-->())`.
+    If the relationships or the end node labels were not visible, either due
+    to blacklisting (DENY) or lack of whitelisting (GRANT), the correct answer
+    would only be returned for non-supernodes. With supernodes, the optimization
+    would not consider security and give too high counts.
+    
+    The fix applies to both the Cypher surface and the Core API (NodeEntity).
+- The `neo4j-admin copy` command now correctly ignores indexes and constraints that cannot be correctly read from the schema store.
+- The `neo4j-admin load` command now has an `--info` option that will make the command print information about the archive, instead of loading it.
+- Pass through exception message in transaction event handlers
+- Fix a problem where the combination of parallel `apoc.periodic.iterate`, and `dbms.logs.query.parameter_logging_enabled=true`, could lead to a JVM crash.
+- Last line in the configuration file is no longer ignored if there is a missing new line
+- Fix dbms.logs.gc.rotation.size validation error
+- Fix bug where store upgrade could see IndexOutOfBoundsException when upgrading store that was much larger than available memory.
+- Add jvm argument, -Dorg.neo4j.kernel.impl.storemigration.RecordStorageMigrator.migration_threads=<nbrOfThreads>, to set number of threads used to read and write when upgrading store. By setting a lower value the contention on disk can be reduced. Default value is the number of processors available to the process.
+- `db.info` and `dbms.info` functions to retrieve database and dbms identity information.
+
+### Cypher
+
+- Fix a bug that could cause a class cast exception when accessing a cached property on a node value that was null.
+- Fix issue that could lead to errors when using map projections with projections that evaluates to `null`.
+
+    $fixes: 12398
+- Fixed a bug where outer hash join would be incorrectly planned to solve `OPTIONAL MATCH` with non-join dependencies.
+- Track memory used by Expand(Into)
+- The currently logged-in user, even if not an admin, can use `SHOW USER username PRIVILEGES` to lookup its own privileges
+- Track memory in pruning-var-expand
+- Fix bug where the wrong results could be returned in pipelined
+
+    runtime whenever a filter came after a distinct.
+- Fixed bug in compiled expressions where a null path from an OPTIONAL MATCH inserted into nested functions lead to an unexpected error.
+- Fix so that `SHOW DATABASES` only show databases that the current user has access privilege on.
+
+### Causal Clustering
+
+- Fix initialisation race in reconciliation tracker.
+
+### Browser
+
+- Fix re-run for Cypher queries to target original DB
+- Fix reacting to deep links when in Neo4j Desktop environment
+- Fix scroll to top bug when a frame was deleted
+
+### Misc
+
+- Ensure binding to raft does not retry on timeout to avoid the case where it might incorrectly think someone else have published.
+- Introduce Raft applied index metric ('neo4j.<dbname>.causal_clustering.core.applied_index')
+- The cluster formation process changes the system database on the bootstrapper node and needs to remove the system database from the other nodes for consistency, but if the formation fails at the wrong time and is attempted again with another node being selected as the bootstrapper then that node will have saved the system database to a temporary location and restore it from there.
+- If the system database fails to bootstrap the DBMS will now perform an orderly shutdown, rather than hanging.
+
 ## 4.0.1
 
-### Cypher-shell version
-- 4.0.2
 
 ### Kernel
 
 - Fix race between index drop and checkpoint
 - Bump dependencies to address security issue
 - The Neo4j Community Edition now includes the slf4j-nop jar, and no longer prints an SLF4J warning to the `neo4j.log`.
-- The `neo4j-admin copy` command now correctly ignores indexes and constraints that cannot be correctly read from the schema store.
-- The `neo4j-admin load` command now has an `--info` option that will make the command print information about the archive, instead of loading it.
-- Pass through exception message in transaction event handlers
-- Fix a problem where the combination of parallel `apoc.periodic.iterate`, and `dbms.logs.query.parameter_logging_enabled=true`, could lead to a JVM crash.
 
 ### Cypher
 
@@ -24,19 +76,10 @@
 - Fix null predicates in compiled all/any/none/single
 - Removed deprecated legacy separator syntax
 - Fix bug which could lead to `Can't coerce `([nodeId])` to Map` in some situations. Fixes $12399.
-- Fix a bug that could cause a class cast exception when accessing a cached property on a node value that was null.
-- Fix issue that could lead to errors when using map projections with projections that evaluates to `null`.
-
-    $fixes: 2398
-- Fixed a bug where outer hash join would be incorrectly planned to solve `OPTIONAL MATCH` with non-join dependencies.
 
 ### Security
 
 - Fixed bug where you got access when it was both granted and denied.
-
-### Causal Clustering
-
-- Fix initialisation race in reconciliation tracker.
 
 ### Browser
 
