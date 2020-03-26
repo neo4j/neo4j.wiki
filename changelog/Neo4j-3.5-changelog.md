@@ -12,6 +12,10 @@
 - Fixed a bug where shadowed variable from outer scope would be accessible inside list comprehension when combined with aggregating function.
 - Parsing or compilation related errors are now also logged in the query log.
 
+### Cypher-shell version
+
+- 1.1.13 
+
 ## 3.5.16
 
 
