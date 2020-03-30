@@ -2,6 +2,10 @@
 ## 4.0.3
 
 
+### Cypher-shell version
+
+- 4.0.2
+
 ### Kernel
 
 - Add options to 'neo4j-admin copy' for configuring the size of the page cache used
