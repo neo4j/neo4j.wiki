@@ -1,9 +1,35 @@
 
+## 4.0.3
+
+
+### Kernel
+
+- Add options to 'neo4j-admin copy' for configuring the size of the page cache used
+- Fix a bug in DETACH DELETE on dense nodes that could lead to inconsistencies.
+- Change scope of slf4j nop dependency to runtime in harnesses
+- Fix a bug where DETACH DELETE would not lock the relationships being deleted, allowing overlapping transactions to make changes, such as property updates and chain linkage changes, to those records, which could lead to inconsistencies.
+- Remove deprecation of lucene+native-3.0 index provider
+- Fixes a bug that can cause "non unique token" exceptions after upgrading a 3.5 store to 4.0.
+
+### Cypher
+
+- Parsing or compilation related errors are now also logged in the query log.
+- Fixes a bug where you could not revoke a sub-privilege that was denied when having the compound privilege granted.
+
+    E.g. 
+    `DENY NAME MANAGEMENT ON DATABASE * TO admin`
+    followed by
+    `REVOKE DENY NAME MANAGEMENT ON DATABASE * FROM admin`
+- Revert the deprecation of the config settings `dbms.security.ldap.authorization.group_to_role_mapping`, `dbms.security.procedures.default_allowed` and `dbms.security.procedures.roles`, since replacements are not in place yet.
+- Database and graph names are now case-insensitive for all security administration commands.
+
+### Misc
+
+- During store copy leader will be determined not only form Raft but as backup also from Discovery
+- 4.0 Netty bump
+
 ## 4.0.2
 
-### Cypher-shell version
-
-- 4.0.2
 
 ### Kernel
 
@@ -41,6 +67,7 @@
 
     runtime whenever a filter came after a distinct.
 - Fixed bug in compiled expressions where a null path from an OPTIONAL MATCH inserted into nested functions lead to an unexpected error.
+- Fixed a bug where shadowed variable from outer scope would be accessible inside list comprehension when combined with aggregating function.
 - Fix so that `SHOW DATABASES` only show databases that the current user has access privilege on.
 
 ### Causal Clustering
@@ -468,6 +495,7 @@
 ### Misc
 
 - Updated OnlineBackup API. Removed deprecated methods for performing full/incremental backup. Added fluent interface methods for configuring backup dependencies and settings. Changed the class to contain a single method for performing a backup that returns a result object.
+- Remove a mandatory `--name` argument from `neo4j-admin backup` command.
 
 ## 4.0.0-alpha03
 
