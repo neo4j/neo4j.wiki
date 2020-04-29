@@ -1,9 +1,17 @@
 
-## 3.4.17
+## 3.4.18
 
 ### Cypher-shell version
 
-- 1.1.12
+- 1.1.13
+
+### Kernel
+
+- Bump dependencies to address security issue
+- Last line in the configuration file is no longer ignored if there is a missing new line
+
+## 3.4.17
+
 
 ### Kernel
 
