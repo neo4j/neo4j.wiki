@@ -1,10 +1,68 @@
 
+## 4.0.4
+
+
+### Kernel
+
+- Move store copy command to community edition.
+- Fixes a bug that in rare cases can lead to a JVM crash with a `sysmalloc: Assertion` or `SIGSEGV` error message.
+- Improve disabled metrics log messages
+- Fix validation for external path (from/to) in administrative commands
+- The `neo4j-admin copy` command is now capable of copying data out of databases with token stores that have duplicate entries. Furthermore, data that refers to non-existing tokens will now have new tokens invented for them. This means that data that involves broken or missing tokens will now be salvaged rather than ignored.
+
+### Cypher
+
+- Fix bug where existential subqueries inside OR predicates were not properly supported.
+- Fixes $12433, when combining OPTIONAL MATCH, aggregation and map-projection, in some scenarios we
+
+    failed with: `Can't coerce NO_VALUE to Map`.
+- Adds a procedure `db.ping() :: (success :: BOOLEAN?)`.
+
+    This procedure can be used by client side tooling to test whether they are correctly connected to a database.
+    The procedure is available in all databases and always returns true.
+    A faulty connection can be detected by not being able to call this procedure.
+- Fix bug with `exists` and dynamic map lookup
+- Fixes incorrect ordering for queries with "ORDER BY" that got plans with `NodeHashJoin` right of `Apply`. The bug only existed in the `pipelined` runtime.
+- Fix bug with PatternComprehension and "ORDER BY".
+
+    Combination of PatternComprehension, MapProjection and "ORDER BY" could
+    sometimes lead to SteackOverflow exceptions.
+- Fix bug with `VarExpand(Pruning)` failing to compile with `Tried overwriting already taken variable name` in slotted and pipelined runtimes. Solve issue $12441.
+- Fixed a bug that would result in `org.neo4j.driver.exceptions.DatabaseException: org.neo4j.cypher.internal.physicalplanning.ast.NullCheckReference`.
+- Fixed a bug with namespacing of existential subqueries using an ambiguous outer variable.
+- Update shiro to 1.5.2 to fix BlackDuck warning
+- Cypher-shell version 4.0.3
+- Fixes a bug where the security graph wasn't initialized unless `native` was used in either `dbms.security.authentication_providers` or `dbms.security.authorization_providers` when running in a clustered environment
+- Cypher-shell version 4.0.4
+
+### Browser
+
+- Auto-run `:play` commands when sent with URL params (deep-link)
+- Reuse `:help` and `:play` frames by building frame stacks from internal link clicks
+- Style start frame to look better in different resolutions
+- Fix initial load behavior when opened in Neo4j Desktop without an active db.
+
+### Cypher Shell
+
+- Fix bug when running non-interactively and password change required
+- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+
+### Misc
+
+- Introducing a new global metric (same level as Bolt Server, JVM and Netty Server metrics) about the number of database operations in the instance. Six counters are exposed:
+
+    - Number of database creations: `neo4j.db.operation.count.create`.
+    - Number of database starts: `neo4j.db.operation.count.start`.
+    - Number of database stops: `neo4j.db.operation.count.stop`.
+    - Number of database drops: `neo4j.db.operation.count.drop`.
+    - Number of failed operations: `neo4j.db.operation.count.failed`. For each database it counts only once. So if more operation (same or different) fail on the same database this counter will increase only once.
+    - Number of recovered operations: `neo4j.db.operation.count.recovered`. This counter increases once the database leaves the failed state.
+    
+    From the numbers above it is possible to calculate, how many databases are started, stopped or in a failed state on a DBMS instance.
+- The database could previously leave the "temp-bootstrap" directory around as part of cluster formation and especially as part of a series of failed formation attempts this lead to them getting stacked further and further on top of each other (i.e. temp-bootstrap/temp-bootstrap/temp-bootstrap/...). This should only have affected the bootstrapping of the system database. For installations which are functional but have this directory laying around unnecessarily it will simply be removed now for any database.
+
 ## 4.0.3
 
-
-### Cypher-shell version
-
-- 4.0.2
 
 ### Kernel
 
