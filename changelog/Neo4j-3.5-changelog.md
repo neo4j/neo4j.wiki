@@ -1,4 +1,22 @@
 
+## 3.5.18
+
+
+### Kernel
+
+- Fixes a bug that in rare cases can lead to a JVM crash with a `sysmalloc: Assertion` or `SIGSEGV` error message.
+- Includes NodeRecord in dynamic label record load error
+- Attempting to create a full-text index with a non-existent analyser will now fail the creating query, instead of failing at commit time.
+- Fixes issue shrinking high_limit double-unit record back to single-unit
+
+### Cypher
+
+- Update Apache Shiro to 1.5.2 to fix BlackDuck warning
+
+### Misc
+
+- Log ClusterId and MemberId in neo4j.log on cluster bootstrap
+
 ## 3.5.17
 
 
@@ -11,10 +29,6 @@
 
 - Fixed a bug where shadowed variable from outer scope would be accessible inside list comprehension when combined with aggregating function.
 - Parsing or compilation related errors are now also logged in the query log.
-
-### Cypher-shell version
-
-- 1.1.13 
 
 ## 3.5.16
 
