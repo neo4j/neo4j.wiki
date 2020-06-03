@@ -1,9 +1,58 @@
 
+## 4.0.5
+
+
+### Kernel
+
+- Includes store file name in version/ids debug.log printout
+- Includes NodeRecord in dynamic label record load error
+- Ensures counts store is properly built on import into empty db
+- Fixes issue shrinking high_limit double-unit record back to single-unit
+- Fix some cases where the server could not be shutdown while it was blocking on startup
+- Fix error with negative ids when using CALL dbms.killQuery
+- Fixes a rare issue where index statistics data could temporarily be observed as being zeros
+- Add page cache bytes read/written metrics
+
+### Cypher
+
+- Make joinSolverStep generate joins when goal is compacted (#5620)
+- Fixes a bug with the error message `Did not find any type information for expression ...`. An example query that would trigger this bug is
+
+    ```
+    MATCH (user:User)
+    WHERE ($range[0] > user.id OR user.id > $range[1])
+    RETURN user
+    LIMIT 1
+    ```
+- Fixes a bug with the error message `Tried to invalidate a cached property ... but no slot was found for the entity name ...` that could appear in queries that set or remove properties.
+- Fix bug in cardinality calculation where the presence of unrelated arguments could cause the planner to pick a LabelScan instead of an Argument operator.
+- Fix a bug where users were seing `Expected a string value for ``toLower``, but got: NO_VALUE; consider converting it to a string with toString().` unexpectedly.
+- Fix show current users privileges for external user
+
+### Browser
+
+- Enable multi statement mode in editor by default
+- Add a more performant result table
+- Use new plan field ‘Details’ to plan visualization (for Neo4j versions where it exists)
+- Fix so browser doesn't execute meta query on system db
+- More reliable connection status check
+- Support new bolt schemes
+- Add sidebar links to browser release, changelog, and developer pages
+- Fix reading `username` from connectURL param
+- Fix auth scheme error from driver when auth is disabled + reflect auth status on `:server connect` frame`
+- Add re-run button to all frame types
+- Fix sending tx metadata with each query
+- Fix only executing relevant background queries (auth, cluster)
+- Add memory allocation to plan output if provided by Neo4j
+
+### Misc
+
+- Log ClusterId and MemberId in neo4j.log on cluster bootstrap
+- Fix transaction handling of Neo4jJsonCodec in HTTP endpoint.
+- Fix the handling of transactions exceeding the 1GiB limit in clusters. This could previously lead to a situation where such a transaction was partially accepted into the system, but could not be replicated. The underlying change might also benefit performance in some situations.
+
 ## 4.0.4
 
-### Cypher-shell version
-
-- 4.0.4
 
 ### Kernel
 
@@ -49,6 +98,10 @@
 
 - Fix bug when running non-interactively and password change required
 - This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+
+### Docker
+
+- removed docker specific configuration overrides incompatible with windows networking
 
 ### Misc
 
@@ -205,6 +258,10 @@
 - Fix issue with connecting to system db with auth disabled.
 - Fix a bug where a user attempting to update an expired password non-interactively still was prompted for new password.
 
+### Docker
+
+- Add NEO4JLABS_PLUGINS  support for neosemantics (n10s) 
+
 ### Misc
 
 - Remove ClusterSystemGraphDbmsModel NPE
@@ -227,6 +284,10 @@
     - Support for interactively switching database with `:use <database name>` (or just `:use` for the default database).
     - Support for selecting database from the command line with `-d` or `--database`.
     - Support for changing an expired password from the interactive password prompt.
+
+### Docker
+
+- Replaced curl with wget in the entrypoint
 
 ## 4.0.0-rc01
 
