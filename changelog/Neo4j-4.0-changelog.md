@@ -28,6 +28,8 @@
 - Fix bug in cardinality calculation where the presence of unrelated arguments could cause the planner to pick a LabelScan instead of an Argument operator.
 - Fix a bug where users were seing `Expected a string value for ``toLower``, but got: NO_VALUE; consider converting it to a string with toString().` unexpectedly.
 - Fix show current users privileges for external user
+- Cypher-shell version 4.0.4 (unchanged)
+
 
 ### Browser
 
@@ -83,7 +85,6 @@
 - Fixed a bug that would result in `org.neo4j.driver.exceptions.DatabaseException: org.neo4j.cypher.internal.physicalplanning.ast.NullCheckReference`.
 - Fixed a bug with namespacing of existential subqueries using an ambiguous outer variable.
 - Update shiro to 1.5.2 to fix BlackDuck warning
-- Cypher-shell version 4.0.3
 - Fixes a bug where the security graph wasn't initialized unless `native` was used in either `dbms.security.authentication_providers` or `dbms.security.authorization_providers` when running in a clustered environment
 - Cypher-shell version 4.0.4
 
