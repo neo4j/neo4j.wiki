@@ -12,6 +12,10 @@
 
 - Planner bugfix to avoid cases where the planner gives up without considering all possible plans
 
+### Cypher-shell version
+
+- 1.1.13
+
 ## 3.5.18
 
 
