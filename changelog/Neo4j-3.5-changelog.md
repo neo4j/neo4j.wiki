@@ -1,9 +1,19 @@
 
+## 3.5.19
+
+
+### Kernel
+
+- Includes store file name in version/ids debug.log printout
+- The `BatchInserter` now honours the `dbms.read_only` setting. Furthermore, read-only batch inserters are faster to shut down because they don't rebuild indexes.
+- Fixes issue where created indexes would stop being resampled after restart
+
+### Cypher
+
+- Planner bugfix to avoid cases where the planner gives up without considering all possible plans
+
 ## 3.5.18
 
-### Cypher-shell version
-
-- 1.1.13
 
 ### Kernel
 
@@ -15,6 +25,10 @@
 ### Cypher
 
 - Update Apache Shiro to 1.5.2 to fix BlackDuck warning
+
+### Docker
+
+- removed docker specific configuration overrides incompatible with windows networking
 
 ### Misc
 
@@ -56,6 +70,10 @@
 - Fix bug with negative intervals such as `RETURN range(1, 2, -1)`
 - Fixed a bug where outer hash join would be incorrectly planned to solve `OPTIONAL MATCH` with non-join dependencies.
 
+### Docker
+
+- Add NEO4JLABS_PLUGINS  support for neosemantics (n10s) 
+
 ### Misc
 
 - Upgrade jackson to 2.10
@@ -68,6 +86,10 @@
 - A bug has been fixed where recovery of large stores with the `high_limit` format would sometimes fail with an `Access to record <...> went out of bounds of the page` error.
 - Fix a bug where a ClassCastException would be thrown when querying a full-text index, from a transaction that has uncommitted changes.
 - Fix race between index drop and checkpoint
+
+### Docker
+
+- Replaced curl with wget in the entrypoint
 
 ### Misc
 
@@ -240,6 +262,10 @@
 - Fix planning bug with pattern-predicates on var-length-expand patterns, which would get overly expensive plans including RollUpApplies. This bug is only present in 3.5.6.
 - Rarely the planner was not able to find a join between two perfectly joinable plans which would then result in a "Found no solution for block with size 0" error. This is fixed now.
 - Fix a rewriter issue which caused too many predicates to be rewritten away for certain queries with optional match and distinct.
+
+### Docker
+
+- Changed the base image from adoptopenjdk/openjdk8:alpine-jre to openjdk:8-jre-slim
 
 ## 3.5.6
 
