@@ -1,7 +1,44 @@
 
+## 4.0.6
+
+
+### Kernel
+
+- Fixes issue where created indexes would stop being resampled after restart
+- Allow JMX exporter to export metrics on its own.
+
+### Cypher
+
+- Fixed a `NullPointerException` that could occur if the setting `cypher.query_max_allocations` was not `0`.
+- Fixed a `ArrayIndexOutOfBoundsException` that could occur if the setting `cypher.query_max_allocations` was not `0`.
+- Fixes a bug where, in embedded, getting the PROFILE of a query before it was executed completely was mistakenly allowed.
+- Fix issue with index reads not releasing resources until the end of query execution, which could lead to `OutOfMemory` problems under heavy load. This could for example happen in queries performing a MERGE clause over thousands of rows.
+- Fix a bug where queries with Aggregations and `RETURN *` could hang forever during planning.
+
+### Browser
+
+- Add a more performant result table
+- Support new bolt schemes
+- Add sidebar links to browser release, changelog, and developer pages
+- Fix reading `username` from connectURL param
+- Fix auth scheme error from driver when auth is disabled + reflect auth status on `:server connect` frame
+
+    
+    + also fix issue where usernames didn't clear when server switch auth mode during browser session (without reload)
+- Add re-run button to all frame types
+- Fix sending tx metadata with each query
+- Fix only executing relevant background queries (auth, cluster)
+- Add memory allocation to plan output if provided by Neo4j
+- Fix displaying large integers in new table correctly
+
+    
+    + add tests
+    
+    <img width="696" alt="Screenshot 2020-06-09 16 12 58" src="https://user-images.githubusercontent.com/570998/84161583-b7cd5380-aa6f-11ea-92a0-cbfcb0631217.png">
+- Fix reading server configuration with the `PUBLIC` user role
+
 ## 4.0.5
 
-#### Cypher Shell version 4.0.4
 
 ### Kernel
 
@@ -17,6 +54,7 @@
 ### Cypher
 
 - Make joinSolverStep generate joins when goal is compacted (#5620)
+- Fix regression due to resource tracking of resource managers
 - Fixes a bug with the error message `Did not find any type information for expression ...`. An example query that would trigger this bug is
 
     ```
@@ -30,32 +68,24 @@
 - Fix a bug where users were seing `Expected a string value for ``toLower``, but got: NO_VALUE; consider converting it to a string with toString().` unexpectedly.
 - Fix show current users privileges for external user
 
+### Causal Clustering
+
+- Fix the handling of transactions exceeding the 1GiB limit in clusters. This could previously lead to a situation where such a transaction was partially accepted into the system, but could not be replicated. The underlying change might also benefit performance in some situations.
 
 ### Browser
 
 - Enable multi statement mode in editor by default
-- Add a more performant result table
 - Use new plan field ‘Details’ to plan visualization (for Neo4j versions where it exists)
 - Fix so browser doesn't execute meta query on system db
 - More reliable connection status check
-- Support new bolt schemes
-- Add sidebar links to browser release, changelog, and developer pages
-- Fix reading `username` from connectURL param
-- Fix auth scheme error from driver when auth is disabled + reflect auth status on `:server connect` frame`
-- Add re-run button to all frame types
-- Fix sending tx metadata with each query
-- Fix only executing relevant background queries (auth, cluster)
-- Add memory allocation to plan output if provided by Neo4j
 
 ### Misc
 
 - Log ClusterId and MemberId in neo4j.log on cluster bootstrap
 - Fix transaction handling of Neo4jJsonCodec in HTTP endpoint.
-- Fix the handling of transactions exceeding the 1GiB limit in clusters. This could previously lead to a situation where such a transaction was partially accepted into the system, but could not be replicated. The underlying change might also benefit performance in some situations.
 
 ## 4.0.4
 
-#### Cypher-shell version 4.0.4
 
 ### Kernel
 
@@ -86,7 +116,13 @@
 - Fixed a bug that would result in `org.neo4j.driver.exceptions.DatabaseException: org.neo4j.cypher.internal.physicalplanning.ast.NullCheckReference`.
 - Fixed a bug with namespacing of existential subqueries using an ambiguous outer variable.
 - Update shiro to 1.5.2 to fix BlackDuck warning
+- Cypher-shell version 4.0.3
 - Fixes a bug where the security graph wasn't initialized unless `native` was used in either `dbms.security.authentication_providers` or `dbms.security.authorization_providers` when running in a clustered environment
+- Cypher-shell version 4.0.4
+
+### Causal Clustering
+
+- The database could previously leave the "temp-bootstrap" directory around as part of cluster formation and especially as part of a series of failed formation attempts this lead to them getting stacked further and further on top of each other (i.e. temp-bootstrap/temp-bootstrap/temp-bootstrap/...). This should only have affected the bootstrapping of the system database. For installations which are functional but have this directory laying around unnecessarily it will simply be removed now for any database.
 
 ### Browser
 
@@ -116,11 +152,9 @@
     - Number of recovered operations: `neo4j.db.operation.count.recovered`. This counter increases once the database leaves the failed state.
     
     From the numbers above it is possible to calculate, how many databases are started, stopped or in a failed state on a DBMS instance.
-- The database could previously leave the "temp-bootstrap" directory around as part of cluster formation and especially as part of a series of failed formation attempts this lead to them getting stacked further and further on top of each other (i.e. temp-bootstrap/temp-bootstrap/temp-bootstrap/...). This should only have affected the bootstrapping of the system database. For installations which are functional but have this directory laying around unnecessarily it will simply be removed now for any database.
 
 ## 4.0.3
 
-#### Cypher-shell version 4.0.2
 
 ### Kernel
 
@@ -143,9 +177,12 @@
 - Revert the deprecation of the config settings `dbms.security.ldap.authorization.group_to_role_mapping`, `dbms.security.procedures.default_allowed` and `dbms.security.procedures.roles`, since replacements are not in place yet.
 - Database and graph names are now case-insensitive for all security administration commands.
 
-### Misc
+### Causal Clustering
 
 - During store copy leader will be determined not only form Raft but as backup also from Discovery
+
+### Misc
+
 - 4.0 Netty bump
 
 ## 4.0.2
@@ -193,19 +230,16 @@
 ### Causal Clustering
 
 - Fix initialisation race in reconciliation tracker.
+- Ensure binding to raft does not retry on timeout to avoid the case where it might incorrectly think someone else have published.
+- Introduce Raft applied index metric ('neo4j.<dbname>.causal_clustering.core.applied_index')
+- The cluster formation process changes the system database on the bootstrapper node and needs to remove the system database from the other nodes for consistency, but if the formation fails at the wrong time and is attempted again with another node being selected as the bootstrapper then that node will have saved the system database to a temporary location and restore it from there.
+- If the system database fails to bootstrap the DBMS will now perform an orderly shutdown, rather than hanging.
 
 ### Browser
 
 - Fix re-run for Cypher queries to target original DB
 - Fix reacting to deep links when in Neo4j Desktop environment
 - Fix scroll to top bug when a frame was deleted
-
-### Misc
-
-- Ensure binding to raft does not retry on timeout to avoid the case where it might incorrectly think someone else have published.
-- Introduce Raft applied index metric ('neo4j.<dbname>.causal_clustering.core.applied_index')
-- The cluster formation process changes the system database on the bootstrapper node and needs to remove the system database from the other nodes for consistency, but if the formation fails at the wrong time and is attempted again with another node being selected as the bootstrapper then that node will have saved the system database to a temporary location and restore it from there.
-- If the system database fails to bootstrap the DBMS will now perform an orderly shutdown, rather than hanging.
 
 ## 4.0.1
 
@@ -230,6 +264,10 @@
 ### Security
 
 - Fixed bug where you got access when it was both granted and denied.
+
+### Causal Clustering
+
+- Remove ClusterSystemGraphDbmsModel NPE
 
 ### Browser
 
@@ -263,10 +301,6 @@
 ### Docker
 
 - Add NEO4JLABS_PLUGINS  support for neosemantics (n10s) 
-
-### Misc
-
-- Remove ClusterSystemGraphDbmsModel NPE
 
 ## 4.0.0
 
