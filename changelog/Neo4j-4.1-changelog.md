@@ -34,6 +34,8 @@
      number of allocations.
 - Add "details" field to `db.constraints` procedure.
 - Fixes a rare issue where index statistics data could temporarily be observed as being zeros
+- Fix race between index drop and checkpoint
+- Indexes, constraints and schema patterns have more thorough descriptions in logs, exceptions and schema related procedures, example: `(:Label {property})` for a node schema or `-[:rel_type {property}]-` for relationship schema. Indexes and constraints: `Index( id=1, name='My index', type='UNIQUE BTREE', schema=(:Person {name,surname}), indexProvider='native-btree-1.0' )` and `Constraint( id=2, name='My constraint', type='UNIQUENESS', schema=(:Person {name, surname}), ownedIndex=1 )`.
 
 ### Cypher
 
@@ -122,14 +124,6 @@
 - Enable the setting for tracking the amount of allocated memory by query executions by default (`dbms.track_query_allocation=true`), and in the query log, enable logging of allocated bytes (`dbms.logs.query.allocation_logging_enabled=true`) and which runtime was used to execute a query (`dbms.logs.query.runtime_logging_enabled=true`). 
 
     
-    Some benchmark builds:
-    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalMicroBenchmarks/7533866?
-    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalLdbcBenchmarks/7523858?
-    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalLdbcBenchmarks/7523857?
-    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalBatchMacroBenchmarks/7523853?
-    
-    Some benchmark results:
-    http://benchmarking.neohq.net/?tab=compareVersions&benchmarkGroup=ldbc%2520%253A%2520LdbcSnbInteractive-Read&neo4jVersion=4.1.0&neo4jVersion=henriknyman%25204.1-enable-cypher-memory-tracking%2520henriknyman
 - Add limited ALTER USER to community
 - Make joinSolverStep generate joins when goal is compacted
 - Support fine grained writes security for SET PROPERTY
@@ -168,7 +162,6 @@
     
     -------------------------------------
     
-    An outline of current supported multi-db error-handling and the changes we plan to make in 4.1 can be found [here](https://docs.google.com/spreadsheets/d/1B49l0jqLTHmPgxmSXECFHm-ElS3OKU_wxGdE0hb5uN4/edit#gid=0).
 - Exposing time elapsed since last leader message received as a metric.
 - Allow setting global parallelism for raft components. Batching outbound raft messages, applying raft messages and raft timeout can now be globally controlled through config.
 - When a core member in a neo4j causal cluster is shut down it will attempt to transfer any database leaderships that it has to other core members as part of the shutdown process. Although it is not guaranteed to succeed every time in general it should result in the leadership transferring more quickly than it would without this attempt.
@@ -270,10 +263,4 @@
 - Fix transaction handling of Neo4jJsonCodec in HTTP endpoint.
 - Log ClusterId and MemberId in neo4j.log on cluster bootstrap
 
-## 4.1.0-alpha01
 
-
-### Kernel
-
-- Fix race between index drop and checkpoint
-- Indexes, constraints and schema patterns have more thorough descriptions in logs, exceptions and schema related procedures, example: `(:Label {property})` for a node schema or `-[:rel_type {property}]-` for relationship schema. Indexes and constraints: `Index( id=1, name='My index', type='UNIQUE BTREE', schema=(:Person {name,surname}), indexProvider='native-btree-1.0' )` and `Constraint( id=2, name='My constraint', type='UNIQUENESS', schema=(:Person {name, surname}), ownedIndex=1 )`.
