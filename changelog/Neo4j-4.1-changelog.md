@@ -244,19 +244,11 @@
 - Add sidebar links to browser release, changelog, and developer pages
 - Fix reading `username` from connectURL param
 - Fix auth scheme error from driver when auth is disabled + reflect auth status on `:server connect` frame
-
-    
-    + also fix issue where usernames didn't clear when server switch auth mode during browser session (without reload)
 - Add re-run button to all frame types
 - Fix sending tx metadata with each query
 - Fix only executing relevant background queries (auth, cluster)
 - Add memory allocation to plan output if provided by Neo4j
 - Fix displaying large integers in new table correctly
-
-    
-    + add tests
-    
-    <img width="696" alt="Screenshot 2020-06-09 16 12 58" src="https://user-images.githubusercontent.com/570998/84161583-b7cd5380-aa6f-11ea-92a0-cbfcb0631217.png">
 - Fix reading server configuration with the `PUBLIC` user role
 
 ### Cypher Shell
