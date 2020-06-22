@@ -1,0 +1,284 @@
+
+## 4.1.0
+
+
+### Kernel
+
+- Remove commons configuration
+- Full-text indexes can now optionally be queried with skip and limit, by passing these predicates as an option map to the `db.index.fulltext.queryNodes()` and `db.index.fulltext.queryRelationships()`, e.g. `db.index.fulltext.queryNodes('descriptions', 'some query', {skip:10, limit: 100})`.
+- Full-text indexes now search Lucene using scorers that are calibrated with the combined statistics of all the relevant index partitions, and the transaction state.
+
+    This ensures that the computed score for each matching document, is comparable with the score for any other document, including those that are found in different partitions. This fixes a bug where matching entities in the transaction state would have their scores unfairly boosted, compared to matching entities in the index.
+- The `neo4j-admin load` command now has an `--info` option that will make the command print information about the archive, instead of loading it.
+- Pass through exception message in transaction event handlers
+- Fix IndexOutOfBoundsException in NodeRelationshipCache
+- Control number of threads used by BatchImporter during upgrade by setting
+- Increase MaxInlineLevel to 15 from 9 (JDK 11 default value)
+- Change scope of slf4j nop dependency to runtime in harnesses
+- Fix bugs in DETACH DELETE that could lead to inconsistencies.
+- Fixes a bug that in rare cases can lead to a JVM crash with a `sysmalloc: Assertion` or `SIGSEGV` error message.
+- Query log parameters only log entity id by default. For some workloads it is common to pass entities as parameters between queries. This can make query log parameter logging quite expensive, as the logging code has to lookup the full entities just for printing. To improve on that, the default logging behavior is now changed to only print the entity id, which is much faster. Logging of full entities can be re-enabled using the new config setting `dbms.logs.query.parameter_full_entities = true`.
+- Support fine grained writes security for SET/REMOVE LABEL
+- The `neo4j-admin copy` command is now capable of copying data out of databases with token stores that have duplicate entries. Furthermore, data that refers to non-existing tokens will now have new tokens invented for them. This means that data that involves broken or missing tokens will now be salvaged rather than ignored.
+- Support fine grained writes security for CREATE/DELETE nodes and relationships
+- Adds support for multiple time units in a single time duration string (used in configuration) e.g. '1h30m', '5s120ms'. Also adds support for two new time units: 'μs' (microsecond) and 'd' (day).
+- Includes store file name in version/ids debug.log printout
+- Includes NodeRecord in dynamic label record load error
+- Fixes issue shrinking high_limit double-unit record back to single-unit
+- Embedded mode factory for clustering
+- Always log allocations in the query log when configured to do so, even with none or unknown 
+
+     number of allocations.
+- Add "details" field to `db.constraints` procedure.
+- Fixes a rare issue where index statistics data could temporarily be observed as being zeros
+
+### Cypher
+
+- It is now allowed to drop the built-in admin role.
+- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
+- Added support for the transaction management privileges: - `SHOW TRANSACTION`, `TERMINATE TRANSACTION` and `TRANSACTION MANAGEMENT`
+- Adds a procedure `db.ping() :: (success :: BOOLEAN?)`.
+
+    This procedure can be used by client side tooling to test whether they are correctly connected to a database.
+    The procedure is available in all databases and always returns true.
+    A faulty connection can be detected by not being able to call this procedure.
+- Fixed a bug where outer hash join would be incorrectly planned to solve `OPTIONAL MATCH` with non-join dependencies.
+- Fixed a bug where shadowed variable from outer scope would be accessible inside list comprehension when combined with aggregating function.
+- Parameter value types are now better recognized for the use of index-backed order by. This enables more queries to make use of this.
+
+    Whenever parameters are involved we can now give better error messages if types don't work together. This also already happens now at compile time.
+- Adds the ability to have system commands executed during the first initialization of the enterprise security graph.
+
+    If the setting `dbms.init_file` is set, a file of that name will be looked for in the `scripts` folder, and all Cypher commands in that file will be run against the `system` database. Only commands that are normally allowed for the system database will work. If the file does not exist, or there are errors or failures running the commands, the startup of the system database will fail, and server startup will be terminated. All commands are logged to the security.log file.
+- Refined the security graph schema to be more consistent with the actual Cypher administrative commands that can be used to generate the schema. This includes support for a wider range of compound privileges, and the removal of some privileges that only existed to support Neo4j 3.x level built-in roles, like the `schema` privilege. In the new schema, the structure reflects the actual command executed, and not the sub-privileges implied. This also means that it is no longer possible to revoke sub-privileges using compound commands, but revoke commands need to match the original grant or deny commands more closely. Specifically:
+
+    - Compound database and MATCH privileges are now stored as compounds and not split into sub-privileges
+    - REVOKE only revokes what is asked for and not any sub-privileges
+    - REVOKE MATCH is re-enabled
+    - START and STOP DATABASE privileges are no longer part of the ALL DATABASE PRIVILEGE compound
+    - `schema` privilege is broken up into `index` and `constraint` privileges (could no longer be revoked since revoking all did not revoke it and there is no syntax for it)
+    - Removed check for not allowing revoking a sub-privilege if compound existed making all REVOKE idempotent
+- Enhanced the support for reading credentials from Neo4j 3.x style auth files to also support the format that is used in the system graph.
+- Fix bug where the wrong results could be returned in pipelined
+
+    runtime whenever a filter came after a distinct.
+- Fixed bug in compiled expressions where a null path from an OPTIONAL MATCH inserted into nested functions lead to an unexpected error.
+- Support parameterized passwords, usernames, roles and databases in several security commands:
+
+        
+        * CREATE/DROP USER/ROLE
+        * ALTER USER
+        * ALTER CURRENT USER
+        * GRANT/REVOKE role to user
+        * CREATE/DROP/START/STOP/SHOW database
+        * GRANT/DENY/REVOKE privileges (database and role names)
+        * SHOW USER/ROLE PRIVILEGES
+        
+    This work also enables query caching for system queries, and parameter support is moved to the runtime.
+- Added support for granting database management privileges: - `CREATE DATABASE`, `DROP DATABASE` and `DATABASE MANAGEMENT`
+- Fix so that SHOW DATABASES only show databases that the current user has access privilege on.
+- Parsing or compilation related errors are now also logged in the query log.
+- Added support for granting all dbms privileges privilege: - ALL [[DBMS] PRIVILEGES] ON DBMS. This is a compound privilege for role, user, database and privilege management.
+- Change plan descriptions for index plans.
+
+    
+    | From                                                    | To |
+    | --                                                      | -- |
+    | :Place(location) WHERE distance(_,point(x,y,crs)) <= 10 | p:User(age) WHERE distance(age, point(1, 2, cartesian)) <= 10 |
+    | :Person(age) > 10 AND :Person(age) < 12                 | p:User(age) WHERE 10 < age < 100 |
+    | :User(name STARTS WITH "Foo")                           | p:User(name) WHERE name STARTS WITH "foo" |
+    | :User(name ENDS WITH "Foo")                             | p:User(name) WHERE name ENDS WITH "foo" |
+    | :User(name CONTAINS "Foo")                              | p:User(name) WHERE name CONTAINS "foo" |
+    | :User(name)                                             | p:User(name) WHERE name = 10 |
+    | :User(name)                                             | UNIQUE p:User(name) WHERE name = 10 |
+    | :User(name)                                             | p:User(name) WHERE exists(name) |
+    | :User(name,surname)                                     | UNIQUE p:User(name, surname) WHERE name = "Anton" AND surname = "Persson" |
+    
+    For composite index seeks, change plan description name.
+    Having information about the type of index seek for composite index seeks in the name is now redundant.
+    Thus, it is removed.
+    
+    For example `NodeIndexSeek(equality,range,exists)` becomes simply `NodeIndexSeek`.
+- All users can review their own privileges via `SHOW USER PRIVILEGES`. It is a syntactically shorter version of `SHOW USER username PRIVILEGES` but works the same way for the logged-in user.
+- Fixes $12433, when combining OPTIONAL MATCH, aggregation and map-projection, in some scenarios we
+
+    failed with: Can't coerce NO_VALUE to Map.
+- Fix bug with `exists` and dynamic map lookup
+- 4.1 Support WHERE, YIELD and ORDER BY in Administration Commands
+- Fixed a bug that would result in `org.neo4j.driver.exceptions.DatabaseException: org.neo4j.cypher.internal.physicalplanning.ast.NullCheckReference`.
+- Add more fine grained privileges for ALTER USER
+- The `builtIn` column of the output of `SHOW ROLES ` administration command has been removed. Since all roles can be modified, dropped and recreated this column was misleading.
+- Added support for multiple graphs and databases as a comma separated list in administration commands e.g. `GRANT TRAVERSE ON GRAPH[S] foo, bar TO role` and `DENY CREATE INDEX ON DATABASE db1, db2, db3 TO role`
+- In the output of `EXPLAIN`: 
+
+    - Added Details column for operator specific information. Moved Arguments from other column to Details column. 
+    - Removed Variables column.
+- This adds the ability to force replanning at convenient times by writing `CYPHER replan=force ...`
+
+    or to skip replanning if a plan exists, even if it has become stale, by wriiting `CYPHER replan=skip ...`.
+- Enable the setting for tracking the amount of allocated memory by query executions by default (`dbms.track_query_allocation=true`), and in the query log, enable logging of allocated bytes (`dbms.logs.query.allocation_logging_enabled=true`) and which runtime was used to execute a query (`dbms.logs.query.runtime_logging_enabled=true`). 
+
+    
+    Some benchmark builds:
+    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalMicroBenchmarks/7533866?
+    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalLdbcBenchmarks/7523858?
+    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalLdbcBenchmarks/7523857?
+    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalBatchMacroBenchmarks/7523853?
+    
+    Some benchmark results:
+    http://benchmarking.neohq.net/?tab=compareVersions&benchmarkGroup=ldbc%2520%253A%2520LdbcSnbInteractive-Read&neo4jVersion=4.1.0&neo4jVersion=henriknyman%25204.1-enable-cypher-memory-tracking%2520henriknyman
+- Add limited ALTER USER to community
+- Make joinSolverStep generate joins when goal is compacted
+- Support fine grained writes security for SET PROPERTY
+- Index-backed order by on queries that use parameters with floating-point values has been disabled and reverted to its 4.0 state. Any other parameter value type can still use index-backed order by
+- Repeating a relationship in a pattern expression or pattern expression will now generate a warning. Example query: `MATCH ()-[r]-() RETURN size( ()-[r]-()-[r]-() )`.
+- Added support for granting all graph privileges: - `ALL [[GRAPH] PRIVILEGES] ON GRAPH ...` . This is a compound privilege for the traverse, read and write privileges.
+- 4.1 merge privilege
+- Remove the optional ELEMENTS * part from WRITE command.
+- Fix error with negative ids when using `CALL dbms.killQuery`
+- Fix bug in cardinality calculation where the presence of unrelated arguments could cause the planner to pick a LabelScan instead of an Argument operator.
+- Cypher-shell version 4.1.0
+
+### Packaging
+
+- Added APOC to neo4j packages under the folder /var/lib/neo4j/labs.
+
+### Security
+
+- Adds reserved role `PUBLIC`. Privileges granted to this role will be added to all users.
+
+### Causal Clustering
+
+- During store copy leader will be determined not only form Raft but as backup also from Discovery
+- explicit attempts to start, stop, and drop individual databases will now be retried in spite of earlier failures to alter the state of that database.
+
+    
+    In 4.0 an operator's ability to handle the failure of a single database is minimal, often requiring invasive fixes such as a full backup/drop/recreate cycle, or even restarting an instance.
+    
+    This is due, in part, to the system not providing users with the ability to retry failed operations, even if they believe the error to have been fixed, or otherwise transient.
+    
+    This PR adds the ability to retry commands by introducing a `last_updated` field in `Database` and `DeletedDatabase` nodes in the system database. These fields are updated **whenever** a `CREATE`,`START`,`STOP` or `DROP` command is executed against a database, regardless of whether that command will have no effect on the node's `state` field.
+    
+    The addition of this extra field means that our `SystemGraphDbmsOperator` can detect when a command is retried, by observing the transaction state. I.e. if transaction state only contains the setting of the `last_update` property for a given database, then the operator has retried putting the database in it's current state.
+    
+    Each instance is then able to check if that database is failed on itself. If it *is*, then the reconciler will retry the transitions in question and, if they succeed, dropped the failed status. 
+    
+    -------------------------------------
+    
+    An outline of current supported multi-db error-handling and the changes we plan to make in 4.1 can be found [here](https://docs.google.com/spreadsheets/d/1B49l0jqLTHmPgxmSXECFHm-ElS3OKU_wxGdE0hb5uN4/edit#gid=0).
+- Exposing time elapsed since last leader message received as a metric.
+- Allow setting global parallelism for raft components. Batching outbound raft messages, applying raft messages and raft timeout can now be globally controlled through config.
+- When a core member in a neo4j causal cluster is shut down it will attempt to transfer any database leaderships that it has to other core members as part of the shutdown process. Although it is not guaranteed to succeed every time in general it should result in the leadership transferring more quickly than it would without this attempt.
+- Prevent restore of a database if it already is bound to a cluster
+- If no leader is found at startup, an election will be held immediately, which accelerates the startup of the cluster.
+
+    
+    The `causal_clustering.leader_election_timeout` is replaced with 4 new settings:
+    * `causal_clustering.leader_failure_detection_window` (default is `20s-23s`): The time window within which the loss of the leader is detected and the first re-election attempt is held.
+    * `causal_clustering.election_failure_detection_window` (default is `3s-6s`): The rate at which leader elections happen. Note that due to election conflicts it might take several attempts to find a leader.  
+    * `causal_clustering.log_shipping_retry_timeout` (default is `5s`): Retry time for log shipping to followers after a stall
+    * `causal_clustering.join_catch_up_max_lag` (default is `10s`): Maximum amount of lag accepted for a new follower during its attempt to update its data to match the rest of the cluster
+    
+    If the deprecated setting `causal_clustering.leader_election_timeout` is still present the value of `causal_clustering.leader_failure_detection_window` will be derived from it, but only if it not set too.
+    
+    The `*_failure_detection_window` settings are duration ranges, defined as two non-negative durations with a `-` between them. For example the range "between 5 seconds and 10 seconds" would be expressed as "`5s-10s`". The first duration cannot be longer than the second one. The window should be significantly larger than typical communication delays to make conflicts unlikely.
+
+### Metrics
+
+- Introducing a new global metric (same level as Bolt Server, JVM and Netty Server metrics) about the number of database operations in the instance. Six counters are exposed:
+
+    * Number of database creations: `neo4j.db.operation.count.create`.
+    * Number of database starts: `neo4j.db.operation.count.start`.
+    * Number of database stops: `neo4j.db.operation.count.stop`.
+    * Number of database drops: `neo4j.db.operation.count.drop`.
+    * Number of failed operations: `neo4j.db.operation.count.failed`. For each database it counts only once. So if more operation (same or different) fail on the same database this counter will increase only once.
+    * Number of recovered operations: `neo4j.db.operation.count.recovered`. This counter increases once the database leaves the failed state.
+    
+    From the numbers above it is possible to calculate, how many databases are started, stopped or in a failed state on a DBMS instance.
+
+### Browser
+
+- Add URL param support for populating editor with Cypher and parameters
+- Use GraphQL version of Relate-API when available (in Neo4j Desktop)
+- Enable database switching with `:use xx` in multi-statement command
+- Fix errors in community edition
+- Make neo4j-browser compatible with future versions of Neo4j
+- Only show each database once in :dbs output
+- Check if db exists before switching to it, throw if not
+- Format node/relationship counts in sidebar, inspector and legend
+- Update neo4j-driver to 4.0.0
+- Suggest strong passwords in change-password frame
+- Prefer `bolt_routing` URL from discovery if it exists
+- Update SchemaFrame styling
+- User feedback running system commands
+- Fix versioned links to external docs
+- Query plans view expanded by default
+- Update neo4j-driver to 4.0.1
+- Fix bug where `NaN` was displayed as `null` in result view
+- Add new Cypher syntax to `:help cypher`
+- Fixes viz bug when expand -> dismiss -> expand nodes.
+- Fix `:param` when returning an implicit object with newlines
+- Fix indexes not showing on 4.0 with the `:schema` command
+- Allow database names to be escaped with back ticks with the `:use` command
+- Use best practices driver transaction functions by default
+- Fix HTML rendering issues on query results
+- Correct tab order in change password form
+- Add `:help auto` + link to it from relevant errors and docs
+- Make node 12 the default (using .nvmrc file) build env
+- Fix re-run for Cypher queries to target original DB
+- Fix reacting to deep links when in Neo4j Desktop environment
+- Fix scroll to top bug when a frame was deleted
+- Auto-run `:play` commands when sent with URL params (deep-link)
+- Reuse `:help` and `:play` frames by building frame stacks from internal link clicks
+- Style start frame to look better in different resolutions
+- Fix initial load behavior when opened in Neo4j Desktop without an active db.
+- Enable multi statement mode in editor by default
+- Add a more performant result table
+- Use new plan field ‘Details’ to plan visualization (for Neo4j versions where it exists)
+- Fix so browser doesn't execute meta query on system db
+- More reliable connection status check
+- Support new bolt schemes
+- Add sidebar links to browser release, changelog, and developer pages
+- Fix reading `username` from connectURL param
+- Fix auth scheme error from driver when auth is disabled + reflect auth status on `:server connect` frame
+
+    
+    + also fix issue where usernames didn't clear when server switch auth mode during browser session (without reload)
+- Add re-run button to all frame types
+- Fix sending tx metadata with each query
+- Fix only executing relevant background queries (auth, cluster)
+- Add memory allocation to plan output if provided by Neo4j
+- Fix displaying large integers in new table correctly
+
+    
+    + add tests
+    
+    <img width="696" alt="Screenshot 2020-06-09 16 12 58" src="https://user-images.githubusercontent.com/570998/84161583-b7cd5380-aa6f-11ea-92a0-cbfcb0631217.png">
+- Fix reading server configuration with the `PUBLIC` user role
+
+### Cypher Shell
+
+- Fix issue with connecting to system db with auth disabled.
+- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
+- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+
+### Docker
+
+- Replaced curl with wget in the entrypoint
+- Add NEO4JLABS_PLUGINS  support for neosemantics (n10s) 
+- removed docker specific configuration overrides incompatible with windows networking
+- explicitly set neo4j uid and gid to 7474 in Docker
+
+### Misc
+
+- By default maven will now use scalac rather than zinc to compile scala code.
+- Fix transaction handling of Neo4jJsonCodec in HTTP endpoint.
+- Log ClusterId and MemberId in neo4j.log on cluster bootstrap
+
+## 4.1.0-alpha01
+
+
+### Kernel
+
+- Fix race between index drop and checkpoint
+- Indexes, constraints and schema patterns have more thorough descriptions in logs, exceptions and schema related procedures, example: `(:Label {property})` for a node schema or `-[:rel_type {property}]-` for relationship schema. Indexes and constraints: `Index( id=1, name='My index', type='UNIQUE BTREE', schema=(:Person {name,surname}), indexProvider='native-btree-1.0' )` and `Constraint( id=2, name='My constraint', type='UNIQUENESS', schema=(:Person {name, surname}), ownedIndex=1 )`.
