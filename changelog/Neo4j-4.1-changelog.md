@@ -250,12 +250,6 @@
 - When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
 - This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
 
-### Docker
-
-- Replaced curl with wget in the entrypoint
-- Add NEO4JLABS_PLUGINS  support for neosemantics (n10s) 
-- removed docker specific configuration overrides incompatible with windows networking
-
 ### Misc
 
 - By default maven will now use scalac rather than zinc to compile scala code.
