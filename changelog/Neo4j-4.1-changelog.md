@@ -255,7 +255,6 @@
 - Replaced curl with wget in the entrypoint
 - Add NEO4JLABS_PLUGINS  support for neosemantics (n10s) 
 - removed docker specific configuration overrides incompatible with windows networking
-- explicitly set neo4j uid and gid to 7474 in Docker
 
 ### Misc
 
