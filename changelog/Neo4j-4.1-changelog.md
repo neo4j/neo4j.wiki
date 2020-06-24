@@ -52,9 +52,6 @@
 - Parameter value types are now better recognized for the use of index-backed order by. This enables more queries to make use of this.
 
     Whenever parameters are involved we can now give better error messages if types don't work together. This also already happens now at compile time.
-- Adds the ability to have system commands executed during the first initialization of the enterprise security graph.
-
-    If the setting `dbms.init_file` is set, a file of that name will be looked for in the `scripts` folder, and all Cypher commands in that file will be run against the `system` database. Only commands that are normally allowed for the system database will work. If the file does not exist, or there are errors or failures running the commands, the startup of the system database will fail, and server startup will be terminated. All commands are logged to the security.log file.
 - Refined the security graph schema to be more consistent with the actual Cypher administrative commands that can be used to generate the schema. This includes support for a wider range of compound privileges, and the removal of some privileges that only existed to support Neo4j 3.x level built-in roles, like the `schema` privilege. In the new schema, the structure reflects the actual command executed, and not the sub-privileges implied. This also means that it is no longer possible to revoke sub-privileges using compound commands, but revoke commands need to match the original grant or deny commands more closely. Specifically:
 
     - Compound database and MATCH privileges are now stored as compounds and not split into sub-privileges
@@ -64,9 +61,7 @@
     - `schema` privilege is broken up into `index` and `constraint` privileges (could no longer be revoked since revoking all did not revoke it and there is no syntax for it)
     - Removed check for not allowing revoking a sub-privilege if compound existed making all REVOKE idempotent
 - Enhanced the support for reading credentials from Neo4j 3.x style auth files to also support the format that is used in the system graph.
-- Fix bug where the wrong results could be returned in pipelined
-
-    runtime whenever a filter came after a distinct.
+- Fix bug where the wrong results could be returned in pipelined runtime whenever a filter came after a distinct.
 - Fixed bug in compiled expressions where a null path from an OPTIONAL MATCH inserted into nested functions lead to an unexpected error.
 - Support parameterized passwords, usernames, roles and databases in several security commands:
 
