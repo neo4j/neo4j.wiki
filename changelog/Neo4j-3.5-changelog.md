@@ -1,6 +1,9 @@
 
 ## 3.5.20
 
+### Cypher-shell version
+
+- 1.1.13
 
 ### Kernel
 
