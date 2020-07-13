@@ -82,10 +82,6 @@
 - When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
 - This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
 
-### Misc
-
-- Cypher-shell version 4.1.1
-
 ## 4.1.0
 
 
