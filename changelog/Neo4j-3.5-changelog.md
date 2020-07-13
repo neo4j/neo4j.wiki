@@ -16,7 +16,7 @@
 
 ### Docker
 
-- explicitly set neo4j uid and gid to 7474 in Docker
+- Explicitly set neo4j uid and gid to 7474 in Docker
 
 ## 3.5.19
 
