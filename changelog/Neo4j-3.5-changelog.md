@@ -1,14 +1,12 @@
 
 ## 3.5.20
 
-### Cypher-shell version
-
-- 1.1.13
 
 ### Kernel
 
 - Fix a bug where deleting a relationship would not remove its entry from any relevant full-text index on relationships such relationships.
 - Fix a bug where space would not be reclaimed by label scan store when removing many nodes or labels, causing the label scan store to grow indefinitely on workloads that would continuously create and delete large portions of the graph.
+- Threadpool race fix 3.5
 
 ### Cypher
 
@@ -16,7 +14,7 @@
 
 ### Docker
 
-- Explicitly set neo4j uid and gid to 7474 in Docker
+- explicitly set neo4j uid and gid to 7474 in Docker
 
 ## 3.5.19
 
