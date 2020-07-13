@@ -1,9 +1,89 @@
 
+## 4.1.1
+
+
+### Kernel
+
+- Fixes issue where created indexes would stop being resampled after restart
+- Fix a bug where deleting a relationship would not remove its entry from any relevant full-text index on relationships such relationships.
+
+### Cypher
+
+- Fixes a bug where, in embedded, getting the PROFILE of a query before it was executed completely was mistakenly allowed.
+- Fix a bug where queries with Aggregations and `RETURN *` could hang forever during planning.
+- Fix extremely slow query compilation for large queries using runtime=pipelined. This would manifest as some large queries taking extremely long to run even using `EXPLAIN`, while running the same query using `runtime=slotted` would execute normally.
+- Fix a bug where pattern comprehension and predicates evaluating to null could lead to the wrong result.
+- ALL ON DBMS grants execution of @admin procedures
+- Fixed a bug where map projection inside a list or pattern comprehension would fail with `Unknown variable` error.
+
+### Browser
+
+- Add URL param support for populating editor with Cypher and parameters
+- Use GraphQL version of Relate-API when available (in Neo4j Desktop)
+- Format node/relationship counts in sidebar, inspector and legend
+- Suggest strong passwords in change-password frame
+- Prefer `bolt_routing` URL from discovery if it exists
+- Update SchemaFrame styling
+- User feedback running system commands
+- Fix versioned links to external docs
+- Query plans view expanded by default
+- Update neo4j-driver to 4.0.1
+- Fix bug where `NaN` was displayed as `null` in result view
+- Add new Cypher syntax to `:help cypher`
+- Fixes viz bug when expand -> dismiss -> expand nodes.
+- Fix `:param` when returning an implicit object with newlines
+- Fix indexes not showing on 4.0 with the `:schema` command
+- Allow database names to be escaped with back ticks with the `:use` command
+- Use best practices driver transaction functions by default
+- Fix HTML rendering issues on query results
+- Correct tab order in change password form
+- Add `:help auto` + link to it from relevant errors and docs
+- Make node 12 the default (using .nvmrc file) build env
+- Fix re-run for Cypher queries to target original DB
+- Fix reacting to deep links when in Neo4j Desktop environment
+- Fix scroll to top bug when a frame was deleted
+- Auto-run `:play` commands when sent with URL params (deep-link)
+- Reuse `:help` and `:play` frames by building frame stacks from internal link clicks
+- Style start frame to look better in different resolutions
+- Fix initial load behavior when opened in Neo4j Desktop without an active db.
+- Enable multi statement mode in editor by default
+- Add a more performant result table
+- Use new plan field ‘Details’ to plan visualization (for Neo4j versions where it exists)
+- Fix so browser doesn't execute meta query on system db
+- More reliable connection status check
+- Support new bolt schemes
+- Add sidebar links to browser release, changelog, and developer pages
+- Fix reading `username` from connectURL param
+- Fix auth scheme error from driver when auth is disabled + reflect auth status on `:server connect` frame
+- Add re-run button to all frame types
+- Mdx guide support
+- Fix sending tx metadata with each query
+- Fix only executing relevant background queries (auth, cluster)
+- Add memory allocation to plan output if provided by Neo4j
+- Fix displaying large integers in new table correctly
+- Fix reading server configuration with the `PUBLIC` user role
+- Update the UI color schemes (dark, light, contrast)
+
+    
+    Example:
+    
+    <img width="1578" alt="Screenshot 2020-06-23 14 37 52" src="https://user-images.githubusercontent.com/570998/85404406-2c6bbc00-b55f-11ea-8903-04ac37fff07c.png">
+- Vertical align result table cell values at row top
+- Upgrade neo4j-driver to 4.1.0
+- Fix integer rendering in table recursively + JSON export
+
+### Cypher Shell
+
+- Fix issue with connecting to system db with auth disabled.
+- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
+- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+
+### Misc
+
+- Cypher-shell version 4.1.1
+
 ## 4.1.0
 
-### Cypher-shell version
-
-- 4.1.0
 
 ### Kernel
 
@@ -34,8 +114,6 @@
      number of allocations.
 - Add "details" field to `db.constraints` procedure.
 - Fixes a rare issue where index statistics data could temporarily be observed as being zeros
-- Fix race between index drop and checkpoint
-- Indexes, constraints and schema patterns have more thorough descriptions in logs, exceptions and schema related procedures, example: `(:Label {property})` for a node schema or `-[:rel_type {property}]-` for relationship schema. Indexes and constraints: `Index( id=1, name='My index', type='UNIQUE BTREE', schema=(:Person {name,surname}), indexProvider='native-btree-1.0' )` and `Constraint( id=2, name='My constraint', type='UNIQUENESS', schema=(:Person {name, surname}), ownedIndex=1 )`.
 
 ### Cypher
 
@@ -61,7 +139,9 @@
     - `schema` privilege is broken up into `index` and `constraint` privileges (could no longer be revoked since revoking all did not revoke it and there is no syntax for it)
     - Removed check for not allowing revoking a sub-privilege if compound existed making all REVOKE idempotent
 - Enhanced the support for reading credentials from Neo4j 3.x style auth files to also support the format that is used in the system graph.
-- Fix bug where the wrong results could be returned in pipelined runtime whenever a filter came after a distinct.
+- Fix bug where the wrong results could be returned in pipelined
+
+    runtime whenever a filter came after a distinct.
 - Fixed bug in compiled expressions where a null path from an OPTIONAL MATCH inserted into nested functions lead to an unexpected error.
 - Support parameterized passwords, usernames, roles and databases in several security commands:
 
@@ -119,6 +199,14 @@
 - Enable the setting for tracking the amount of allocated memory by query executions by default (`dbms.track_query_allocation=true`), and in the query log, enable logging of allocated bytes (`dbms.logs.query.allocation_logging_enabled=true`) and which runtime was used to execute a query (`dbms.logs.query.runtime_logging_enabled=true`). 
 
     
+    Some benchmark builds:
+    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalMicroBenchmarks/7533866?
+    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalLdbcBenchmarks/7523858?
+    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalLdbcBenchmarks/7523857?
+    https://live.neo4j-build.io/buildConfiguration/Tools_Benchmarks_PersonalBatchMacroBenchmarks/7523853?
+    
+    Some benchmark results:
+    http://benchmarking.neohq.net/?tab=compareVersions&benchmarkGroup=ldbc%2520%253A%2520LdbcSnbInteractive-Read&neo4jVersion=4.1.0&neo4jVersion=henriknyman%25204.1-enable-cypher-memory-tracking%2520henriknyman
 - Add limited ALTER USER to community
 - Make joinSolverStep generate joins when goal is compacted
 - Support fine grained writes security for SET PROPERTY
@@ -130,6 +218,7 @@
 - Fix error with negative ids when using `CALL dbms.killQuery`
 - Fix bug in cardinality calculation where the presence of unrelated arguments could cause the planner to pick a LabelScan instead of an Argument operator.
 - Cypher-shell version 4.1.0
+- Fix a setup issue for user with denies
 
 ### Packaging
 
@@ -157,6 +246,7 @@
     
     -------------------------------------
     
+    An outline of current supported multi-db error-handling and the changes we plan to make in 4.1 can be found [here](https://docs.google.com/spreadsheets/d/1B49l0jqLTHmPgxmSXECFHm-ElS3OKU_wxGdE0hb5uN4/edit#gid=0).
 - Exposing time elapsed since last leader message received as a metric.
 - Allow setting global parallelism for raft components. Batching outbound raft messages, applying raft messages and raft timeout can now be globally controlled through config.
 - When a core member in a neo4j causal cluster is shut down it will attempt to transfer any database leaderships that it has to other core members as part of the shutdown process. Although it is not guaranteed to succeed every time in general it should result in the leadership transferring more quickly than it would without this attempt.
@@ -189,61 +279,19 @@
 
 ### Browser
 
-- Add URL param support for populating editor with Cypher and parameters
-- Use GraphQL version of Relate-API when available (in Neo4j Desktop)
 - Enable database switching with `:use xx` in multi-statement command
 - Fix errors in community edition
 - Make neo4j-browser compatible with future versions of Neo4j
 - Only show each database once in :dbs output
 - Check if db exists before switching to it, throw if not
-- Format node/relationship counts in sidebar, inspector and legend
 - Update neo4j-driver to 4.0.0
-- Suggest strong passwords in change-password frame
-- Prefer `bolt_routing` URL from discovery if it exists
-- Update SchemaFrame styling
-- User feedback running system commands
-- Fix versioned links to external docs
-- Query plans view expanded by default
-- Update neo4j-driver to 4.0.1
-- Fix bug where `NaN` was displayed as `null` in result view
-- Add new Cypher syntax to `:help cypher`
-- Fixes viz bug when expand -> dismiss -> expand nodes.
-- Fix `:param` when returning an implicit object with newlines
-- Fix indexes not showing on 4.0 with the `:schema` command
-- Allow database names to be escaped with back ticks with the `:use` command
-- Use best practices driver transaction functions by default
-- Fix HTML rendering issues on query results
-- Correct tab order in change password form
-- Add `:help auto` + link to it from relevant errors and docs
-- Make node 12 the default (using .nvmrc file) build env
-- Fix re-run for Cypher queries to target original DB
-- Fix reacting to deep links when in Neo4j Desktop environment
-- Fix scroll to top bug when a frame was deleted
-- Auto-run `:play` commands when sent with URL params (deep-link)
-- Reuse `:help` and `:play` frames by building frame stacks from internal link clicks
-- Style start frame to look better in different resolutions
-- Fix initial load behavior when opened in Neo4j Desktop without an active db.
-- Enable multi statement mode in editor by default
-- Add a more performant result table
-- Use new plan field ‘Details’ to plan visualization (for Neo4j versions where it exists)
-- Fix so browser doesn't execute meta query on system db
-- More reliable connection status check
-- Support new bolt schemes
-- Add sidebar links to browser release, changelog, and developer pages
-- Fix reading `username` from connectURL param
-- Fix auth scheme error from driver when auth is disabled + reflect auth status on `:server connect` frame
-- Add re-run button to all frame types
-- Fix sending tx metadata with each query
-- Fix only executing relevant background queries (auth, cluster)
-- Add memory allocation to plan output if provided by Neo4j
-- Fix displaying large integers in new table correctly
-- Fix reading server configuration with the `PUBLIC` user role
 
-### Cypher Shell
+### Docker
 
-- Fix issue with connecting to system db with auth disabled.
-- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
-- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+- Replaced curl with wget in the entrypoint
+- Add NEO4JLABS_PLUGINS  support for neosemantics (n10s) 
+- removed docker specific configuration overrides incompatible with windows networking
+- explicitly set neo4j uid and gid to 7474 in Docker
 
 ### Misc
 
@@ -251,4 +299,10 @@
 - Fix transaction handling of Neo4jJsonCodec in HTTP endpoint.
 - Log ClusterId and MemberId in neo4j.log on cluster bootstrap
 
+## 4.1.0-alpha01
 
+
+### Kernel
+
+- Fix race between index drop and checkpoint
+- Indexes, constraints and schema patterns have more thorough descriptions in logs, exceptions and schema related procedures, example: `(:Label {property})` for a node schema or `-[:rel_type {property}]-` for relationship schema. Indexes and constraints: `Index( id=1, name='My index', type='UNIQUE BTREE', schema=(:Person {name,surname}), indexProvider='native-btree-1.0' )` and `Constraint( id=2, name='My constraint', type='UNIQUENESS', schema=(:Person {name, surname}), ownedIndex=1 )`.
