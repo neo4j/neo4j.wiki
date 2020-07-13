@@ -1,4 +1,20 @@
 
+## 3.5.20
+
+
+### Kernel
+
+- Fix a bug where deleting a relationship would not remove its entry from any relevant full-text index on relationships such relationships.
+- Fix a bug where space would not be reclaimed by label scan store when removing many nodes or labels, causing the label scan store to grow indefinitely on workloads that would continuously create and delete large portions of the graph.
+
+### Cypher
+
+-  Fix RollupApply bug
+
+### Docker
+
+- explicitly set neo4j uid and gid to 7474 in Docker
+
 ## 3.5.19
 
 
@@ -11,10 +27,6 @@
 ### Cypher
 
 - Planner bugfix to avoid cases where the planner gives up without considering all possible plans
-
-### Cypher-shell version
-
-- 1.1.13
 
 ## 3.5.18
 
