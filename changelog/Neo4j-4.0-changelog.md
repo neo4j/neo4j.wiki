@@ -1,9 +1,43 @@
 
+## 4.0.7
+
+
+### Kernel
+
+- Fix a bug where deleting a relationship would not remove its entry from any relevant full-text index on relationships such relationships.
+- Fixes issue populating ID files during migration
+
+### Cypher
+
+- Fix extremely slow query compilation for large queries using runtime=pipelined. This would manifest as some large queries taking extremely long to run even using `EXPLAIN`, while running the same query using `runtime=slotted` would execute normally.
+- Fix a bug where pattern comprehension and predicates evaluating to null could lead to the wrong result.
+- Fixed a bug where map projection inside a list or pattern comprehension would fail with `Unknown variable` error.
+- Cypher-shell version 4.0.5
+
+### Browser
+
+- Mdx guide support
+- Fix reading server configuration with the `PUBLIC` user role
+- Update the UI color schemes (dark, light, contrast)
+
+    
+    Example:
+    
+    <img width="1578" alt="Screenshot 2020-06-23 14 37 52" src="https://user-images.githubusercontent.com/570998/85404406-2c6bbc00-b55f-11ea-8903-04ac37fff07c.png">
+- Vertical align result table cell values at row top
+- Upgrade neo4j-driver to 4.1.0
+- Fix integer rendering in table recursively + JSON export
+
+### Cypher Shell
+
+- Fixes a bug where connecting to a fabric database would only work after first connecting to the system database.
+
+### Docker
+
+- explicitly set neo4j uid and gid to 7474 in Docker
+
 ## 4.0.6
 
-### Cypher-shell version
-
-- 4.0.4
 
 ### Kernel
 
@@ -25,20 +59,11 @@
 - Add sidebar links to browser release, changelog, and developer pages
 - Fix reading `username` from connectURL param
 - Fix auth scheme error from driver when auth is disabled + reflect auth status on `:server connect` frame
-
-    
-    + also fix issue where usernames didn't clear when server switch auth mode during browser session (without reload)
 - Add re-run button to all frame types
 - Fix sending tx metadata with each query
 - Fix only executing relevant background queries (auth, cluster)
 - Add memory allocation to plan output if provided by Neo4j
 - Fix displaying large integers in new table correctly
-
-    
-    + add tests
-    
-    <img width="696" alt="Screenshot 2020-06-09 16 12 58" src="https://user-images.githubusercontent.com/570998/84161583-b7cd5380-aa6f-11ea-92a0-cbfcb0631217.png">
-- Fix reading server configuration with the `PUBLIC` user role
 
 ## 4.0.5
 
