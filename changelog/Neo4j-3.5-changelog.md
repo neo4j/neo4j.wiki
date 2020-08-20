@@ -1,9 +1,23 @@
 
+## 3.5.21
+
+
+### Kernel
+
+-  Make failed indexes restartable again
+- Fixed bug where args provided to neo4j-admin commands could not have spaces on windows
+
+### Cypher
+
+- Update Apache Shiro version to 1.5.3
+- Fix bug when combining * and a map projection in the same projection, e.g. WITH , s {.}...
+- 3.5 planner cardinality fix for OPTIONAL MATCH under APPLY
+- Fix bug with multiple ANYs in WHERE clause fail to match
+- Fixed a bug where using `node:Label` check on a node returned from a procedure would result in a planner error.
+- Retain solved hints from the right-hand side of a union.
+
 ## 3.5.20
 
-### Cypher-shell version
-
-- 1.1.13
 
 ### Kernel
 
