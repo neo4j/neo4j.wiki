@@ -1,9 +1,39 @@
 
+## 4.0.8
+
+
+### Kernel
+
+- Make failed indexes restartable again
+- Fix bug where indexes and constraint might be incorrectly migrated when upgrading from standard to high_limit format.
+- Fixes an ID allocation issue when importing a large amount of relationships so that double-record-unit allocation got enabled. This could result in some relationships getting one of their record units overwritten
+- Don't fail SslPolicy creation if there are dotfiles present in the certificate directories
+- Fix bug with potential wrong order for queries with "ORDER BY"
+
+    that use an index in the presence of concurrent inserts into that index.
+- Improve error message when index key size limit is violated during index population, include entity id index description.
+
+### Cypher
+
+- Fix bugs in planning (NOT) EXISTS subqueries within different horizons
+- Fix [issue](https://github.com/neo4j/neo4j/issues/12543) where an error was thrown during planning for some complex `COLLECT/UNWIND` queries.
+- Fix bug when combining * and a map projection in the same projection, e.g. WITH *, s {.*}...
+- Update Apache Shiro to 1.5.3
+- 4.0 planner cardinality fix for OPTIONAL MATCH under APPLY
+- Fix bug which could end up in Can't coerce NO_VALUE to Path errors being thrown
+
+    when using user-defined functions.
+- Fixed a bug where using `node:Label` check on a node returned from a procedure would result in a planner error.
+- When running Cypher queries with PROFILE, the amount of rows for operator would be wrong in certain cases if the pipelined runtime is used to execute a query. This has been fixed.
+- Retain solved hints from the right-hand side of a union.
+- Prevent excess memory usage in OrLeafPlanner with many ORs
+- Accept dots in database names
+
+### Misc
+
+- expose and document the causal_clustering.cluster_binding_timeout setting
+
 ## 4.0.7
-
-### Cypher-shell version
-
-- 4.0.5
 
 
 ### Kernel
