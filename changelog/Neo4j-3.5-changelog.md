@@ -1,9 +1,26 @@
 
+## 3.5.22
+
+
+### Kernel
+
+- Improve error message when index key size limit is violated during index population, include entity id index description.
+- BatchInserter builds counts once
+- Fix bug with potential wrong order for queries with "ORDER BY"
+
+    that use an index in the presence of concurrent inserts into that index.
+
+### Cypher
+
+- Fix issue where queries like `WITH *, count(a) AS c ORDER BY c RETURN a` were failing with `no variable a in scope`.
+- Upgrade the dependencies of SLF4j and Shiro to latest stable versions in order to mitigate security vulnerabilities.
+
+### Misc
+
+- expose and document the `causal_clustering.cluster_binding_timeout` setting
+
 ## 3.5.21
 
-### Cypher-shell version
-
-- 1.1.13
 
 ### Kernel
 
