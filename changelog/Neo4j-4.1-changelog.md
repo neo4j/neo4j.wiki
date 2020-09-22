@@ -1,9 +1,79 @@
 
+## 4.1.2
+
+
+### Kernel
+
+- Improved log messages when creating constraints. They now include a real description of the constraint being created.
+- Fail to start a database with present transaction logs and absent database files.
+- Fixes issue populating ID files during migration
+- Make failed indexes restartable again
+- Fix bug where indexes and constraint might be incorrectly migrated when upgrading from standard to high_limit format.
+- Fix bug with potential wrong order for queries with "ORDER BY"
+
+    that use an index in the presence of concurrent inserts into that index.
+- Fixes an ID allocation issue when importing a large amount of relationships so that double-record-unit allocation got enabled. This could result in some relationships getting one of their record units overwritten
+- Improve error message when index key size limit is violated, include entity id index description.
+
+### Cypher
+
+- Fix a bug in the code generation for pipelined runtime, that under certain rare plans could cause that not all the necessary variables in a row were copied between pipelines, leading to null pointer exceptions or unexpected results.
+- Fix bug with multiple ANYs in WHERE clause fail to match
+- Fix bug when combining `*` and a map projection in the same projection, e.g. `WITH *, s {.*}...`
+- Fix an `Implementation is missing error`.
+- Fixes a bug with composite index seeks in the pipelined runtime
+
+    where a query like
+    `MATCH (a) WITH DISTINCT a MATCH (:N { a: 'a', b: 'b' })`
+    would fail with a `ClassCastException`.
+- 4.1 planner cardinality fix for OPTIONAL MATCH under APPLY
+- Fix [issue](https://github.com/neo4j/neo4j/issues/12543) where an error was thrown during planning for some complex `COLLECT/UNWIND` queries.
+- Fix bug which could end up in `Can't coerce `NO_VALUE` to Path` errors being thrown
+
+     when using user-defined functions.
+- Fixed a bug where using `node:Label` check on a node returned from a procedure would result in a planner error.
+- When running Cypher queries with `PROFILE`, the amount of rows for operator would be wrong in certain cases if the `pipelined` runtime is used to execute a query. This has been fixed.
+- This fixes an ArrayIndexOutOfBoundsException for queries
+
+    like "RETURN exists(...)" where an in index is used in the pipelined runtime.
+- Retain solved hints from the right-hand side of a union.
+- Prevent excess memory usage in OrLeafPlanner with many ORs
+- Fix bugs in planning (NOT) EXISTS subqueries within different horizons
+- Accept dots in database names
+- Fixed a bug where aggregation followed by a map projection would cause a query to hang or fail with `There was a cycle in names` error.
+- Fix a performance regression when using `IN` on large lists.
+- Upgrade the dependencies of SLF4j and Shiro to latest stable versions in order to mitigate security vulnerabilities.
+- Fix issue where queries like WITH *, count(a) AS c ORDER BY c RETURN a were failing with no variable a in scope.
+- Fix bug with `NullPointerException` when reading properties
+
+    from a non-existent relationship.
+
+### Browser
+
+- Update change password form to avoid overlap with password manager icons
+- Fix comment issue in multi statement commands
+- Update UX on :style usage
+- Fix text position in GraphComponent for rtl languages
+- Improve editor view sizes (single-line, card view and fullscreen)
+- Add multi statement query warning when multi statement is disabled
+- Make editor a frame that has control buttons
+- Add new keyboard shortcut to toggle editor full-screen
+- Fix fullscreen issue in safari
+- Recognize new Neo4j Aura editions
+- Re-add esc as shortcut
+- Clear resets favorite
+
+### Cypher Shell
+
+- Fix issue with connecting to system db with auth disabled.
+- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
+- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+
+### Misc
+
+- expose and document the `causal_clustering.cluster_binding_timeout` setting
+
 ## 4.1.1
-
-### Cypher-shell version
-
-- 4.1.1
 
 
 ### Kernel
@@ -76,11 +146,9 @@
 - Upgrade neo4j-driver to 4.1.0
 - Fix integer rendering in table recursively + JSON export
 
-### Cypher Shell
+### Misc
 
-- Fix issue with connecting to system db with auth disabled.
-- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
-- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+- Cypher-shell version 4.1.1
 
 ## 4.1.0
 
