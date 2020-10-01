@@ -1,9 +1,26 @@
 
+## 4.1.3
+
+
+### Kernel
+
+- Importer provides correct estimates for compressed csv files
+- Fixes a volumetric checkpoint triggering issue where database could be stuck in a state where checkpoint was made, but no logs were pruned and so checkpoints would be continued to be made even tho no transactions were committed
+- Prevent crash in dbms.killTransaction when log level is set to debug
+
+### Cypher
+
+- Add `CREATE IF NOT EXISTS` and `DROP IF EXISTS` to the index and constraint management commands to make them optionally idempotent.
+- Handle relationship property reads on missing relationships after `OPTIONAL EXPAND`.
+
+### Cypher Shell
+
+- Fix issue with connecting to system db with auth disabled.
+- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
+- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+
 ## 4.1.2
 
-### Cypher-shell version
-
-- 4.1.1
 
 ### Kernel
 
@@ -65,12 +82,6 @@
 - Recognize new Neo4j Aura editions
 - Re-add esc as shortcut
 - Clear resets favorite
-
-### Cypher Shell
-
-- Fix issue with connecting to system db with auth disabled.
-- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
-- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
 
 ### Misc
 
