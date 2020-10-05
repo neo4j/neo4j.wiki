@@ -246,17 +246,17 @@
 - Change plan descriptions for index plans.
 
     
-    | From                                                    | To |
-    | --                                                      | -- |
-    | :Place(location) WHERE distance(_,point(x,y,crs)) <= 10 | p:User(age) WHERE distance(age, point(1, 2, cartesian)) <= 10 |
-    | :Person(age) > 10 AND :Person(age) < 12                 | p:User(age) WHERE 10 < age < 100 |
-    | :User(name STARTS WITH "Foo")                           | p:User(name) WHERE name STARTS WITH "foo" |
-    | :User(name ENDS WITH "Foo")                             | p:User(name) WHERE name ENDS WITH "foo" |
-    | :User(name CONTAINS "Foo")                              | p:User(name) WHERE name CONTAINS "foo" |
-    | :User(name)                                             | p:User(name) WHERE name = 10 |
-    | :User(name)                                             | UNIQUE p:User(name) WHERE name = 10 |
-    | :User(name)                                             | p:User(name) WHERE exists(name) |
-    | :User(name,surname)                                     | UNIQUE p:User(name, surname) WHERE name = "Anton" AND surname = "Persson" |
+    | From                                                      | To |
+    | --                                                        | -- |
+    | `:Place(location) WHERE distance(_,point(x,y,crs)) <= 10` | `p:User(age) WHERE distance(age, point(1, 2, cartesian)) <= 10` |
+    | `:Person(age) > 10 AND :Person(age) < 12`                 | `p:User(age) WHERE 10 < age < 100` |
+    | `:User(name STARTS WITH "Foo")`                           | `p:User(name) WHERE name STARTS WITH "foo"` |
+    | `:User(name ENDS WITH "Foo")`                             | `p:User(name) WHERE name ENDS WITH "foo"` |
+    | `:User(name CONTAINS "Foo")`                              | `p:User(name) WHERE name CONTAINS "foo"` |
+    | `:User(name)`                                             | `p:User(name) WHERE name = 10` |
+    | `:User(name)`                                             | `UNIQUE p:User(name) WHERE name = 10` |
+    | `:User(name)`                                             | `p:User(name) WHERE exists(name)` |
+    | `:User(name,surname)`                                     | `UNIQUE p:User(name, surname) WHERE name = "Anton" AND surname = "Persson"` |
     
     For composite index seeks, change plan description name.
     Having information about the type of index seek for composite index seeks in the name is now redundant.
