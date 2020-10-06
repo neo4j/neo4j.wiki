@@ -303,6 +303,11 @@
 - Fix bug in cardinality calculation where the presence of unrelated arguments could cause the planner to pick a LabelScan instead of an Argument operator.
 - Cypher-shell version 4.1.0
 - Fix a setup issue for user with denies
+- Support for server-side query routing
+  - Queries can be routed to databases with the `USE`-clause
+  - Administration commands are automatically routed to system database
+  - Applicable only when query is submitted over bolt, and either DBMS is a single instance, or DBMS is a cluster and the intra-cluster routing connector is configured using `dbms.routing.*`
+
 
 ### Packaging
 
