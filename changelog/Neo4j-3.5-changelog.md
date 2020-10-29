@@ -1,8 +1,42 @@
 
+## 3.5.23
+
+
+### Kernel
+
+- Fixes a volumetric checkpoint triggering issue where database could be stuck in a state where checkpoint was made, but no logs were pruned and so checkpoints would be continued to be made even tho no transactions were committed
+- Add StandardNoStopWords analyser provider.
+- Fixes an issue where a panic during import could cause a deadlock
+- Improving cooperation between the page cache and the IO limiter
+
+### Cypher
+
+- Fixes a scoping issue where nested pattern comprehensions were evaluated in the wrong scope leading to wrong results. An example of such a query:
+
+    ```
+    MATCH (f:F)<-[:A]-(p)
+    WHERE
+      ALL(condition IN [
+        (p)-[:B]->(d:D)
+        d.name CONTAINS 'foo'
+      ] WHERE condition)
+    RETURN p { .name }
+    ```
+- Prevent crash in dbms.killTransaction when log level is set to debug
+- Fix bug where predicate in WHERE clause was ignored for queries combining
+
+    variable lenght pattern and DISTINCT.
+
+### Cypher Shell
+
+- Update to driver version 1.7.5
+
+### Misc
+
+- Cypher-shell version 1.1.14
+
 ## 3.5.22
 
-### Cypher-shell version
-* 1.1.13
 
 ### Kernel
 
@@ -247,15 +281,12 @@
 - Queries with variables defined before optional matches that contain `OR` predicates and can be planned as `UNION` queries were failing to retain the incoming variables.
 - Allows queries like `MATCH (n) WHERE id(n)=20.0 RETURN n` to return the node with the id 20.
 
-### Causal Clustering
-
-- Load external config file for akka.
-- No longer try to connect to members which are long gone.
-
 ### Misc
 
+- Load external config file for akka.
 - Optionally use jdk.serialFilter to avoid java serialization exploits
 - Fix leak in akka distributed metadata
+- No longer try to connect to members which are long gone.
 - Startup script has been fixed to run on java11 in all bash variants.
 
 ## 3.5.9
@@ -344,10 +375,6 @@
 - Fix memory hogging query collector
 - Fixes bug with the message "Tried to map bad logical plan. LHS and RHS must never be the same".
 
-### Causal Clustering
-
-- Partially order routers in accordance with filtering policies
-
 ### Browser
 
 - Block background queries until the prev is finished
@@ -358,6 +385,7 @@
 
 ### Misc
 
+- Partially order routers in accordance with filtering policies
 - Backup no longer logs in running server debug.log
 - Reset last message timer monitor on leader stepping down.
 - Failure message is not flushed when no free work thread is available
@@ -406,13 +434,6 @@
 - Fixes problem in procedure `dbms.setTXMetaData()` where `null` value in the given map could lead to a null pointer exception
 - Fixed distance queries that used `<` and ranged over the dateline and would miss points exactly on the dateline
 
-### Causal Clustering
-
-- Routing procedures now run with mode DBMS
-- ClusterBinding Shutdown
-- Improve logging of result of causal cluster handshakes
-- Raft membership manager can no longer consider itself superfluous
-
 ### Browser
 
 - Fix `[object Object]` for integers in viz for  PathSegments
@@ -425,6 +446,10 @@
 ### Misc
 
 - Updated Jetty version to 9.2.26.v20180806
+- Routing procedures now run with mode DBMS
+- ClusterBinding Shutdown
+- Improve logging of result of causal cluster handshakes
+- Raft membership manager can no longer consider itself superfluous
 
 ## 3.5.3
 
@@ -444,7 +469,7 @@
 - Fix issue with PROFILE and EXPLAIN of queries with unusual variable names
 - Fix bug in slotted NodeRightOuterHashJoin, which would lead to wrong results.
 
-### Causal Clustering
+### Misc
 
 - Delete spammy log line.
 
@@ -475,11 +500,6 @@
 
 - Pass command line arguments to powershell scripts using proper parameter passing rather than injection into a script block.
 
-### Causal Clustering
-
-- Netty 4.1.32.Final
-- Remove ID-files if instance was unbound
-
 ### Browser
 
 - Support Neo4j Kerberos auth when in a Neo4j Desktop environment
@@ -492,7 +512,9 @@
 
 ### Misc
 
+- Netty 4.1.32.Final
 - Deprecate JMX beans in favour of metrics that can be exposed over multiple providers (including JMX) or procedures.
+- Remove ID-files if instance was unbound
 
 ## 3.5.1
 
@@ -592,7 +614,7 @@
 - Fix PeRiOdiC COmmIT being case sensitive
 - Fixed a bug with alphabetical ordering of indexes from db.indexes
 
-### Causal Clustering
+### Misc
 
 - Incremental online backup now leaves the resulting backed up store in a fully recovered state. This fixes problems with seeding a Causal Cluster with a store from an incremental online backup.
 
@@ -624,10 +646,6 @@
 - Properly handle multiple authorization providers. Fixes an issue where if one provider failed (e.g. connection to ldap failed) the user would end up un-authorized even though another provider had succeeded.
 - Fixes an authentication bug when using startTLS and System Account
 
-### Causal Clustering
-
-- Read replicas now copy the store from a single other member of the cluster.
-
 ### Browser
 
 - Fix issue where editor buttons would overflow the viewport
@@ -640,6 +658,7 @@
 ### Misc
 
 - Rotate transaction logs during incremental backup.
+- Read replicas now copy the store from a single other member of the cluster.
 
 ## 3.5.0-beta01
 
@@ -672,10 +691,6 @@
 - Fix bug in queries containing `RETURN` or `WITH` clauses including both a star and a pattern comprehesion (e.g. `... RETURN *, [ (a)-[:HAS_BUREAU]->(bureau:Bureau) | bureau.CREDIT_ACTIVE = "Active"] AS bureauStatus`), which would previously fail with `WITH/RETURN should note its Scope in the SemanticState`.
 - Fix bug which would cause `FunctionInvocation(...) has to type from semantic analysis` errors for some complex `WITH`-clauses in a write query.
 
-### Causal Clustering
-
-- Check recovery status of store when bootstrapping cluster
-
 ### Config
 
 - User log can written directly to neo4j.log. neo4j.log can be configured to use log rotation.
@@ -689,6 +704,7 @@
 ### Misc
 
 - Allow disabling HTTP in Neo4j server and harness. Embedded Jetty server is not started when both HTTP and HTTPS are disabled. REST endpoints will not be available and server plugins / extensions will never be loaded or executed.
+- Check recovery status of store when bootstrapping cluster
 
 ## 3.5.0-alpha09
 
@@ -704,11 +720,6 @@
 - Remove browser warnings when using temporal and spatial property accessors e.g. `.year`, `.x`.
 - Fix [12029](https://github.com/neo4j/neo4j/issues/12029) where combining multiple `a IN` with AND and OR could lead to the wrong result.
 
-### Causal Clustering
-
-- Cluster instances display additional information on availability endpoints to help in rolling upgrades
-- Unbind from cluster successful if already unbound
-
 ### Tools
 
 - Revert mistakenly enabling NEO4J_DEBUG by default for neo4j-admin
@@ -721,6 +732,11 @@
 - Add Neo4j Community Forum link to sidebar
 - Enable users with non reader roles to connect
 - Fix `:server switch` bug in Neo4j Desktop environment
+
+### Misc
+
+- Cluster instances display additional information on availability endpoints to help in rolling upgrades
+- Unbind from cluster successful if already unbound
 
 ## 3.5.0-alpha08
 
@@ -757,15 +773,12 @@
 
 - Fixed issues with WRITE procedures interacting badly with their enclosing Cypher read queries by allowing authors to add an `eager` attribute to the `@Procedure` annotation.
 
-### Causal Clustering
+### Misc
 
 - Akka discovery
 - Bounded queue and batching for Raft content
-- Fix hostname regression
-
-### Misc
-
 - Removing the stracktrace of login errors in user log (neo4j.log)
+- Fix hostname regression
 
 ## 3.5.0-alpha06
 
@@ -789,12 +802,9 @@
 
 - Add support for Powershell ConstrainedLanguage mode
 
-### Causal Clustering
-
-- ICE hostname verification
-
 ### Misc
 
+- ICE hostname verification
 - Procedures to list and kill network connections
 - Fix connection stop from failing because of rejected execution errors
 
@@ -812,10 +822,6 @@
 - Improve error message on non-node input in LockNodesPipe
 - Compiled `ExpandInto` respects relationship type
 
-### Causal Clustering
-
-- Fix log warning of replication retry attempts
-
 ### Browser
 
 - Add toggle for multi statement cypher editor
@@ -823,6 +829,7 @@
 
 ### Misc
 
+- Fix log warning of replication retry attempts
 - Make authentication rate limits configurable
 
 ## 3.5.0-alpha04
@@ -845,15 +852,6 @@
     the selectivity. It uses exact division and does thus not handle numbers with
     non-terminating decimal expansions, e.g. `1/3` and `1/6`.
 
-### Causal Clustering
-
-- Nicer store copy logging.
-
-    
-    Avoid logging stack trace on:
-    - connection refused
-    - topology lookup exception
-
 ### Browser
 
 - Add support for multi-statement execution
@@ -861,6 +859,15 @@
 - Fix meta query to be more performant
 - Handle changelog url building in disconnected state
 - Fix crashing favorites sidebar when using non latin1 characters
+
+### Misc
+
+- Nicer store copy logging.
+
+    
+    Avoid logging stack trace on:
+    - connection refused
+    - topology lookup exception
 
 ## 3.5.0-alpha02
 
@@ -897,7 +904,6 @@
 
 ### Causal Clustering
 
-- Streamed replicated content
 - Abort replication on missing leader or leader switch
 
 ### Browser
@@ -914,6 +920,7 @@
 
 ### Misc
 
+- Streamed replicated content
 - Upgrade to jetty 9.4.11.v20180605
 
 ## 3.5.0-alpha01
