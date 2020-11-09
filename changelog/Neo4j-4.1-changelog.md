@@ -1,8 +1,65 @@
 
+## 4.1.4
+
+
+### Kernel
+
+- Special handling of unrelated SSL policies in the backup command
+
+### Cypher
+
+- Fixes a scoping issue where nested pattern comprehensions were evaluated in the wrong scope leading to wrong results. An example of such a query:
+
+    ```
+    MATCH (f:F)<-[:A]-(p)
+    WHERE
+      ALL(condition IN [
+        (p)-[:B]->(d:D)
+        d.name CONTAINS 'foo'
+      ] WHERE condition)
+    RETURN p { .name }
+    ```
+- Fix bug where predicate in WHERE clause was ignored for queries combining
+
+    variable length pattern and DISTINCT.
+- Add procedure to set default database in cluster
+- Fix bug where nested pattern expressions were sometimes planned with the wrong dependencies, leading to wrong results.
+- Fix error where we could get an error `Missing kernel to cypher mapping for index behavior: EVENTUALLY_CONSISTENT` in Cypher.
+
+### Browser
+
+- Update :server connect form to pick database
+- Add useragent when to neo4j-driver config
+- Add support for browser.remote_content_hostname_allowlist
+- Info about lack of some data in sysinfo for non-legacy community version
+- Add support for storing scripts as project files when in a desktop environment (for desktop versions that support it)
+- Add favorites and saved scripts from result frame
+- Initial Monaco Editor implementation
+- Do not store connection passwords in local storage before receiving neo4j config
+
+### Cypher Shell
+
+- Fix issue with connecting to system db with auth disabled.
+- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
+- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+- Recover from errors while in a transaction This sequence would previously leave cypher-shell in an unusable state:
+
+    ```
+    :begin
+    RETURN 1 / 0;
+    ```
+- update driver version to 4.1.1
+
+### Misc
+
+- Allow transactions with both read queries and schema commands
+- Cypher-shell version 4.1.2
+- The neo4j-admin push-to-cloud command has been re-enabled for Neo4j 4.x and now also does an early check for whether the database will fit the Aura instance before making the dump
+- changelog: Cypher-shell version 4.1.3
+- Fixed bug where clusters could get stuck bootstrapping in the event of network issues or instance restarts.
+
 ## 4.1.3
 
-### Cypher-shell version
-4.1.1
 
 ### Kernel
 
@@ -14,12 +71,6 @@
 
 - Add `CREATE IF NOT EXISTS` and `DROP IF EXISTS` to the index and constraint management commands to make them optionally idempotent.
 - Handle relationship property reads on missing relationships after `OPTIONAL EXPAND`.
-
-### Cypher Shell
-
-- Fix issue with connecting to system db with auth disabled.
-- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
-- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
 
 ## 4.1.2
 
@@ -246,17 +297,17 @@
 - Change plan descriptions for index plans.
 
     
-    | From                                                      | To |
-    | --                                                        | -- |
-    | `:Place(location) WHERE distance(_,point(x,y,crs)) <= 10` | `p:User(age) WHERE distance(age, point(1, 2, cartesian)) <= 10` |
-    | `:Person(age) > 10 AND :Person(age) < 12`                 | `p:User(age) WHERE 10 < age < 100` |
-    | `:User(name STARTS WITH "Foo")`                           | `p:User(name) WHERE name STARTS WITH "foo"` |
-    | `:User(name ENDS WITH "Foo")`                             | `p:User(name) WHERE name ENDS WITH "foo"` |
-    | `:User(name CONTAINS "Foo")`                              | `p:User(name) WHERE name CONTAINS "foo"` |
-    | `:User(name)`                                             | `p:User(name) WHERE name = 10` |
-    | `:User(name)`                                             | `UNIQUE p:User(name) WHERE name = 10` |
-    | `:User(name)`                                             | `p:User(name) WHERE exists(name)` |
-    | `:User(name,surname)`                                     | `UNIQUE p:User(name, surname) WHERE name = "Anton" AND surname = "Persson"` |
+    | From                                                    | To |
+    | --                                                      | -- |
+    | :Place(location) WHERE distance(_,point(x,y,crs)) <= 10 | p:User(age) WHERE distance(age, point(1, 2, cartesian)) <= 10 |
+    | :Person(age) > 10 AND :Person(age) < 12                 | p:User(age) WHERE 10 < age < 100 |
+    | :User(name STARTS WITH "Foo")                           | p:User(name) WHERE name STARTS WITH "foo" |
+    | :User(name ENDS WITH "Foo")                             | p:User(name) WHERE name ENDS WITH "foo" |
+    | :User(name CONTAINS "Foo")                              | p:User(name) WHERE name CONTAINS "foo" |
+    | :User(name)                                             | p:User(name) WHERE name = 10 |
+    | :User(name)                                             | UNIQUE p:User(name) WHERE name = 10 |
+    | :User(name)                                             | p:User(name) WHERE exists(name) |
+    | :User(name,surname)                                     | UNIQUE p:User(name, surname) WHERE name = "Anton" AND surname = "Persson" |
     
     For composite index seeks, change plan description name.
     Having information about the type of index seek for composite index seeks in the name is now redundant.
@@ -303,11 +354,6 @@
 - Fix bug in cardinality calculation where the presence of unrelated arguments could cause the planner to pick a LabelScan instead of an Argument operator.
 - Cypher-shell version 4.1.0
 - Fix a setup issue for user with denies
-- Support for server-side query routing
-  - Queries can be routed to databases with the `USE`-clause
-  - Administration commands are automatically routed to system database
-  - Applicable only when query is submitted over bolt, and either DBMS is a single instance, or DBMS is a cluster and the intra-cluster routing connector is configured using `dbms.routing.*`
-
 
 ### Packaging
 
@@ -319,39 +365,7 @@
 
 ### Causal Clustering
 
-- During store copy leader will be determined not only form Raft but as backup also from Discovery
-- explicit attempts to start, stop, and drop individual databases will now be retried in spite of earlier failures to alter the state of that database.
-
-    
-    In 4.0 an operator's ability to handle the failure of a single database is minimal, often requiring invasive fixes such as a full backup/drop/recreate cycle, or even restarting an instance.
-    
-    This is due, in part, to the system not providing users with the ability to retry failed operations, even if they believe the error to have been fixed, or otherwise transient.
-    
-    This PR adds the ability to retry commands by introducing a `last_updated` field in `Database` and `DeletedDatabase` nodes in the system database. These fields are updated **whenever** a `CREATE`,`START`,`STOP` or `DROP` command is executed against a database, regardless of whether that command will have no effect on the node's `state` field.
-    
-    The addition of this extra field means that our `SystemGraphDbmsOperator` can detect when a command is retried, by observing the transaction state. I.e. if transaction state only contains the setting of the `last_update` property for a given database, then the operator has retried putting the database in it's current state.
-    
-    Each instance is then able to check if that database is failed on itself. If it *is*, then the reconciler will retry the transitions in question and, if they succeed, dropped the failed status. 
-    
-    -------------------------------------
-    
-    An outline of current supported multi-db error-handling and the changes we plan to make in 4.1 can be found [here](https://docs.google.com/spreadsheets/d/1B49l0jqLTHmPgxmSXECFHm-ElS3OKU_wxGdE0hb5uN4/edit#gid=0).
 - Exposing time elapsed since last leader message received as a metric.
-- Allow setting global parallelism for raft components. Batching outbound raft messages, applying raft messages and raft timeout can now be globally controlled through config.
-- When a core member in a neo4j causal cluster is shut down it will attempt to transfer any database leaderships that it has to other core members as part of the shutdown process. Although it is not guaranteed to succeed every time in general it should result in the leadership transferring more quickly than it would without this attempt.
-- Prevent restore of a database if it already is bound to a cluster
-- If no leader is found at startup, an election will be held immediately, which accelerates the startup of the cluster.
-
-    
-    The `causal_clustering.leader_election_timeout` is replaced with 4 new settings:
-    * `causal_clustering.leader_failure_detection_window` (default is `20s-23s`): The time window within which the loss of the leader is detected and the first re-election attempt is held.
-    * `causal_clustering.election_failure_detection_window` (default is `3s-6s`): The rate at which leader elections happen. Note that due to election conflicts it might take several attempts to find a leader.  
-    * `causal_clustering.log_shipping_retry_timeout` (default is `5s`): Retry time for log shipping to followers after a stall
-    * `causal_clustering.join_catch_up_max_lag` (default is `10s`): Maximum amount of lag accepted for a new follower during its attempt to update its data to match the rest of the cluster
-    
-    If the deprecated setting `causal_clustering.leader_election_timeout` is still present the value of `causal_clustering.leader_failure_detection_window` will be derived from it, but only if it not set too.
-    
-    The `*_failure_detection_window` settings are duration ranges, defined as two non-negative durations with a `-` between them. For example the range "between 5 seconds and 10 seconds" would be expressed as "`5s-10s`". The first duration cannot be longer than the second one. The window should be significantly larger than typical communication delays to make conflicts unlikely.
 
 ### Metrics
 
@@ -384,9 +398,41 @@
 
 ### Misc
 
+- During store copy leader will be determined not only form Raft but as backup also from Discovery
 - By default maven will now use scalac rather than zinc to compile scala code.
+- explicit attempts to start, stop, and drop individual databases will now be retried in spite of earlier failures to alter the state of that database.
+
+    
+    In 4.0 an operator's ability to handle the failure of a single database is minimal, often requiring invasive fixes such as a full backup/drop/recreate cycle, or even restarting an instance.
+    
+    This is due, in part, to the system not providing users with the ability to retry failed operations, even if they believe the error to have been fixed, or otherwise transient.
+    
+    This PR adds the ability to retry commands by introducing a `last_updated` field in `Database` and `DeletedDatabase` nodes in the system database. These fields are updated **whenever** a `CREATE`,`START`,`STOP` or `DROP` command is executed against a database, regardless of whether that command will have no effect on the node's `state` field.
+    
+    The addition of this extra field means that our `SystemGraphDbmsOperator` can detect when a command is retried, by observing the transaction state. I.e. if transaction state only contains the setting of the `last_update` property for a given database, then the operator has retried putting the database in it's current state.
+    
+    Each instance is then able to check if that database is failed on itself. If it *is*, then the reconciler will retry the transitions in question and, if they succeed, dropped the failed status. 
+    
+    -------------------------------------
+    
+    An outline of current supported multi-db error-handling and the changes we plan to make in 4.1 can be found [here](https://docs.google.com/spreadsheets/d/1B49l0jqLTHmPgxmSXECFHm-ElS3OKU_wxGdE0hb5uN4/edit#gid=0).
+- Allow setting global parallelism for raft components. Batching outbound raft messages, applying raft messages and raft timeout can now be globally controlled through config.
 - Fix transaction handling of Neo4jJsonCodec in HTTP endpoint.
 - Log ClusterId and MemberId in neo4j.log on cluster bootstrap
+- When a core member in a neo4j causal cluster is shut down it will attempt to transfer any database leaderships that it has to other core members as part of the shutdown process. Although it is not guaranteed to succeed every time in general it should result in the leadership transferring more quickly than it would without this attempt.
+- Prevent restore of a database if it already is bound to a cluster
+- If no leader is found at startup, an election will be held immediately, which accelerates the startup of the cluster.
+
+    
+    The `causal_clustering.leader_election_timeout` is replaced with 4 new settings:
+    * `causal_clustering.leader_failure_detection_window` (default is `20s-23s`): The time window within which the loss of the leader is detected and the first re-election attempt is held.
+    * `causal_clustering.election_failure_detection_window` (default is `3s-6s`): The rate at which leader elections happen. Note that due to election conflicts it might take several attempts to find a leader.  
+    * `causal_clustering.log_shipping_retry_timeout` (default is `5s`): Retry time for log shipping to followers after a stall
+    * `causal_clustering.join_catch_up_max_lag` (default is `10s`): Maximum amount of lag accepted for a new follower during its attempt to update its data to match the rest of the cluster
+    
+    If the deprecated setting `causal_clustering.leader_election_timeout` is still present the value of `causal_clustering.leader_failure_detection_window` will be derived from it, but only if it not set too.
+    
+    The `*_failure_detection_window` settings are duration ranges, defined as two non-negative durations with a `-` between them. For example the range "between 5 seconds and 10 seconds" would be expressed as "`5s-10s`". The first duration cannot be longer than the second one. The window should be significantly larger than typical communication delays to make conflicts unlikely.
 
 ## 4.1.0-alpha01
 
