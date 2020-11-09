@@ -20,7 +20,7 @@
 
 - Fix bugs in planning (NOT) EXISTS subqueries within different horizons
 - Fix [issue](https://github.com/neo4j/neo4j/issues/12543) where an error was thrown during planning for some complex `COLLECT/UNWIND` queries.
-- Fix bug when combining * and a map projection in the same projection, e.g. WITH *, s {.*}...
+- Fix bug when combining `*` and a map projection in the same projection, e.g. `WITH *, s {.*}...`
 - Update Apache Shiro to 1.5.3
 - 4.0 planner cardinality fix for OPTIONAL MATCH under APPLY
 - Fix bug which could end up in Can't coerce NO_VALUE to Path errors being thrown
