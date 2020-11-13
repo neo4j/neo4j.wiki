@@ -1,9 +1,93 @@
 
+## 4.0.9
+
+
+### Kernel
+
+- Importer provides correct estimates for compressed csv files
+- Fixes a log pruning comparison issue in volumetric check point threshold
+- Prevent crash in dbms.killTransaction when log level is set to debug
+- Special handling of unrelated SSL policies in the backup command
+- Fixes an issue where an unexpected concurrent closing of a page cursor which was in the middle of doing page faulting might leave a latch unreleased, trapping all future cursors that wanted to look at that page.
+- Update dependencies due to security issues
+
+    Jetty 9.4.17 -> 9.4.34 - https://nvd.nist.gov/vuln/detail/CVE-2020-27216
+    Jersey 2.29 -> 2.32 - SRCCLR-SID-3606
+    Jackson 2.10.0 -> 2.10.5 - For version compatibility
+
+### Cypher
+
+- Upgrade the dependencies of SLF4j and Shiro to latest stable versions in order to mitigate security vulnerabilities.
+- Fix issue where queries like WITH *, count(a) AS c ORDER BY c RETURN a were failing with no variable a in scope.
+- Fixed a bug where aggregation followed by a map projection would cause a query to hang or fail with `There was a cycle in names` error.
+- Fixes a scoping issue where nested pattern comprehensions were evaluated in the wrong scope leading to wrong results. An example of such a query:
+
+    ```
+    MATCH (f:F)<-[:A]-(p)
+    WHERE
+      ALL(condition IN [
+        (p)-[:B]->(d:D)
+        d.name CONTAINS 'foo'
+      ] WHERE condition)
+    RETURN p { .name }
+    ```
+- Fix bug where predicate in WHERE clause was ignored for queries combining
+
+    variable lenght pattern and DISTINCT.
+- Fix error where we could get an error Missing kernel to cypher mapping for index behavior: EVENTUALLY_CONSISTENT in Cypher.
+- Fixed an issue where `dbms.listTransactions` and `dbms.listQueries` could fail if the server starts up with a database in the stopped state.
+
+### Browser
+
+- Update change password form to avoid overlap with password manager icons
+- Fix comment issue in multi statement commands
+- Update UX on :style usage
+- Fix text position in GraphComponent for rtl languages
+- Improve editor view sizes (single-line, card view and fullscreen)
+- Add multi statement query warning when multi statement is disabled
+- Make editor a frame that has control buttons
+- Add new keyboard shortcut to toggle editor full-screen
+- Fix fullscreen issue in safari
+- Recognize new Neo4j Aura editions
+- Re-add esc as shortcut
+- Clear resets favorite
+- Update :server connect form to pick database
+- Add useragent when to neo4j-driver config
+- Add support for browser.remote_content_hostname_allowlist
+- Info about lack of some data in sysinfo for non-legacy community version
+- Add support for storing scripts as project files when in a desktop environment (for desktop versions that support it)
+- Add favorites and saved scripts from result frame
+- Initial Monaco Editor implementation
+- Do not store connection passwords in local storage before receiving neo4j config
+
+### Cypher Shell
+
+- update driver version to 4.0.3
+
+### Misc
+
+- The neo4j-admin push-to-cloud command has been re-enabled for Neo4j 4.x and now also does an early check for whether the database will fit the Aura instance before making the dump
+- Fixed bug where clusters could get stuck bootstrapping in the event of network issues or instance restarts.
+
+    
+    ## Description
+    
+    * Addresses [a cisco support case](https://trello.com/c/Sa9D6N3d/2474-s2-cisco-network-automation-411-occasional-cluster-formation-issues)
+    * Prevoiusly there was a small window for a race where a member would mistakenly believe it had failed to publish a raft Id. It would then observe the raft id *it* published and, assuming someone else had bootstrapped, wait forever.
+    * Now, when we observe a raftId while trying to bind we check whether someone else actually published it before we wait.
+    * In the even that we published it but believe we failed, we simply retry publishing. It is an idempotent operation.
+    
+    ## Notes
+    
+    * Added RaftBinderTest which tests whether a server will eventually try to bootstrap if it succeeds in publishing a raftId but believes that it has failed.
+    * Add didBootstrapDatabase check
+    * Added RaftId->MemberId map to BootstrappedRaftsMessage
+    * Added bootstrappers to bootstrap state and tested
+    * Exposed didBootstrap lookup through CoreTopologyService
+- changelog: Cypher-shell version 4.0.6
+
 ## 4.0.8
 
-### Cypher-shell version
-
-- 4.0.5
 
 ### Kernel
 
@@ -18,9 +102,10 @@
 
 ### Cypher
 
+- Fix a bug in the code generation for pipelined runtime, that under certain rare plans could cause that not all the necessary variables in a row were copied between pipelines, leading to null pointer exceptions or unexpected results.
 - Fix bugs in planning (NOT) EXISTS subqueries within different horizons
 - Fix [issue](https://github.com/neo4j/neo4j/issues/12543) where an error was thrown during planning for some complex `COLLECT/UNWIND` queries.
-- Fix bug when combining `*` and a map projection in the same projection, e.g. `WITH *, s {.*}...`
+- Fix bug when combining * and a map projection in the same projection, e.g. WITH *, s {.*}...
 - Update Apache Shiro to 1.5.3
 - 4.0 planner cardinality fix for OPTIONAL MATCH under APPLY
 - Fix bug which could end up in Can't coerce NO_VALUE to Path errors being thrown
@@ -133,10 +218,6 @@
 - Fix a bug where users were seing `Expected a string value for ``toLower``, but got: NO_VALUE; consider converting it to a string with toString().` unexpectedly.
 - Fix show current users privileges for external user
 
-### Causal Clustering
-
-- Fix the handling of transactions exceeding the 1GiB limit in clusters. This could previously lead to a situation where such a transaction was partially accepted into the system, but could not be replicated. The underlying change might also benefit performance in some situations.
-
 ### Browser
 
 - Enable multi statement mode in editor by default
@@ -148,6 +229,7 @@
 
 - Log ClusterId and MemberId in neo4j.log on cluster bootstrap
 - Fix transaction handling of Neo4jJsonCodec in HTTP endpoint.
+- Fix the handling of transactions exceeding the 1GiB limit in clusters. This could previously lead to a situation where such a transaction was partially accepted into the system, but could not be replicated. The underlying change might also benefit performance in some situations.
 
 ## 4.0.4
 
@@ -185,10 +267,6 @@
 - Fixes a bug where the security graph wasn't initialized unless `native` was used in either `dbms.security.authentication_providers` or `dbms.security.authorization_providers` when running in a clustered environment
 - Cypher-shell version 4.0.4
 
-### Causal Clustering
-
-- The database could previously leave the "temp-bootstrap" directory around as part of cluster formation and especially as part of a series of failed formation attempts this lead to them getting stacked further and further on top of each other (i.e. temp-bootstrap/temp-bootstrap/temp-bootstrap/...). This should only have affected the bootstrapping of the system database. For installations which are functional but have this directory laying around unnecessarily it will simply be removed now for any database.
-
 ### Browser
 
 - Auto-run `:play` commands when sent with URL params (deep-link)
@@ -217,6 +295,7 @@
     - Number of recovered operations: `neo4j.db.operation.count.recovered`. This counter increases once the database leaves the failed state.
     
     From the numbers above it is possible to calculate, how many databases are started, stopped or in a failed state on a DBMS instance.
+- The database could previously leave the "temp-bootstrap" directory around as part of cluster formation and especially as part of a series of failed formation attempts this lead to them getting stacked further and further on top of each other (i.e. temp-bootstrap/temp-bootstrap/temp-bootstrap/...). This should only have affected the bootstrapping of the system database. For installations which are functional but have this directory laying around unnecessarily it will simply be removed now for any database.
 
 ## 4.0.3
 
@@ -242,12 +321,9 @@
 - Revert the deprecation of the config settings `dbms.security.ldap.authorization.group_to_role_mapping`, `dbms.security.procedures.default_allowed` and `dbms.security.procedures.roles`, since replacements are not in place yet.
 - Database and graph names are now case-insensitive for all security administration commands.
 
-### Causal Clustering
-
-- During store copy leader will be determined not only form Raft but as backup also from Discovery
-
 ### Misc
 
+- During store copy leader will be determined not only form Raft but as backup also from Discovery
 - 4.0 Netty bump
 
 ## 4.0.2
@@ -292,19 +368,19 @@
 - Fixed a bug where shadowed variable from outer scope would be accessible inside list comprehension when combined with aggregating function.
 - Fix so that `SHOW DATABASES` only show databases that the current user has access privilege on.
 
-### Causal Clustering
+### Browser
+
+- Fix re-run for Cypher queries to target original DB
+- Fix reacting to deep links when in Neo4j Desktop environment
+- Fix scroll to top bug when a frame was deleted
+
+### Misc
 
 - Fix initialisation race in reconciliation tracker.
 - Ensure binding to raft does not retry on timeout to avoid the case where it might incorrectly think someone else have published.
 - Introduce Raft applied index metric ('neo4j.<dbname>.causal_clustering.core.applied_index')
 - The cluster formation process changes the system database on the bootstrapper node and needs to remove the system database from the other nodes for consistency, but if the formation fails at the wrong time and is attempted again with another node being selected as the bootstrapper then that node will have saved the system database to a temporary location and restore it from there.
 - If the system database fails to bootstrap the DBMS will now perform an orderly shutdown, rather than hanging.
-
-### Browser
-
-- Fix re-run for Cypher queries to target original DB
-- Fix reacting to deep links when in Neo4j Desktop environment
-- Fix scroll to top bug when a frame was deleted
 
 ## 4.0.1
 
@@ -329,10 +405,6 @@
 ### Security
 
 - Fixed bug where you got access when it was both granted and denied.
-
-### Causal Clustering
-
-- Remove ClusterSystemGraphDbmsModel NPE
 
 ### Browser
 
@@ -366,6 +438,10 @@
 ### Docker
 
 - Add NEO4JLABS_PLUGINS  support for neosemantics (n10s) 
+
+### Misc
+
+- Remove ClusterSystemGraphDbmsModel NPE
 
 ## 4.0.0
 
@@ -476,16 +552,13 @@
 
 - Fixed parsing of neo4j.conf on Windows to allow users to specify additional jvm arguments such as jdk.serialFilter.
 
-### Causal Clustering
-
-- No longer try to connect to members which are long gone.
-- Use pooled buffers in store copy
-- Make chunk size configurable in store copy and increase default from 8K to 32K
-
 ### Misc
 
 - Optionally use jdk.serialFilter to avoid java serialization exploits
+- No longer try to connect to members which are long gone.
 - Startup script has been fixed to run on java11 in all bash variants.
+- Use pooled buffers in store copy
+- Make chunk size configurable in store copy and increase default from 8K to 32K
 
 ## 4.0.0-alpha10
 
@@ -545,15 +618,12 @@
 
 - Resets HA slave state on InvalidEpochException
 
-### Causal Clustering
-
-- Load external config file for akka.
-
 ### Misc
 
 - Remove self signed certificate.
 - Additional netty exception logging
 - Added info level logging of raft (pre)voting decisions
+- Load external config file for akka.
 - Fix leak in akka distributed metadata
 - 3.6 - Add cluster cleanup in the event of missing database
 
@@ -665,12 +735,9 @@
 - Added support for range seek on composite indexes
 - Fix missing register-owning-pipe on expression in some pipes
 
-### Causal Clustering
-
-- Partially order routers in accordance with filtering policies
-
 ### Misc
 
+- Partially order routers in accordance with filtering policies
 - Change `causal_clustering.middleware_logging.level` setting to accept log levels and not integers. Allowed values are `DEBUG`, `INFO`, `WARN`, `ERROR` and `NONE`. Remove `causal_clustering.disable_middleware_logging` setting. Middleware logging can still be disabled by configuring `causal_clustering.middleware_logging.level=NONE`, which is also the default.
 
 ## 4.0.0-alpha04
@@ -708,21 +775,18 @@
 
 - Support for pkcs12 and jks keystores
 
-### Causal Clustering
+### Misc
 
 - Routing procedures now run with mode DBMS
+- Updated OnlineBackup API. Removed deprecated methods for performing full/incremental backup. Added fluent interface methods for configuring backup dependencies and settings. Changed the class to contain a single method for performing a backup that returns a result object.
 - ClusterBinding Shutdown
+- Remove a mandatory `--name` argument from `neo4j-admin backup` command.
 - Enable Raft pre-voting by default
 - Make CommandIndexTracker monotonically increasing
 - Do not start databases when stopped during store copy
 - Status endpoint command rate
 - Improve logging of result of causal cluster handshakes
 - Raft membership manager can no longer consider itself superfluous
-
-### Misc
-
-- Updated OnlineBackup API. Removed deprecated methods for performing full/incremental backup. Added fluent interface methods for configuring backup dependencies and settings. Changed the class to contain a single method for performing a backup that returns a result object.
-- Remove a mandatory `--name` argument from `neo4j-admin backup` command.
 
 ## 4.0.0-alpha03
 
@@ -815,15 +879,12 @@
 
 - Pass command line arguments to powershell scripts using proper parameter passing rather than injection into a script block.
 
-### Causal Clustering
-
-- Netty 4.1.32.Final
-- Remove ID-files if instance was unbound
-- Delete spammy log line.
-
 ### Misc
 
 - "Connection reset by peer" errors will be logged on warning level without stack traces to avoid log pollution.
 - Upgrade Jersey server from 1.19.3 to 2.27
 - Fixed an issue where discovery document construction did not consider request URI for `bolt` entries and always pointed to `localhost` when no `advertised_address` is not configured for the connector.
+- Netty 4.1.32.Final
 - Deprecate JMX beans in favour of metrics that can be exposed over multiple providers (including JMX) or procedures.
+- Remove ID-files if instance was unbound
+- Delete spammy log line.
