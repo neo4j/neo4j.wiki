@@ -3,6 +3,9 @@ You'll find relevant links to all of these resources on this index page.
 
 **NOTE:** Neo4j 3.0 and above require Java 8.\
 **NOTE:** Neo4j 4.0 and above require Java 11.
+### Cypher-shell version
+
+- 4.0.6
 
 ### Under development
 * [[Neo4j 4.2|Neo4j-4.2-changelog]]
