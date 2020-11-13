@@ -1,3 +1,10 @@
+## 3.5.24
+
+
+### Misc
+
+- The neo4j-admin push-to-cloud command now does an early check for whether the database will fit the Aura instance before making the dump
+- Update jetty from 9.4.17.v20190418 to 9.4.34.v20201102
 
 ## 3.5.23
 
