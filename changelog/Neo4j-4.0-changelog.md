@@ -72,7 +72,6 @@
     
     ## Description
     
-    * Addresses [a cisco support case](https://trello.com/c/Sa9D6N3d/2474-s2-cisco-network-automation-411-occasional-cluster-formation-issues)
     * Prevoiusly there was a small window for a race where a member would mistakenly believe it had failed to publish a raft Id. It would then observe the raft id *it* published and, assuming someone else had bootstrapped, wait forever.
     * Now, when we observe a raftId while trying to bind we check whether someone else actually published it before we wait.
     * In the even that we published it but believe we failed, we simply retry publishing. It is an idempotent operation.
