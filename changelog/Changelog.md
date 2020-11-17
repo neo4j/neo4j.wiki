@@ -8,12 +8,13 @@ You'll find relevant links to all of these resources on this index page.
 - 4.0.6
 
 ### Under development
-* [[Neo4j 4.2|Neo4j-4.2-changelog]]
+* [[Neo4j 4.3|Neo4j-4.3-changelog]]
 
 ### Latest release
-* [[Neo4j 4.1|Neo4j-4.1-changelog]]
+* [[Neo4j 4.2|Neo4j-4.2-changelog]]
 
 ### Older releases
+* [[Neo4j 4.1|Neo4j-4.1-changelog]]
 * [[Neo4j 4.0|Neo4j-4.0-changelog]]
 * [[Neo4j 3.5|Neo4j-3.5-changelog]]
 
