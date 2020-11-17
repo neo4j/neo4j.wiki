@@ -1,0 +1,279 @@
+
+## 4.2.0
+
+
+### Kernel
+
+- Add constraint on config parameter to not contain hyphens
+- Add Cypher commands and privileges for `SHOW INDEXES` and `SHOW CONSTRAINTS`. The commands replace the procedures `db.indexes`, `db.indexDetails`, `db.constraints` and `db.schemaStatements`.
+- Fix typo in database settings
+
+### Cypher
+
+- Adds new privileges `EXECUTE FUNCTION` and `EXECUTE BOOSTED FUNCTION`
+- Add procedure to set default database in cluster
+- Improved error message when an operation is denied by the system. The error message now provides information about the privilege that got denied or is missing e.g. `Permission denied for START.  Try executing SHOW USER PRIVILEGES to determine the missing or denied privileges. In case of missing privileges, they need to be granted (See GRANT). In case of denied privileges, they need to be revoked (See REVOKE) and granted.`
+- Adds an `OPTIONS` clause to the create index and constraint commands to be able to set index provider and index configuration. This will replace the procedures `db.createIndex`, `db.createNodeKey`, and `db.createUniquePropertyConstraint`, which get deprecated.
+- Support testing for relationship types in WHERE
+- Added new administration command `SHOW CURRENT USER` which returns information about the current user and role in a similar fashion to `SHOW USERS`.
+- Privileges can now be output as Cypher commands.
+- Fix error where we could get an error Missing kernel to cypher mapping for index behavior: EVENTUALLY_CONSISTENT in Cypher.
+
+### Browser
+
+- Add URL param support for populating editor with Cypher and parameters
+- Use GraphQL version of Relate-API when available (in Neo4j Desktop)
+- Enable database switching with `:use xx` in multi-statement command
+- Fix errors in community edition
+- Make neo4j-browser compatible with future versions of Neo4j
+- Only show each database once in :dbs output
+- Check if db exists before switching to it, throw if not
+- Format node/relationship counts in sidebar, inspector and legend
+- Update neo4j-driver to 4.0.0
+- Suggest strong passwords in change-password frame
+- Prefer `bolt_routing` URL from discovery if it exists
+- Update SchemaFrame styling
+- User feedback running system commands
+- Fix versioned links to external docs
+- Query plans view expanded by default
+- Update neo4j-driver to 4.0.1
+- Fix bug where `NaN` was displayed as `null` in result view
+- Add new Cypher syntax to `:help cypher`
+- Fixes viz bug when expand -> dismiss -> expand nodes.
+- Fix `:param` when returning an implicit object with newlines
+- Fix indexes not showing on 4.0 with the `:schema` command
+- Allow database names to be escaped with back ticks with the `:use` command
+- Use best practices driver transaction functions by default
+- Fix HTML rendering issues on query results
+- Correct tab order in change password form
+- Add `:help auto` + link to it from relevant errors and docs
+- Make node 12 the default (using .nvmrc file) build env
+- Fix re-run for Cypher queries to target original DB
+- Fix reacting to deep links when in Neo4j Desktop environment
+- Fix scroll to top bug when a frame was deleted
+- Auto-run `:play` commands when sent with URL params (deep-link)
+- Reuse `:help` and `:play` frames by building frame stacks from internal link clicks
+- Style start frame to look better in different resolutions
+- Fix initial load behavior when opened in Neo4j Desktop without an active db.
+- Enable multi statement mode in editor by default
+- Add a more performant result table
+- Use new plan field ‘Details’ to plan visualization (for Neo4j versions where it exists)
+- Fix so browser doesn't execute meta query on system db
+- More reliable connection status check
+- Support new bolt schemes
+- Add sidebar links to browser release, changelog, and developer pages
+- Fix reading `username` from connectURL param
+- Fix auth scheme error from driver when auth is disabled + reflect auth status on `:server connect` frame
+- Add re-run button to all frame types
+- Mdx guide support
+- Fix sending tx metadata with each query
+- Fix only executing relevant background queries (auth, cluster)
+- Add memory allocation to plan output if provided by Neo4j
+- Fix displaying large integers in new table correctly
+- Fix reading server configuration with the `PUBLIC` user role
+- Update the UI color schemes (dark, light, contrast)
+
+    
+    Example:
+    
+    <img width="1578" alt="Screenshot 2020-06-23 14 37 52" src="https://user-images.githubusercontent.com/570998/85404406-2c6bbc00-b55f-11ea-8903-04ac37fff07c.png">
+- Vertical align result table cell values at row top
+- Upgrade neo4j-driver to 4.1.0
+- Fix integer rendering in table recursively + JSON export
+- Update change password form to avoid overlap with password manager icons
+- Fix comment issue in multi statement commands
+- Update UX on :style usage
+- Fix text position in GraphComponent for rtl languages
+- Improve editor view sizes (single-line, card view and fullscreen)
+- Add multi statement query warning when multi statement is disabled
+- Make editor a frame that has control buttons
+- Add new keyboard shortcut to toggle editor full-screen
+- Fix fullscreen issue in safari
+- Recognize new Neo4j Aura editions
+- Re-add esc as shortcut
+- Clear resets favorite
+- Update :server connect form to pick database
+- Add useragent when to neo4j-driver config
+- Add support for browser.remote_content_hostname_allowlist
+- Info about lack of some data in sysinfo for non-legacy community version
+- Add support for storing scripts as project files when in a desktop environment (for desktop versions that support it)
+- Add favorites and saved scripts from result frame
+- Initial Monaco Editor implementation
+- Do not store connection passwords in local storage before receiving neo4j config
+
+### Cypher Shell
+
+- Support for passing a cypher file via `-f` or `--file` to cypher-shell
+- Support interactively executing Cypher statements from a file via `:source statements.cypher`.
+- Fix issue with connecting to system db with auth disabled.
+- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
+- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+- Update to driver version 4.2.0-alpha01
+
+### Docker
+
+- Replaced curl with wget in the entrypoint
+- Add NEO4JLABS_PLUGINS  support for neosemantics (n10s) 
+- removed docker specific configuration overrides incompatible with windows networking
+- explicitly set neo4j uid and gid to 7474 in Docker
+
+### Misc
+
+- 4.2 Introduces a new HTTP JSON output format based around Jolt
+- Improved the Causal Clustering discovery service's ability to recover when a majority of cluster members are lost, partitioned or suffer from some other temporary failure.
+- The neo4j-admin push-to-cloud command has been re-enabled for Neo4j 4.x and now also does an early check for whether the database will fit the Aura instance before making the dump
+- Group topology change messages in the debug log for improved readability with many databases
+
+    
+    Batching loggs when same change happens to many databases
+- Cypher-shell version 4.2.1
+
+## 4.2.0-drop06
+
+
+### Kernel
+
+- A Kubernetes ConfigMap can be mounted as a directory in place of a regular neo4j.conf file
+
+### Cypher
+
+- Introduce blocking option for database administration commands. Any database administration command (CREATE, START, STOP, DROP) can now be made blocking by adding WAIT to the command. This will block whilst all known servers complete the transition. For example: "CREATE DATABASE FOO WAIT", if successful, means that database FOO is ready to serve transactions. Optionally, a timeout can be added as well. Default behaviour is still not to block (NOWAIT).
+- Fix bug where predicate in WHERE clause was ignored for queries combining
+
+    variable length pattern and DISTINCT.
+
+## 4.2.0-drop05
+
+
+### Kernel
+
+- ProduceResults now counts DBHits when it goes to the database
+- Improve error message when index key size limit is violated, include entity id index description.
+- Importer provides correct estimates for compressed csv files
+- Fixes a volumetric checkpoint triggering issue where database could be stuck in a state where checkpoint was made, but no logs were pruned and so checkpoints would be continued to be made even tho no transactions were committed
+- Prevent crash in dbms.killTransaction when log level is set to debug
+- Fixes an issue decrementing node degrees where deleting a relationship from a node could sometimes, if the node had self-relationships, decrement the degree twice
+
+### Cypher
+
+- Support RETURN in SHOW commands
+- Adds new privileges `EXECUTE BOOSTED PROCEDURE` and `EXECUTE ADMIN PROCEDURES` which are meant to replace the config settings `dbms.security.procedures.roles` and `dbms.security.procedures.default_allowed`.
+
+    `EXECUTE BOOSTED PROCEDURE` grants the privilege to execute a procedure with elevated privileges.
+    `EXECUTE ADMIN PROCEDURES` grants the privilege to execute all admin procedures with elevated privileges.
+- Provide more helpful error message when trying to merge on null property
+- Upgrade the dependency on SLF4j to latest stable version in order to mitigate security vulnerabilities.
+- Fix issue where queries like WITH *, count(a) AS c ORDER BY c RETURN a were failing with no variable a in scope.
+- Fixed a bug where aggregation followed by a map projection would cause a query to hang or fail with `There was a cycle in names` error.
+- Add command for creating (or altering) a user with an already encrypted password.
+- Fix bug with NullPointerException when reading properties
+
+    from a non-existent relationship.
+- Fixes a scoping issue where nested pattern comprehensions were evaluated in the wrong scope leading to wrong results. An example of such a query:
+
+    ```
+    MATCH (f:F)<-[:A]-(p)
+    WHERE
+      ALL(condition IN [
+        (p)-[:B]->(d:D)
+        d.name CONTAINS 'foo'
+      ] WHERE condition)
+    RETURN p { .name }
+    ```
+- Handle relationship property reads on missing relationships after OPTIONAL EXPAND.
+
+### Misc
+
+- With setting `causal_clustering.cluster_allow_reads_on_leader` to true the routing table will contain also the leader in the read endpoints.
+- With the setting `dbms.directories.cluster_state` the location of cluster-state directory can be placed in a custom location. This means also the raft-log can be put in a different location. Default is still `<dbms.directories.data>/cluster-state`.
+- Added `unsupported.dbms.http_enabled_modules` to configure which modules are loaded into the HTTP server. Defaults to all previous modules. To enable only the browser, set this to `dbms.http_enabled_modules=BROWSER`. Other supported values are `TRANSACTIONAL_ENDPOINTS`, `UNMANAGED_EXTENSIONS ` and `ENTERPRISE_MANAGEMENT_ENDPOINTS`. Combinations thereof, separated with a `,` are supported. The empty list (`unsupported.dbms.http_enabled_modules=`) disables all modules.
+
+## 4.2.0-drop04
+
+
+### Kernel
+
+- Leverage index order for index scans whenever there is an existence predicate or constraint
+- Config can now execute scripts to retrieve values
+- Can specify target home directory for StoreCopyCommand
+- Fix bug where indexes and constraint might be incorrectly migrated when upgrading from standard to high_limit format.
+- Fixes an ID allocation issue when importing a large amount of relationships so that double-record-unit allocation got enabled. This could result in some relationships getting one of their record units overwritten
+
+### Cypher
+
+- Fix a performance regression when using `IN` on large lists.
+- Prevent excess memory usage in OrLeafPlanner with many ORs
+- Fix bugs in planning (NOT) EXISTS subqueries within different horizons
+- Add semantic check to various places check for an ExistsSubClause
+- Accept dots in database names
+- Add privilege for executing procedures
+
+### Misc
+
+- increased the default time allowed for causal cluster cores to discover an existing cluster from 5s to 30s.
+- K8s discovery mechanism can be configured to use a custom Kubernetes domain by setting `causal_clustering.kubernetes.cluster_domain`
+- Provides combined cluster status endpoint
+- expose and document the causal_clustering.cluster_binding_timeout setting
+
+## 4.2.0-drop03
+
+
+### Cypher
+
+- Fixed a bug where using `node:Label` check on a node returned from a procedure would result in a planner error.
+- Don't lose the solved hints from the RHS of an OR when solving with a union
+
+## 4.2.0-drop02
+
+
+### Kernel
+
+- Fixes issue populating ID files during migration
+- Move connections, transactions and queries inspections procedures to CE
+- Make failed indexes restartable again
+
+### Cypher
+
+- Added more support for indexed-backed-order-by using equality predicates. A property with a single equality predicate will always have the same value and therefore already ordered. This is now taken into account to avoid the need to sort on that property when we get the order from the index.
+- Add `CREATE IF NOT EXISTS` and `DROP IF EXISTS` to the index and constraint management commands.
+- dbms.functions() output now includes additional column specifying function categories.
+- Fix an Implementation is missing error.
+- 4.2 planner cardinality fix for OPTIONAL MATCH under APPLY
+- Fixes a bug with composite index seeks in the pipelined runtime
+
+    where a query like
+    `MATCH (a) WITH DISTINCT a MATCH (:N { a: 'a', b: 'b' })`
+    would fail with a `ClassCastException`.
+- Fix [issue](https://github.com/neo4j/neo4j/issues/12543) where an error was thrown during planning for some complex `COLLECT/UNWIND` queries.
+- Fix bug which could end up in Can't coerce NO_VALUE to Path errors being thrown
+
+    when using user-defined functions.
+
+## 4.2.0-drop01
+
+
+### Kernel
+
+- Fixes issue where created indexes would stop being resampled after restart
+- Fix a bug where deleting a relationship would not remove its entry from any relevant full-text index on relationships such relationships.
+- Created Exception Status: org.neo4j.kernel.api.exceptions.Status.Transaction::TransientTransactionFailure for legacy TransientTransactionFailureExceptions.
+- Double default dbms.checkpoint.iops.limit from 300 to 600.
+
+### Cypher
+
+- Fix a bug in the code generation for pipelined runtime, that under certain rare plans could cause that not all the necessary variables in a row were copied between pipelines, leading to null pointer exceptions or unexpected results.
+- Fix a bug where pattern comprehension and predicates evaluating to null could
+
+    lead to the wrong result.
+    This also changes the result of pattern comprehensions with `OPTIONAL MATCH`. I.e., the query `OPTIONAL MATCH (n:DoesNotExist) RETURN [(n)-->(p) | p]` would previously return `null`, now it will return `[]` instead.
+- Move randomUUID from a  user defined function to a builtin function
+- Fixed a bug where map projection inside a list or pattern comprehension would fail with `Unknown variable` error.
+- ALL ON DBMS grants execution of @admin procedures
+- Add default graph keyword for privilege administration
+- Check for aggregations in a list used for UNWIND
+- Extend Cypher round function with optional precision and mode
+- Cypher now interprets number literals starting with '0o' as octals. The old syntax (starting with '0') still works, but will be deprecated. Also, number literals starting with '0X' are still interpreted as hexadecimals, but will be deprecated and a warning has been added.
+
+### Packaging
+
+- Added APOC to neo4j packages under the folder /var/lib/neo4j/labs.
