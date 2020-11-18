@@ -111,7 +111,6 @@
 - Fix issue with connecting to system db with auth disabled.
 - When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
 - This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
-- Update to driver version 4.2.0-alpha01
 
 ### Docker
 
@@ -126,10 +125,8 @@
 - Improved the Causal Clustering discovery service's ability to recover when a majority of cluster members are lost, partitioned or suffer from some other temporary failure.
 - The neo4j-admin push-to-cloud command has been re-enabled for Neo4j 4.x and now also does an early check for whether the database will fit the Aura instance before making the dump
 - Group topology change messages in the debug log for improved readability with many databases
+- Batching logs when same change happens to many databases
 
-    
-    Batching loggs when same change happens to many databases
-- Cypher-shell version 4.2.1
 
 ## 4.2.0-drop06
 
