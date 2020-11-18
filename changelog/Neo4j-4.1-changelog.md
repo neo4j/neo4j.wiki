@@ -56,9 +56,7 @@
 ### Misc
 
 - Allow transactions with both read queries and schema commands
-- Cypher-shell version 4.1.2
 - The neo4j-admin push-to-cloud command has been re-enabled for Neo4j 4.x and now also does an early check for whether the database will fit the Aura instance before making the dump
-- changelog: Cypher-shell version 4.1.3
 - Fixed bug where clusters could get stuck bootstrapping in the event of network issues or instance restarts.
 
 ## 4.1.3
