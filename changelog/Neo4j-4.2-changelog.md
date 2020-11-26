@@ -1,9 +1,40 @@
 
+## 4.2.1
+
+
+### Kernel
+
+- Fixes an issue where an unexpected concurrent closing of a page cursor which was in the middle of doing page faulting might leave a latch unreleased, trapping all future cursors that wanted to look at that page.
+- Fixes issue specifying more complex regex patterns as CSV Input files to the importer.
+- Fixes an issue scanning records in high_limit format, where trying to read a record which happened to be a secondary unit would throw exception or read invalid data instead of observing it as unused
+- Allow cross-version copy in neo4j-admin copy
+
+### Cypher
+
+- Fixed an issue where dbms.listTransactions, dbms.listQueries and dbms.killQueries could fail if the server starts up with a database in the stopped state.
+- Fixed a bug where `MERGE` clause inside `CALL` subquery would always create a new node.
+- Cypher-shell version 4.2.2
+
+### Security
+
+- This fixes a bug where upgrading from 3.5 directly to 4.1 or 4.2 would result in no PUBLIC role being created.
+- Upgrade to Apache Shiro 1.7.0
+
+### Cypher Shell
+
+- Support for passing a cypher file via `-f` or `--file` to cypher-shell
+- Support interactively executing Cypher statements from a file via `:source statements.cypher`.
+- Fix issue with connecting to system db with auth disabled.
+- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
+- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+- Update driver version to 4.2.0
+
+### Misc
+
+- Fixed bug where clusters could get stuck bootstrapping in the event of network issues or instance restarts.
+
 ## 4.2.0
 
-### Cypher-shell version
-
-- 4.2.1
 
 ### Kernel
 
@@ -32,12 +63,14 @@
 - Only show each database once in :dbs output
 - Check if db exists before switching to it, throw if not
 - Format node/relationship counts in sidebar, inspector and legend
+- Update neo4j-driver to 4.0.0
 - Suggest strong passwords in change-password frame
 - Prefer `bolt_routing` URL from discovery if it exists
 - Update SchemaFrame styling
 - User feedback running system commands
 - Fix versioned links to external docs
 - Query plans view expanded by default
+- Update neo4j-driver to 4.0.1
 - Fix bug where `NaN` was displayed as `null` in result view
 - Add new Cypher syntax to `:help cypher`
 - Fixes viz bug when expand -> dismiss -> expand nodes.
@@ -102,14 +135,6 @@
 - Initial Monaco Editor implementation
 - Do not store connection passwords in local storage before receiving neo4j config
 
-### Cypher Shell
-
-- Support for passing a cypher file via `-f` or `--file` to cypher-shell
-- Support interactively executing Cypher statements from a file via `:source statements.cypher`.
-- Fix issue with connecting to system db with auth disabled.
-- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
-- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
-
 ### Docker
 
 - Replaced curl with wget in the entrypoint
@@ -123,8 +148,10 @@
 - Improved the Causal Clustering discovery service's ability to recover when a majority of cluster members are lost, partitioned or suffer from some other temporary failure.
 - The neo4j-admin push-to-cloud command has been re-enabled for Neo4j 4.x and now also does an early check for whether the database will fit the Aura instance before making the dump
 - Group topology change messages in the debug log for improved readability with many databases
-- Batching logs when same change happens to many databases
 
+    
+    Batching loggs when same change happens to many databases
+- Cypher-shell version 4.2.1
 
 ## 4.2.0-drop06
 
