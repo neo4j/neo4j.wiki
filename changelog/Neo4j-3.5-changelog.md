@@ -1,3 +1,16 @@
+
+## 3.5.25
+
+
+### Kernel
+
+- Fixes an issue scanning records in high_limit format, where trying to read a record which happened to be a secondary unit would throw exception or read invalid data instead of observing it as unused
+- Restore ability to have KeyStores with multiple certificates
+
+### Security
+
+- Upgrade to Apache Shiro 1.7.0
+
 ## 3.5.24
 
 
@@ -12,6 +25,7 @@
 ### Kernel
 
 - Fixes a volumetric checkpoint triggering issue where database could be stuck in a state where checkpoint was made, but no logs were pruned and so checkpoints would be continued to be made even tho no transactions were committed
+- Fixes an issue decrementing node degrees where deleting a relationship from a node could sometimes, if the node had self-relationships, decrement the degree twice
 - Add StandardNoStopWords analyser provider.
 - Fixes an issue where a panic during import could cause a deadlock
 - Improving cooperation between the page cache and the IO limiter
@@ -32,7 +46,7 @@
 - Prevent crash in dbms.killTransaction when log level is set to debug
 - Fix bug where predicate in WHERE clause was ignored for queries combining
 
-    variable lenght pattern and DISTINCT.
+    variable length pattern and DISTINCT.
 
 ### Cypher Shell
 
