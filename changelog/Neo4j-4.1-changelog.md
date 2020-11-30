@@ -1,13 +1,48 @@
 
+## 4.1.5
+
+
+### Kernel
+
+- Update dependencies due to security issues
+
+    Jetty 9.4.26 -> 9.4.34 - https://nvd.nist.gov/vuln/detail/CVE-2020-27216
+    Jersey 2.30.1 -> 2.32 - SRCCLR-SID-3606
+    Jackson 2.11.0 -> 2.11.3 - For version compatibility
+- Fixes an issue scanning records in high_limit format, where trying to read a record which happened to be a secondary unit would throw exception or read invalid data instead of observing it as unused
+- Allow cross-version copy in neo4j-admin copy
+- Fixes issue specifying more complex regex patterns as CSV Input files to the importer.
+- neo4j-admin copy will now ignore configured record format
+
+### Cypher
+
+- Fixed a bug where `MERGE` clause inside `CALL` subquery would always create a new node.
+
+### Security
+
+- This fixes a bug where upgrading from 3.5 directly to 4.1 would result in no PUBLIC role being created.
+- Upgrade to Apache Shiro 1.7.0
+
+### Cypher Shell
+
+- Fix issue with connecting to system db with auth disabled.
+- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
+- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
+- Recover from errors while in a transaction This sequence would previously leave cypher-shell in an unusable state:
+
+    ```
+    :begin
+    RETURN 1 / 0;
+    ```
+- update driver version to 4.1.1
+
 ## 4.1.4
 
-### Cypher-shell version
-
-- 4.1.3
 
 ### Kernel
 
 - Special handling of unrelated SSL policies in the backup command
+- Fixes an issue where an unexpected concurrent closing of a page cursor which was in the middle of doing page faulting might leave a latch unreleased, trapping all future cursors that wanted to look at that page.
 
 ### Cypher
 
@@ -40,23 +75,12 @@
 - Initial Monaco Editor implementation
 - Do not store connection passwords in local storage before receiving neo4j config
 
-### Cypher Shell
-
-- Fix issue with connecting to system db with auth disabled.
-- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
-- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
-- Recover from errors while in a transaction This sequence would previously leave cypher-shell in an unusable state:
-
-    ```
-    :begin
-    RETURN 1 / 0;
-    ```
-- update driver version to 4.1.1
-
 ### Misc
 
 - Allow transactions with both read queries and schema commands
+- Cypher-shell version 4.1.2
 - The neo4j-admin push-to-cloud command has been re-enabled for Neo4j 4.x and now also does an early check for whether the database will fit the Aura instance before making the dump
+- changelog: Cypher-shell version 4.1.3
 - Fixed bug where clusters could get stuck bootstrapping in the event of network issues or instance restarts.
 
 ## 4.1.3
@@ -67,6 +91,7 @@
 - Importer provides correct estimates for compressed csv files
 - Fixes a volumetric checkpoint triggering issue where database could be stuck in a state where checkpoint was made, but no logs were pruned and so checkpoints would be continued to be made even tho no transactions were committed
 - Prevent crash in dbms.killTransaction when log level is set to debug
+- Fixes an issue decrementing node degrees where deleting a relationship from a node could sometimes, if the node had self-relationships, decrement the degree twice
 
 ### Cypher
 
