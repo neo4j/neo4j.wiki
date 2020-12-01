@@ -1,4 +1,19 @@
 
+## 4.0.10
+
+
+### Kernel
+
+- Fixes issue specifying more complex regex patterns as CSV Input files to the importer.
+- Allow cross-version copy in neo4j-admin copy
+- Fixes an issue scanning records in high_limit format, where trying to read a record which happened to be a secondary unit would throw exception or read invalid data instead of observing it as unused
+- Restore ability to have KeyStores with multiple certificates
+- neo4j-admin copy will now ignore configured record format
+
+### Security
+
+- Upgrade to Apache Shiro 1.7.0
+
 ## 4.0.9
 
 
@@ -7,6 +22,7 @@
 - Importer provides correct estimates for compressed csv files
 - Fixes a log pruning comparison issue in volumetric check point threshold
 - Prevent crash in dbms.killTransaction when log level is set to debug
+- Fixes an issue decrementing node degrees where deleting a relationship from a node could sometimes, if the node had self-relationships, decrement the degree twice
 - Special handling of unrelated SSL policies in the backup command
 - Fixes an issue where an unexpected concurrent closing of a page cursor which was in the middle of doing page faulting might leave a latch unreleased, trapping all future cursors that wanted to look at that page.
 - Update dependencies due to security issues
