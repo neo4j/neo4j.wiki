@@ -1,9 +1,17 @@
 
+## 3.5.26
+
+
+### Kernel
+
+- Fixes an issue with over-assigning threads during import which could lead to scheduling problems and sub-optimal performance
+
+### Misc
+
+- Update jetty to address security vulnerability CVE-2020-27218
+
 ## 3.5.25
 
-### Cypher-shell version
-
-- 1.1.14
 
 ### Kernel
 
@@ -50,10 +58,6 @@
 - Fix bug where predicate in WHERE clause was ignored for queries combining
 
     variable length pattern and DISTINCT.
-
-### Cypher Shell
-
-- Update to driver version 1.7.5
 
 ### Misc
 
@@ -140,13 +144,13 @@
 
 - Update Apache Shiro to 1.5.2 to fix BlackDuck warning
 
+### Causal Clustering
+
+- Log ClusterId and MemberId in neo4j.log on cluster bootstrap
+
 ### Docker
 
 - removed docker specific configuration overrides incompatible with windows networking
-
-### Misc
-
-- Log ClusterId and MemberId in neo4j.log on cluster bootstrap
 
 ## 3.5.17
 
@@ -201,13 +205,13 @@
 - Fix a bug where a ClassCastException would be thrown when querying a full-text index, from a transaction that has uncommitted changes.
 - Fix race between index drop and checkpoint
 
+### Causal Clustering
+
+- Upgrade netty to 4.1.43.Final
+
 ### Docker
 
 - Replaced curl with wget in the entrypoint
-
-### Misc
-
-- Upgrade netty to 4.1.43.Final
 
 ## 3.5.13
 
@@ -232,6 +236,10 @@
 - Improve error message for procedure calls
 - Added a nicer error message if the planner fails to find a plan
 
+### Causal Clustering
+
+- Fix handling of IPv6 addresses in the backup command.
+
 ### Browser
 
 - Drag and drop cypher and grass files anywhere to import
@@ -254,10 +262,6 @@
 - Bring back JSON data export
 - Fix "Force password change" on `:server user add`
 
-### Misc
-
-- Fix handling of IPv6 addresses in the backup command.
-
 ## 3.5.12
 
 
@@ -276,18 +280,6 @@
 
 - Fixed parsing of neo4j.conf on Windows to allow users to specify additional jvm arguments such as jdk.serialFilter.
 
-### Cypher Shell
-
-- Fixes issue where cypher-shell would hang if it was run with
-
-    the timeout command from inside a shell script.
-    
-    - Only prompt if interactive input is available
-    - Prompt directly to `/dev/tty` if `stdout` is redirected
-    - Prompt to `/dev/null` if no tty is available
-    - If only username is given, but not password, prompt directly
-    before attempting to connect
-
 ## 3.5.11
 
 
@@ -305,12 +297,15 @@
 - Queries with variables defined before optional matches that contain `OR` predicates and can be planned as `UNION` queries were failing to retain the incoming variables.
 - Allows queries like `MATCH (n) WHERE id(n)=20.0 RETURN n` to return the node with the id 20.
 
-### Misc
+### Causal Clustering
 
 - Load external config file for akka.
 - Optionally use jdk.serialFilter to avoid java serialization exploits
 - Fix leak in akka distributed metadata
 - No longer try to connect to members which are long gone.
+
+### Misc
+
 - Startup script has been fixed to run on java11 in all bash variants.
 
 ## 3.5.9
@@ -399,6 +394,11 @@
 - Fix memory hogging query collector
 - Fixes bug with the message "Tried to map bad logical plan. LHS and RHS must never be the same".
 
+### Causal Clustering
+
+- Partially order routers in accordance with filtering policies
+- Reset last message timer monitor on leader stepping down.
+
 ### Browser
 
 - Block background queries until the prev is finished
@@ -409,9 +409,7 @@
 
 ### Misc
 
-- Partially order routers in accordance with filtering policies
 - Backup no longer logs in running server debug.log
-- Reset last message timer monitor on leader stepping down.
 - Failure message is not flushed when no free work thread is available
 
 ## 3.5.5
@@ -433,12 +431,6 @@
 - Fix bug in planner where queries with many OR:ed exact predicates would plan slowly or never complete, if they where solvable with a uniqueness constraint (or Node Key) index.
 - Fix missing register-owning-pipe on expression in some pipes
 
-### Cypher Shell
-
-- Don't send parameter lambdas to server
-- Upgrade to java 11
-- Stream results of autocommit queries
-
 ## 3.5.4
 
 
@@ -458,6 +450,13 @@
 - Fixes problem in procedure `dbms.setTXMetaData()` where `null` value in the given map could lead to a null pointer exception
 - Fixed distance queries that used `<` and ranged over the dateline and would miss points exactly on the dateline
 
+### Causal Clustering
+
+- Routing procedures now run with mode DBMS
+- ClusterBinding Shutdown
+- Improve logging of result of causal cluster handshakes
+- Raft membership manager can no longer consider itself superfluous
+
 ### Browser
 
 - Fix `[object Object]` for integers in viz for  PathSegments
@@ -470,10 +469,6 @@
 ### Misc
 
 - Updated Jetty version to 9.2.26.v20180806
-- Routing procedures now run with mode DBMS
-- ClusterBinding Shutdown
-- Improve logging of result of causal cluster handshakes
-- Raft membership manager can no longer consider itself superfluous
 
 ## 3.5.3
 
@@ -493,7 +488,7 @@
 - Fix issue with PROFILE and EXPLAIN of queries with unusual variable names
 - Fix bug in slotted NodeRightOuterHashJoin, which would lead to wrong results.
 
-### Misc
+### Causal Clustering
 
 - Delete spammy log line.
 
@@ -524,6 +519,11 @@
 
 - Pass command line arguments to powershell scripts using proper parameter passing rather than injection into a script block.
 
+### Causal Clustering
+
+- Netty 4.1.32.Final
+- Remove ID-files if instance was unbound
+
 ### Browser
 
 - Support Neo4j Kerberos auth when in a Neo4j Desktop environment
@@ -536,9 +536,7 @@
 
 ### Misc
 
-- Netty 4.1.32.Final
 - Deprecate JMX beans in favour of metrics that can be exposed over multiple providers (including JMX) or procedures.
-- Remove ID-files if instance was unbound
 
 ## 3.5.1
 
@@ -638,7 +636,7 @@
 - Fix PeRiOdiC COmmIT being case sensitive
 - Fixed a bug with alphabetical ordering of indexes from db.indexes
 
-### Misc
+### Causal Clustering
 
 - Incremental online backup now leaves the resulting backed up store in a fully recovered state. This fixes problems with seeding a Causal Cluster with a store from an incremental online backup.
 
@@ -670,6 +668,10 @@
 - Properly handle multiple authorization providers. Fixes an issue where if one provider failed (e.g. connection to ldap failed) the user would end up un-authorized even though another provider had succeeded.
 - Fixes an authentication bug when using startTLS and System Account
 
+### Causal Clustering
+
+- Read replicas now copy the store from a single other member of the cluster.
+
 ### Browser
 
 - Fix issue where editor buttons would overflow the viewport
@@ -682,7 +684,6 @@
 ### Misc
 
 - Rotate transaction logs during incremental backup.
-- Read replicas now copy the store from a single other member of the cluster.
 
 ## 3.5.0-beta01
 
@@ -715,6 +716,10 @@
 - Fix bug in queries containing `RETURN` or `WITH` clauses including both a star and a pattern comprehesion (e.g. `... RETURN *, [ (a)-[:HAS_BUREAU]->(bureau:Bureau) | bureau.CREDIT_ACTIVE = "Active"] AS bureauStatus`), which would previously fail with `WITH/RETURN should note its Scope in the SemanticState`.
 - Fix bug which would cause `FunctionInvocation(...) has to type from semantic analysis` errors for some complex `WITH`-clauses in a write query.
 
+### Causal Clustering
+
+- Check recovery status of store when bootstrapping cluster
+
 ### Config
 
 - User log can written directly to neo4j.log. neo4j.log can be configured to use log rotation.
@@ -728,7 +733,6 @@
 ### Misc
 
 - Allow disabling HTTP in Neo4j server and harness. Embedded Jetty server is not started when both HTTP and HTTPS are disabled. REST endpoints will not be available and server plugins / extensions will never be loaded or executed.
-- Check recovery status of store when bootstrapping cluster
 
 ## 3.5.0-alpha09
 
@@ -744,6 +748,11 @@
 - Remove browser warnings when using temporal and spatial property accessors e.g. `.year`, `.x`.
 - Fix [12029](https://github.com/neo4j/neo4j/issues/12029) where combining multiple `a IN` with AND and OR could lead to the wrong result.
 
+### Causal Clustering
+
+- Cluster instances display additional information on availability endpoints to help in rolling upgrades
+- Unbind from cluster successful if already unbound
+
 ### Tools
 
 - Revert mistakenly enabling NEO4J_DEBUG by default for neo4j-admin
@@ -756,11 +765,6 @@
 - Add Neo4j Community Forum link to sidebar
 - Enable users with non reader roles to connect
 - Fix `:server switch` bug in Neo4j Desktop environment
-
-### Misc
-
-- Cluster instances display additional information on availability endpoints to help in rolling upgrades
-- Unbind from cluster successful if already unbound
 
 ## 3.5.0-alpha08
 
@@ -797,12 +801,15 @@
 
 - Fixed issues with WRITE procedures interacting badly with their enclosing Cypher read queries by allowing authors to add an `eager` attribute to the `@Procedure` annotation.
 
-### Misc
+### Causal Clustering
 
 - Akka discovery
 - Bounded queue and batching for Raft content
-- Removing the stracktrace of login errors in user log (neo4j.log)
 - Fix hostname regression
+
+### Misc
+
+- Removing the stracktrace of login errors in user log (neo4j.log)
 
 ## 3.5.0-alpha06
 
@@ -826,9 +833,12 @@
 
 - Add support for Powershell ConstrainedLanguage mode
 
-### Misc
+### Causal Clustering
 
 - ICE hostname verification
+
+### Misc
+
 - Procedures to list and kill network connections
 - Fix connection stop from failing because of rejected execution errors
 
@@ -846,6 +856,10 @@
 - Improve error message on non-node input in LockNodesPipe
 - Compiled `ExpandInto` respects relationship type
 
+### Causal Clustering
+
+- Fix log warning of replication retry attempts
+
 ### Browser
 
 - Add toggle for multi statement cypher editor
@@ -853,7 +867,6 @@
 
 ### Misc
 
-- Fix log warning of replication retry attempts
 - Make authentication rate limits configurable
 
 ## 3.5.0-alpha04
@@ -876,15 +889,7 @@
     the selectivity. It uses exact division and does thus not handle numbers with
     non-terminating decimal expansions, e.g. `1/3` and `1/6`.
 
-### Browser
-
-- Add support for multi-statement execution
-- Switch to React 16.4
-- Fix meta query to be more performant
-- Handle changelog url building in disconnected state
-- Fix crashing favorites sidebar when using non latin1 characters
-
-### Misc
+### Causal Clustering
 
 - Nicer store copy logging.
 
@@ -892,6 +897,14 @@
     Avoid logging stack trace on:
     - connection refused
     - topology lookup exception
+
+### Browser
+
+- Add support for multi-statement execution
+- Switch to React 16.4
+- Fix meta query to be more performant
+- Handle changelog url building in disconnected state
+- Fix crashing favorites sidebar when using non latin1 characters
 
 ## 3.5.0-alpha02
 
@@ -928,6 +941,7 @@
 
 ### Causal Clustering
 
+- Streamed replicated content
 - Abort replication on missing leader or leader switch
 
 ### Browser
@@ -944,7 +958,6 @@
 
 ### Misc
 
-- Streamed replicated content
 - Upgrade to jetty 9.4.11.v20180605
 
 ## 3.5.0-alpha01
@@ -1087,38 +1100,6 @@
 - Show more information on operators in plan output
 - Fix docs links in sidebar to point to the connected version
 - Upgrade neo4j-driver to 1.6.1
-
-### Cypher Shell
-
-- Added modes: verbose/plain. Verbose displays more information and is intended for interactive use. Plain displays only the data from queries, intended for scripting
-- Added multiline statement support
-- Added option (`--encryption`) to choose between encrypted and unencrypted communication with the server
-- Added option `--debug` to get additional information in case of errors
-- Made semicolons optional for shell commands
-- Added version of connected Neo4j to welcome message
-- Fixed lack of interactive detection on Windows
-
-    - Now always uses interactive mode on Windows by default
-    - If non-interactive mode is desired (for scripting) then a new flag `--non-interactive` has been added
-- Insist that username is not empty
-- Fallback to plain `bolt://` when url scheme is `bolt+routing://`
-- Fixed incorrect handling of bangs [!] in usernames/passwords
-- empty password gives a more descriptive error message
-- Fixed handling of pipes on Windows
-- updated to neo4j java driver 1.2
-- cypher-shell now available in standalone Debian and RPM packages
-- Added tabular output format
-- automatically select output format when terminal is interactive or not
-- Fix periodic commit statements
-- Fixed startup crash on Alpine Linux
-- Updated Bolt driver to 1.4.3
-- upgrading to latest version of driver
-- Assigning cypher expressions to parameters
-- update params display to show new params setting
-- Upgrade to 1.6.0-beta01
--  adding support for spatial and temporal datatype
-- update to 1.6 driver
-- upgrading to driver 1.6.1
 
 ### Misc
 
