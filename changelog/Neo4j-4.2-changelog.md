@@ -1,9 +1,45 @@
 
+## 4.2.2
+
+
+### Kernel
+
+- neo4j-admin copy will now ignore configured record format
+- Fixes a record format store upgrade issue from `standard` to `aligned` format, where the property store wouldn't be migrated properly
+- Fixes an upgrade issue to high_limit format where some secondary unit record IDs may have ended up on the freelist
+- Fixing an issue caused by using posix_fallocate(3) concurrenlty in th…
+- Enable the jmx endpoint for metrics by default
+- Fixes further array-index-out-of-bounds issues iterating over all index entries in a lucene index during consistency check.
+- Memrec setting recommendation format fix
+- Fixes an issue with over-assigning threads during import which could lead to scheduling problems and sub-optimal performance
+- Fixes an issue in consistency checker where the checker would throw exception and fail if discovering a uniqueness index w/o any reference to the constraint
+
+### Cypher
+
+- Fixes a bug where the return clause was ignored for procedures executed on the system database.
+- Fix issue with compiled expressions where an error saying `got NO_VALUE` instead of expected input.
+- When an outer variable is used in a subclause, make sure it is forwarded as an argument, fixes neo4j/neo4j#12618
+- Fixes a bug where read-write queries with `RelationshipByIdSeek` could yield wrong result.
+- Fix possible multiple default database creation
+- Fixes $12641, the wrong result was returned in the
+
+    interpreted runtime for predicates such as `size((a)-->(b)) <= X`
+
+### Security
+
+- Fix handling of old credentials format for `neo4j-admin backup --included-metadata=all`
+
+### Causal Clustering
+
+- Improved discovery system restart/timeout behaviour when instances are experiencing large Garbage Collection or Virtual Machine pauses.
+- FIxes a bug where neo4j-admin report on standalone would fail due to missing cluster data
+
+### Misc
+
+- Update jetty to address security vulnerability CVE-2020-27218
+
 ## 4.2.1
 
-### Cypher-shell version
-
-- 4.2.2
 
 ### Kernel
 
@@ -23,16 +59,7 @@
 - This fixes a bug where upgrading from 3.5 directly to 4.1 or 4.2 would result in no PUBLIC role being created.
 - Upgrade to Apache Shiro 1.7.0
 
-### Cypher Shell
-
-- Support for passing a cypher file via `-f` or `--file` to cypher-shell
-- Support interactively executing Cypher statements from a file via `:source statements.cypher`.
-- Fix issue with connecting to system db with auth disabled.
-- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
-- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
-- Update driver version to 4.2.0
-
-### Misc
+### Causal Clustering
 
 - Fixed bug where clusters could get stuck bootstrapping in the event of network issues or instance restarts.
 
@@ -55,6 +82,14 @@
 - Added new administration command `SHOW CURRENT USER` which returns information about the current user and role in a similar fashion to `SHOW USERS`.
 - Privileges can now be output as Cypher commands.
 - Fix error where we could get an error Missing kernel to cypher mapping for index behavior: EVENTUALLY_CONSISTENT in Cypher.
+
+### Causal Clustering
+
+- Improved the Causal Clustering discovery service's ability to recover when a majority of cluster members are lost, partitioned or suffer from some other temporary failure.
+- Group topology change messages in the debug log for improved readability with many databases
+
+    
+    Batching loggs when same change happens to many databases
 
 ### Browser
 
@@ -148,12 +183,7 @@
 ### Misc
 
 - 4.2 Introduces a new HTTP JSON output format based around Jolt
-- Improved the Causal Clustering discovery service's ability to recover when a majority of cluster members are lost, partitioned or suffer from some other temporary failure.
 - The neo4j-admin push-to-cloud command has been re-enabled for Neo4j 4.x and now also does an early check for whether the database will fit the Aura instance before making the dump
-- Group topology change messages in the debug log for improved readability with many databases
-
-    
-    Batching loggs when same change happens to many databases
 - Cypher-shell version 4.2.1
 
 ## 4.2.0-drop06
@@ -210,10 +240,13 @@
     ```
 - Handle relationship property reads on missing relationships after OPTIONAL EXPAND.
 
-### Misc
+### Causal Clustering
 
 - With setting `causal_clustering.cluster_allow_reads_on_leader` to true the routing table will contain also the leader in the read endpoints.
 - With the setting `dbms.directories.cluster_state` the location of cluster-state directory can be placed in a custom location. This means also the raft-log can be put in a different location. Default is still `<dbms.directories.data>/cluster-state`.
+
+### Misc
+
 - Added `unsupported.dbms.http_enabled_modules` to configure which modules are loaded into the HTTP server. Defaults to all previous modules. To enable only the browser, set this to `dbms.http_enabled_modules=BROWSER`. Other supported values are `TRANSACTIONAL_ENDPOINTS`, `UNMANAGED_EXTENSIONS ` and `ENTERPRISE_MANAGEMENT_ENDPOINTS`. Combinations thereof, separated with a `,` are supported. The empty list (`unsupported.dbms.http_enabled_modules=`) disables all modules.
 
 ## 4.2.0-drop04
@@ -236,7 +269,7 @@
 - Accept dots in database names
 - Add privilege for executing procedures
 
-### Misc
+### Causal Clustering
 
 - increased the default time allowed for causal cluster cores to discover an existing cluster from 5s to 30s.
 - K8s discovery mechanism can be configured to use a custom Kubernetes domain by setting `causal_clustering.kubernetes.cluster_domain`
