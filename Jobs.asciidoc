@@ -43,4 +43,4 @@ You’ll need a warm and fun attitude and a sense of exploration since Neo4j is 
 
 === Open Positions
 
-For open positions based in Malmö (Sweden), London, US and possibly other countries all over the world, please check out our http://neotechnology.com/jobs[official jobs page]
+For open positions based in Malmö (Sweden), London, US and possibly other countries all over the world, please check out our https://neo4j.com/jobs[official jobs page]
