@@ -1,4 +1,30 @@
 
+## 4.2.3
+
+
+### Kernel
+
+- dbms.listQueries procedure includes all queries part of nested queries in response
+- Fixes an issue where the query logger could not be enabled again after being disabled dynamically, e.g. using `CALL dbms.setConfigValue`
+
+### Causal Clustering
+
+- Batching TxPullRequests in log
+
+### Browser
+
+- Fix for fullscreen not growing to full size
+- Add color to relationships in sidebar
+- Update connection form to better reflect aura usage
+- Disable test for feature not in aura
+- Fix issue where users couldn't be added when on a cluster
+- Update "create index" examples to use new syntax
+- Update cypher editor with new keywords
+- Removed information about creating a new db in :play movies
+- Allow zoom buttons on small frames (with settings config)
+- Update documentation drawer look & feel
+- Add `:server disconnect` link to the sidebar
+
 ## 4.2.2
 
 
@@ -7,7 +33,7 @@
 - neo4j-admin copy will now ignore configured record format
 - Fixes a record format store upgrade issue from `standard` to `aligned` format, where the property store wouldn't be migrated properly
 - Fixes an upgrade issue to high_limit format where some secondary unit record IDs may have ended up on the freelist
-- Fixing an issue caused by using posix_fallocate(3) concurrenlty in th…
+- Fixes a problematic use of posix_fallocate(3) that can lead to corruptions on some filesystems.
 - Enable the jmx endpoint for metrics by default
 - Fixes further array-index-out-of-bounds issues iterating over all index entries in a lucene index during consistency check.
 - Memrec setting recommendation format fix
