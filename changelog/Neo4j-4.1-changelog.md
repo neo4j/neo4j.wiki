@@ -1,9 +1,47 @@
 
+## 4.1.6
+
+
+### Kernel
+
+- Fixes a problematic use of posix_fallocate(3) that can lead to corruptions on some filesystems.
+- Fixes an upgrade issue to high_limit format where some secondary unit record IDs may have ended up on the freelist
+- Fixes a record format store upgrade issue from standard to aligned format, where the property store wouldn't be migrated properly
+- Fixes further array-index-out-of-bounds issues iterating over all index entries in a lucene index during consistency check.
+- Fixes an issue with over-assigning threads during import which could lead to scheduling problems and sub-optimal performance
+- Fixes an issue in consistency checker where the checker would throw exception and fail if discovering a uniqueness index w/o any reference to the constraint
+
+### Cypher
+
+- Fixes a bug where the return clause was ignored for procedures executed on the system database.
+- Fix issue with compiled expressions where an error saying `got NO_VALUE` instead of expected input.
+- When an outer variable is used in a subclause, make sure it is forwarded as an argument, fixes neo4j/neo4j#12618
+- Fix possible multiple default database creation
+
+### Causal Clustering
+
+- FIxes a bug where neo4j-admin report on standalone would fail due to missing cluster data
+
+### Browser
+
+- Fix for fullscreen not growing to full size
+- Add color to relationships in sidebar
+- Update connection form to better reflect aura usage
+- Disable test for feature not in aura
+- Fix issue where users couldn't be added when on a cluster
+- Update "create index" examples to use new syntax
+- Update cypher editor with new keywords
+- Removed information about creating a new db in :play movies
+- Allow zoom buttons on small frames (with settings config)
+- Update documentation drawer look & feel
+- Add `:server disconnect` link to the sidebar
+
+### Misc
+
+- Update jetty to address security vulnerability CVE-2020-27218
+
 ## 4.1.5
 
-### Cypher-shell version
-
-- 4.1.3
 
 ### Kernel
 
@@ -25,19 +63,6 @@
 
 - This fixes a bug where upgrading from 3.5 directly to 4.1 would result in no PUBLIC role being created.
 - Upgrade to Apache Shiro 1.7.0
-
-### Cypher Shell
-
-- Fix issue with connecting to system db with auth disabled.
-- When running a Cypher query with "PROFILE", a new column "Memory (Bytes)" informs about the maximum amount of memory that this operator allocated during the execution of the query. Given values are estimates.
-- This adds support for neo4j+s, neo4j+ssc, bolt+s, and bolt+ssc.
-- Recover from errors while in a transaction This sequence would previously leave cypher-shell in an unusable state:
-
-    ```
-    :begin
-    RETURN 1 / 0;
-    ```
-- update driver version to 4.1.1
 
 ## 4.1.4
 
@@ -67,6 +92,10 @@
 - Fix bug where nested pattern expressions were sometimes planned with the wrong dependencies, leading to wrong results.
 - Fix error where we could get an error `Missing kernel to cypher mapping for index behavior: EVENTUALLY_CONSISTENT` in Cypher.
 
+### Causal Clustering
+
+- Fixed bug where clusters could get stuck bootstrapping in the event of network issues or instance restarts.
+
 ### Browser
 
 - Update :server connect form to pick database
@@ -84,7 +113,6 @@
 - Cypher-shell version 4.1.2
 - The neo4j-admin push-to-cloud command has been re-enabled for Neo4j 4.x and now also does an early check for whether the database will fit the Aura instance before making the dump
 - changelog: Cypher-shell version 4.1.3
-- Fixed bug where clusters could get stuck bootstrapping in the event of network issues or instance restarts.
 
 ## 4.1.3
 
@@ -150,6 +178,10 @@
 
     from a non-existent relationship.
 
+### Causal Clustering
+
+- expose and document the `causal_clustering.cluster_binding_timeout` setting
+
 ### Browser
 
 - Update change password form to avoid overlap with password manager icons
@@ -164,10 +196,6 @@
 - Recognize new Neo4j Aura editions
 - Re-add esc as shortcut
 - Clear resets favorite
-
-### Misc
-
-- expose and document the `causal_clustering.cluster_binding_timeout` setting
 
 ## 4.1.1
 
@@ -394,7 +422,40 @@
 
 ### Causal Clustering
 
+- During store copy leader will be determined not only form Raft but as backup also from Discovery
+- explicit attempts to start, stop, and drop individual databases will now be retried in spite of earlier failures to alter the state of that database.
+
+    
+    In 4.0 an operator's ability to handle the failure of a single database is minimal, often requiring invasive fixes such as a full backup/drop/recreate cycle, or even restarting an instance.
+    
+    This is due, in part, to the system not providing users with the ability to retry failed operations, even if they believe the error to have been fixed, or otherwise transient.
+    
+    This PR adds the ability to retry commands by introducing a `last_updated` field in `Database` and `DeletedDatabase` nodes in the system database. These fields are updated **whenever** a `CREATE`,`START`,`STOP` or `DROP` command is executed against a database, regardless of whether that command will have no effect on the node's `state` field.
+    
+    The addition of this extra field means that our `SystemGraphDbmsOperator` can detect when a command is retried, by observing the transaction state. I.e. if transaction state only contains the setting of the `last_update` property for a given database, then the operator has retried putting the database in it's current state.
+    
+    Each instance is then able to check if that database is failed on itself. If it *is*, then the reconciler will retry the transitions in question and, if they succeed, dropped the failed status. 
+    
+    -------------------------------------
+    
+    An outline of current supported multi-db error-handling and the changes we plan to make in 4.1 can be found [here](https://docs.google.com/spreadsheets/d/1B49l0jqLTHmPgxmSXECFHm-ElS3OKU_wxGdE0hb5uN4/edit#gid=0).
 - Exposing time elapsed since last leader message received as a metric.
+- Allow setting global parallelism for raft components. Batching outbound raft messages, applying raft messages and raft timeout can now be globally controlled through config.
+- Log ClusterId and MemberId in neo4j.log on cluster bootstrap
+- When a core member in a neo4j causal cluster is shut down it will attempt to transfer any database leaderships that it has to other core members as part of the shutdown process. Although it is not guaranteed to succeed every time in general it should result in the leadership transferring more quickly than it would without this attempt.
+- Prevent restore of a database if it already is bound to a cluster
+- If no leader is found at startup, an election will be held immediately, which accelerates the startup of the cluster.
+
+    
+    The `causal_clustering.leader_election_timeout` is replaced with 4 new settings:
+    * `causal_clustering.leader_failure_detection_window` (default is `20s-23s`): The time window within which the loss of the leader is detected and the first re-election attempt is held.
+    * `causal_clustering.election_failure_detection_window` (default is `3s-6s`): The rate at which leader elections happen. Note that due to election conflicts it might take several attempts to find a leader.  
+    * `causal_clustering.log_shipping_retry_timeout` (default is `5s`): Retry time for log shipping to followers after a stall
+    * `causal_clustering.join_catch_up_max_lag` (default is `10s`): Maximum amount of lag accepted for a new follower during its attempt to update its data to match the rest of the cluster
+    
+    If the deprecated setting `causal_clustering.leader_election_timeout` is still present the value of `causal_clustering.leader_failure_detection_window` will be derived from it, but only if it not set too.
+    
+    The `*_failure_detection_window` settings are duration ranges, defined as two non-negative durations with a `-` between them. For example the range "between 5 seconds and 10 seconds" would be expressed as "`5s-10s`". The first duration cannot be longer than the second one. The window should be significantly larger than typical communication delays to make conflicts unlikely.
 
 ### Metrics
 
@@ -427,41 +488,8 @@
 
 ### Misc
 
-- During store copy leader will be determined not only form Raft but as backup also from Discovery
 - By default maven will now use scalac rather than zinc to compile scala code.
-- explicit attempts to start, stop, and drop individual databases will now be retried in spite of earlier failures to alter the state of that database.
-
-    
-    In 4.0 an operator's ability to handle the failure of a single database is minimal, often requiring invasive fixes such as a full backup/drop/recreate cycle, or even restarting an instance.
-    
-    This is due, in part, to the system not providing users with the ability to retry failed operations, even if they believe the error to have been fixed, or otherwise transient.
-    
-    This PR adds the ability to retry commands by introducing a `last_updated` field in `Database` and `DeletedDatabase` nodes in the system database. These fields are updated **whenever** a `CREATE`,`START`,`STOP` or `DROP` command is executed against a database, regardless of whether that command will have no effect on the node's `state` field.
-    
-    The addition of this extra field means that our `SystemGraphDbmsOperator` can detect when a command is retried, by observing the transaction state. I.e. if transaction state only contains the setting of the `last_update` property for a given database, then the operator has retried putting the database in it's current state.
-    
-    Each instance is then able to check if that database is failed on itself. If it *is*, then the reconciler will retry the transitions in question and, if they succeed, dropped the failed status. 
-    
-    -------------------------------------
-    
-    An outline of current supported multi-db error-handling and the changes we plan to make in 4.1 can be found [here](https://docs.google.com/spreadsheets/d/1B49l0jqLTHmPgxmSXECFHm-ElS3OKU_wxGdE0hb5uN4/edit#gid=0).
-- Allow setting global parallelism for raft components. Batching outbound raft messages, applying raft messages and raft timeout can now be globally controlled through config.
 - Fix transaction handling of Neo4jJsonCodec in HTTP endpoint.
-- Log ClusterId and MemberId in neo4j.log on cluster bootstrap
-- When a core member in a neo4j causal cluster is shut down it will attempt to transfer any database leaderships that it has to other core members as part of the shutdown process. Although it is not guaranteed to succeed every time in general it should result in the leadership transferring more quickly than it would without this attempt.
-- Prevent restore of a database if it already is bound to a cluster
-- If no leader is found at startup, an election will be held immediately, which accelerates the startup of the cluster.
-
-    
-    The `causal_clustering.leader_election_timeout` is replaced with 4 new settings:
-    * `causal_clustering.leader_failure_detection_window` (default is `20s-23s`): The time window within which the loss of the leader is detected and the first re-election attempt is held.
-    * `causal_clustering.election_failure_detection_window` (default is `3s-6s`): The rate at which leader elections happen. Note that due to election conflicts it might take several attempts to find a leader.  
-    * `causal_clustering.log_shipping_retry_timeout` (default is `5s`): Retry time for log shipping to followers after a stall
-    * `causal_clustering.join_catch_up_max_lag` (default is `10s`): Maximum amount of lag accepted for a new follower during its attempt to update its data to match the rest of the cluster
-    
-    If the deprecated setting `causal_clustering.leader_election_timeout` is still present the value of `causal_clustering.leader_failure_detection_window` will be derived from it, but only if it not set too.
-    
-    The `*_failure_detection_window` settings are duration ranges, defined as two non-negative durations with a `-` between them. For example the range "between 5 seconds and 10 seconds" would be expressed as "`5s-10s`". The first duration cannot be longer than the second one. The window should be significantly larger than typical communication delays to make conflicts unlikely.
 
 ## 4.1.0-alpha01
 
