@@ -7,6 +7,17 @@
 - dbms.listQueries procedure includes all queries part of nested queries in response
 - Fixes an issue where the query logger could not be enabled again after being disabled dynamically, e.g. using `CALL dbms.setConfigValue`
 
+### Cypher
+
+- Fix bug where we could get `Should not reach await until tracking is complete` for queries with
+
+               optional match and aggregation.
+- Fixed a bug where an index scan would be used to solve an `OPTIONAL MATCH` incorrectly.
+- Fix bug where using aggregation in a reduce expression could lead to the wrong result.
+- Fixes a bug where parsing `CREATE (:True)` and similar queries resulted
+
+    in an error. True and False can now be parsed as label names again.
+
 ### Causal Clustering
 
 - Batching TxPullRequests in log
@@ -24,6 +35,8 @@
 - Allow zoom buttons on small frames (with settings config)
 - Update documentation drawer look & feel
 - Add `:server disconnect` link to the sidebar
+- Bump Neo4j driver to 4.2.2
+- Update how browser detects and behaves in different environments (Aura)
 
 ## 4.2.2
 
