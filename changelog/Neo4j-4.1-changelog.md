@@ -1,4 +1,33 @@
 
+## 4.1.7
+
+
+### Kernel
+
+- Fix issue with "standard-folding" fulltext index analyzer would not work with wildcard queries. Github issue: neo4j/neo4j#12662
+
+### Cypher
+
+- Fixed a bug where an index scan would be used to solve an `OPTIONAL MATCH` incorrectly.
+- Fix bug where using aggregation in a reduce expression could lead to the wrong result.
+- Fixes a bug where the order of results in a query with an ORDER BY could be wrong, if the query plan included a `NodeLeftOuterHashJoin`.
+- Remove DEBUG log messages: "Index not found for uniqueValueSelectivity No index was found"
+- Fix bug with exists on nullable node or relationship property
+- Fixed a bug where count store lookup would be incorrectly planned for a pattern with a multi-labeled node.
+
+### Security
+
+- Upgrade to Apache Shiro 1.7.1
+
+### Causal Clustering
+
+- Fixed bug which caused instances to fail to restart after a database had been dropped with the DUMP DATA option.
+
+### Browser
+
+- Bump Neo4j driver to 4.2.2
+- Update how browser detects and behaves in different environments (Aura)
+
 ## 4.1.6
 
 
@@ -17,6 +46,7 @@
 - Fix issue with compiled expressions where an error saying `got NO_VALUE` instead of expected input.
 - When an outer variable is used in a subclause, make sure it is forwarded as an argument, fixes neo4j/neo4j#12618
 - Fix possible multiple default database creation
+- Fix hanging OptionalExpand in pipelined runtime
 
 ### Causal Clustering
 
