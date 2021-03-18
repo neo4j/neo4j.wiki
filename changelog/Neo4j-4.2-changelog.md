@@ -1,4 +1,74 @@
 
+## 4.2.4
+
+
+### Kernel
+
+- Fixes an issue where logging wouldn't work correctly for embedded users with a dependency on Log4j2
+- Fix issue with "standard-folding" fulltext index analyzer would not work with wildcard queries. Github issue: neo4j/neo4j#12662
+- Add support for --expand-commands to all neo4j-admin commands
+- Admin commands stop reusing the 'xms' heap setting from the server config
+- IDs of entities in routed queries should not be tagged
+- Fix some corner cases where unhelpful exceptions were thrown when a transaction would read a deleted entity lazily. The entity could have been deleted by this or some other concurrent transaction. We now throw ReadAndDeleteTransactionConflictException from the embedded API, and TransientException (which tells clients to retry their transactions) from the driver (Bolt) API.
+- Fix bug where `neo4j-admin copy` would fail when upgrading from 3.5 store if fulltext indexes where present.
+
+### Cypher
+
+- Fixes a bug where the order of results in a query with an `ORDER BY` could be wrong, if the query plan included a `NodeLeftOuterHashJoin`.
+- Fix issue with user-defined aggregation function with default values.
+- Fix bug with exists on nullable node or relationship property
+- Make SchemaReadRuntimeResult respect numberOfRecords
+- Fixed bug for cached properties in situations where renaming across unions
+- Remove DEBUG log messages: "Index not found for uniqueValueSelectivity No index was found"
+- Fixed a bug where count store lookup would be incorrectly planned for a pattern with a multi-labeled node.
+- Fix error `Index cursor cannot have transaction state with values and without values simultaneously` happening for some queries that used the index when there are updates in the transaction state. Github issue: neo4j/neo4j#12675.
+- Fix error that gives wrong results for queries with a limit on top of union, under an apply. Github issue: neo4j/neo4j#12673.
+- Fix bug where error `Expected NO_VALUE to be a list` could appear for some list comprehensions. Github issue: neo4j/neo4j#12677.
+- Fix a code generation bug in pipelined runtime that could cause a query to fail with `NoSuchMethodError` when a relationship property `EXISTS`-expression was evaluated in another pipeline separate from the pipeline matching the relationship.
+- Fix stack overflow error for reduce expressions that constructs big lists. Github issue: neo4j/neo4j#12683.
+- cypher-shell update driver version to 4.2.3
+- Fixes various bugs where the `Eager` operator was not being correctly planned.
+
+    * `Eager` after an `OR` of label predicates was missing, e.g. in `... MATCH (b:B) WHERE b:B2 OR b:B3 SET a:B2 ...`
+    * `Eager` after an `OPTIONAL MATCH` was missing, e.g. in `...OPTIONAL MATCH (b:B) MATCH (c) SET c:B ...`
+    * `Eager` after any `MATCH` clause with a single starting point that does not solve the conflicting predicate was missing, e.g. in `... MATCH (n:N:M), (x) SET x:M ...` when starting with a `NodeByLabelScan` on `n:N`.
+    * `Eager` after `shortestPath` was missing, e.g. in `... MATCH p = shortestPath((a:A)-[:T*]-(b:B)), (c) CREATE (a)-[:T]->(c) ...`
+
+### Security
+
+- Upgrade to Apache Shiro 1.7.1
+- Don't clear ldap auth cache on updates to system database
+
+### Causal Clustering
+
+- Fixed bug which caused instances to fail to restart after a database had been dropped with the DUMP DATA option.
+
+### Browser
+
+- Introducing new editor powered by Monaco
+- Make commands editable and re-usable
+- Fix bug on Bolt URL scheme changing on refresh
+- Improve performance when receiving large query results
+- Favorites ux refresh
+- Frame button interaction changes
+- Fix bug when closing a frame with a running query
+- Canny Support
+- Updated :play intro with new screenshots and text.
+- Fix dragging favorites outside of folders
+- Fix text view font issues
+- Auto-close single quotes in cypher editor
+- Fix favorites sidebar bug
+- Fix issue where Monaco command palette would be partially hidden
+- Improve cypher editor warnings positions
+- Fix regressions in editor font weight
+- Fix an issue with query history not being reset in some cases
+- Restore previous behavior for clicking to edit favorite content
+
+### Misc
+
+- Update jetty to address security vulnerability CVE-2020-27223 (#9199)
+- More explicit error message when failing to load jars with procedures
+
 ## 4.2.3
 
 
@@ -60,6 +130,7 @@
 - When an outer variable is used in a subclause, make sure it is forwarded as an argument, fixes neo4j/neo4j#12618
 - Fixes a bug where read-write queries with `RelationshipByIdSeek` could yield wrong result.
 - Fix possible multiple default database creation
+- Fix hanging OptionalExpand in pipelined runtime
 - Fixes $12641, the wrong result was returned in the
 
     interpreted runtime for predicates such as `size((a)-->(b)) <= X`
