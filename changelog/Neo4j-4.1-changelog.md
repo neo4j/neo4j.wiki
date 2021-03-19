@@ -1,4 +1,58 @@
 
+## 4.1.8
+
+
+### Kernel
+
+- Fix bug with seeks with values and tx changes
+- IDs of entities in routed queries should not be tagged
+- Fix some corner cases where unhelpful exceptions were thrown when a transaction would read a deleted entity lazily. The entity could have been deleted by this or some other concurrent transaction. We now throw ReadAndDeleteTransactionConflictException from the embedded API, and TransientException (which tells clients to retry their transactions) from the driver (Bolt) API.
+- Fix bug where `neo4j-admin copy` would fail when upgrading from 3.5 store if fulltext indexes where present.
+
+### Cypher
+
+- Fix bug where a `NullPointerException` could occur for certain queries that reads from a 'lucene+native-3.0' index. Fixes $12038.
+- Fix a code generation bug in pipelined runtime that could cause a query to fail with `NoSuchMethodError` when a relationship property `EXISTS`-expression was evaluated in another pipeline separate from the pipeline matching the relationship.
+- Fixes various bugs where the `Eager` operator was not being correctly planned.
+
+    * `Eager` after an `OR` of label predicates was missing, e.g. in `... MATCH (b:B) WHERE b:B2 OR b:B3 SET a:B2 ...`
+    * `Eager` after an `OPTIONAL MATCH` was missing, e.g. in `...OPTIONAL MATCH (b:B) MATCH (c) SET c:B ...`
+    * `Eager` after any `MATCH` clause with a single starting point that does not solve the conflicting predicate was missing, e.g. in `... MATCH (n:N:M), (x) SET x:M ...` when starting with a `NodeByLabelScan` on `n:N`.
+    * `Eager` after `shortestPath` was missing, e.g. in `... MATCH p = shortestPath((a:A)-[:T*]-(b:B)), (c) CREATE (a)-[:T]->(c) ...`
+
+### Causal Clustering
+
+- Update Netty to 4.1.60
+
+### Browser
+
+- Introducing new editor powered by Monaco
+- Make commands editable and re-usable
+- Fix bug on Bolt URL scheme changing on refresh
+- Improve performance when receiving large query results
+- Favorites ux refresh
+- Frame button interaction changes
+- Fix bug when closing a frame with a running query
+- Canny Support
+- Updated :play intro with new screenshots and text.
+- Fix dragging favorites outside of folders
+- Fix text view font issues
+- Auto-close single quotes in cypher editor
+- Fix favorites sidebar bug
+- Fix issue where Monaco command palette would be partially hidden
+- Improve cypher editor warnings positions
+- Fix regressions in editor font weight
+- Fix an issue with query history not being reset in some cases
+- Restore previous behavior for clicking to edit favorite content
+
+### Misc
+
+- Fix bug where error `Expected NO_VALUE to be a list` could appear for
+
+    some list comprehensions
+    
+    fixes $12677
+
 ## 4.1.7
 
 
