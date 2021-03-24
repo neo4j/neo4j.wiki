@@ -1,4 +1,26 @@
 
+## 3.5.27
+
+
+### Kernel
+
+- Removing 'No progress check' from crash generation cleaner
+- Fix some corner cases where unhelpful exceptions were thrown when a transaction would read a deleted entity lazily. The entity could have been deleted by this or some other concurrent transaction. We now throw ReadAndDeleteTransactionConflictException from the embedded API, and TransientException (which tells clients to retry their transactions) from the driver (Bolt) API.
+- Fixes an issue where an unexpected concurrent closing of a page cursor which was in the middle of doing page faulting might leave a latch unreleased, trapping all future cursors that wanted to look at that page.
+
+### Cypher
+
+- Handle returning of deleted path
+
+### Security
+
+- Upgrade to Apache Shiro 1.7.1
+
+### Misc
+
+- Update jetty to address security vulnerability CVE-2020-27223 (#9199)
+- Update Jackson to 2.10.5.1 to address CVE-2020-25649
+
 ## 3.5.26
 
 
