@@ -1,4 +1,32 @@
 
+## 4.2.5
+
+
+### Kernel
+
+- Correctly respects log level `NONE` (e.g at `dbms.logs.debug.level`)
+- Admin commands stop using the 'Xms' heap setting
+- The server will now start even if the total physical memory of the machine can not be determined.
+
+### Cypher
+
+- fix bug in parsing case when patterns
+
+### Security
+
+- Fix an issue where creating or altering a user and setting their username and password to the same parameter would fail
+
+### Causal Clustering
+
+- Update Netty to 4.1.60
+- Exclude Netty 3
+
+### Misc
+
+- cypher-shell update driver version to 4.2.4
+- Corrected the encoding of application/vnd.neo4j.jolt+json-seq
+- Update jetty to 9.4.39.v20210325 to address vulnerability CVE-2021-28165
+
 ## 4.2.4
 
 
