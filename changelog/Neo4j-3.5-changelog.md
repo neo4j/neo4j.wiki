@@ -1,9 +1,17 @@
 
+## 3.5.28
+
+
+### Kernel
+
+- Admin commands stop using the 'Xms' heap setting from the server config
+
+### Misc
+
+- Update jetty to 9.4.39.v20210325 to address vulnerability CVE-2021-28165
+
 ## 3.5.27
 
-### Cypher-shell version
-
-- 1.1.14
 
 ### Kernel
 
