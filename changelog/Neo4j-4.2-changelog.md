@@ -1,4 +1,32 @@
 
+## 4.2.6
+
+
+### Kernel
+
+- Locate JDK on windows in registry HKLM\SOFTWARE\JavaSoft\JDK
+
+### Cypher
+
+- Handle nulls in composite seeks in pipelined runtime, Github issue: neo4j/neo4j#12700
+
+### Browser
+
+- Add guides to sidebar
+- Remove "Are you sure you want to close this" modal
+- Give monaco search widget proper focus
+- Use last db instead of default db where possible
+- Add aura promotion in community
+- Neo4j Logo updates
+
+### Misc
+
+- Fix a bug where a transaction might be rolled back when performing multiple writes where the database catalog is changed concurrently.
+
+    
+    Fixes $12705
+- Fixes an issue with the `length` and `size` functions returning `1` instead of throwing an error for unsupported input values
+
 ## 4.2.5
 
 
