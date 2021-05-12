@@ -1,4 +1,39 @@
 
+## 4.1.9
+
+
+### Kernel
+
+- Admin commands stop using the 'Xms' heap setting
+- Fixes an issue where the experimental consistency checker would incorrectly report "The first relationship group record has another node set as owner." inconsistencies.
+
+### Cypher
+
+- Fixed bug for cached properties in situations where renaming across unions
+
+### Security
+
+- Fix an issue where creating or altering a user and setting their username and password to the same parameter would fail
+
+### Causal Clustering
+
+- Bump Netty to 4.1.63
+
+### Browser
+
+- Add guides to sidebar
+- Remove "Are you sure you want to close this" modal
+- Give monaco search widget proper focus
+- Use last db instead of default db where possible
+- Add aura promotion in community
+- Neo4j Logo updates
+
+### Misc
+
+- Handle nulls in composite seeks in pipelined runtime, Github issue: neo4j/neo4j#12700
+- Fix a bug where a transaction might be rolled back when performing multiple writes where the database catalog is changed concurrently.
+- Fixes an issue with the `length` and `size` functions returning `1` instead of throwing an error for unsupported input values
+
 ## 4.1.8
 
 
