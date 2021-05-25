@@ -1,3 +1,3 @@
 
 
-<img src="https://neo4j.com/wp-content/themes/neo4jweb/assets/images/neo4j-logo-2015.png" width="250">
+<img src="https://dist.neo4j.com/wp-content/uploads/20210422140034/Neo4j-logo_color.png" width="250">
