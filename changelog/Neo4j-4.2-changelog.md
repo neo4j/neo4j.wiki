@@ -1,4 +1,18 @@
 
+## 4.2.7
+
+
+### Kernel
+
+- Fixes an issue where the experimental consistency checker would incorrectly report "The first relationship group record has another node set as owner." inconsistencies.
+- Fixes an issue shutting down import after receiving panic
+- Removes accidental relationship type ID limitation in importer
+- Fixes an issue where an internal node cursor could sometimes claim to see a label that it didn't have, especially if the node had many labels. This could happen when asked whether or not the node had a label, not when getting all the node's labels.
+
+### Docker
+
+- add --expand-commands flag to neo4j-admin commands
+
 ## 4.2.6
 
 
