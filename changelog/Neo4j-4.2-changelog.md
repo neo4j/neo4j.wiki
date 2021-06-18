@@ -1,4 +1,31 @@
 
+## 4.2.8
+
+
+### Kernel
+
+- Update jersey to 2.34 to address CVE-2021-28168
+- Better handling of inconsistent property chains so that in the very unlikely event that a property record chain cannot be read properly a better failure will propagate to the user. It is also possible to delete entities with inconsistent property chains, at which point the entity's data will be logged to debug.log (only if user explicitly sets setting `dbms.log_inconsistent_data_deletion=true`.
+- Bump commons io to 2.9 to address VULNDB-239195
+- Fabric shutdown transaction timeout
+- Fixes a bug in consistency checker that prevented all node indexes from using the index checking variant designed for larger indexes.
+- Fixes an issue where enterprise `fabric.graph.<name>.*` settings would log warnings and be ignored
+
+### Cypher
+
+- Fixed a bug where running an aggregating query through Fabric would fail with namespacing error.
+
+### Security
+
+- Fix a bug where the security context on a transaction was being overridden to allow administration commands to be run, but was not properly being reset to the previous state.
+
+### Browser
+
+- Add support for home database
+- Add 4.3 cypher keywords
+- Upgrade to driver 4.3.0
+- add support for browser.retain_editor_history setting
+
 ## 4.2.7
 
 
@@ -309,7 +336,7 @@
 - Fix initial load behavior when opened in Neo4j Desktop without an active db.
 - Enable multi statement mode in editor by default
 - Add a more performant result table
-- Use new plan field ‘Details’ to plan visualization (for Neo4j versions where it exists)
+- Use new plan field â€˜Detailsâ€™ to plan visualization (for Neo4j versions where it exists)
 - Fix so browser doesn't execute meta query on system db
 - More reliable connection status check
 - Support new bolt schemes
