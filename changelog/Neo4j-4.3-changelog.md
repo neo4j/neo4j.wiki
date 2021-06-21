@@ -1,4 +1,25 @@
 
+## 4.3.1
+
+
+### Kernel
+
+- Better handling of inconsistent property chains so that in the very unlikely event that a property record chain cannot be read properly a better failure will propagate to the user. It is also possible to delete entities with inconsistent property chains, at which point the entity's data will be logged to debug.log (only if user explicitly sets setting `dbms.log_inconsistent_data_deletion=true`.
+- Bump commons-io
+- Fixes a bug in consistency checker that prevented all node indexes from using the index checking variant designed for larger indexes.
+- Fixes an issue where enterprise `fabric.graph.<name>.*` settings would log warnings and be ignored
+- Fixes an issue with neo4j-admin that sometimes printed unnecessary stacktrace in console
+- Fixes an issue that could prevent/slowdown lucene index drop
+
+### Cypher
+
+- Don't overflow on `--9223372036854775808`. Github issue: neo4j/neo4j#12726
+
+### Causal Clustering
+
+- Add neo4j-admin get-server-id
+- Bump cluster state version
+
 ## 4.3.0
 
 
@@ -270,7 +291,7 @@
 - Fix initial load behavior when opened in Neo4j Desktop without an active db.
 - Enable multi statement mode in editor by default
 - Add a more performant result table
-- Use new plan field ‘Details’ to plan visualization (for Neo4j versions where it exists)
+- Use new plan field â€˜Detailsâ€™ to plan visualization (for Neo4j versions where it exists)
 - Fix so browser doesn't execute meta query on system db
 - More reliable connection status check
 - Support new bolt schemes
@@ -354,10 +375,6 @@
 - Add 4.3 cypher keywords
 - Upgrade to driver 4.3.0
 - add support for browser.retain_editor_history setting
-
-### Docker
-
-- add --expand-commands flag to neo4j-admin commands
 
 ### Misc
 
