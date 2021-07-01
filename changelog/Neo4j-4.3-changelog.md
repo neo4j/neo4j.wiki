@@ -1,3 +1,27 @@
+## 4.3.2
+
+
+### Kernel
+
+- Fixing an issue where dropping a database and creating a new database with the same name could lead to the new database being unable to start
+- Fix issue with relationship belonging to dense nodes in the high-limit format that could cause corruptions. This affects relationship types with ids larger than 65535.
+
+### Cypher
+
+- Fix bug where the error "Can't change a seen value" could occur when planning a nested plan expression on an Apply-plan. Github issue: neo4j/graphql#225
+- Fix bug when counting multiple nodes with the same label.
+- Handle query obfuscation of of double negatives, i.e., `-(-42)`
+- Fix bug where queries that has a cartesian product of two node index seeks and IN/OR predicates can return incorrect property values and fail to honor query ordering.
+
+### Browser
+
+- Re-add populating main editor with cmd+click
+- Improve styling of new sidebar guides
+- Fix issue where sandbox showed "Connecting.." banner even when connected
+- Frame UI updates including new frame button positions
+- Fix graph visualization performance issues for nodes with long captions
+- Bump driver to 4.3.1
+- Focus reusable editor on edit
 
 ## 4.3.1
 
@@ -18,6 +42,7 @@
 ### Causal Clustering
 
 - Add neo4j-admin get-server-id
+- Added cluster docker test RODirectoryDropDBTest to test recovery fromâ€¦
 - Bump cluster state version
 
 ## 4.3.0
@@ -374,7 +399,7 @@
 - Add support for home database
 - Add 4.3 cypher keywords
 - Upgrade to driver 4.3.0
-- add support for browser.retain_editor_history setting
+- Add support for browser.retain_editor_history setting
 
 ### Misc
 
