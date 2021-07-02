@@ -1,4 +1,33 @@
 
+## 4.2.9
+
+
+### Kernel
+
+- Update store copy to ignore broken 3_5 schema records
+- Fixes an issue that could prevent/slowdown lucene index drop
+- Fix issue with relationship belonging to dense nodes in the high-limit format that could cause corruptions. This affects relationship types with ids larger than 65535.
+
+### Cypher
+
+- Fix bug where the error "Can't change a seen value" could occur when planning a nested plan expression on an Apply-plan. Github issue: neo4j/graphql#225
+- Fix bug when counting multiple nodes with the same label.
+- Fix bug where queries that has a cartesian product of two node index seeks and IN/OR predicates can return incorrect property values and fail to honor query ordering.
+
+### Causal Clustering
+
+- 4.2 Test recovery from RO directory in cluster member
+
+### Browser
+
+- Re-add populating main editor with cmd+click
+- Improve styling of new sidebar guides
+- Fix issue where sandbox showed "Connecting.." banner even when connected
+- Frame UI updates including new frame button positions
+- Fix graph visualization performance issues for nodes with long captions
+- Bump driver to 4.3.1
+- Focus reusable editor on edit
+
 ## 4.2.8
 
 
@@ -24,7 +53,7 @@
 - Add support for home database
 - Add 4.3 cypher keywords
 - Upgrade to driver 4.3.0
-- add support for browser.retain_editor_history setting
+- Add support for browser.retain_editor_history setting
 
 ## 4.2.7
 
@@ -336,7 +365,7 @@
 - Fix initial load behavior when opened in Neo4j Desktop without an active db.
 - Enable multi statement mode in editor by default
 - Add a more performant result table
-- Use new plan field â€˜Detailsâ€™ to plan visualization (for Neo4j versions where it exists)
+- Use new plan field ‘Details’ to plan visualization (for Neo4j versions where it exists)
 - Fix so browser doesn't execute meta query on system db
 - More reliable connection status check
 - Support new bolt schemes
