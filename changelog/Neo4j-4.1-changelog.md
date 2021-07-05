@@ -1,4 +1,50 @@
 
+## 4.1.10
+
+
+### Kernel
+
+- Fixes an issue where an internal node cursor could sometimes claim to see a label that it didn't have, especially if the node had many labels. This could happen when asked whether or not the node had a label, not when getting all the node's labels.
+- Update jersey to 2.34 to address CVE-2021-28168
+- Better handling of inconsistent property chains so that in the very unlikely event that a property record chain cannot be read properly a better failure will propagate to the user. It is also possible to delete entities with inconsistent property chains, at which point the entity's data will be logged to debug.log (only if user explicitly sets setting `dbms.log_inconsistent_data_deletion=true`.
+- Bump commons io to 2.9 to address VULNDB-239195
+- Fixes a bug in the experimental consistency checker that prevented all node indexes from using the index checking variant designed for larger indexes.
+- Fixes an issue where enterprise `fabric.graph.<name>.*` settings would log warnings and be ignored
+- Fix issue with relationship belonging to dense nodes in the high-limit format that could cause corruptions. This affects relationship types with ids larger than 65535.
+
+### Cypher
+
+- Update cypher-shell to use java driver 4.1.2
+- Fixed a bug where running an aggregating query through Fabric would fail with namespacing error.
+- Don't overflow on `--9223372036854775808`. Github issue: neo4j/neo4j#12726
+- Fix bug where queries that has a cartesian product of two node index seeks and IN/OR predicates can return incorrect property values and fail to honor query ordering.
+
+### Security
+
+- Fix a bug where the security context on a transaction was being overridden to allow administration commands to be run, but was not properly being reset to the previous state.
+
+### Browser
+
+- Re-add populating main editor with cmd+click
+- Improve styling of new sidebar guides
+- Add support for home database
+- Add 4.3 cypher keywords
+- Upgrade to driver 4.3.0
+- Fix issue where sandbox showed "Connecting.." banner even when connected
+- Add support for browser.retain_editor_history setting
+- Frame UI updates including new frame button positions
+- Fix graph visualization performance issues for nodes with long captions
+- Bump driver to 4.3.1
+- Focus reusable editor on edit
+
+### Docker
+
+- add --expand-commands flag to neo4j-admin commands
+
+### Misc
+
+- Fix bug when counting multiple nodes with the same label.
+
 ## 4.1.9
 
 
