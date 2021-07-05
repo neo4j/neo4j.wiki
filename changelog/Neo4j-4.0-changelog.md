@@ -1,4 +1,106 @@
 
+## 4.0.12
+
+
+### Kernel
+
+- Fix issue with "standard-folding" fulltext index analyzer would not work with wildcard queries. Github issue: neo4j/neo4j#12662
+- Fix some corner cases where unhelpful exceptions were thrown when a transaction would read a deleted entity lazily. The entity could have been deleted by this or some other concurrent transaction. We now throw ReadAndDeleteTransactionConflictException from the embedded API, and TransientException (which tells clients to retry their transactions) from the driver (Bolt) API.
+- Fix bug where `neo4j-admin copy` would fail when upgrading from 3.5 store if fulltext indexes where present.
+- Admin commands stop using the 'Xms' heap setting
+- Fixes an issue where the experimental consistency checker would incorrectly report "The first relationship group record has another node set as owner." inconsistencies.
+- Update jersey to 2.34 to address CVE-2021-28168
+- Better handling of inconsistent property chains so that in the very unlikely event that a property record chain cannot be read properly a better failure will propagate to the user. It is also possible to delete entities with inconsistent property chains, at which point the entity's data will be logged to debug.log (only if user explicitly sets setting `dbms.log_inconsistent_data_deletion=true`.
+- Fixes a bug in the experimental consistency checker that prevented all node indexes from using the index checking variant designed for larger indexes.
+- Fixes an issue where enterprise `fabric.graph.<name>.*` settings would log warnings and be ignored
+- Fix issue with relationship belonging to dense nodes in the high-limit format that could cause corruptions. This affects relationship types with ids larger than 65535.
+
+### Cypher
+
+- Fixed a bug where an index scan would be used to solve an `OPTIONAL MATCH` incorrectly.
+- Fix bug where using aggregation in a reduce expression could lead to the wrong result.
+- Fixes a bug where the order of results in a query with an ORDER BY could be wrong, if the query plan included a `NodeLeftOuterHashJoin`.
+- Fix bug with exists on nullable node or relationship property
+- Fixed a bug where count store lookup would be incorrectly planned for a pattern with a multi-labeled node.
+- Fix error Index cursor cannot have transaction state with values and without values simultaneously happening for some queries that used the index when there are updates in the transaction state.
+- Fixes various bugs where the `Eager` operator was not being correctly planned.
+
+    * `Eager` after an `OR` of label predicates was missing, e.g. in `... MATCH (b:B) WHERE b:B2 OR b:B3 SET a:B2 ...`
+    * `Eager` after an `OPTIONAL MATCH` was missing, e.g. in `...OPTIONAL MATCH (b:B) MATCH (c) SET c:B ...`
+    * `Eager` after any `MATCH` clause with a single starting point that does not solve the conflicting predicate was missing, e.g. in `... MATCH (n:N:M), (x) SET x:M ...` when starting with a `NodeByLabelScan` on `n:N`.
+    * `Eager` after `shortestPath` was missing, e.g. in `... MATCH p = shortestPath((a:A)-[:T*]-(b:B)), (c) CREATE (a)-[:T]->(c) ...`
+- Don't overflow on `--9223372036854775808`. Github issue: neo4j/neo4j#12726
+- Fixed a bug where running an aggregating query through Fabric would fail with namespacing error.
+
+### Security
+
+- Upgrade to Apache Shiro 1.7.1
+- Fix a bug where the security context on a transaction was being overridden to allow administration commands to be run, but was not properly being reset to the previous state.
+
+### Causal Clustering
+
+- Update Netty to 4.1.60
+
+### Browser
+
+- Fix for fullscreen not growing to full size
+- Add color to relationships in sidebar
+- Update connection form to better reflect aura usage
+- Disable test for feature not in aura
+- Fix issue where users couldn't be added when on a cluster
+- Update "create index" examples to use new syntax
+- Update cypher editor with new keywords
+- Removed information about creating a new db in :play movies
+- Allow zoom buttons on small frames (with settings config)
+- Introducing new editor powered by Monaco
+- Update documentation drawer look & feel
+- Add `:server disconnect` link to the sidebar
+- Bump Neo4j driver to 4.2.2
+- Update how browser detects and behaves in different environments (Aura)
+- Make commands editable and re-usable
+- Fix bug on Bolt URL scheme changing on refresh
+- Improve performance when receiving large query results
+- Favorites ux refresh
+- Frame button interaction changes
+- Fix bug when closing a frame with a running query
+- Canny Support
+- Updated :play intro with new screenshots and text.
+- Fix dragging favorites outside of folders
+- Fix text view font issues
+- Auto-close single quotes in cypher editor
+- Fix favorites sidebar bug
+- Fix issue where Monaco command palette would be partially hidden
+- Improve cypher editor warnings positions
+- Fix regressions in editor font weight
+- Fix an issue with query history not being reset in some cases
+- Restore previous behavior for clicking to edit favorite content
+- Add guides to sidebar
+- Remove "Are you sure you want to close this" modal
+- Give monaco search widget proper focus
+- Use last db instead of default db where possible
+- Add aura promotion in community
+- Neo4j Logo updates
+- Re-add populating main editor with cmd+click
+- Improve styling of new sidebar guides
+- Add support for home database
+- Add 4.3 cypher keywords
+- Upgrade to driver 4.3.0
+- Fix issue where sandbox showed "Connecting.." banner even when connected
+- Add support for browser.retain_editor_history setting
+- Frame UI updates including new frame button positions
+- Fix graph visualization performance issues for nodes with long captions
+- Bump driver to 4.3.1
+- Focus reusable editor on edit
+
+### Docker
+
+- add --expand-commands flag to neo4j-admin commands
+
+### Misc
+
+- Fixes an issue with the `length` and `size` functions returning `1` instead of throwing an error for unsupported input values
+- Fix bug when counting multiple nodes with the same label.
+
 ## 4.0.11
 
 
