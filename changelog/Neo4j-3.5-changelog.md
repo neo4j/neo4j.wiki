@@ -3,8 +3,7 @@
 
 ### Cypher-shell version
 
-- 1.1.4
-1
+- 1.1.14
 ### Kernel
 
 - Better handling of inconsistent property chains so that in the very unlikely event that a property record chain cannot be read properly a better failure will propagate to the user. It is also possible to delete entities with inconsistent property chains, at which point the entity's data will be logged to debug.log (only if user explicitly sets setting `dbms.log_inconsistent_data_deletion=true`.
