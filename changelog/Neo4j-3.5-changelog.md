@@ -1,9 +1,22 @@
 
+## 3.5.29
+
+
+### Kernel
+
+- Better handling of inconsistent property chains so that in the very unlikely event that a property record chain cannot be read properly a better failure will propagate to the user. It is also possible to delete entities with inconsistent property chains, at which point the entity's data will be logged to debug.log (only if user explicitly sets setting `dbms.log_inconsistent_data_deletion=true`.
+- Fix issue with relationship belonging to dense nodes in the high-limit format that could cause corruptions. This affects relationship types with ids larger than 65535.
+
+### Cypher
+
+- Don't overflow on `--9223372036854775808`. Github issue: neo4j/neo4j#12726
+
+### Docker
+
+- add --expand-commands flag to neo4j-admin commands
+
 ## 3.5.28
 
-### Cypher-shell version
-
-- 1.1.14
 
 ### Kernel
 
