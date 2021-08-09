@@ -1,3 +1,50 @@
+
+## 4.3.3
+
+
+### Kernel
+
+- Fulltext indexes don't block cluster catchup process in readonly mode
+- Fixes a bug where `neo4j console` would incorrectly report non-zero exit code on clean shutdown
+- Preserve node ids in neo4j copy by default
+- Add `--compact-node-store` to copy command
+- Fixes an issue with ID mappings in import/store-copy which could result in incomplete sorting in larger data sets.
+- Adds ability to further limit amount of memory allocated by the consistency checker. By default 90% of available memory is used.
+- Bump commons compress to 1.21
+
+### Cypher
+
+- Fix bug where matching on self-loop patterns would yield incorrect results 
+- extract operators from double definition in parser
+- Nullpointer exception was thrown when using MERGE with null property when a node
+
+    key constraint was present
+- * When performing an `OPTIONAL MATCH`, when returning distinct results (whether in the context of an aggregation or not), the results would be wrong. This could happen regardless of whether the query starts with the `OPTIONAL MATCH` or not. An example query that returned wrong results is: `OPTIONAL MATCH (a:A)-[:KNOWS]->(b:B) RETURN count(DISTINCT a) AS count`. This has been fixed.
+
+    * When performing an `OPTIONAL MATCH` with 2 or more relationships of different relationship types, when returning DISTINCT results (whether in the context of an aggregation or not), the results could be wrong. An example query that returned wrong results is: `OPTIONAL MATCH (a)-[r:R]->(b)-[r2:R2]->(c) RETURN count(DISTINCT a) as count`. This has been fixed.
+- Fix bug where you could get an error message like `Cannot put key 14 before first key 21`
+
+    for queries using nested FOREACH and MERGE.
+- Update to driver 4.3.4
+- Allow to call length() with strings and lists in CYPHER 3.5 mode
+- Fix SHOW DATABASES for external users when run against a node which is not the system database leader. `dbms.database.state()` procedure also changed from type DBMS to READ
+
+    cherry picks: #11503
+
+### Browser
+
+- Re-add populating main editor with cmd+click
+- Improve styling of new sidebar guides
+- Fix issue where sandbox showed "Connecting.." banner even when connected
+- Frame UI updates including new frame button positions
+- Fix graph visualization performance issues for nodes with long captions
+- Bump driver to 4.3.1
+- Focus reusable editor on edit
+
+### Misc
+
+- allow string endings for unsigned decimal integers
+- Correct security log entries which were not appearing correctly in the log output in the community edition.
 ## 4.3.2
 
 
