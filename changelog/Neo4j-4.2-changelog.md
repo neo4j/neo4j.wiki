@@ -1,4 +1,51 @@
 
+## 4.2.10
+
+
+### Kernel
+
+- Allow schema transaction to pass unconditionally with the snapshot execution engine
+- Preserve node ids in `neo4j-admin copy` by default
+- Add `--compact-node-store` to `neo4j-admin copy` command
+- Enable `ids_in_use.relationship_type` metric by default. The metric was turned off as default by mistake with the introduction of the `metrics.filter` setting.
+- Do not consider pre-allocated files corrupted
+- Fixes an issue with ID mappings in import/store-copy which could result in incomplete sorting in larger data sets.
+- Adds ability to further limit amount of memory allocated by the consistency checker. By default 90% of available memory is used.
+- Fixes issues with ID reuse where reusable IDs sometimes weren't prioritized during concurrent ID allocation and where allocating new IDs would happen instead, increasing the store file sizes unnecessarily.
+- Bump commons compress to 1.21 to address CVEs: CVE-2021-35515,CVE-2021-35516,CVE-2021-35517,CVE-2021-36090
+
+### Cypher
+
+- Fix a bug where querying for self-relationships (a relationship that connects a node to itself) in combination with asserting on relationship id (e.g. `MATCH (n)-[r]->(n) WHERE id(r) = 7`) could incorrectly return matches from non-self-relationships. The Cypher planner will now do necessary filtering to ensure that start and end nodes are bound to the same node variable when matching self-relationships in combination with asserting on relationship id.
+- 2 `OPTIONAL MATCH` fixes:
+
+    * When performing an `OPTIONAL MATCH`, when returning distinct results (whether in the context of an aggregation or not), the results would be wrong. This could happen regardless of whether the query starts with the `OPTIONAL MATCH` or not. An example query that returned wrong results is: `OPTIONAL MATCH (a:A)-[:KNOWS]->(b:B) RETURN count(DISTINCT a) AS count`. This has been fixed.
+    * When performing an `OPTIONAL MATCH` with 2 or more relationships of different relationship types, when returning DISTINCT results (whether in the context of an aggregation or not), the results could be wrong. An example query that returned wrong results is: `OPTIONAL MATCH (a)-[r:R]->(b)-[r2:R2]->(c) RETURN count(DISTINCT a) as count`. This has been fixed.
+- Allow to call length() with strings and lists in CYPHER 3.5 mode
+- Fix bug causing incorrect order of rows through a union subquery with pipelined runtime. Github issue: neo4j/neo4j#12760
+
+### Browser
+
+- Replace gifs with compressed mp4
+- Fix bug where whitespace was not preserved in result
+- Improve movement in wrapped lines
+- Improve table view
+- Refresh plan statistics after re-run the query
+- Add hash to filenames of webpack split/chunk bundles, to prevent crash on switching browser versions
+- Prevent crash on database connection lost
+- Increase zoom limits and individual steps
+- Fix css issues with fullscreen where bottom bar was hidden
+- Update csv export serializer to escape newlines
+- Fix sysinfo frame, by reading new neo4j settings
+- Preview of SSO for browser
+- Add export option to favorite folder
+- do not allow sysinfo command when using system db
+
+### Misc
+
+- Update netty to 4.1.66 to address vulnerabilities CVE-2021-21409 and CVE-2021-21295
+- Update jetty to 9.4.43.v2021062 to address CVE-2021-34429
+
 ## 4.2.9
 
 
