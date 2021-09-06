@@ -1,4 +1,29 @@
 
+## 4.2.11
+
+
+### Kernel
+
+- Fixes an issue where `neo4j-admin copy` would not complete if there were "enough" deleted node records from the source database. The copy would hang in sorting the sourceDbNodeId --> targetDbNodeId data structure.
+- Fixes a bug in consistency checker for composite node indexes with lucene+native-3.0 index provider. Consistency checker reported index inconsistencies for all entries in the index even though the values were correctly indexed.
+- Set checkpoint log version field on recovery
+
+### Cypher
+
+- Fix error from query using OPTIONAL MATCH and predicate with a pattern expression, Github issue: neo4j/neo4j#12757
+- Fix memory problem for queries using OPTIONAL EXPAND and SKIP LIMIT
+- Avoid `long overflow` for queries like `RETURN duration({years: 293})`
+
+### Causal Clustering
+
+- Transform all hostname characters to lower case
+
+### Browser
+
+- Fix issues with trailing spaces in commands
+- Fix incorrect warnings about missing params in cypher queries
+- Fix main editor fullscreen resize bug
+
 ## 4.2.10
 
 
