@@ -1,4 +1,59 @@
 
+## 4.3.4
+
+
+### Kernel
+
+- Enable `ids_in_use.relationship_type` metric by default. The metric was turned off as default by mistake with the introduction of the `metrics.filter` setting.
+- Bump zstd-jni to 1.4.9-5
+- Fixes an issue where some quoted values in the neo4j.conf file could be incorrectly handled which could lead to neo4j not starting
+- Fixes issues with ID reuse where reusable IDs sometimes weren't prioritized during concurrent ID allocation and where allocating new IDs would happen instead, increasing the store file sizes unnecessarily.
+- Removes log4j from classpath to avoid version conflicts.
+- Fixes an issue where `neo4j-admin copy` would not complete if there were "enough" deleted node records from the source database. The copy would hang in sorting the sourceDbNodeId --> targetDbNodeId data structure.
+- Fixes a bug in consistency checker for composite node indexes with lucene+native-3.0 index provider. Consistency checker reported index inconsistencies for all entries in the index even though the values were correctly indexed.
+- Fixes a bug in consistency checker for indexes backing constraints. Consistency checker could in some rare cases report inconsistencies for an index backing a constraint even though the index was consistent.
+
+    The inconsistency would be for node 0 and look something like this:
+    ERROR There is another node in the unique index with the same property value(s).
+    Node[0, ...]
+    Inconsistent with: Index( ... ) null 0
+- Fixes a `NullPointerException` which sometimes occurred when trying to resume an import
+- Update windows service setting with update-service command
+- Fixes an issue where databases with a read-only workload were unable to take backups after upgrade
+- Fixes a bug in consistency checker where it could miss reporting inconsistencies in an index backing a constraint when running on limited memory.
+
+### Cypher
+
+- Fix memory problem for queries using OPTIONAL EXPAND and SKIP LIMIT
+- Fix error from query using OPTIONAL MATCH and predicate with a pattern expression, Github issue: neo4j/neo4j#12757
+- Fix bug causing incorrect order of rows through a union subquery with pipelined runtime. Github issue: neo4j/neo4j#12760
+- Avoid `long overflow` for queries like `RETURN duration({years: 293})`
+- Fix wrong result in PIPELINED runtime for some cases of OPTIONAL MATCH
+- Fixed a bug where using `exists()` in a `UNION` query might fail with `Variable not defined` error.
+- Upgrade to Apache Shiro 1.8.0
+- Fix an instance where too many nodes were created
+- Fix a bug where a LOAD CSV periodic commit query run with pipelined runtime could throw a `ConcurrentModificationException`.
+- Fixed a bug where using `length()` in `CYPHER 3.5` mode through Fabric would result in an error.
+- Fix bug where certain SET clauses containing property reads (e.g. SET n.prop = m.prop) could yield the wrong result.
+- fix issue with triadic selection in pipelined runtime
+- Fixes a bug where queries like `MATCH (a:A) RETURN count(a.prop)` would return the wrong results if there is a uniqueness constraint on label `A` and property `prop`.
+
+### Causal Clustering
+
+- Constraint tx size in replica only cluster
+- Transform all hostname characters to lower case
+- No external extensions (like apoc) will be loaded during temporary database creation in clusters.
+- Fix leak in the network code that could occur for some message sizes.
+
+### Browser
+
+- Include pathname in redirect to fix SSO
+
+### Misc
+
+- Update jetty to address CVE-2021-34429
+- Update netty to address CVE-2021-37136 and CVE-2021-37137
+
 ## 4.3.3
 
 
