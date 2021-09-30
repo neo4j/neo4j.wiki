@@ -1,4 +1,22 @@
 
+## 4.3.5
+
+
+### Kernel
+
+- fixes an issue where declaring multiple jvm arguments on one dbms.jvm.additional (e.g in docker) would be parsed incorrectly
+
+    cherry-pick: #12232
+- prevent instances from taking database leaderships during instance startup, which may cause temporary write unavailability.
+
+### Cypher
+
+- Fix an issue where SHOW DATABASES would fail on a system database follower for external users by planning DBMS procedures as read-only.
+
+### Browser
+
+- Include pathname in redirect to fix SSO
+
 ## 4.3.4
 
 
