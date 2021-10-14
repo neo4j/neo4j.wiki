@@ -1,4 +1,32 @@
 
+## 4.3.6
+
+
+### Kernel
+
+- Fixes an issue where a created node/relationship, which was also indexed and later deleted within the same transaction, would still be found by an index lookup after it was deleted.
+- Fixes an issue where `neo4j-admin` passed arguments in @<file> that contained a large amount of arguments (e.g for import)
+
+### Cypher
+
+- Fix incorrect page hit count in query log
+- Fixes a bug in node index seek on a unique property in write queries. For example `MATCH (n:Node) WHERE n.unique IN ['does not exist', 'exists'] DELETE DETACH n` would fail to delete nodes if there is a unique constraint on `unique` and at least one predicate does not match any nodes.
+- Don't plan NodeHashJoin for argument variable
+
+### Causal Clustering
+
+- Fixes an issue where IDs of deleted records would be reused quickly enough so that transactions on other cluster members might observe a record reused while reading its surrounding records
+- Fix status endpoint and metric `millisSinceLastLeaderMessage` bug where an isolated node would think that it was receiving messages from a leader.
+
+### Browser
+
+- Include pathname in redirect to fix SSO
+
+### Misc
+
+- 4.3 Structured Logging for HTTP request log
+- Fix bug where certain adjacent SET clauses containing property reads (e.g. `SET n.prop = n.prop + 1`) could yield the wrong result.
+
 ## 4.3.5
 
 
