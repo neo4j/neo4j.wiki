@@ -1,4 +1,35 @@
 
+## 4.3.7
+
+
+### Kernel
+
+- Fixes an overflow issue for Duration properties where specific values could lead to failed transactions or transaction log corruption.
+- Fixes a bug in consistency checking of fulltext indexes, where inconsistencies looking like 
+
+    `This node was not found in the expected index.
+    Node[...]
+    Inconsistent with: Index( id=*, name=*, type='GENERAL FULLTEXT', schema=*, indexProvider='fulltext-1.0' ) []`
+    can be reported even though the index is usable. The bug is present from version 4.3.4.
+- Fixes another issue where a created node/relationship with several properties, which was also indexed (on at least one of the properties) and later deleted within the same transaction, would still be found by an index lookup after it was deleted.
+
+### Cypher
+
+- Fix an issue where relationship traversal cursors could be improperly reused with the ExpandInto operator in pipelined runtime
+- Fix issue hanging queries in queries with MERGE followed by cardinality increasing operations.
+
+### Causal Clustering
+
+- 4.3 Remove Leader selection log spam
+
+### Browser
+
+- Updated the guides' sidebar
+- Properly normalize duration values
+- New Node Properties Panel
+- Make sure we always run :server connect when there's no connection
+- Rework product analytics consent
+
 ## 4.3.6
 
 
