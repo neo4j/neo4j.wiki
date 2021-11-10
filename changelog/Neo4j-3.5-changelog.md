@@ -1,4 +1,46 @@
 
+## 3.5.30
+
+
+### Kernel
+
+- Bump commons compress to 1.21
+- Fixes an overflow issue for Duration properties where specific values could lead to failed transactions or transaction log corruption.
+
+### Cypher
+
+- Fix a bug where querying for self-relationships (a relationship that connects a node to itself) in combination with asserting on relationship id (e.g. `MATCH (n)-[r]->(n) WHERE id(r) = 7`) could incorrectly return matches from non-self-relationships. The Cypher planner will now do necessary filtering to ensure that start and end nodes are bound to the same node variable when matching self-relationships in combination with asserting on relationship id.
+- When performing an `OPTIONAL MATCH` with 2 or more relationships of different relationship types, when returning DISTINCT results (whether in the context of an aggregation or not), the results could be wrong. An example query that returned wrong results is: `OPTIONAL MATCH (a)-[r:R]->(b)-[r2:R2]->(c) RETURN count(DISTINCT a) as count`. This has been fixed.
+- Upgrade to Apache Shiro 1.8.0
+- Fixes a bug where queries like `MATCH (a:A) RETURN count(a.prop)` would return the wrong results if there is a uniqueness constraint on label `A` and property `prop`.
+
+### Browser
+
+- Drag and drop cypher and grass files anywhere to import
+- Detect operating enviromentments more generically
+- Upgrade neo4j-driver to 1.7.5
+- Handle Infinity and -Infinity results correctly 
+- Now displaying clickable urls in table and graph views
+- Export :history
+- Give user more connection feedback + add connection timeout configuration
+- Export query result records as JSON
+- Support additional `:param` definition. See `:help params` in neo4j-browser for instructions.
+- Use GraphQL version of Relate-API when available (in Neo4j Desktop)
+- UI fixes on `:server user add` and `:server user list` commands
+- Fix regression in `write-code` guide name
+- Revert "Use GraphQL version of Relate-API when available (in Neo4j Desktop)"
+- More robust `:server change-password` in a clustered system
+- Request discovery endpoint in cloud env
+- Fix various UI glitches
+- Don’t auto-connect without credentials
+- Bring back JSON data export
+- Fix "Force password change" on `:server user add`
+
+### Misc
+
+- Update netty to 4.1.66 to address vulnerabilities [CVE-2021-21409](https://nvd.nist.gov/vuln/detail/CVE-2021-21409) and [CVE-2021-21295](https://nvd.nist.gov/vuln/detail/CVE-2021-21295)
+- Update netty to address CVE-2021-37136 and CVE-2021-37137
+
 ## 3.5.29
 
 ### Cypher-shell version
