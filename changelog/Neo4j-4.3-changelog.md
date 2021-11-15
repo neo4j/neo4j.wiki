@@ -21,6 +21,28 @@
 - Add count to labels/relationship types in the node properties overview 
 - Update neo4j driver to 4.4.0
 
+## 4.3.8
+
+
+### Kernel
+
+- `neo4j stop` now accepts `--expand-commands`
+
+### Cypher
+
+- Update driver version to 4.3.5
+
+### Browser
+
+- Fix :auto for multistatement queries
+- Ensure maxframes setting is respected
+- Fix bug where relationship type styling was not applied in sidebar and properties view
+- Limit max shown items in properties view
+- Update SSO to use 4.4 discovery and refresh tokens
+- Fix issue where fullscreen change didn't cause re-render
+- Add count to labels/relationship types in the node properties overview 
+- Update neo4j driver to 4.4.0
+
 ## 4.3.7
 
 
