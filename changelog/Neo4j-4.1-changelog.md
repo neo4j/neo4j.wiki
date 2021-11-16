@@ -1,4 +1,71 @@
 
+## 4.1.11
+
+
+### Kernel
+
+- Preserve node ids in neo4j copy by default
+- Add `--compact-node-store` to copy command
+- EncodingIdMapper skips unassigned node IDs in sorting
+- Bump commons compress to 1.21
+- Fixes a bug in the experimental consistency checker for composite node indexes with lucene+native-3.0 index provider. The experimental consistency checker reported index inconsistencies for all entries in the index even though the values were correctly indexed.
+- Fixes a bug in the experimental consistency checker for indexes backing constraints. The experimental consistency checker could in some rare cases report inconsistencies for an index backing a constraint even though the index was consistent.
+
+    The inconsistency would be for node 0 and look something like this:
+    ERROR There is another node in the unique index with the same property value(s).
+    Node[0, ...]
+    Inconsistent with: Index( ... ) null 0
+- Fixes an overflow issue for Duration properties where specific values could lead to failed transactions or transaction log corruption.
+
+### Cypher
+
+- Fix a bug where querying for self-relationships (a relationship that connects a node to itself) in combination with asserting on relationship id (e.g. `MATCH (n)-[r]->(n) WHERE id(r) = 7`) could incorrectly return matches from non-self-relationships. The Cypher planner will now do necessary filtering to ensure that start and end nodes are bound to the same node variable when matching self-relationships in combination with asserting on relationship id.
+- When performing an `OPTIONAL MATCH` with 2 or more relationships of different relationship types, when returning DISTINCT results (whether in the context of an aggregation or not), the results could be wrong. An example query that returned wrong results is: `OPTIONAL MATCH (a)-[r:R]->(b)-[r2:R2]->(c) RETURN count(DISTINCT a) as count`. This has been fixed.
+- Allow to call length() with strings and lists in CYPHER 3.5 mode
+- Fix error from query using OPTIONAL MATCH and predicate with a pattern expression, Github issue: neo4j/neo4j#12757
+- Avoid `long overflow` for queries like `RETURN duration({years: 293})`
+- Fix wrong result in PIPELINED runtime for some cases of OPTIONAL MATCH
+- Upgrade to Apache Shiro 1.8.0
+- Fixed a bug where using `length()` in `CYPHER 3.5` mode through Fabric would result in an error.
+- Fixes a bug where queries like `MATCH (a:A) RETURN count(a.prop)` would return the wrong results if there is a uniqueness constraint on label `A` and property `prop`.
+
+### Causal Clustering
+
+- Apoc export tries to write to the temp-bootstrap file of the last created database
+- Fix status endpoint and metric millisSinceLastLeaderMessage bug where an isolated node would think that it was receiving messages from a leader.
+- Remove Leader selection log spam
+
+### Browser
+
+- Replace gifs with compressed mp4
+- Fix bug where whitespace was not preserved in result
+- Improve movement in wrapped lines
+- Improve table view
+- Refresh plan statistics after re-run the query
+- Add hash to filenames of webpack split/chunk bundles, to prevent crash on switching browser versions
+- Prevent crash on database connection lost
+- Increase zoom limits and individual steps
+- Fix css issues with fullscreen where bottom bar was hidden
+- Update csv export serializer to escape newlines
+- Fix sysinfo frame, by reading new neo4j settings
+- Preview of SSO for browser
+- Add export option to favorite folder
+- do not allow sysinfo command when using system db
+- Fix issues with trailing spaces in commands
+- Fix incorrect warnings about missing params in cypher queries
+- Fix main editor fullscreen resize bug
+- Updated the guides' sidebar
+- Properly normalize duration values
+- New Node Properties Panel
+- Include pathname in redirect to fix SSO
+- Make sure we always run :server connect when there's no connection
+- Rework product analytics consent
+
+### Misc
+
+- Update netty to 4.1.66 to address vulnerabilities CVE-2021-21409 and CVE-2021-21295
+- Update netty to address CVE-2021-37136 and CVE-2021-37137
+
 ## 4.1.10
 
 
