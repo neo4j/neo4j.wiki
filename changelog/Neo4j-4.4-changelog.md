@@ -1,32 +1,6 @@
 
 ## 4.4.0
 
-
-### Kernel
-
-- Fixes another issue where a created node/relationship with several properties, which was also indexed (on at least one of the properties) and later deleted within the same transaction, would still be found by an index lookup after it was deleted.
-- Allow procedures to set or read transactional status details
-
-### Cypher
-
-- update to driver version 4.4.0
-- Fix bug in cypher shell where it would fail to start in windows.
-- Update to driver version 4.4.1
-
-### Browser
-
-- Fix :auto for multistatement queries
-- Ensure maxframes setting is respected
-- Fix bug where relationship type styling was not applied in sidebar and properties view
-- Limit initial maximum number of items shown in properties view (when large numbers of properties)
-- Support for Neo4j 4.4 SSO, including discovery and refresh tokens
-- Fix issue where fullscreen change didn't cause re-render
-- Add count to labels/relationship types in the node properties overview 
-- Update neo4j driver to 4.4.0
-
-## 4.4.0-alpha01
-
-
 ### Kernel
 
 - Add per method lifecycle to Neo4jExtension
@@ -73,6 +47,8 @@
 - Fixes an overflow issue for Duration properties where specific values could lead to failed transactions or transaction log corruption.
 - Deprecates the BTREE index type. BTREE is still the default type in 4.4, but will be removed in 5.0.
 - Backup will now prune transaction logs based on the value of `dbms.tx_log.rotation.retention_policy` on the backup client
+- Fixes another issue where a created node/relationship with several properties, which was also indexed (on at least one of the properties) and later deleted within the same transaction, would still be found by an index lookup after it was deleted.
+- Allow procedures to set or read transactional status details
 
 ### Cypher
 
@@ -149,6 +125,8 @@
 - Add support for `TEXT` indexes, optimised for `CONTAINS` and `ENDS WITH` queries.
 - Fix issue hanging queries in queries with MERGE followed by cardinality increasing operations.
 - Cypher-shell command line argument `--change-password` now ask for user to confirm the new password.
+- Fix bug in cypher shell where it would fail to start in windows.
+- Update to driver version 4.4.1
 
 ### Packaging
 
@@ -189,14 +167,12 @@
 - Only show each database once in :dbs output
 - Check if db exists before switching to it, throw if not
 - Format node/relationship counts in sidebar, inspector and legend
-- Update neo4j-driver to 4.0.0
 - Suggest strong passwords in change-password frame
 - Prefer `bolt_routing` URL from discovery if it exists
 - Update SchemaFrame styling
 - User feedback running system commands
 - Fix versioned links to external docs
 - Query plans view expanded by default
-- Update neo4j-driver to 4.0.1
 - Fix bug where `NaN` was displayed as `null` in result view
 - Add new Cypher syntax to `:help cypher`
 - Fixes viz bug when expand -> dismiss -> expand nodes.
@@ -238,7 +214,6 @@
     
     <img width="1578" alt="Screenshot 2020-06-23 14 37 52" src="https://user-images.githubusercontent.com/570998/85404406-2c6bbc00-b55f-11ea-8903-04ac37fff07c.png">
 - Vertical align result table cell values at row top
-- Upgrade neo4j-driver to 4.1.0
 - Fix integer rendering in table recursively + JSON export
 - Update change password form to avoid overlap with password manager icons
 - Fix comment issue in multi statement commands
@@ -272,7 +247,6 @@
 - Introducing new editor powered by Monaco
 - Update documentation drawer look & feel
 - Add `:server disconnect` link to the sidebar
-- Bump Neo4j driver to 4.2.2
 - Update how browser detects and behaves in different environments (Aura)
 - Make commands editable and re-usable
 - Fix bug on Bolt URL scheme changing on refresh
@@ -303,7 +277,6 @@
 - Fix issue where sandbox showed "Connecting.." banner even when connected
 - Frame UI updates including new frame button positions
 - Fix graph visualization performance issues for nodes with long captions
-- Bump driver to 4.3.1
 - Focus reusable editor on edit
 - Fix bug where whitespace was not preserved in result
 - Improve movement in wrapped lines
@@ -327,6 +300,14 @@
 - Include pathname in redirect to fix SSO
 - Make sure we always run :server connect when there's no connection
 - Rework product analytics consent
+- Fix :auto for multistatement queries
+- Ensure maxframes setting is respected
+- Fix bug where relationship type styling was not applied in sidebar and properties view
+- Limit initial maximum number of items shown in properties view (when large numbers of properties)
+- Support for Neo4j 4.4 SSO, including discovery and refresh tokens
+- Fix issue where fullscreen change didn't cause re-render
+- Add count to labels/relationship types in the node properties overview 
+- Update neo4j driver to 4.4.0
 
 ### Docker
 
