@@ -1,4 +1,36 @@
 
+## 4.4.1
+
+
+### Kernel
+
+- Fix bolt connections to respect dynamic setting of `dbms.transaction.timeout`
+- Fix false-positive "Potential direct memory leak"
+- Fixes a bug in index transaction state where nodes/relationships created/changed in the same transaction could sometimes be returned several times for queries using composite indexes.
+- Fixing an issue where custom config values in rare cases could be ignored
+- `neo4j-admin import` does not accept any existing database (even empty ones). Supply `--force` to remove any files prior to import
+- CSV Import: add support for array data types `point[]`, `date[]`, `time[]`, `datetime[]`, `localtime[]`, `localdatetime[]`, `duration[]`
+- Fixes an issue where under very specific circumstances an upgraded database could get into a state where it had a chance to assign non-unique transaction IDs to committing transactions
+- Update Log4j to 2.15.0 to address CVE-2021-44228
+
+### Cypher
+
+- Bug fix: Neo4j now also accepts datetime expressions including an offset of times immediately after switching from summer time to winter time.
+- Fix bug where planner would fail to find a sorted plan to fulfil order on two variables including aggregation, which would result in issuing an "Expected a sorted plan" error.
+- Fix unnecessary `Eager` planned between `MATCH` and `MERGE` on different labels.
+- Fixes exception "org.neo4j.exceptions.CypherTypeException: Property values can only be of primitive types or arrays thereof" thrown when concatenating a list with an empty list.
+- local database aliases are now also allowed for read-only configuration.
+
+### Browser
+
+- Animate opening/closing of properties view
+- Truncate really long values in properties view
+- Store remote guides in Local Storage
+- Show current manuals instead of old if not connected to server
+- Fix change log badge/notification doesn't appear until sidebar is opened
+- Support new alias feature from neo4j 4.4
+- Add brackets around array type in properties view
+
 ## 4.4.0
 
 
