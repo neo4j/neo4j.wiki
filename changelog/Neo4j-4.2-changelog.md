@@ -1,4 +1,68 @@
 
+## 4.2.12
+
+
+### Kernel
+
+- Fixes a bug in consistency checker for indexes backing constraints. Consistency checker could in some rare cases report inconsistencies for an index backing a constraint even though the index was consistent.
+
+    The inconsistency would be for node 0 and look something like this:
+    ERROR There is another node in the unique index with the same property value(s).
+    Node[0, ...]
+    Inconsistent with: Index( ... ) null 0
+- Fixes a bug in consistency checker where it could miss reporting inconsistencies in an index backing a constraint when running on limited memory.
+- Fixes an overflow issue for Duration properties where specific values could lead to failed transactions or transaction log corruption.
+- Fix bolt connections to respect dynamic setting of `dbms.transaction.timeout`
+- Fix false-positive "Potential direct memory leak"
+- CSV Import: add support for array data types `point[]`, `date[]`, `time[]`, `datetime[]`, `localtime[]`, `localdatetime[]`, `duration[]`
+- Update Log4j to 2.15.0 to address CVE-2021-44228
+
+### Cypher
+
+- Fixed a bug where using `length()` in `CYPHER 3.5` mode through Fabric would result in an error.
+- fix issue with triadic selection in pipelined runtime
+- Fixes a bug where queries like `MATCH (a:A) RETURN count(a.prop)` would return the wrong results if there is a uniqueness constraint on label `A` and property `prop`.
+- Fix an issue where relationship traversal cursors could be improperly reused with the ExpandInto operator in pipelined runtime
+- Update java driver to 4.2.8
+- Bug fix: Neo4j now also accepts datetime expressions including an offset of times immediately after switching from summer time to winter time.
+
+### Security
+
+- Upgrade to Apache Shiro 1.8.0
+
+### Causal Clustering
+
+- Apoc export tries to write to the temp-bootstrap file of the last created database
+- Fix status endpoint and metric millisSinceLastLeaderMessage bug where an isolated node would think that it was receiving messages from a leader.
+
+### Browser
+
+- Updated the guides' sidebar
+- Properly normalize duration values
+- New Node Properties Panel
+- Include pathname in redirect to fix SSO
+- Make sure we always run :server connect when there's no connection
+- Rework product analytics consent
+- Fix :auto for multistatement queries
+- Ensure maxframes setting is respected
+- Fix bug where relationship type styling was not applied in sidebar and properties view
+- Limit initial maximum number of items shown in properties view (when large numbers of properties)
+- Support for Neo4j 4.4 SSO, including discovery and refresh tokens
+- Fix issue where fullscreen change didn't cause re-render
+- Add count to labels/relationship types in the node properties overview 
+- Update neo4j driver to 4.4.0
+- Animate opening/closing of properties view
+- Truncate really long values in properties view
+- Store remote guides in Local Storage
+- Show current manuals instead of old if not connected to server
+- Fix change log badge/notification doesn't appear until sidebar is opened
+- Support new alias feature from neo4j 4.4
+- Add brackets around array type in properties view
+
+### Misc
+
+- Update netty to address CVE-2021-37136 and CVE-2021-37137
+
 ## 4.2.11
 
 
