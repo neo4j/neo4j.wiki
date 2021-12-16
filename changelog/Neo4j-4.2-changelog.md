@@ -1,4 +1,15 @@
 
+## 4.2.13
+
+
+### Kernel
+
+- Update Log4j to 2.16.0 CVE-2021-45046
+
+### Cypher
+
+- Fixed a bug where using values returned from a procedure would cause a type error like `Type mismatch: expected Float, Integer or Duration but was Number`.
+
 ## 4.2.12
 
 
