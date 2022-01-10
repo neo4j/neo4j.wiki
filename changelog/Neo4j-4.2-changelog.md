@@ -1,4 +1,26 @@
 
+## 4.2.14
+
+
+### Kernel
+
+- Update Log4j to 2.17 to address CVE-2021-45105
+- Update Log4j to 2.17.1 to address CVE-2021-44832
+
+### Security
+
+- During a rolling upgrade from 4.1 or earlier, roles don't have the privilege required to execute UDFs.
+
+    These privileges are added to the PUBLIC role after the upgrade is done, but not during compatibility mode.
+    
+    This is the error when trying to execute a UDF:
+    
+    ```
+    Executing a user defined function is not allowed for user 'XXX' with roles [PUBLIC, architect].
+    ```
+    
+    This privilege is now in the list of temporary privileges which take effect during upgrades.
+
 ## 4.2.13
 
 
