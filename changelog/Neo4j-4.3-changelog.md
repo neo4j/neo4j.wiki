@@ -1,4 +1,34 @@
 
+## 4.3.10
+
+
+### Kernel
+
+- Update Log4j to 2.17 to address CVE-2021-45105
+- Fixes an issue where trailing spaces on `dbms.jvm.additional` configurations could cause neo4j not to start
+- Update Log4j to 2.17.1 to address CVE-2021-44832
+
+### Cypher
+
+- Fix a bug where, in rare cases, reusing a variable that had previously been used as a path variable would fail during planning.
+- Fix a bug that could trigger a null pointer exception in the slotted and pipelined runtimes for certain query plans where an `OPTIONAL MATCH` with a predicate containing `OR` was planned with a `Union` operator.
+- Fix a bug where, in rare cases, matching with an optional match on the same thing as a preceding match would fail during planning.
+- Fix a bug where errors could be masked when using IS NULL or IS NOT NULL
+
+### Security
+
+- During a rolling upgrade from 4.1 or earlier, roles don't have the privilege required to execute UDFs.
+
+    These privileges are added to the PUBLIC role after the upgrade is done, but not during compatibility mode.
+    
+    This is the error when trying to execute a UDF:
+    
+    ```
+    Executing a user defined function is not allowed for user 'XXX' with roles [PUBLIC, architect].
+    ```
+    
+    This privilege is now in the list of temporary privileges which take effect during upgrades.
+
 ## 4.3.9
 
 
