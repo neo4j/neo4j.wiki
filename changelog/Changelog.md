@@ -5,12 +5,14 @@ You'll find relevant links to all of these resources on this index page.
 **NOTE:** Neo4j 4.0 and above require Java 11.
 
 ### Under development
-* [[Neo4j 4.4|Neo4j-4.4-changelog]]
 
 ### Latest release
-* [[Neo4j 4.3|Neo4j-4.3-changelog]]
+
+* [[Neo4j 4.4|Neo4j-4.4-changelog]]
 
 ### Older releases
+
+* [[Neo4j 4.3|Neo4j-4.3-changelog]]
 * [[Neo4j 4.2|Neo4j-4.2-changelog]]
 * [[Neo4j 4.1|Neo4j-4.1-changelog]]
 * [[Neo4j 4.0|Neo4j-4.0-changelog]]
