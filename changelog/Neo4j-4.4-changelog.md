@@ -1,3 +1,21 @@
+
+## 4.4.4
+
+
+### Cypher
+
+- Improved performance of queries containing `UNWIND` and `CALL IN TRANSACTIONS`
+- Fix a memory leak of the runtime transactional context into the query plan cache
+- update to driver version 4.4.3
+
+### Security
+
+- Fix an issue where ExpandInto can call get degrees on a dense node when DENY privileges are present. This causes a large amount of unnecessary permissions checks to occur.
+
+### Misc
+
+- Update netty to 4.1.73.Final to address CVE-2021-43797. Whilst the affected code is not used, this will prevent it from incorrectly flagging it in security scanning tools.
+- Introduce `access-mode` header for Transactional HTTP API.
 ## 4.4.3
 
 
