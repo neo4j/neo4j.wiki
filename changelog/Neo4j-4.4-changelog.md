@@ -1,4 +1,42 @@
 
+## 4.4.3
+
+
+### Kernel
+
+- Fixes an issue in importer where large node IDs from CSV source that were additionally stored as node property may sometimes end up with the wrong value.
+- Update Log4j to 2.17 to address CVE-2021-45105
+- Close kernel transaction on periodic transaction context commit
+- Fixes an issue where trailing spaces on `dbms.jvm.additional` configurations could cause neo4j not to start
+- Fixes an importer issue where looking up an ID where there were multiple equal in different groups may result in ArrayIndexOutOfBoundsException.
+- Update Log4j to 2.17.1 to address CVE-2021-44832
+
+### Cypher
+
+- Fix `Expected positive int value, got 0` error with `CALL ... IN TRANSACTIONS`
+
+    when there were an empty map in scope.
+- Fix bug in Cypher Shell `:connect` where username was ignored.
+- Fix a bug that could trigger a null pointer exception in the slotted and pipelined runtimes for certain query plans where an `OPTIONAL MATCH` with a predicate containing `OR` was planned with a `Union` operator.
+- Fix a bug where, in rare cases, reusing a variable that had previously been used as a path variable would fail during planning.
+- Fix a bug in the heap memory tracking of intermediate results in the pipelined runtime, that could lead to underestimation of the heap usage for certain queries, and potentially trigger JVM out-of-memory errors for queries consuming too much memory.
+- Fix a bug where, in rare cases, matching with an optional match on the same thing as a preceding match would fail during planning.
+- Fix a bug where errors could be masked when using IS NULL or IS NOT NULL
+
+### Security
+
+- During a rolling upgrade from 4.1 or earlier, roles don't have the privilege required to execute UDFs.
+
+    These privileges are added to the PUBLIC role after the upgrade is done, but not during compatibility mode.
+    
+    This is the error when trying to execute a UDF:
+    
+    ```
+    Executing a user defined function is not allowed for user 'XXX' with roles [PUBLIC, architect].
+    ```
+    
+    This privilege is now in the list of temporary privileges which take effect during upgrades.
+
 ## 4.4.4
 
 
