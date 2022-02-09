@@ -1,4 +1,15 @@
 
+## 4.2.15
+
+
+### Cypher
+
+- Fix a memory leak of the runtime transactional context into the query plan cache
+
+### Misc
+
+- Update netty to 4.1.73.Final to address CVE-2021-43797. Whilst the affected code is not used, this will prevent it from incorrectly flagging it in security scanning tools.
+
 ## 4.2.14
 
 
