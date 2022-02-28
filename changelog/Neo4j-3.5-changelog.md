@@ -16,6 +16,41 @@
 
 ### Browser
 
+- Upgrade to D3 v7
+- Show hint about :auto on CALL {...} IN TRANSACTIONS
+- Add missing 4.4 keywords
+- Upgrade query plan view to D3 v7
+- Reduce icon size to avoid scroll on single line values in table
+- Display clustering data in :sysinfo frame again
+- Enable setting :params on multiple lines 
+- Use shift, cmd or ctrl as mod key for wheel zoom
+- Add zoom to fit button
+- Bump driver to 4.4.2
+- Zoom mod key info message
+- Debounce writing to localstorage to improve performance 
+- Remove hard limit of 1000 nodes for visualisation
+- Params template on missing paramters errors
+- Make max record setting user configurable
+- Handle null values in graph viz
+- Improve causal cluster detection
+
+## 3.5.31
+
+
+### Cypher
+
+- Bug fix: Neo4j now also accepts datetime expressions including an offset of times immediately after switching from summer time to winter time.
+- Fix bug where planner would fail to find a sorted plan to fulfil order on two variables including aggregation, which would result in issuing an "Expected a sorted plan" error.
+- Fixed a bug where using values returned from a procedure would cause a type error like `Type mismatch: expected Float, Integer or Duration but was Number`.
+- Handle timestamp() in CYPHER 3.4 mode regardless of casing
+- Fix a memory leak of the runtime transactional context into the query plan cache
+
+### Security
+
+- Update caffeine version from 2.6.2 to 2.9.2 to mitigate potential vulnerability CWE-611
+
+### Browser
+
 - Drag and drop cypher and grass files anywhere to import
 - Detect operating enviromentments more generically
 - Upgrade neo4j-driver to 1.7.5
