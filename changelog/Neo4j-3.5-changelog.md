@@ -1,4 +1,41 @@
 
+## 3.5.31
+
+
+### Cypher
+
+- Bug fix: Neo4j now also accepts datetime expressions including an offset of times immediately after switching from summer time to winter time.
+- Fix bug where planner would fail to find a sorted plan to fulfil order on two variables including aggregation, which would result in issuing an "Expected a sorted plan" error.
+- Fixed a bug where using values returned from a procedure would cause a type error like `Type mismatch: expected Float, Integer or Duration but was Number`.
+- Handle timestamp() in CYPHER 3.4 mode regardless of casing
+- Fix a memory leak of the runtime transactional context into the query plan cache
+
+### Security
+
+- Update caffeine version from 2.6.2 to 2.9.2 to mitigate potential vulnerability CWE-611
+
+### Browser
+
+- Drag and drop cypher and grass files anywhere to import
+- Detect operating enviromentments more generically
+- Upgrade neo4j-driver to 1.7.5
+- Handle Infinity and -Infinity results correctly 
+- Now displaying clickable urls in table and graph views
+- Export :history
+- Give user more connection feedback + add connection timeout configuration
+- Export query result records as JSON
+- Support additional `:param` definition. See `:help params` in neo4j-browser for instructions.
+- Use GraphQL version of Relate-API when available (in Neo4j Desktop)
+- UI fixes on `:server user add` and `:server user list` commands
+- Fix regression in `write-code` guide name
+- Revert "Use GraphQL version of Relate-API when available (in Neo4j Desktop)"
+- More robust `:server change-password` in a clustered system
+- Request discovery endpoint in cloud env
+- Fix various UI glitches
+- Don’t auto-connect without credentials
+- Bring back JSON data export
+- Fix "Force password change" on `:server user add`
+
 ## 3.5.30
 
 
