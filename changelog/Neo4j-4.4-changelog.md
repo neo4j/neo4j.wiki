@@ -1,4 +1,57 @@
 
+## 4.4.5
+
+
+### Kernel
+
+- Fixes an issue cleaning up registered metrics after a failure to start a database, preventing it from being start after that point within the same dbms session.
+- Fixes an issue with token creation (labels, property keys and relationship types) in clustering where internal IDs of created tokens may not be unique, i.e. multiple members could end up creating tokens with the same internal IDs.
+- Fixes a bug in `neo4j-admin report` command where using the `heap` classifier would make the command fail with `Error: Failed to write heapdump.hprof`
+
+### Cypher
+
+- If a query was accessing values via the index (`prop[...]`), the planner would always assume that these were dynamic properties. and plan an `Eager` operator if there may have been a read-write-conflict. This is now changed if the index access is using literals like `prop[0]` or `prop['key']`.
+- Fix bug in aggregations with LIMIT where query would fail with an array copy out of bounds error.
+- Fix cache properties invalidation when row does not match the predicate in optional expand
+
+    
+    
+    cherry-picks: #14540
+- Remove support for `US/Pacific-New` timezone. Existing values that use unsupported timezone will be interpreted as `US/Pacific`
+- Fix error of the kind arraycopy: last source index 1 out of bounds for long[0]
+
+    which could occur when a CartesianProduct was planned under a NestedPlanExpression in
+    pipelined runtime.
+
+### Packaging
+
+- added licenses folder at /var/lib/neo4j/licenses in deb and rpm installers for consistency with documentation and tar.gz installation.
+
+### Causal Clustering
+
+- Track size of log entries to avoid prefetch buffer exceeding memory constraints.
+- Improve how long a booting node can be leader to a database before being available to process transactions by transferring leadership sooner.
+
+### Browser
+
+- Upgrade to D3 v7
+- Show hint about :auto on CALL {...} IN TRANSACTIONS
+- Add missing 4.4 keywords
+- Upgrade query plan view to D3 v7
+- Reduce icon size to avoid scroll on single line values in table
+- Display clustering data in :sysinfo frame again
+- Enable setting :params on multiple lines 
+- Use shift, cmd or ctrl as mod key for wheel zoom
+- Add zoom to fit button
+- Bump driver to 4.4.2
+- Zoom mod key info message
+- Debounce writing to localstorage to improve performance 
+- Remove hard limit of 1000 nodes for visualisation
+- Params template on missing paramters errors
+- Make max record setting user configurable
+- Handle null values in graph viz
+- Improve causal cluster detection
+
 ## 4.4.4
 
 
