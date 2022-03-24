@@ -1,4 +1,59 @@
 
+## 4.3.11
+
+
+### Kernel
+
+- Fixes a bug in `neo4j-admin report` command where using the `heap` classifier would make the command fail with `Error: Failed to write heapdump.hprof`
+
+### Cypher
+
+- Fix a memory leak of the runtime transactional context into the query plan cache
+- Update java driver to 4.3.7
+- Fix bug in aggregations with LIMIT where query would fail with an array copy out of bounds error.
+- Fix cache properties invalidation when row does not match the predicate in optional expand
+- Fix error of the kind `arraycopy: last source index 1 out of bounds for long[0]`
+
+    which could occur when a CartesianProduct was planned under a NestedPlanExpression in
+    pipelined runtime.
+- Remove support for `US/Pacific-New` timezone. Existing values that use unsupported timezone will be interpreted as `US/Pacific`
+
+### Packaging
+
+- Added `licenses` folder at `/var/lib/neo4j/licenses` in deb and rpm installers for consistency with documentation and tar.gz installation.
+
+### Security
+
+- Fix an issue where ExpandInto can call get degrees on a dense node when DENY privileges are present. This causes a large amount of unnecessary permissions checks to occur.
+
+### Causal Clustering
+
+- Improve how long a booting node can be leader to a database before being available to process transactions by transferring leadership sooner.
+
+### Browser
+
+- Upgrade to D3 v7
+- Show hint about :auto on CALL {...} IN TRANSACTIONS
+- Add missing 4.4 keywords
+- Upgrade query plan view to D3 v7
+- Reduce icon size to avoid scroll on single line values in table
+- Display clustering data in :sysinfo frame again
+- Enable setting :params on multiple lines 
+- Use shift, cmd or ctrl as mod key for wheel zoom
+- Add zoom to fit button
+- Bump driver to 4.4.2
+- Zoom mod key info message
+- Debounce writing to localstorage to improve performance 
+- Remove hard limit of 1000 nodes for visualisation
+- Params template on missing paramters errors
+- Make max record setting user configurable
+- Handle null values in graph viz
+- Improve causal cluster detection
+
+### Misc
+
+- Update netty to 4.1.73.Final to address CVE-2021-43797. Whilst the affected code is not used, this will prevent it from incorrectly flagging it in security scanning tools.
+
 ## 4.3.10
 
 
