@@ -1,4 +1,50 @@
 
+## 4.3.12
+
+
+### Kernel
+
+- Much faster rebuild of relationship group degrees store
+- Token index files are excluded from file watching
+- `neo4j-admin import` respects `dbms.logs.debug.format` setting
+
+### Cypher
+
+- Map Factory timezone to UTC
+- Fix a rare bug where the output rows of some queries would be unordered, even though an ORDER BY had been correctly placed, see: https://github.com/neo4j/neo4j/issues/12840
+- Fix bug where you could get an error message like `Cannot put key x before first key y`, for example in queries using `SelectOrSemiApply` or `ConditionalApply` and `Limit`.
+- Fixed a bug where matching on the same variable multiple times would trigger an exception during planning or produce incorrect results.
+- Use lists that are stored in properties as input to toIntegerList
+- Usages of GetDegree wasn't obvious in the plan description. Now instead
+
+    of `size([pattern])` usages of GetDegree will be rendered with `getDegree([pattern])`.
+- Before this change, pattern expressions in boolean contexts were marked as deprecated. This deprecation was removed.
+
+### Security
+
+- Update `jackson-databind` from `2.12.6` to `2.13.2.2` (and thus also `com.fasterxml.jackson.*` from `2.12.6` to `2.13.2`), to address [CVE-2020-36518](https://nvd.nist.gov/vuln/detail/CVE-2020-36518)
+
+### Browser
+
+- Upgrade to D3 v7
+- Show hint about :auto on CALL {...} IN TRANSACTIONS
+- Add missing 4.4 keywords
+- Upgrade query plan view to D3 v7
+- Reduce icon size to avoid scroll on single line values in table
+- Display clustering data in :sysinfo frame again
+- Enable setting :params on multiple lines 
+- Use shift, cmd or ctrl as mod key for wheel zoom
+- Add zoom to fit button
+- Bump driver to 4.4.2
+- Zoom mod key info message
+- Debounce writing to localstorage to improve performance 
+- Remove hard limit of 1000 nodes for visualisation
+- Params template on missing paramters errors
+- Make max record setting user configurable
+- Handle null values in graph viz
+- Remove listConfig call in sys info frame causing error for non admins
+- Improve causal cluster detection
+
 ## 4.3.11
 
 
