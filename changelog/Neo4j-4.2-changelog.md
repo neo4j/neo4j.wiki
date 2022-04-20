@@ -1,4 +1,55 @@
 
+## 4.2.16
+
+
+### Kernel
+
+- Fixes a bug in `neo4j-admin report` command where using the `heap` classifier would make the command fail with `Error: Failed to write heapdump.hprof`
+
+### Cypher
+
+- Update java driver to 4.2.9
+- Fix bug in aggregations with LIMIT where query would fail with an array copy out of bounds error.
+- Fix cache properties invalidation when row does not match the predicate in optional expand
+
+    
+    cherry-picks: #14540
+- Map Factory timezone to UTC
+- Remove support for `US/Pacific-New` timezone. Existing values that use unsupported timezone will be interpreted as `US/Pacific`
+- Fixed a bug where matching on the same variable multiple times would trigger an exception during planning or produce incorrect results.
+
+### Security
+
+- Update `jackson-databind` from `2.12.6` to `2.13.2.2` (and thus also `com.fasterxml.jackson.*` from `2.12.6` to `2.13.2`), to address [CVE-2020-36518](https://nvd.nist.gov/vuln/detail/CVE-2020-36518)
+
+### Causal Clustering
+
+- Improve how long a booting node can be leader to a database before being available to process transactions by transferring leadership sooner.
+
+    
+    Cherry-picks #14408
+
+### Browser
+
+- Upgrade to D3 v7
+- Show hint about :auto on CALL {...} IN TRANSACTIONS
+- Add missing 4.4 keywords
+- Upgrade query plan view to D3 v7
+- Reduce icon size to avoid scroll on single line values in table
+- Display clustering data in :sysinfo frame again
+- Enable setting :params on multiple lines 
+- Use shift, cmd or ctrl as mod key for wheel zoom
+- Add zoom to fit button
+- Bump driver to 4.4.2
+- Zoom mod key info message
+- Debounce writing to localstorage to improve performance 
+- Remove hard limit of 1000 nodes for visualisation
+- Params template on missing paramters errors
+- Make max record setting user configurable
+- Handle null values in graph viz
+- Remove listConfig call in sys info frame causing error for non admins
+- Improve causal cluster detection
+
 ## 4.2.15
 
 
