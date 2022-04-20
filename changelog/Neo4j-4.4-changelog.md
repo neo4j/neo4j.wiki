@@ -35,6 +35,42 @@
 - Export plan txt and make download dropdown context dependent
 - Set SSO as default if sso providers were present
 
+## 4.4.6
+
+
+### Kernel
+
+- Much faster rebuild of relationship group degrees store
+- Fixing a bug when token index files were not excluded from file watching
+- `neo4j-admin import` respects `dbms.logs.debug.format` setting
+
+### Cypher
+
+- Map Factory timezone to UTC
+- The aliases column returned by SHOW DATABASES should be typed list of strings and not string.
+- Fix a rare bug where the output rows of some queries would be unordered, even though an ORDER BY had been correctly placed, see: https://github.com/neo4j/neo4j/issues/12840
+- Fix bug where you could get an error message like `Cannot put key x before first key y`, for example in queries using `SelectOrSemiApply` or `ConditionalApply` and `Limit`.
+- Fixed a bug where matching on the same variable multiple times would trigger an exception during planning or produce incorrect results.
+- Fixed an error due to which very particular queries with the same predicate on both sides of an OR expression could not be planned.
+- Update driver to version 4.4.4
+- Use lists that are stored in properties as input to toIntegerList
+- Usages of GetDegree wasn't obvious in the plan description. Now instead
+
+    of `size([pattern])` usages of GetDegree will be rendered with `getDegree([pattern])`.
+- Update driver to 4.4.5
+- Fix an issue with user-defined aggregation functions where the result-method could sometimes be called twice on the same row (incorrectly assuming the implementation to be idempotent)
+- Before this change, pattern expressions in boolean contexts were marked as deprecated. This deprecation was removed.
+- Always attempt to create database constraints in system graph during upgrade.
+
+### Security
+
+- Update `jackson-databind` from `2.12.6` to `2.13.2.2` (and thus also `com.fasterxml.jackson.*` from `2.12.6` to `2.13.2`), to address [CVE-2020-36518](https://nvd.nist.gov/vuln/detail/CVE-2020-36518)
+
+### Browser
+
+- Export plan txt and make download dropdown context dependent
+- Set SSO as default if sso providers were present
+
 
 ## 4.4.5
 
