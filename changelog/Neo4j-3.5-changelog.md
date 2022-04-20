@@ -1,4 +1,42 @@
 
+## 3.5.32
+
+
+### Cypher
+
+- Map Factory timezone to UTC
+- Remove support for `US/Pacific-New` timezone. Existing values that use unsupported timezone will be interpreted as `US/Pacific`
+- Fixed a bug where matching on the same variable multiple times would trigger an exception during planning or produce incorrect results.
+
+### Security
+
+- Update `jackson-databind` from `2.10.5.1` to `2.13.2.2` (and thus also `com.fasterxml.jackson.*` from `2.10.5` to `2.13.2`), to address [CVE-2020-36518](https://nvd.nist.gov/vuln/detail/CVE-2020-36518)
+
+### Browser
+
+- Upgrade to D3 v7
+- Show hint about :auto on CALL {...} IN TRANSACTIONS
+- Add missing 4.4 keywords
+- Upgrade query plan view to D3 v7
+- Reduce icon size to avoid scroll on single line values in table
+- Display clustering data in :sysinfo frame again
+- Enable setting :params on multiple lines 
+- Use shift, cmd or ctrl as mod key for wheel zoom
+- Add zoom to fit button
+- Bump driver to 4.4.2
+- Zoom mod key info message
+- Debounce writing to localstorage to improve performance 
+- Remove hard limit of 1000 nodes for visualisation
+- Params template on missing paramters errors
+- Make max record setting user configurable
+- Handle null values in graph viz
+- Remove listConfig call in sys info frame causing error for non admins
+- Improve causal cluster detection
+
+### Misc
+
+- Cypher-shell version 1.1.15
+
 ## 3.5.31
 
 ### Cypher-shell version
