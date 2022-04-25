@@ -1,6 +1,9 @@
 
 ## 3.5.32
 
+### Cypher-shell version
+
+- 1.1.15
 
 ### Cypher
 
