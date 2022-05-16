@@ -1,6 +1,15 @@
 
 ## 3.5.33
 
+
+### Browser
+
+- Export plan txt and make download dropdown context dependent
+- Set SSO as default if sso providers were present
+- Fix bug causing autocomplete to no longer work
+
+## 3.5.33
+
 ### Cypher-shell version
 
 - 1.1.15
