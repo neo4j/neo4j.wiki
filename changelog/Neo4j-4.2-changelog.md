@@ -1,4 +1,13 @@
 
+## 4.2.17
+
+
+### Browser
+
+- Export plan txt and make download dropdown context dependent
+- Set SSO as default if sso providers were present
+- Fix bug causing autocomplete to no longer work
+
 ## 4.2.16
 
 
