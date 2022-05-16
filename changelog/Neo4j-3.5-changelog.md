@@ -1,4 +1,28 @@
 
+## 3.5.33
+
+
+### Browser
+
+- Upgrade to D3 v7
+- Show hint about :auto on CALL {...} IN TRANSACTIONS
+- Add missing 4.4 keywords
+- Upgrade query plan view to D3 v7
+- Reduce icon size to avoid scroll on single line values in table
+- Display clustering data in :sysinfo frame again
+- Enable setting :params on multiple lines 
+- Use shift, cmd or ctrl as mod key for wheel zoom
+- Add zoom to fit button
+- Bump driver to 4.4.2
+- Zoom mod key info message
+- Debounce writing to localstorage to improve performance 
+- Remove hard limit of 1000 nodes for visualisation
+- Params template on missing paramters errors
+- Make max record setting user configurable
+- Handle null values in graph viz
+- Remove listConfig call in sys info frame causing error for non admins
+- Improve causal cluster detection
+
 ## 3.5.32
 
 ### Cypher-shell version
