@@ -2,6 +2,10 @@
 ## 3.5.33
 
 
+### Cypher-shell version
+
+- 1.1.15
+
 ### Browser
 
 - Export plan txt and make download dropdown context dependent
