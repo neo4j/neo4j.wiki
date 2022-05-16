@@ -1,4 +1,37 @@
 
+## 4.4.7
+
+
+### Kernel
+
+- Core API blocked from creating composite point indexes. Only single-property point indexes are supported
+- Closing relevant CSV metrics writers when database is shut down
+
+### Cypher
+
+- added support for remote aliases, transparently proxying queries to remote neo4j instances.
+- Fix bug in Cypher Shell where multi line queries with comments was parsed incorrectly.
+
+### Causal Clustering
+
+- Fix bug where prefetching log entries could get stuck, unable to read new entries from the log.
+
+### Tools
+
+- Ignore duplicate property keys in `neo4j-admin copy`
+
+    The consistency checker will verify that a single node or relationship doesn't have the same property twice. E.g. A node has both `n.name="foo"` and `n.name="bar"`. This will be reported as:
+    
+    ```
+    ERROR The property chain contains multiple properties that have the same property key-id, which means that the entity has at least one duplicate property
+    ```
+    
+    This case was not properly handled by `neo4j-admin copy` and the resulting store would still be inconsistent. Now we filter out duplicate properties, keeping the first value found, and discarding all subsequent values. All removals will be logged into the summary.
+
+### Browser
+
+- Fix bug causing autocomplete to no longer work
+
 ## 4.4.6
 
 
