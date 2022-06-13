@@ -1,6 +1,9 @@
 
 ## 3.5.34
 
+### Cypher-shell version
+
+- 1.1.15
 
 ### Browser
 
