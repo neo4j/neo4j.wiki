@@ -1,4 +1,21 @@
 
+## 4.2.18
+
+
+### Cypher
+
+- Fixed `Comparison method violates its general contract` error during planning.
+
+### Browser
+
+- Export plan txt and make download dropdown context dependent
+- Set SSO as default if sso providers were present
+- Fix bug causing autocomplete to no longer work
+
+### Misc
+
+- Fixed security issue with the HTTP Transactional API.
+
 ## 4.2.17
 
 
