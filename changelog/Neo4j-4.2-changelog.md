@@ -9,7 +9,7 @@
 ### Browser
 
 - Export plan txt and make download dropdown context dependent
-- Set SSO as default if sso providers were present
+- Set SSO as default if sso providers were present - NOTE only supported from Neo4j 4.4.
 - Fix bug causing autocomplete to no longer work
 
 ### Misc
