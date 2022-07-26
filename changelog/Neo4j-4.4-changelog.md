@@ -34,6 +34,7 @@
 ### Packaging
 
 - Changed neo4j.service behaviour to stop neo4j getting stuck in an endless restart loop when neo4j consistently errors on startup (for example if the neo4j.conf is misconfigured).
+- Neo4j-Operations-Manager 1.0.0 is now included in `<NEO4J_HOME>/products` in Enterprise Edition.
 
 ### Causal Clustering
 
@@ -453,6 +454,7 @@
 ### Packaging
 
 - Moved the default run directory on linux systems from `/run/neo4j` to `<neo4j-home>/run` which is `/var/lib/neo4j/run` by default.
+- Bloom and Graph Data Science plugins now packaged with Neo4j under the `<NEO4J_HOME>/products` folder of your installation.
 
 ### Security
 
