@@ -1,4 +1,76 @@
 
+## 4.1.12
+
+
+### Kernel
+
+- Fix bolt connections to respect dynamic setting of `dbms.transaction.timeout`
+
+### Cypher
+
+- Bug fix: Neo4j now also accepts datetime expressions including an offset of times immediately after switching from summer time to winter time.
+- Fix bug where planner would fail to find a sorted plan to fulfil order on two variables including aggregation, which would result in issuing an "Expected a sorted plan" error.
+- Adds blocklist of ip addresses for cypher's outbound http requests
+
+### Browser
+
+- Fix :auto for multistatement queries
+- Ensure maxframes setting is respected
+- Fix bug where relationship type styling was not applied in sidebar and properties view
+- Limit initial maximum number of items shown in properties view (when large numbers of properties)
+- Support for Neo4j 4.4 SSO, including discovery and refresh tokens
+- Fix issue where fullscreen change didn't cause re-render
+- Add count to labels/relationship types in the node properties overview 
+- Update neo4j driver to 4.4.0
+- Animate opening/closing of properties view
+- Truncate really long values in properties view
+- Store remote guides in Local Storage
+- Show current manuals instead of old if not connected to server
+- Fix change log badge/notification doesn't appear until sidebar is opened
+- Support new alias feature from neo4j 4.4
+- Add brackets around array type in properties view
+- Upgrade to D3 v7
+- Show hint about :auto on CALL {...} IN TRANSACTIONS
+- Add missing 4.4 keywords
+- Upgrade query plan view to D3 v7
+- Reduce icon size to avoid scroll on single line values in table
+- Display clustering data in :sysinfo frame again
+- Enable setting :params on multiple lines 
+- Use shift, cmd or ctrl as mod key for wheel zoom
+- Add zoom to fit button
+- Bump driver to 4.4.2
+- Zoom mod key info message
+- Debounce writing to localstorage to improve performance 
+- Remove hard limit of 1000 nodes for visualisation
+- Params template on missing paramters errors
+- Make max record setting user configurable
+- Handle null values in graph viz
+- Remove listConfig call in sys info frame causing error for non admins
+- Improve causal cluster detection
+- Export plan txt and make download dropdown context dependent
+- Set SSO as default if sso providers were present - NOTE only supported from Neo4j 4.4.
+- Fix bug causing autocomplete to no longer work
+- Modernize background queries & remove use of deprectated syntax
+- Always send transaction metadata on cypher queries
+- Read cluster role from SHOW DATABASES rather than deprecated dbms.cluster.role
+- Make sure proper metadata is passed along with queries
+- Handle upcoming setting renames in neo4j 5.0
+- Fix PNG exports font
+- Use SHOW TRANSACTIONS instead of dbms.listQueries in :queries
+- Re-add metrics for successful queries
+- (*) in property panel now shows node count, rather than total label count 
+- Add url param to preselect in connect frame
+
+### Docker
+
+- Redhat are no longer supporting or updating the `openjdk` docker images that we use as base images. This means there will no longer be security updates to `openjdk` images after July 2022. 
+
+    - https://github.com/docker-library/openjdk/issues/505
+    - https://github.com/docker-library/docs/pull/2162
+    
+    Switching Docker base image to [eclipse-temurin AdoptOpenJDK java](https://hub.docker.com/_/eclipse-temurin) built on top of `debian:bullseye-slim`.
+- Change base image to eclipse temurin JRE not JDK. The JDK is overkill and could introduce unnecessary security issues.
+
 ## 4.1.11
 
 
