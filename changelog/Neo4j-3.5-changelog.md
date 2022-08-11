@@ -7,12 +7,6 @@
 - Upgrade Apache Shiro from `1.8.0` to `1.9.1`. This version includes fixes for `CVE-2022-32532`.
 - Adds blocklist of ip addresses for cypher's outbound http requests
 
-### Browser
-
-- Export plan txt and make download dropdown context dependent
-- Set SSO as default if sso providers were present - NOTE only supported from Neo4j 4.4.
-- Fix bug causing autocomplete to no longer work
-
 ### Docker
 
 - Redhat are no longer supporting or updating the `openjdk` docker images that we use as base images. This means there will no longer be security updates to `openjdk` images after July 2022. 
