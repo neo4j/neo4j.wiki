@@ -1,4 +1,33 @@
 
+## 4.3.17
+
+
+### Kernel
+
+- Upgrade bouncycastle dependency to 1.69
+
+### Cypher
+
+- Added rewriter for shortestPath and allShortestPaths with fixed length relationships to instead have a variable length of one [r*1..1].
+- Adds blocklist of ip addresses for cypher's outbound http requests
+
+### Security
+
+- Upgraded jetty to v9.4.48 in order to mitigate CVE-2022-2047 and CVE-2022-2048
+
+### Browser
+
+- Modernize background queries & remove use of deprectated syntax
+- Always send transaction metadata on cypher queries
+- Read cluster role from SHOW DATABASES rather than deprecated dbms.cluster.role
+- Make sure proper metadata is passed along with queries
+- Handle upcoming setting renames in neo4j 5.0
+- Fix PNG exports font
+- Use SHOW TRANSACTIONS instead of dbms.listQueries in :queries
+- Re-add metrics for successful queries
+- (*) in property panel now shows node count, rather than total label count 
+- Add url param to preselect in connect frame
+
 ## 4.3.16
 
 
