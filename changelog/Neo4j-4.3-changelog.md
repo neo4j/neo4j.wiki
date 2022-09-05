@@ -1,4 +1,11 @@
 
+## 4.3.18
+
+
+### Cypher
+
+- code review and more accurate documentation of the Traversal API
+
 ## 4.3.17
 
 
