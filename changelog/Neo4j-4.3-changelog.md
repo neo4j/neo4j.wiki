@@ -22,6 +22,10 @@
 
 - Upgraded jetty to v9.4.48 in order to mitigate CVE-2022-2047 and CVE-2022-2048
 
+### Causal Clustering
+
+- Modified the routing table algorithm to deliver the routing for the home database when no databaseName is provided.
+
 ## 4.3.16
 
 
