@@ -30,6 +30,7 @@
 ### Causal Clustering
 
 - Updated descriptions of settings `dbms.routing.enabled` and `dbms.routing.default_router`
+- Modified the routing table algorithm to deliver the routing for the home database when no databaseName is provided.
 
 ## 4.4.10
 
