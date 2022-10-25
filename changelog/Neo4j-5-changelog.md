@@ -144,6 +144,40 @@
 - Fix edge case where active transactions metrics were inconsistently decremented on closing a transaction, which lead to `<prefix>.database.transaction.active_read` to potentially appear negative.
 - Fixes possible crashes when using very small page cache sizes
 - Adds additional types to `org.neo4j.graphdb.schema.ConstraintType` in the Core API
+- Fixes an issue where stopping a database would block indefinitely if any of its still closing transactions would never complete.
+
+### Cypher
+
+- The use of the same relationship variable for multiple variable length relationships, e.g. `MATCH ()-[r*]->(), ()-[r*]->()` is deprecated and will be removed in a future version
+- Upgraded Apache Shiro from 1.9.1 to 1.10.0
+- Fixes a bug in pipelined execution graph construction, that could cause some queries with UNION inside an updating subquery to fail with the message `Could not find downstream argumentStateBuffer with id ArgumentStateMapId(x)`.
+
+### Clustering
+
+- Fix bug where store copy failed to retry against certain remotes due to issues with address locking logic.
+- Bug fix where the wrong artefact was chosen for databases with the same name but different database ids. 
+
+    
+    https://trello.com/c/mKMsIjhd
+
+### Packaging
+
+- Include a packaging information file under neo4j home
+
+### Misc
+
+- New function `graph.propertiesByName()` for retrieving properties of constituent graphs on composite databases.
+- Fix bug with map projection in Fabric, where the value of the map projection is returned outside a subquery. Fixes github issue https://github.com/neo4j/neo4j/issues/12939
+
+## 5.2.0-dev
+
+
+### Kernel
+
+- Changing the default value of 'dbms.memory.transaction.total.max' to …
+- Fix edge case where active transactions metrics were inconsistently decremented on closing a transaction, which lead to `<prefix>.database.transaction.active_read` to potentially appear negative.
+- Fixes possible crashes when using very small page cache sizes
+- Adds additional types to `org.neo4j.graphdb.schema.ConstraintType` in the Core API
 
 ### Cypher
 
