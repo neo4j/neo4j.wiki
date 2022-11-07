@@ -25,7 +25,6 @@
 - Bug fix where the wrong artefact was chosen for databases with the same name but different database ids.
 
     
-    https://trello.com/c/mKMsIjhd
 - Fixed leak of drivers and connection pools when server side routing
 
 ### Misc
@@ -35,7 +34,6 @@
 - Various security fixes
 
     
-    cherry-pick: https://github.com/neo-technology/neo4j/pull/16569
 
 ## 4.4.12
 
