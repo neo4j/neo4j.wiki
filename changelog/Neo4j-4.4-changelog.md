@@ -25,8 +25,6 @@
 - Bug fix where the wrong artefact was chosen for databases with the same name but different database ids.
 
     
-    https://trello.com/c/mKMsIjhd
-
 ### Misc
 
 - Fix bug with map projection in Fabric, where the value of the map projection is returned outside a subquery. Fixes github issue https://github.com/neo4j/neo4j/issues/12939
