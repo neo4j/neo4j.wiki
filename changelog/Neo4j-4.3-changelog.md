@@ -1,3 +1,8 @@
+## 4.3.21
+
+### Apoc
+Updates Apoc dependencies so that transitive dependency to commons-text does not get flagged as problematic for CVE-2022-42889. Fix bug in csv loader allowing quoted delimiters
+
 
 ## 4.3.20
 
