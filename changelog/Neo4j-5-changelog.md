@@ -9,6 +9,7 @@
 - Fixes possible crashes when using very small page cache sizes
 - Adds additional types to `org.neo4j.graphdb.schema.ConstraintType` in the Core API
 - Removing internal feature of custom lock manager selection, controlled by `internal.dbms.lock_manager`
+- Bump commons-text 1.9 -> 1.10.0 so as to address CVE-2022-42889
 
 ### Cypher
 
