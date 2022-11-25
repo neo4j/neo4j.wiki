@@ -1,3 +1,18 @@
+
+## 4.3.22
+
+
+### Cypher
+
+- Fixed a bug where an updating query might get stuck in an infinite loop during planning.
+
+### Clustering
+
+- Upgrade jackson to 2.13.4 and jackson-databind to 2.13.4.2 to address vulnerabilities GHSA-jjjh-jjxp-wpff and GHSA-rgv9-q543-rqg4
+
+### Misc
+
+- Fix bug with map projection in Fabric, where the value of the map projection is returned outside a subquery. Fixes github issue https://github.com/neo4j/neo4j/issues/12939
 ## 4.3.21
 
 ### Apoc
