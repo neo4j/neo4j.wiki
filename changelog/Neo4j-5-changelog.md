@@ -1,3 +1,46 @@
+## 5.3.0
+
+
+### Kernel
+
+- Multiple `:ID` columns can be specified in importer CSV header to form composite IDs referable from the relationship CSV data.
+- Fixes a bug where `neo4j-admin database import incremental` would both miss enforcing uniqueness of node key constraints and leave them in an inconsistent state after the import. Also fixes that indexes could have nodes/relationships that violated property existence constraints in them after the import even though these nodes/relationship never made it into the actually imported data.
+
+### Cypher
+
+- `SHOW DATABASES` now show correct role (primary/secondary) for stopped databases
+- Adding password length requirement for creating and alter user. Default 8 characters but can be modified by using configuration setting `dbms.security.auth_minimum_password_length`
+- A new implementation of the shortest path algorithm.
+- Introduced eagerness for overlap between writing a property and property function reads.
+- Since 4.4 we were not able to plan value hash joins when the properties are wrapped in a function call. This has been fixed now.
+- Extending subquery support in Exists and Count Expressions to allow full non-updating subqueries.
+- We now validate that URIs used for communicating with OpenId Connect identity providers use the HTTPS scheme. This is required by the specification, but will break for any customers connecting to their identity providers over HTTP which is no longer supported.
+- Previously, the planner did not assume an expression like `n.prop =~ ...` to filter the results more than just the bare existence of `n.prop`. This was changed, such that the planner would prefer to apply these predicates earlier during the query evaluation.
+- Fix error `Exception closing multiple resources` that could happen for plans using Expand(Into), see Github issue: neo4j/neo4j#12968
+- Fixed a bug where an updating query might get stuck in an infinite loop during planning.
+- `SHOW DATABASES` returns databases from servers even if the server is offline.
+
+### Clustering
+
+- Fixed leak of drivers and connection pools when server side routing
+- Quarantine user databases if recovery fails at startup. A quarantined state will indicate that something is wrong with the store and that manual intervention is required.
+- Routing procedure returns all servers which host the given database (secondaries too) as routers
+
+### Browser
+
+- Fix sysinfo depending on setting missing in 5.0
+- Improve messaging around startup of newly created database
+- fix northwind data not loading properly due to https redirect
+- support connecting to cluster members missing default database
+
+### Docker
+
+- Docker image will warn if password length is less than 8 characters before attempting to start Neo4j database. If the password is too short the container will fail to start.
+
+### Misc
+
+- Fix issue where a high frequency of `ALTER ALIAS` would create a large number of threads
+- Fix issue where temporal functions failed to run directly on composite databases
 
 ## 5.2.0
 
