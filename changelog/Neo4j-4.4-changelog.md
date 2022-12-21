@@ -1,4 +1,33 @@
 
+## 4.4.16
+
+
+### Kernel
+
+- Initial checkpoint file version selection
+- Bump jettison to 1.5.3
+
+### Cypher
+
+- Introduced eagerness for overlap between writing a property and property function reads.
+- Fixing security issues
+- Fixes problems where Cypher queries with `DELETE` inside `CALL` would not return correct results. The fix was to insert a missing `Eager` operator.
+
+### Security
+
+- Update netty to 4.1.86-Final to address CVE-2022-41881 and CVE-2022-41915
+
+### Browser
+
+- Fix sysinfo depending on setting missing in 5.0
+- Improve messaging around startup of newly created database
+- fix northwind data not loading properly due to https redirect
+- support connecting to cluster members missing default database
+
+### Docker
+
+- Docker image will warn if password length is less than 8 characters before attempting to start Neo4j database.
+
 ## 4.4.15
 
 
