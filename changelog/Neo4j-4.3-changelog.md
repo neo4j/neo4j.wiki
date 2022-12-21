@@ -1,4 +1,31 @@
 
+## 4.3.23
+
+
+### Kernel
+
+- Bump jettison to 1.5.3
+
+### Cypher
+
+- Introduced eagerness for overlap between writing a property and property function reads.
+- Fixing security issues
+
+### Security
+
+- Bump netty to 4.1.86.Final
+
+### Browser
+
+- Fix sysinfo depending on setting missing in 5.0
+- Improve messaging around startup of newly created database
+- fix northwind data not loading properly due to https redirect
+- support connecting to cluster members missing default database
+
+### Docker
+
+- Docker image will warn if password length is less than 8 characters before attempting to start Neo4j database.
+
 ## 4.3.22
 
 
