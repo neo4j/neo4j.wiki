@@ -1,3 +1,55 @@
+## 5.4.0
+
+
+### Kernel
+
+- Ability to specify what license is agreed to during install and startup
+- Completion scripts for `neo4j` and `neo4j-admin` cli for Unix. Automatic installation for deb and rpm
+- Fixing security issues
+- Fixes an issue in import where some date value types didn't handle empty values from the CSV files
+- Fixing a couple of small issues with TX log rotation
+- Fixes a performance issue creating Lucene indexes where workers ended up waiting unnecessarily on other threads for merging internal Lucene segment files.
+
+### Cypher
+
+- Generates warnings when the user issues a query with a relationship type expression that can never be fulfilled.
+- Fixes problems where Cypher queries with `DELETE` inside `CALL` would not return correct results. The fix was to insert a missing `Eager` operator.
+- for show databases entries with undetermined roles null is returned rather than unknown.
+- Fix a bug where frequently executed queries never were re-planned. This could happen if the time between executions of a query was always less than `cypher.min_replan_interval`, and cache space was generous enough.
+- Introduce new operator, IntersectionNodeByLabelsScan, for more efficiently handle queries like MATCH (n:A&B&C)
+- The JWT claim specified in `dbms.security.oidc.<provider>.claims.groups` may now also contain a single group returned as a string as well as a list of groups as was previously required.
+- fix bug for list literals with in expressions
+- Fix bug in privilege evaluation for the `ALTER DATABASE` command, where it was possible to bypass denied `SET DATABASE ACCESS` privilege by leveraging `ALTER DATABASE` privilege instead.
+
+### Clustering
+
+- Deprecate `server.groups` for `initial.server.tags` (#18629)
+
+### Packaging
+
+- Upgrading from 4.4 to 5.x now prompts user to confirm that backups have been made before continuing the upgrade. During the upgrade the data directory is also moved to a new location to prevent data loss.
+
+    
+    - This is a critical bug fix. The system database cannot be migrated from 4.4 to 5.x, and must be rebuilt entirely on upgrade. This left users who upgrade using the deb or rpm packages in an unrecoverable situation where Neo4j will not start because of an unmigratable system 
+    - Full upgrade instructions are available at: https://neo4j.com/docs/upgrade-migration-guide/current/version-5/
+
+### Browser
+
+- Update driver
+- Fix bug where email was not supported as a username in :server user list
+- Fix performance issue with browser background metadata for rbac users
+- Handle connections to composite databases
+- Fix indent formatting in nested objects
+- Fix relationship stylings not getting applied 
+- show alias name in database selector
+- Clear metadata on switching database
+- Add neo4j trial banners
+- Allow setting parameters on composite databases
+- Bugfix: role cluster role incorrectly reported as leader
+- Ensure lost connection doesn't break browser
+- Bugfix - :auto didn't handle newlines 
+- Update driver to 5.3.0
+
 ## 5.3.0
 
 
