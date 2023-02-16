@@ -1,3 +1,51 @@
+
+## 5.5.0
+
+
+### Kernel
+
+- Fix reporting of JVM memory metrics
+- `neo4j-admin database copy` can be used to compact/clean-up a database in-place by setting target to be the same as the source.
+- Add command for performing configuration validation without starting server: `neo4j-admin server validate-config`
+- Recovery logging and dependencies adaptation
+- Fixes an issue with property key names in importer CSV header couldn't be parsed if they contained `:` characters. Now this works if the header entry also specifies a property type, e.g. `my-key:with-colons:string`
+
+### Cypher
+
+- Plan count store lookup for relationship endpoints
+- It is possible now to `ALTER DATABASE` where the topology is changed with number of primaries increasing chnage from 1 to n.
+- Deprecation of the usage of differently ordered variables in UNION Clauses
+- Fix bug in `MERGE ()-[:R]-()`
+- Fix a bug where group to role mappings defined for OpenID connect in `dbms.security.oidc.<provider>.authorization.group_to_role_mapping` were not matched correctly with claims containing capital letters.
+- It is now permitted to repeat a relationship variable in a pattern. This will not return any results, though, as a relationship is not permitted to be traversed more than once. We therefore issue a warning instead.
+- Neo4j will now retry calls to the OpenID Connect discovery endpoint if they do not succeed initially. This applies on initial database startup and if the configuration is updated with `dbms.setConfigValue`
+- Upgraded Apache Shiro from 1.10.1 to 1.11.0. This version includes fixes for CVE-2023-22602
+- Fix bug in scoping with self referencing variables in a CREATE clause used in conjunction with list comprehension.
+- Fixed a bug where an `OPTIONAL MATCH` with `shortestPath`, followed by `DISTINCT`, would fail during planning.
+- Fix a bug where SKIP and LIMIT was ignored for simple `COUNT(...)` aggregation queries that was solved with a `CountFromCountStore` plan.
+- Adds eagerness when returning a full entity node if a node or relationships property or label has been updated.
+
+### Clustering
+
+- Prevent system database bootstrapping with too few Raft members when there are discovery restarts between publishing the Raft member id and observing successful publication.
+- Bug fix where a server went back and forth between pipeline and catchup mode even if there was no load.
+
+### Packaging
+
+- Upgrading from 4.4 to 5.x now prompts user to confirm that backups have been made before continuing the upgrade. During the upgrade the data directory is also moved to a new location to prevent data loss.
+
+    
+    - This is a critical bug fix. The system database cannot be migrated from 4.4 to 5.x, and must be rebuilt entirely on upgrade. This left users who upgrade using the deb or rpm packages in an unrecoverable situation where Neo4j will not start because of an unmigratable system database.
+    - Full upgrade instructions are available at: https://neo4j.com/docs/upgrade-migration-guide/current/version-5/
+
+### Docker
+
+- Docker now allows users to accept an evaluation license if they do not have a commercial license.
+
+### Misc
+
+- Fixes an issue where we throw an error if a notification does not have an input position. This happens when queries that produce certain notifications are re-routed to another cluster member with server-side routing. Fixes github issue https://github.com/neo4j/neo4j/issues/13025.
+- Fix issue where server-side routed transactions might not be retried when encountering transient errors
 ## 5.4.0
 
 
