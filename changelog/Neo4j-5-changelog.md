@@ -1,3 +1,52 @@
+## 5.6.0
+
+
+### Kernel
+
+- Fix an issue with `migrate-configuration` admin command where plugin settings were incorrectly handled
+- Fixes an issue where the importer could interpret a non-existent node `ID` from the relationships data as one of the imported nodes. A flag `--strict` has been added to the import command to control this added strict validation of the node IDs and is enabled by default. Running import with strict check enabled may have a negative performance impact during relationship import.
+- Fix `neo4j-admin database info --from-path` path validation on paths external to standard config, which incorrectly failed on otherwise valid paths to databases.
+- Fix issue with console appenders in server-logs.xml
+
+### Cypher
+
+- seeking for an empty array would lead to an empty result even if a match existed in the index.
+- Introduce COLLECT Subqueries, This collects the results of the subquery into a list.
+- Add a command to list configuration settings, `SHOW SETTINGS`.
+- Fix bug for MERGE queries in pipelined runtime.
+- Solve bug where unnecessary sort was planned for some queries beginning with an `OPTIONAL MATCH`.
+
+### Clustering
+
+- Deprecate  `dbms.cluster.secondaryReplicationToggle` (use `dbms.cluster.secondaryReplicationDisable`)
+- Splitting out discovery modules
+- [1wUXB3gt] Revert setting name back to dbms.max_databases from server.max_databases
+
+### Docker
+
+- JVM additional configuration set by environment variable will now stop overriding default jvm configurations.
+- Invalid NEO4J_PLUGINS values now produces a helpful error message.
+
+    For example:
+    `NEO4J_PLUGINS='["gds"]'` will now return:
+    
+    ```
+    "gds" is not a known Neo4j plugin. Options are:
+    apoc
+    apoc-core
+    bloom
+    graph-algorithms
+    graph-data-science
+    graphql
+    n10s
+    streams
+    ```
+
+### Misc
+
+- Add ability to run `CALL {} IN TRANSACTIONS` to HTTP Cypher Transactional API using the single request endpoint (e.g `db/neo4j/tx/commit`)
+- Fix possible deadlock in transaction termination
+- HTTP Transactional Cypher API bookmark support
 
 ## 5.5.0
 
