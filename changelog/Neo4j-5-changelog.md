@@ -1,3 +1,69 @@
+
+## 5.8.0
+
+
+### Kernel
+
+- Add setting `db.logs.query.annotation_data_as_json_enabled` to configure the output format of annotation data in the query log to be JSON instead of a Cypher map.
+- Improved configuration file validation output on startup
+- Defaults --strict option in import to false due to it causing too large a performance hit in some scenarios
+- Configuration file character encoding can be overridden by the `NEO4J_CONFIG_FILE_CHARSET` environment variable
+- Fix an issue with using certain configuration settings, query options, built-in functions or procedures, containing the letter "i", when running with a Turkish locale.
+
+### Cypher
+
+- Changed the notification description for deprecated procedure return fields and deprecated functions and procedures without replacement to no longer include 'is no longer supported' as that was misleading.
+- Fix a bug in pipelined runtime that can cause `bitIndex < 0: -1` errors in plans with `OrderedUnion`.
+- Fix `A bug has occurred in the morsel runtime: The target morsel cannot hold the data to copy` error. See Github issue: neo4j/neo4j#13148.
+- Fix overflow when using count store. See Github issue: neo4j/neo4j#13170.
+- Fix issue where an error, `arraycopy: length -1 is negative` occurred, Github issue: neo4j/neo4j#13141
+- Fix a bug with LIMIT that could lead to error: `UnknownError:Failed to evaluate expression`.
+
+    See Github issue: neo4j/neo4j#13172 and neo4j/neo4j#13173.
+- Fix unexpected `TypeError` when using the `toStringOrNull` function, for example in `CREATE (n) RETURN reverse(toStringOrNull(n))`.
+- Fix bug in fused pipelined runtime that could lead to lost updates if a property was cached. For example when running queries like `MATCH (n) WITH n.prop AS oldValue SET n.prop = n.prop + 1 WITH n.prop AS newValue RETURN *` concurrently. Note, Cypher will not always prevent lost updates, [see documentation](https://neo4j.com/docs/java-reference/current/transaction-management/#transactions-isolation-lostupdates) for more details.
+- Handle large precision values in `round`, [gh-issue](https://github.com/neo4j/neo4j/issues/13117)
+- Fixes https://github.com/neo4j/neo4j/issues/13106 and https://github.com/neo4j/neo4j/issues/13109 by changing the way Cypher checks for variable shadowing inside subqueries
+- Backup metadata scripts created using neo4j-admin database backup will now include the cluster topology of the database to be backed up.
+- Fail `LOAD CSV <url>` queries if the URL led to a redirect that we can't follow (protocol changes or Location header is missing).
+- Using map projections, e.g, `RETURN n{.p1, p2: 2}`, on composite databases could lead to wrong results.
+- allow new unicode characters as whitespace
+
+### Clustering
+
+- DBMS upgrade procedures will check all servers are on matching versions before allowing an upgrade.
+- Panic DBMS when local system graph components are behind those installed in the system db 
+
+### Packaging
+
+- Fixed java dependencies to use java-17 metapackage provided by both openjdk and oracle java.
+- fixed bug where Neo4j will automatically start on installation in debian.
+
+### Docker
+
+- Fixed 5.x bug where requesting `apoc` plugin actually installs `apoc-core`. Also added `apoc-core` as optional plugin.
+- Add docker healthcheck
+- JVM additional configuration set by environment variable will now stop overriding default jvm configurations.
+- Invalid NEO4J_PLUGINS values now produces a helpful error message.
+
+    For example:
+    `NEO4J_PLUGINS='["gds"]'` will now return:
+    
+    ```
+    "gds" is not a known Neo4j plugin. Options are:
+    apoc
+    apoc-core
+    bloom
+    graph-algorithms
+    graph-data-science
+    graphql
+    n10s
+    streams
+    ```
+
+### Misc
+
+- Fix `neo4j.dbms.bolt.connections_idle` metric.
 ## 5.7.0
 
 
