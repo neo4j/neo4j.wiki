@@ -1,4 +1,66 @@
 
+## 5.9.0
+
+
+### Kernel
+
+- Collapse nested JSON objects in the query logger when `db.logs.query.annotation_data_as_json_enabled` setting is true.
+- Introduces property type constraints to restrict the type of node and/or relationship properties. Can be created with commands like:
+
+    `CREATE CONSTRAINT nodePropertyStringType FOR (n:Label) REQUIRE n.prop IS :: STRING` or `CREATE CONSTRAINT relPropertyBooleanType FOR ()-[r:REL_TYPE]-() REQUIRE r.prop IS :: BOOLEAN`
+- Restore stateless ConfiguredQueryLogger
+- Period-based transaction log pruning strategy with max size restriction
+- Adds additional types to org.neo4j.graphdb.schema.ConstraintType in the Core API
+- Reduced overheads when running on operation systems with 64K memory page sizes.
+- Fixes an issue where the CSV importer wouldn't enforce the value of `--bad-tolerance`
+- Fixed an issue with `neo4j-admin database check` where provided paths with the '.report' extension were incorrectly interpreted as a directory.
+
+### Cypher
+
+- Introduces type predicate expressions to verify the type of a variable, literal, property or other Cypher expression, using syntax like `n.prop IS :: STRING`
+- Add new column `isDeprecated` to `SHOW PROCEDURES`, `SHOW FUNCTIONS`, and `SHOW SETTINGS` to tell if the procedure/function/setting is deprecated.
+- Grant, deny and revoke roles and privileges will now generate notifications when the commands have no effect.
+- Provide a method for a client application (Neo4j Ops Manager) to request a list of supported privileges which can be granted.
+- Extended the language pattern-matching capabilities with the introduction of quantified path patterns. Subpaths containing an arbitrary number of nodes and relationships can now be repeatedly matched against the data.
+- Improve error handling and reporting when executing administration commands. This change may result in administration commands returning different, but more accurate status codes.
+- Fixes bug where updates would not always get applied before a `LIMIT 0` or a `WHERE false`.
+
+### Clustering
+
+- Fixed bug where a server that was a designated seeder for a database couldn't be reallocated for that database.
+- DBMS upgrades will now happen automatically, once all servers are on matching versions. You no longer need to call dbms.upgrade().
+
+### Browser
+
+- Gracefully handle when some databases are unavailable
+- Faster bootup & better connection handling
+- improve sysinfo frame consistency
+- Debug connectivity touch ups 
+- prevent briefly storing credentials before reading setting
+
+### Docker
+
+- Added neo4j-admin report functionality to 5.x and 4.4 images.
+- Fixed 5.x bug where requesting `apoc` plugin actually installs `apoc-core`. Also added `apoc-core` as optional plugin.
+- Add docker healthcheck
+- JVM additional configuration set by environment variable will now stop overriding default jvm configurations.
+- Invalid NEO4J_PLUGINS values now produces a helpful error message.
+
+    For example:
+    `NEO4J_PLUGINS='["gds"]'` will now return:
+    
+    ```
+    "gds" is not a known Neo4j plugin. Options are:
+    apoc
+    apoc-core
+    bloom
+    graph-algorithms
+    graph-data-science
+    graphql
+    n10s
+    streams
+    ```
+
 ## 5.8.0
 
 
