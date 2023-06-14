@@ -42,28 +42,11 @@
 ### Docker
 
 - Fixed 5.x bug where requesting `apoc` plugin actually installs `apoc-core`. Also added `apoc-core` as optional plugin.
-- Add docker healthcheck
-- JVM additional configuration set by environment variable will now stop overriding default jvm configurations.
-- Invalid NEO4J_PLUGINS values now produces a helpful error message.
-
-    For example:
-    `NEO4J_PLUGINS='["gds"]'` will now return:
-    
-    ```
-    "gds" is not a known Neo4j plugin. Options are:
-    apoc
-    apoc-core
-    bloom
-    graph-algorithms
-    graph-data-science
-    graphql
-    n10s
-    streams
-    ```
 
 ### Misc
 
 - Fix `neo4j.dbms.bolt.connections_idle` metric.
+
 ## 5.7.0
 
 
@@ -111,25 +94,6 @@
 - fix bug where plan view downloads got very low resolution
 - Align text table display of nodes with cypher shell
 
-### Docker
-
-- JVM additional configuration set by environment variable will now stop overriding default jvm configurations.
-- Invalid NEO4J_PLUGINS values now produces a helpful error message.
-
-    For example:
-    `NEO4J_PLUGINS='["gds"]'` will now return:
-    
-    ```
-    "gds" is not a known Neo4j plugin. Options are:
-    apoc
-    apoc-core
-    bloom
-    graph-algorithms
-    graph-data-science
-    graphql
-    n10s
-    streams
-    ```
 
 ## 5.6.0
 
