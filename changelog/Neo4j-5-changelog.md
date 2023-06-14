@@ -41,7 +41,6 @@
 ### Docker
 
 - Added neo4j-admin report functionality to 5.x and 4.4 images.
-- Fixed 5.x bug where requesting `apoc` plugin actually installs `apoc-core`. Also added `apoc-core` as optional plugin.
 - Add docker healthcheck
 - JVM additional configuration set by environment variable will now stop overriding default jvm configurations.
 - Invalid NEO4J_PLUGINS values now produces a helpful error message.
