@@ -41,24 +41,6 @@
 ### Docker
 
 - Added neo4j-admin report functionality to 5.x and 4.4 images.
-- Add docker healthcheck
-- JVM additional configuration set by environment variable will now stop overriding default jvm configurations.
-- Invalid NEO4J_PLUGINS values now produces a helpful error message.
-
-    For example:
-    `NEO4J_PLUGINS='["gds"]'` will now return:
-    
-    ```
-    "gds" is not a known Neo4j plugin. Options are:
-    apoc
-    apoc-core
-    bloom
-    graph-algorithms
-    graph-data-science
-    graphql
-    n10s
-    streams
-    ```
 
 ## 5.8.0
 
