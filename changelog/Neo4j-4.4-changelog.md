@@ -1,4 +1,33 @@
 
+## 4.4.22
+
+
+### Kernel
+
+- Upgraded jackson to 2.15.2 to mitigate sonatype-2022-6438
+- Reduced overheads when running on operation systems with 64K memory page sizes.
+
+### Cypher
+
+- Fixed a bug where predicates with uppercase `NODES()` and `RELATIONSHIPS()` functions would be planned as a `Filter` after `VarExpand`/`ShortestPath` instead of being applied directly during path search.
+
+### Browser
+
+- Gracefully handle when some databases are unavailable
+- Faster bootup & better connection handling
+- improve sysinfo frame consistency
+- Debug connectivity touch ups 
+- prevent briefly storing credentials before reading setting
+
+### Docker
+
+- Added new docker image based on redhat/ubi8-minimal
+- Added neo4j-admin report functionality to 5.x and 4.4 images.
+
+### Misc
+
+- Fix error when returning discovery information on bolt endpoint.
+
 ## 4.4.21
 
 
