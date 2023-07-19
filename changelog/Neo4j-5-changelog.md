@@ -1,4 +1,38 @@
 
+## 5.10.0
+
+
+### Kernel
+
+- Adds additional types to org.neo4j.graphdb.schema.PropertyType in the Core API
+- Checkpoint `flushed_bytes` metric to show accumulated number of bytes written by checkpoint
+
+### Cypher
+
+- Expand property type constraints with support for list types, e.g  `LIST<STRING NOT NULL>`, `LIST<INTEGER NOT NULL>`. The inner type of the list type cannot be nullable.
+- Introduces `<SCALAR TYPE> NOT NULL` variants to the Type Predicate Expression, e.g  `BOOLEAN NOT NULL`,  as well as non-property value types, and simple lists, e.g. `MAP`, `NODE`, `RELATIONSHIP`, `PATH`, `LIST<SCALAR TYPE>`, `ANY`, `PROPERTY VALUE`.
+- The SHOW ALIAS command will now only show the names of the databases targetted by an alias if that database is visible to the user.
+- Fixes neo4j/neo4j#13194 where `toBooleanOrNull` with an inner function of null would fail.
+- The `server.memory.query_cache.shared_cache_num_entries` and `server.memory.query_cache.per_db_cache_num_entries` settings can now be dynamically changed without restarting
+- `split(s, [a1, a2,...])` should return `null` if any delimiter (`a_i`) is `null`. See neo4j/neo4j#13196
+- Fixes $13163 by making deprecation checks more type safe
+- Deprecate property references across patterns in `CREATE`, e.g. `CREATE (a {p:1}), ({p:a.p})`
+- Fixed a bug where predicates with uppercase `NODES()` and `RELATIONSHIPS()` functions would be planned as a `Filter` after `VarExpand`/`ShortestPath` instead of being applied directly during path search.
+
+### Clustering
+
+- Added a config setting and a procedure to allow free servers to be auto-enabled.
+- Panicked Servers now attempt to rid themselves of all raft leaderships
+
+### Docker
+
+- updated debian base image to bookworm-slim
+- Added new docker image based on redhat/ubi8-minimal
+
+### Misc
+
+- New metrics counters for server-side routing decisions: `dbms.routing.query.count.*`
+
 ## 5.9.0
 
 
