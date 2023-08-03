@@ -1,4 +1,23 @@
 
+## 4.4.24
+
+
+### Kernel
+
+- Upgraded Bouncy Castle to v1.75 to mitigate CVE-2023-33201
+
+### Clustering
+
+- Fix performRecoveryWithLogPruning to always use LogProvider
+
+### Docker
+
+- updated debian base image to bookworm-slim
+
+### Misc
+
+- Update netty to 4.1.94-Final to address CVE-2023-34462
+
 ## 4.4.23
 
 
