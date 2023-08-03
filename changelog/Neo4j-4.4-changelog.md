@@ -10,10 +10,6 @@
 
 - Fix performRecoveryWithLogPruning to always use LogProvider
 
-### Docker
-
-- updated debian base image to bookworm-slim
-
 ### Misc
 
 - Update netty to 4.1.94-Final to address CVE-2023-34462
