@@ -1,4 +1,44 @@
 
+## 5.11.0
+
+
+### Kernel
+
+- Add _beta_ support for Vector Indexes on nodes with an approximate k-nearest neighbour query, supporting _Euclidean_ and _cosine_ similarity functions.
+
+    Provides the procedures `db.index.vector.createNodeIndex` and `db.index.vector.queryNodes` for creation and querying respectively.
+    The `db.create.setVectorProperty` is provided in addition, to set a vector property on a given node in a more space-efficient representation than if using Cypher's `SET`.
+- Introduce rudimentary index metrics: `<prefix>.index.<indexType>.(queried|populated)`.
+- Reduce noise level from ArchiveProgressPrinter
+- Change behaviour of 'ALTER CURRENT USER SET PASSWORD' to auto commit even when executed inside an explicit transaction.
+
+### Cypher
+
+- Expand property type constraints with support for union types, e.g `ZONED TIME | LOCAL TIME`, `INTEGER | LIST<INTEGER NOT NULL>`.
+- Add :sysinfo command to Cypher Shell.
+- Extends Type Predicate Expressions to allow for multiple types to be checked at once (closed dynamic unions). E.g. `IS :: INTEGER | FLOAT`
+- Fixes two bugs around durations with fractional components. Negation was not properly propagated to the components, so that "-P0.5Y" was presented as 6 months rather than -6 months. Fractional minutes > 60 was not properly converted into hours, so that 1 h 72.5 min was presented as 1h 12 min 30s instead of 2h 12 min 30s.
+- Fixes https://github.com/neo4j/neo4j/issues/13102 where a variable inside a subquery becomes undefined if after a WITH
+- Update Apache Shiro to 1.12.0
+- fixes github issue https://github.com/neo4j/neo4j/issues/13215. Graph.names should only return the graphs the user has access to.
+- Fixes neo4j/neo4j#13155, neo4j/neo4j#13189 and neo4j/neo4j#13191 where shadowing variables in SKIP and LIMIT caused unexpected errors.
+- Fix bug in fused piplined runtime `ProjectEndpoints` operator that could lead to incorrect results.
+
+### Clustering
+
+- `SHOW DATABASE` now reports databases starting and stopping with values `starting` and `stopping` in column `actualStatus`.
+
+### Browser
+
+- SSO papercuts (more logs & make downloading them easier)
+- Fix bug where :auto hint would not show
+- fix bug where metadata was incorrectly formated
+
+### Misc
+
+- Migrate to Jetty 10
+- Add status code to `TransactionFailureException`. Prior to this PR TransactionFailure exception did not have any status code, which meant that they eventually was treated as DatabaseErrors. Also, in this PR the constructors for creating TransactionFailureException without giving a status code are deprecated.
+
 ## 5.10.0
 
 
