@@ -1,4 +1,82 @@
 
+## 4.1.13
+
+
+### Cypher
+
+- Fix a memory leak of the runtime transactional context into the query plan cache
+- More accurate documentation of the Traversal API
+
+### Browser
+
+- SSO papercuts (more logs & make downloading them easier)
+- Fix bug where :auto hint would not show
+- fix bug where metadata was incorrectly formated
+- Gracefully handle when some databases are unavailable
+- Faster bootup & better connection handling
+- improve sysinfo frame consistency
+- Debug connectivity touch ups 
+- prevent briefly storing credentials before reading setting
+- Add codes to frame notifications
+- Add :debug-connectivity frame to help debugging bolt connections
+- fix bug where plan view downloads got very low resolution
+- Align text table display of nodes with cypher shell
+- Update driver to 5.3.0
+- Bugfix - :auto didn't handle newlines 
+- Ensure lost connection doesn't break browser
+- Bugfix: role cluster role incorrectly reported as leader
+- Allow setting parameters on composite databases
+- Add neo4j trial banners
+- Clear metadata on switching database
+- show alias name in database selector
+- Fix relationship stylings not getting applied 
+- Fix indent formatting in nested objects
+- Handle connections to composite databases
+- Fix performance issue with browser background metadata for rbac users
+- Fix bug where email was not supported as a username in :server user list
+- support connecting to cluster members missing default database
+- fix northwind data not loading properly due to https redirect
+- Improve messaging around startup of newly created database
+- Fix sysinfo depending on setting missing in 5.0
+- Update driver
+- Fix links not being blue and not being highlighted in the sidebar
+- Fix credential timeout without initial user interaction
+- Update :help articles on INDEX & CONSTRAINT
+- Clear credentials in connection form on disconnect
+- Zoom graph to fit after initial visualization animation
+- Make sure editor displays full database name
+- Zoom to cursor on scroll in visualization
+- Fix bug with incorrect version number & add git hash to overview in stand-alone deployment
+- Fix cluster detection on neo4j 4.3+
+- Touch up guides ✨styling✨
+
+### Docker
+
+- updated debian base image to bookworm-slim
+- Added new docker image based on redhat/ubi8-minimal
+- Added neo4j-admin report functionality to 5.x and 4.4 images.
+- Fixed 5.x bug where requesting `apoc` plugin actually installs `apoc-core`. Also added `apoc-core` as optional plugin.
+- Add docker healthcheck
+- JVM additional configuration set by environment variable will now stop overriding default jvm configurations.
+- Invalid NEO4J_PLUGINS values now produces a helpful error message.
+
+    For example:
+    `NEO4J_PLUGINS='["gds"]'` will now return:
+    
+    ```
+    "gds" is not a known Neo4j plugin. Options are:
+    apoc
+    apoc-core
+    bloom
+    graph-algorithms
+    graph-data-science
+    graphql
+    n10s
+    streams
+    ```
+- Docker now allows users to accept an evaluation license if they do not have a commercial license.
+- Docker image will warn if password length is less than 8 characters before attempting to start Neo4j database.
+
 ## 4.1.12
 
 
