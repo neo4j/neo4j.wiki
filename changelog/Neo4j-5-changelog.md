@@ -1,4 +1,34 @@
 
+## 5.12.0
+
+
+### Kernel
+
+- Vector index creation missed a check to limit the dimensionality to an upper supported limit of 2048.
+- Fixed an issue with vector index creation during a rolling upgrade from a pre-5.11 database in a cluster, where all members have yet to roll onto the new version. Now vector indexes cannot be created until `dbms.upgrade()` has been called, indicating all members have been upgraded; which is the intended procedure for newer features during a rolling upgrade.
+- Fixed some issues around vector validation for the vector index. Some extreme component vectors were incorrectly flagged as valid; however, would return a score of `0`, thus not affecting most queries. Otherwise valid cosine query vectors with a final component of ±0 would incorrectly be flagged as invalid.
+- Fixes an issue that logged vector index as being unknown, preventing recreation commands from being included in `neo4j-admin database copy` logs, and incorrect escaping for some cases of the recreation command with `SHOW INDEXES`
+- Improve argument validation in vector index procedures for better error messages
+- Fix issue where vector index based procedures were not being displayed with `SHOW PROCEDURES`
+- Replace `db.logs.query.annotation_data_as_json_enabled` with `db.logs.query.annotation_data_format` to allow for more formats
+- Fix wildcards(*) for command-line tools on Windows
+- Fix Cypher type normalization during CSV import so that `char` is converted to `String`.
+
+### Cypher
+
+- Adds function `db.nameFromElementId`, which resolves the database name for a given element id.
+- Track memory of de-referenced nodes and relationships in `ProduceResult`. This fix will avoid some OutOfMemoryErrors in queries that returns lots of nodes or relationships. For example in queries like `MATCH (n) RETURN collect(n)`. When returning entities, all their properties and labels will be populated in `ProduceResult` operator which can cause lots of memory allocations. Before this change we would not track this memory towards the transaction limits.
+- Fixes https://github.com/neo4j/neo4j/issues/13204 where a query wrongly errored for variables within a CALL subquery that shadow outside variables.
+
+### Clustering
+
+- "Remove transaction size limit in Raft. Before this change, large transactions could be written to the raft log but not read. This could lead to unexpected behaviours, for example a leader could stop sending entries to its followers."
+- Database state `STORE_COPYING` will be reported earlier as soon as the decision is made that a store copy is necessary.
+
+### Misc
+
+- Fixes a bug that changed default certificate hostname verification on HTTP API to be more strict.
+
 ## 5.11.0
 
 
