@@ -1,4 +1,22 @@
 
+## 4.4.26
+
+
+### Cypher
+
+- Track memory of de-referenced nodes and relationships in `ProduceResult`. This fix will avoid some out of memory errors in queries that returns lots of nodes or relationships. For example in queries like `MATCH (n) RETURN collect(n)`. When returning entities, all their properties and labels will be populated in `ProduceResult` operator which can cause lots of memory allocations. Before this change we would not track this memory towards the transaction limits.
+
+### Clustering
+
+- "Remove transaction size limit in Raft. Before this change, large transactions could be written to the raft log but not read. This could lead to unexpected behaviours, for example a leader could stop sending entries to its followers."
+
+### Browser
+
+- Fix plan view for DbHits over 32 bit integer max
+- Handle more database states
+- Expand completion detail by default
+- Ensure sso access token is always refreshed on expiry
+
 ## 4.4.25
 
 
