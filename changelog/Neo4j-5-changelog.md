@@ -1,4 +1,50 @@
 
+## 5.13.0
+
+
+### Kernel
+
+- Upgraded Netty version 4.1.97.Final -> 4.1.100.Final
+- Fix an issue in back pressure handling that might cause a CDC subscriber to fail when multiple subscribers are scanning the logs with larger gaps.
+- Lifting the vector search index feature out of beta alongside the creation and query procedures, `db.index.vector.createNodeIndex` and `db.index.vector.queryNodes` respectively.
+
+    The validated and space-optimized vector setting procedure(s) will remain in beta; however, we are deprecating `db.create.setVectorProperty` in favor of `db.create.setNodeVectorProperty`, both improving naming consistency and extendability. The new procedure no longer returns the node which enhances the user experience of the procedure in more complex queries.
+- Upgraded commons-compress to 1.24.0 to mitigate CVE-2023-42503
+- Fix issue where index type query metrics for FULLTEXT and LOOKUP would always report zero.
+- Fixed issue where vector index queries would throw an exception if there were changes in the transaction state, instead of ignoring transaction state as intended.
+- Fixes an issue where terminating the creation of a Constraint, would not also terminate the creation of the backing Index.
+- Size restricted default transaction logs retention policy in the default config
+
+### Cypher
+
+- Improved planning of pattern predicates that previously weren't using `Argument`.
+- Change Data Capture (CDC) feature, which is based on transaction logs, is now available as a public beta in Aura and Neo4j Enterprise subscription. CDC can be enabled on individual databases in FULL or DIFF mode using Cypher's CREATE or ALTER database commands.
+- Introduces `char_length()` and `character_length()` functions which returns the number of Unicode characters in a `STRING`. It is an alias of the size()` function.
+- Enable parallel runtime.
+- Solve a bug where Cypher queries containing related equalities in different scopes, e.g. `WHERE any(x IN [1, 2, 3] WHERE a.prop = toInteger(x)) AND a.prop = b.prop` would fail with `Variable ... not defined`. Disable the transitiveEqualities rewriter if the `WHERE` clause contains multiple scopes.
+- Procedure and Function signatures have been changed to be inline with the syntax for Cypher Types. Procedures with no return values are no longer appended with `:: VOID` and function return values are no longer surrounded by parenthesis. Procedure signatures will now follow the pattern: `"procedureName(param1 :: TYPE, param2 :: TYPE, .., paramN :: TYPE) :: (returnParam1 :: TYPE, returnParam2, .., returnParamN :: TYPE)"` or `"procedureName(param1 :: TYPE, param2 :: TYPE, .., paramN :: TYPE)"` and function signatures: `"functionName(param1 :: TYPE, param2 :: TYPE, .., paramN :: TYPE) :: TYPE"`, see the Cypher Manual for more information. This alters the output of the `signatures` column in `SHOW PROCEDURES` and `SHOW FUNCTIONS`.
+- Introduce `LOAD ALL DATA` privilege to control access to `LOAD CSV` from RBAC. Permission to `LOAD` all data will be automatically granted to the `PUBLIC` role to maintain compatibility. If administrators desire to control `LOADS` they should revoke this privilege and grant privileges to roles as required.
+- Introduces a new valueType() function which returns a string representation of the most precise value type that the given expression evaluates to.
+- Free memory of unused variables during Cypher query execution.
+- Resolve a rare bug where aggregation functions would be planned incorrectly, resulting in an error during runtime. This would happen for very specific and rare underlying statistics.
+
+### Browser
+
+- Fix plan view for DbHits over 32 bit integer max
+- Handle more database states
+- Expand completion detail by default
+- Ensure sso access token is always refreshed on expiry
+
+### Docker
+
+- Bugfix where neo4j.conf without a trailing new line would get `NEO4J_PLUGINS` settings wrongly appended causing startup failure.
+- The `streams` plugin was erroneously listed as being a supported plugin in 5.x versions. This has been removed from 5.x docker source (the plugin integration remains in 4.4 and earlier images).
+
+### Misc
+
+- Upgraded jetty to 10.0.16 to mitigate CVE-2023-40167, CVE-2023-36479, CVE-2023-41900, and GHSA-58qw-p7qm-5rvh.
+- Adds the functionality to use a graph which contains the given element id, e.g. `USE graph.byElementId("4:c0a65d96-4993-4b0c-b036-e7ebd9174905:0")`. Is it only possible to use this functionality on a composite database, where one of the constituent contains the element.
+
 ## 5.12.0
 
 
