@@ -16,7 +16,6 @@
 ### Docker
 
 - Bugfix where neo4j.conf without a trailing new line would get `NEO4J_PLUGINS` settings wrongly appended causing startup failure.
-- The `streams` plugin was erroneously listed as being a supported plugin in 5.x versions. This has been removed from 5.x docker source (the plugin integration remains in 4.4 and earlier images).
 
 ## 4.4.26
 
