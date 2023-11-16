@@ -13,7 +13,7 @@
 
 ### Docker
 
-- replaced gosu with su-exec for better security tracability
+- replaced gosu with su-exec for better security traceability
 
 ### Misc
 
