@@ -1,4 +1,24 @@
 
+## 4.4.28
+
+
+### Kernel
+
+- Fixed a bug in the high limit format where records were not correctly read from the transaction log in certain situations.
+
+### Cypher
+
+- Users using only native authorization will no longer retain the PUBLIC role when they are suspended.
+- Fix problem with `rand()` being evaluated multiple times, see Github issue: neo4j/neo4j#13296
+
+### Docker
+
+- replaced gosu with su-exec for better security tracability
+
+### Misc
+
+- Bump jetty to 9.4.53.v20231009 for CVE-2023-36478. Please note: this CVE only impacts HTTP/2 and since the server does not support HTTP/2, it is not affected.
+
 ## 4.4.27
 
 
