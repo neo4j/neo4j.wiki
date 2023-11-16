@@ -9,7 +9,7 @@
 ### Cypher
 
 - Users using only native authorization will no longer retain the PUBLIC role when they are suspended.
-- Fix problem with `rand()` being evaluated multiple times, see Github issue: neo4j/neo4j#13296
+- Fix problem with `rand()` being evaluated multiple times, see Github issue: https://github.com/neo4j/neo4j/issues/13296
 
 ### Docker
 
