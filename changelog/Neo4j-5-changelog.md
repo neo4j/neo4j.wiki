@@ -1,4 +1,35 @@
 
+## 5.14.0
+
+
+### Kernel
+
+- `neo4j-admin database backup` now accepts multiple database name patterns.
+- Fixes a consistency checker performance issue for databases with many times more relationships than nodes in combination with relationship indexes
+- `neo4j-admin database import` now can normalize `byte[]`, `short[]`, `int[]`, and `float[]` properties into the corresponding Cypher types; `long[]`, `long[]`, `long[]`, and `double[]` respectively.
+- Fixes an issue where `neo4j-admin database check` would report the valid combination of a type constraint and an existence constraint on the same schema as an inconsistency.
+- Fixes an issue where `neo4j-admin database import full` could run on an online database. This could result in not seeing the imported data until after a restart.
+
+### Cypher
+
+- Users using only native authorization will no longer retain the PUBLIC role when they are suspended.
+- Adds a new function `nullIf()` which returns null if the two given parameters are equivalent, otherwise returns the value of the first parameter.
+- Extends Cypher Type syntax to allow for an exclamation mark as shorthand for `NOT NULL` e.g `INTEGER!`
+- Introduces the keyword `NODETACH` to be optionally used in a delete statement e.g `MATCH (b) NODETACH DELETE n`
+
+### Clustering
+
+- Fix an issue where Raft could deadlock when trying to deallocate a member at the same time as other members are downloading snapshots.
+- Verify the expiration time of all loaded SSL certificates at load time and refuse to use them if they have already expired.
+
+### Docker
+
+- replaced gosu with su-exec for better security traceability
+
+### Misc
+
+- Upgrade jetty to 10.0.17 for CVE-2023-36478. Please note: this CVE only impacts HTTP/2 and since the server does not support HTTP/2, it is not affected.
+
 ## 5.13.0
 
 
