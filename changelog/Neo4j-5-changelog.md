@@ -9,6 +9,7 @@
 - `neo4j-admin database import` now can normalize `byte[]`, `short[]`, `int[]`, and `float[]` properties into the corresponding Cypher types; `long[]`, `long[]`, `long[]`, and `double[]` respectively.
 - Fixes an issue where `neo4j-admin database check` would report the valid combination of a type constraint and an existence constraint on the same schema as an inconsistency.
 - Fixes an issue where `neo4j-admin database import full` could run on an online database. This could result in not seeing the imported data until after a restart.
+- Fix issue where index capabilities were not properly replicated on followers in a cluster, resulting in TEXT and VECTOR indexes rejecting valid queries.
 
 ### Cypher
 
