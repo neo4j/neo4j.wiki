@@ -1,4 +1,51 @@
 
+## 5.15.0
+
+
+### Kernel
+
+- `neo4j-admin database import` normalization behavior for array types have been reverted to 5.13, which means that `byte[]`, `short[]`, `int[]` and `float[]` properties will not be normalized into the corresponding Cypher types: `long[]`, `long[]`, `long[]`, and `double[]` respectively.
+- Prevent background sampling of large indexes from blocking shutdown
+- Updating AWS SDK to V2.20.162 (from v1.12.563). The default credentials chain resolution has been updated in this version (the environment variables have changed to AWS_ACCESS_KEY -> AWS_ACCESS_KEY_ID, AWS_SECRET_KEY -> AWS_SECRET_ACCESS_KEY and 
+
+    AWS_CREDENTIAL_PROFILES_FILE -> AWS_SHARED_CREDENTIALS_FILE and the system property aws.secretKey -> aws.secretAccessKey) Please see https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/migration-client-credentials.html for more details.
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+     
+
+### Cypher
+
+- Throws a type mismatch error in semantic checking instead of at runtime when Map Projections are done on types that are not: MAP, NODE or RELATIONSHIP, fixing the issue: https://github.com/neo4j/neo4j/issues/12997
+- Add `CREATE VECTOR INDEX ...` command for node vector indexes. As the vector dimensions and similarity function is mandatory, they need to be specified as part of the `indexConfig` in the `OPTIONS` map.
+- Fixes issue https://github.com/neo4j/neo4j/issues/13077 where some valid property names were not allowed when using dot access e.g n._1
+- Make the `@Sensitive` procedure/function parameter annotation part of the public API.
+- Deprecation of some characters in identifiers, of which support will be removed in future versions. For the full list of characters see the Cypher Docs on Deprecations.
+- Add support for filtering out vector indexes in `SHOW INDEXES` using keywords (similarly to the other index types): `SHOW VECTOR INDEXES`. This is equivalent to `SHOW INDEXES WHERE type = 'VECTOR'`.
+- Fix a null-handling error in `toInteger`. See neo4j/neo4j#13327 and neo4j/neo4j#13337
+- Fix bug in type checking where the resulting type of a list concatenation could vary depending on which list was to the left and right, respectively, as reported in https://github.com/neo4j/neo4j/issues/13093
+- Update Apache Shiro to 1.13.0
+
+### Clustering
+
+- Fix issue in store copy which could cause inconsistencies in the store. The problem was that the highest transaction in a store file was not represented correctly, either by not being sent or by using the last checkpointed transaction. Therefore, enough transaction are not present to perform recovery correctly. The fix makes sure the highest committed transaction is always sent.
+
+    
+    This PR also enables transactions larger than 2GB on secondaries.
+- Allow aborting the retrieval of lock handle
+- Introduce forward recovery in backup. This may improve the speed of restoring or aggregating artefact chains.
+- WAIT will now include servers that are offline or have not published their ports
+- Add `DEALLOCATED` server state.
+- Fix bug introduced in #18359 which would cause restarts during startup of primaries to fail.
+
 ## 5.14.0
 
 
