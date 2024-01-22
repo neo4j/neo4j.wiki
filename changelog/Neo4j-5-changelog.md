@@ -1,4 +1,36 @@
 
+## 5.16.0
+
+
+### Kernel
+
+- Constraint indexes waiting for their owning constraint to be created will no longer come online upon a restart.
+- Fixes a bug in `neo4j-admin server report` where the command would only collect information for the default database, and transaction logs could be missed.
+- Fix incorrect check point flushed bytes metric type in CheckPointingMetrics
+
+### Cypher
+
+- Wrap internal parser errors in SyntaxException and improve EOF error message.
+
+    
+    This way, the errors will have the Neo4j status Neo.ClientError.Statement.SyntaxError instead of Neo.Database.General.UnknownError, meaning they will stop polluting the debug log.
+- Allow for parameters for the index/constraint name in `CREATE INDEX`, `DROP INDEX`, `CREATE CONSTRAINT` and `DROP CONSTRAINT` commands, for example `CREATE INDEX $name FOR (n:Label) ON (n.property)`.
+- Expand the `LOAD` privilege to support CIDR ranges, e.g. `GRANT LOAD ON CIDR "127.0.0.1/32" TO role`.
+- Solve https://github.com/neo4j/neo4j/issues/13113 by allowing convertible types in reduce. E.g. `RETURN reduce(a=[1], b in [["a"]] | a+b)` will return `[1, "a"]` instead of failing with a type error.
+
+### Clustering
+
+- Enable core members to perform a snapshot download without a leader present.
+
+### Browser
+
+- Add setting to specify read transactions on cypher queries
+- Ensure right protocol is used for http reachablity check
+- Fix element-id showing incorrectly in table
+- Respect `visible` field in SSO provider configuration
+- Only show non-composite aliases in database dropdown
+- Update outdated documentation links
+
 ## 5.15.0
 
 
