@@ -1,4 +1,34 @@
 
+## 5.17.0
+
+
+### Kernel
+
+- Move the CDC procedures [cdc.earliest, cdc.current and cdc.current] into the database namespace  [db.cdc.earliest, db.cdc.current and db.cdc.current]
+- In FULL mode, when updating a node that was also part of either a new or deleted relationship change, the BEFORE state for that entity did not contain all the node’s properties - only the logical key properties.
+
+### Cypher
+
+- `CREATE INDEX ... IF NOT EXISTS ...`, `CREATE CONSTRAINT ... IF NOT EXISTS ...`, `DROP INDEX ... IF EXISTS`, and `DROP CONSTRAINT ... IF EXISTS` now return a notification if the index/constraint attempted to be created already exists or attempted to be dropped doesn't exist, that is if the command does nothing.
+- Add additional logging at WARN for tokens missing `iat`, `exp` and with bad or missing `sub` and `aud`. Also make the missing public key error log at WARN instead of DEBUG.
+- Improve caching when obfuscating literals in the query log.
+- `WGS84 invalid coordinate error` for large spatial distances, see neo4j/neo4j#13384.
+- Fix issue with EXPLAIN and nested temporal types leading to a `failed to pretty print RuntimeConstant` error.
+- Add argument `--notifications` to Cypher Shell to enable notifications in interactive mode.
+- Fix a bug where in some circumstances when OpenID Connect discovery was configured, values from the discovery endpoint could displace values from neo4j.conf which should take precedence.
+- Fix a bug where a query using `&` conjunction like e.g. `CREATE (:A&B)` would create a node without the labels.
+- Adds a normailze predicate expression, `IS [NOT] NORMALIZED` , which is used to check if a string is normalized according to the given normal form, defaulting to `NFC`. Normalization makes it possible to determine if two Unicode strings are equivalent to each other.
+- Add string normalize function.
+- Allow Cypher Shell users to control the statement history by argument `--history <path>|in-memory` or environmental variable `NEO4J_CYPHER_SHELL_HISTORY`.
+
+### Docker
+
+- Add RHEL 9 based images and deprecate RHEL8 ones
+
+### Misc
+
+- Add HTTP/2 support for HTTP server
+
 ## 5.16.0
 
 
