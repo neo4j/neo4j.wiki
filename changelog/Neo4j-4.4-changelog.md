@@ -1,4 +1,23 @@
 
+## 4.4.31
+
+
+### Kernel
+
+- Fixes a bug in `neo4j-admin report` where the command would only collect information for the default database, and transaction logs could be missed.
+- Fixes the error `Temporary store is dislocated. /.../`, when executing `neo4j-admin import` in an docker container.
+- Constraint indexes waiting for their owning constraint to be created will no longer come online upon a restart.
+
+### Cypher
+
+- Improve caching when obfuscating literals in the query log.
+- Fix a bug where in some circumstances when OpenID Connect discovery was configured, values from the discovery endpoint could displace values from neo4j.conf which should take precedence.
+- Fix invalid streaming time presented in cypher-shell and browser. See See neo4j/neo4j#13380.
+
+### Docker
+
+- Add RHEL 9 based images and deprecate RHEL8 ones
+
 ## 4.4.30
 
 
