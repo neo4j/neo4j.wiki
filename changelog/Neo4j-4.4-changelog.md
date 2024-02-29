@@ -12,11 +12,8 @@
 
 - Improve caching when obfuscating literals in the query log.
 - Fix a bug where in some circumstances when OpenID Connect discovery was configured, values from the discovery endpoint could displace values from neo4j.conf which should take precedence.
-- Fix invalid streaming time presented in cypher-shell and browser. See See neo4j/neo4j#13380.
+- Fix invalid streaming time presented in cypher-shell and browser. See neo4j/neo4j#13380.
 
-### Docker
-
-- Add RHEL 9 based images and deprecate RHEL8 ones
 
 ## 4.4.30
 
