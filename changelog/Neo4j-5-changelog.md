@@ -1,4 +1,40 @@
 
+## 5.18.0
+
+
+### Kernel
+
+- Introduce and default to a new vector search index provider, `vector-2.0`. It supports up to 4096 dimensional vectors, integral element vectors, an improved cosine similarity implementation, and relationship vector indexes.
+- Added support for the OpenAI `text-embedding-3-large` and `text-embedding-3-small` models, as well as the `dimensions` parameter, to the GenAI plugin.
+- Added support for using Azure OpenAI as the embedding provider in the GenAI plugin
+- Added pairwise vector similarity functions `vector.similarity.euclidean` and `vector.similarity.cosine`.
+
+### Cypher
+
+- Extends the Simple `CASE` expression, allowing comma separated `WHEN operands` as well as extended comparison operators.
+- INSERT can now be used as a synonym of CREATE when creating graph elements
+- Adds support to execute CALL IN TRANSACTIONS on composite databases. For example:
+
+    
+    ```
+    LOAD CSV FROM '%s' AS line
+                            CALL {
+                                USE %s
+                                WITH line
+                                CREATE (n:Number {value:toInteger(line[0])})
+                                RETURN n
+                            } IN TRANSACTIONS OF 1 ROW
+                            RETURN n.value
+    ```
+
+### Clustering
+
+- Fixes an issue where a cursor could be kept open pointing to an old raft log file which could block pruning from properly deleting log history.
+
+### Docker
+
+- added docker default configuration for recovery address to match similar overrides for raft and discovery addresses
+
 ## 5.17.0
 
 
