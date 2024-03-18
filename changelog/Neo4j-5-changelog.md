@@ -1,4 +1,11 @@
 
+## 5.18.1
+
+
+### Clustering
+
+- Memory leak fixed when using the Kubernetes resolver
+
 ## 5.18.0
 
 
