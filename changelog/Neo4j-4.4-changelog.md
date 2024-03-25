@@ -15,6 +15,22 @@
 - Make sure not to reorder WITH clauses containing expensive or non-deterministic expressions
 - CWE-835: Loop with Unreachable Exit Condition ('Infinite Loop') https://cwe.mitre.org/data/definitions/835.html
 
+## 4.4.32
+
+
+### Kernel
+
+- Fixed transaction logs metrics that weren't incremented in cluster settings
+
+### Docker
+
+- added docker default configuration for recovery address to match similar overrides for raft and discovery addresses
+
+### Misc
+
+- Make sure not to reorder WITH clauses containing expensive or non-deterministic expressions
+- CWE-835: Loop with Unreachable Exit Condition ('Infinite Loop') https://cwe.mitre.org/data/definitions/835.html
+
 ## 4.4.31
 
 
