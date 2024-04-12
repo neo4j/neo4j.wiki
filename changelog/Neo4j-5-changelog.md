@@ -1,4 +1,53 @@
 
+## 5.19.0
+
+
+### Kernel
+
+- GenAI plugin: add support for Vertex AI `taskType` and `title` embedding parameters
+- GenAI plugin: add support for Vertex AI vector encoding models `textembedding-gecko@002`, `textembedding-gecko@003`, and `textembedding-gecko-multilingual@001`.
+- Perform an additional lease check in clustered environments to ensure the replicated token state is up-to-date before checking for the existence of a token in the database. This fixes a problem, only present in version 5.18, where a token could try to be created a second time directly after a leader switch but fail to be applied because it is non-unique which would cause a database panic.
+- Fixed transaction logs metrics that weren't incremented in cluster settings
+- Add a new version of CDC's Change Identifier to allow their validation based on transaction commit timestamps
+
+    
+    This is to allow the change identifiers to be validated against the current transaction log for the provided transaction ID.
+    
+    This is for the case when a backup/restore has occurred but the restore is to a point in time before an active CDC subscriber. Their current change ID would have a transaction ID ahead of the restored DB but subsequent transaction would have a commit timestamps that is before the new changes.
+    
+    This change allows this situation to be discovered and an error reported back to the user
+- Update LOAD CSV functionality on Enterprise databases to allow cloud storage URIs to be specified as the source of the data, ex.
+
+    `LOAD CSV FROM 's3://some-bucket/some/path/to/data.csv' AS line RETURN count(line)`
+    
+    Currently, the behaviour can be disabled by setting `dbms.security.allow_csv_import_from_file_urls` to false. In a future PR, an additional setting will be added that is specific to disabling cloud storage access.
+    **PLEASE NOTE** that `dbms.security.allow_csv_import_from_file_urls` defaults to _true_ normally but it **IS** set to _false_ in Aura
+- Fixes a rare issue where some internal record IDs could be reused twice in a clustered setting for ID allocations of multiple consecutive IDs and frequent leader switches.
+- When running `neo4j-admin database dump --to-stdout neo4j` any logging output is now directed to standard err rather than standard out (which will contain the actual database dump)
+- The database DUMP and LOAD commands can now accept cloud storage URIs on Enterprise databases. For example `neo4j-admin database dump --to-path s3://some-bucket/some/directory/ neo4j` and `neo4j-admin database load --from-path s3://some-bucket/some/directory/ neo4j`
+- Update `neo4j-admin database import` command on Enterprise databases to allow cloud storage URIs to be specified as the source of the data, ex. neo4j-admin import --nodes s3://my-bucket/data/large.csv -- newdb
+
+### Cypher
+
+- Bug fixes and security updates on IMMUTABLE privileges
+- New information about planned Eager operators was added to the plan descriptions produced by EXPLAIN and PROFILE in the 'Detail' column. A new improved eagerness analysis algorithm reduces the number of Eager operators and improves explainability.
+- Add the optional keyword `DISTINCT` after `UNION` as the explicit form of a `UNION` with duplicate removal.
+- Adds `||` as a synonym of  `+`  for  `LIST` and `STRING` concatenation.
+- Fix bug in pipelined runtime where a fused pipeline following a CALL IN TRANSACTION subquery without RETURN could have incorrect generated code for reading from input rows, which could lead to an IndexOutOfBoundsException.
+- In line with OpenID Connect Core 1.0 updates to errata set 2, remove checks on the `azp` claim in OIDC tokens when there are multiple values in the `aud` claim.
+- Add `FINISH` clause, which can be optionally used to define a query that returns no result.
+- Update Apache Shiro to 2.0.0
+- Change error type to ClientError when using an explicit transaction for CALL {} IN TRANSACTIONS
+
+### Clustering
+
+- Validate allowed and denied database values, rejecting ones that are not valid database names.
+- The database BACKUP, RESTORE, AGGREGATE and CHECK commands can now accept cloud storage URIs on Enterprise databases. For example `neo4j-admin database backup --to-path s3://some-bucket/some/directory/ neo4j` and `neo4j-admin database restore --from-path s3://some-bucket/some/directory/ neo4j`
+
+### Docker
+
+- set permissions on /var/lib/neo4j/bin to 755
+
 ## 5.18.1
 
 
