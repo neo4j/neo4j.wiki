@@ -1,4 +1,15 @@
 
+## 4.4.33
+
+
+### Clustering
+
+- Return false in "available"  http endpoint, if database is in "Story copying" state
+
+### Docker
+
+- set permissions on /var/lib/neo4j/bin to 755
+
 ## 4.4.32
 
 
