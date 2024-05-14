@@ -1,4 +1,15 @@
 
+## 4.4.34
+
+
+### Clustering
+
+- fix a native memory leak caused when reading raft log
+
+### Docker
+
+- Updated ubi8 deprecation warning and removed option for suppressing the warning
+
 ## 4.4.33
 
 
