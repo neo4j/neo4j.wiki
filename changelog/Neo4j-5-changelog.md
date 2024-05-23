@@ -31,6 +31,38 @@
 - Add `server.http.transaction_idle_timeout` as a replacement for the removed `dbms.rest.transaction.idle_timeout`
 - Add Anonymous Usage Data Reporting
 
+## 5.20.0
+
+
+### Kernel
+
+- Allow S3 objects to be accessed from alternative backends via the system properties (`aws.endpointUrls3`, `aws.endpointUrlS3` or `aws.endpointUrl`) or environments variables (`AWS_ENDPOINT_URL_S3` or `AWS_ENDPOINT_URL`)
+- Use the correct setting name in the error message when the `db.memory.transaction.max` limit is exceeded.
+- `neo4j-admin database load` can now load full Neo4j backups created by Enterprise Edition
+- Fix a few circumstances where vector similarity scores were provided slightly outside of their documented range due to aggregated floating point uncertainty in large dimensional vectors.
+- Fixes a performance issue with recovering many property key, label and relationship type token creations
+
+### Cypher
+
+- Backup metadata scripts and SHOW PRIVILEGES AS COMMANDS will now correctly escape special characters in node, relationship, property and usernames.
+- Add option to specify access mode in Cypher shell by command line argument `--access-mode read/write` or command `:access-mode read/write`.
+- It is now possible to reference elements from within a QPP  that are not directly adjacent to the QPP.
+- Improve back-pressure in parallel runtime to prevent certain query plans, e.g. with existential subqueries, from eagerly accumulating too many intermediate results on servers with high CPU counts.
+- Extends the existing `trim()`, `ltrim()` and `rtrim()` functions to optionally allow the specification of which characters to trim, as well as the addition of a `btrim()` function which trims both ends of a string.
+
+### Clustering
+
+- Return false in "available"  http endpoint, if database is in "Story copying" state
+
+### Docker
+
+- Updated ubi8 deprecation warning and removed option for suppressing the warning
+
+### Misc
+
+- Add `server.http.transaction_idle_timeout` as a replacement for the removed `dbms.rest.transaction.idle_timeout`
+- Add Anonymous Usage Data Reporting
+
 ## 5.19.0
 
 
