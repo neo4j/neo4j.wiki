@@ -1,4 +1,38 @@
 
+## 5.21.0
+
+
+### Kernel
+
+- The DUMP/LOAD/BACKUP/RESTORE/AGGREGATE/CHECK/IMPORT commands and Cypher's LOAD CSV can now use Google Storage URIs where appropriate, ex. `neo4j-admin database backup --to-path gs://some-bucket/some/directory/ neo4j` , `neo4j-admin database restore --from-path gs://some-bucket/some/directory/ neo4j` , `neo4j-admin import --nodes gs://my-bucket/data/large.csv -- newdb` and `LOAD CSV FROM 'gs://some-bucket/some/path/to/data.csv' AS line RETURN count(line)`
+- Greatly improved scalability of the block format importer, allowing for good performance even for large data sets.
+- Support `CALL {...} IN CONCURRENT TRANSACTIONS` with interpreted runtime.
+- Bug fix for page cache metric page_cache.usage_ratio, now accurate when transactions are open
+- Fix error when executing `SHOW CONSTRAINTS` in a transaction where a constraint has been created. Constraint IDs are not allocated until commit; rather than returning an error, we now render the ID as `null`.
+- Update log message to error level when index recovery cleanup fails
+
+### Cypher
+
+- Add new logical operator, `SubtractionNodeByLabelsScan`, for patterns such as `MATCH (:A1&A2..&!B1&!B2...)...`.
+- Fixes a bug where it's no longer possible to drop/replace session database
+- Fixes a bug where username is always logged with value null.
+- Allowing Foreach to interpret scalar values as list similar to Unwind.
+- Property-based access control
+- Correct error messages displayed when starting a DBMS when unable to determine the admin user.
+- GQL conformance: Introduces upper() and lower() functions, which are aliases for the toUpper() and toLower() functions.
+- checking OIDC token expiry at the start of tx even when OIDC only configured for AuthC, not AuthZ. Treating OIDC token expiry as AuthN error.
+- Use ANTLR based parser by default for parsing Cypher queries, can be disabled by configuration setting `internal.cypher.parser.antlr_enabled=false`.
+- Add 'Bearer' token authentication support to the HTTP server.
+- Add new column `deprecatedBy` to `SHOW PROCEDURES` and `SHOW FUNCTIONS` to tell if the procedure/function has a replacement when it has been deprecated.
+
+### Browser
+
+- Fix bug where csv strings were triple quoted
+- Ensure credentials are not left in form after disconnect
+- Avoid running `SHOW ALIASES` to show only non-composite aliases in database dropdown
+- Fix csv export of 100k+ rows
+- Fix formatting of large duration values
+
 ## 5.20.0
 
 
