@@ -35,7 +35,8 @@
 
 ### Security
 
-Netty-tcnative drivers are provided in  <neo4j-home>/lib adding support for OpenSSL 3 network encryption.  This allows customers to configure their database for FIPS 140 compliance.
+- Add ‘Bearer’ token authentication support to the HTTP server. 
+- Netty-tcnative drivers are provided in  <neo4j-home>/lib adding support for OpenSSL 3 network encryption.  This allows customers to configure their database for FIPS 140 compliance.
 
 ## 5.20.0
 
