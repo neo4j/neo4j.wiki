@@ -20,7 +20,7 @@
 - Property-based access control
 - Correct error messages displayed when starting a DBMS when unable to determine the admin user.
 - GQL conformance: Introduces upper() and lower() functions, which are aliases for the toUpper() and toLower() functions.
-- checking OIDC token expiry at the start of tx even when OIDC only configured for AuthC, not AuthZ. Treating OIDC token expiry as AuthN error.
+- checking OIDC token expiry at the start of tx even when OIDC only configured for AuthN, not AuthZ. Treating OIDC token expiry as AuthN error.
 - Use ANTLR based parser by default for parsing Cypher queries, can be disabled by configuration setting `internal.cypher.parser.antlr_enabled=false`.
 - Add 'Bearer' token authentication support to the HTTP server.
 - Add new column `deprecatedBy` to `SHOW PROCEDURES` and `SHOW FUNCTIONS` to tell if the procedure/function has a replacement when it has been deprecated.
@@ -32,6 +32,10 @@
 - Avoid running `SHOW ALIASES` to show only non-composite aliases in database dropdown
 - Fix csv export of 100k+ rows
 - Fix formatting of large duration values
+
+### Security
+
+Netty-tcnative drivers are provided in  <neo4j-home>/lib adding support for OpenSSL 3 network encryption.  This allows customers to configure their database for FIPS 140 compliance.
 
 ## 5.20.0
 
