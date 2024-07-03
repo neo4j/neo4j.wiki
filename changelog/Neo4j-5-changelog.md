@@ -24,6 +24,7 @@
 - Use ANTLR based parser by default for parsing Cypher queries, can be disabled by configuration setting `internal.cypher.parser.antlr_enabled=false`.
 - Add 'Bearer' token authentication support to the HTTP server.
 - Add new column `deprecatedBy` to `SHOW PROCEDURES` and `SHOW FUNCTIONS` to tell if the procedure/function has a replacement when it has been deprecated.
+- Addresses the performance regression introduced in 5.19 affecting eagerness analysis logic in the Cypher query planner. In some cases, a previously benign write query would either hang or lead to an out-of-memory error during planning.
 
 ### Browser
 
