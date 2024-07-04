@@ -1,4 +1,27 @@
 
+## 4.4.35
+
+
+### Kernel
+
+- Improved the performance of Consistency Checker on stores with many labels.
+- Update log message to error level when index recovery cleanup fails
+
+    
+    cherry-picks: #25521
+
+### Cypher
+
+- Backup metadata scripts and `SHOW PRIVILEGES AS COMMANDS` will now correctly escape special characters in node, relationship, property and usernames.
+
+### Browser
+
+- Fix bug where csv strings were triple quoted
+- Ensure credentials are not left in form after disconnect
+- Avoid running `SHOW ALIASES` to show only non-composite aliases in database dropdown
+- Fix csv export of 100k+ rows
+- Fix formatting of large duration values
+
 ## 4.4.34
 
 
