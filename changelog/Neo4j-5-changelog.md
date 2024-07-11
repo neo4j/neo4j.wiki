@@ -10,6 +10,15 @@
 
 - Fix issue that could result in error `class org.neo4j.cypher.internal.physicalplanning.ast.NullCheckReferenceProperty cannot be cast to class org.neo4j.cypher.internal.expressions.ASTCachedProperty` for some queries.
 
+
+## 5.21.1
+
+
+### Cypher
+
+- Fixed issue that could produce errors like: `Neo.DatabaseError.General.UnknownError key not found: VariableSlotKey(b)` for queries with `...RETURN b AS renamedB, count(b)` or similar.
+
+
 ## 5.21.0
 
 
