@@ -4,28 +4,11 @@
 
 ### Kernel
 
-- Fixes an issue (which was first introduced in 5.19) where record IDs for any internal store in the near vicinity of `4294967295` could be invalidly marked as deleted when growing the ID space beyond that particular ID.
-- The default store format for new databases in Enterprise Edition is now Block format. Block format supersedes all previous formats and we highly recommend its adoption. The configuration setting `db.format` can be used to override this change and specify a different default store format.
+- Fixes an issue (which was first introduced in 5.19) where record IDs for any internal store in the near vicinity of 4294967295 could be invalidly marked as deleted when growing the ID space beyond that particular ID.
 
 ### Cypher
 
-- Fixes an [issue] (https://github.com/neo4j/neo4j/issues/13467) with showing cartesian product warnings when a valid query has the predicates in a different order.
-- Introduce GqlStatusObject API on the server side
-- Introduce `--idle-timeout` argument to Cypher Shell. When set it will exit the application after the specified amount of idle time in interactive mode.
-- Backup metadata scripts and `SHOW PRIVILEGES AS COMMANDS` will now correctly escape special characters in procedure, function and settings globs.
 - Fix issue that could result in error `class org.neo4j.cypher.internal.physicalplanning.ast.NullCheckReferenceProperty cannot be cast to class org.neo4j.cypher.internal.expressions.ASTCachedProperty` for some queries.
-- Fixes an [issue] (https://github.com/neo4j/neo4j/issues/13466, https://github.com/neo4j/neo4j/issues/13473) with planning complex boolean expressions
-- Fixed issue that could produce errors like: `Neo.DatabaseError.General.UnknownError key not found: VariableSlotKey(b)` for queries with `...RETURN b AS renamedB, count(b)` or similar.
-- fix bug when resolving quoted aliases with dots in query router
-- Improvements to validation and parsing of database names containing '.' characters. Fixed some incorrect behavior with `CREATE DATABASE`  and improved error reporting in other cases.
-
-### Clustering
-
-- Register internal lighthouse metrics that will be collected by default
-
-### Docker
-
-- set default locale of C.UTF-8
 
 ## 5.21.0
 
