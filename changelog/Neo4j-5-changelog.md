@@ -973,9 +973,6 @@
     - `dbms.killQuery(<query-id>)`
     - `dbms.killQueries(<query-ids>)`
 - Much faster rebuild of relationship group degrees store
-
-    
-    cherry-picks: #14613
 - Update PublicApi so that PathExpander returns ResourceIterable
 - `neo4j-admin import` respects `dbms.logs.debug.format` setting
 - Update classification of Terminated and LockAcquisitionTimeout status codes
@@ -1026,9 +1023,6 @@
 - add support for WHERE clauses inside relationship patterns
 - Bug fix: Neo4j now also accepts datetime expressions including an offset of times immediately after switching from summer time to winter time.
 - update to driver version 4.4.0
-
-    
-    cherry-picks: #13017
 - Fix bug in cypher shell where it would fail to start in windows.
 - update to driver version 4.4.1
 - Fix unnecessary `Eager` planned between `MATCH` and `MERGE` on different labels.
@@ -1620,9 +1614,6 @@
     - `dbms.killQuery(<query-id>)`
     - `dbms.killQueries(<query-ids>)`
 - Much faster rebuild of relationship group degrees store
-
-    
-    cherry-picks: #14613
 - Update PublicApi so that PathExpander returns ResourceIterable
 - `neo4j-admin import` respects `dbms.logs.debug.format` setting
 - Update classification of Terminated and LockAcquisitionTimeout status codes
@@ -1673,9 +1664,6 @@
 - add support for WHERE clauses inside relationship patterns
 - Bug fix: Neo4j now also accepts datetime expressions including an offset of times immediately after switching from summer time to winter time.
 - update to driver version 4.4.0
-
-    
-    cherry-picks: #13017
 - Fix bug in cypher shell where it would fail to start in windows.
 - update to driver version 4.4.1
 - Fix unnecessary `Eager` planned between `MATCH` and `MERGE` on different labels.
