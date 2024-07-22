@@ -7,9 +7,6 @@
 - Improved the performance of Consistency Checker on stores with many labels.
 - Update log message to error level when index recovery cleanup fails
 
-    
-    cherry-picks: #25521
-
 ### Cypher
 
 - Backup metadata scripts and `SHOW PRIVILEGES AS COMMANDS` will now correctly escape special characters in node, relationship, property and usernames.
@@ -751,10 +748,6 @@ Updates Apoc dependencies so that transitive dependency to commons-text does not
 - If a query was accessing values via the index (`prop[...]`), the planner would always assume that these were dynamic properties. and plan an `Eager` operator if there may have been a read-write-conflict. This is now changed if the index access is using literals like `prop[0]` or `prop['key']`.
 - Fix bug in aggregations with LIMIT where query would fail with an array copy out of bounds error.
 - Fix cache properties invalidation when row does not match the predicate in optional expand
-
-    
-    
-    cherry-picks: #14540
 - Remove support for `US/Pacific-New` timezone. Existing values that use unsupported timezone will be interpreted as `US/Pacific`
 - Fix error of the kind arraycopy: last source index 1 out of bounds for long[0]
 
