@@ -1,4 +1,19 @@
 
+## 4.4.36
+
+
+### Cypher
+
+- Backup metadata scripts and `SHOW PRIVILEGES AS COMMANDS` will now correctly escape special characters in procedure, function and settings globs.
+
+### Security
+
+- Update netty bom to 4.1.111 to address CVE-2024-29025
+
+### Docker
+
+- set default locale of C.UTF-8
+
 ## 4.4.35
 
 
