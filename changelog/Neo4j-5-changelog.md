@@ -1,4 +1,43 @@
 
+## 5.23.0
+
+
+### Kernel
+
+- Fixes an issue in block format importer where some relationships wouldn't be imported if there were lots of relationships for some nodes.
+- Fixes a block format indexing issue where relationship indexes could miss some updates, specifically for multiple relationship creations/updates/deletions for the same node in the same transaction.
+- Fixes an issue where index usage statistics wouldn't be updated for point (bounding box) queries.
+- Increase timeout on consistency checking of dense node stores and id generators
+- Fixes an issue for `block` format where trying to create an index on a lot of (1000+) labels/relationship types/properties would result in database panic.
+- Expand the allowed index settings for `vector-2.0` vector index provider. Newly created vector indexes can explicitly enable or disable quantization of the vectors within the index using `vector.quantization.enable`, new indexes will have quantization enabled by default. Previously created vector indexes will continue to work as if quantization is disabled.
+
+    In addition, the ability to control the advanced customisation of HNSW hyperparameters `vector.hnsw.m` and `vector.hnsw.ef_construction`. Please consult the documentation for their meaning and their defaults.
+    Previously `vector.dimensions` and `vector.similarity_function` were required to be set; however, with `vector-2.0` indexes, this requirement has been relaxed. `vector.similarity_function` will default to `'COSINE'` if not specified, and the existence of `vector.dimensions` will ensure additional checks. This allows the `OPTIONS` map in Cypher to become optional, though it is recommended to specify the dimensionality and the similarity function.
+- Fixes a block format recovery issue that could cause `DataTreeNotEmptyException` to be thrown during recovery.
+- Publish last commit batch only after log sync. To prevent publication of index and position that will potentially point to not visible data
+- Prevent interrupted background sampling of a large index on shutdown triggering a blocking resampling on start up. The bug was introduced in 5.15.
+
+### Cypher
+
+- Deprecates naked CALL subqueries and the Importing WITH clause. CALL subqueries must now be scoped e.g CALL (a, b) { ... }.
+- Added a scope clause for importing variables into CALL subqueries e.g CALL (a, b) { ... }. This replaces the Importing WITH.
+- Added the GQL conformant `TIME ZONE` keyword to Type Predicate Expressions as an alias to the `TIMEZONE` keyword.
+- Introducing Bolt 5.6 with GqlStatusObject
+- Fix an issue where the planner would look to use the text index to search for strings that are not yet initialized.
+- Introducing checks to make sure that Authentication plugins and Auth plugins (combined authentication and authorization plugins) are forbidden from returning null or blank principals.
+- Fixing a bug whereby multiple simultaneous successful external authorizations were not possible for a given user
+- Fixes an [issue] (https://github.com/neo4j/neo4j/issues/13467) with showing cartesian product warnings when a valid query has the predicates in a different order.
+- Introduce GqlStatusObject API on the server side
+
+### Clustering
+
+- Limited allocation procedures are now available for cluster management
+
+### Misc
+
+- Correct the `values` field of the response so that it contains separate arrays for each record.
+- Fix issue with Unmanaged Extensions not being able to bind to `org.neo4j.logging.Log`
+
 ## 5.22.0
 
 
