@@ -1,4 +1,11 @@
 
+## 4.4.37
+
+
+### Kernel
+
+- Prevent interrupted background sampling of a large index on shutdown triggering a blocking resampling on start up. This bug was introduced in 4.4.29
+
 ## 4.4.36
 
 
