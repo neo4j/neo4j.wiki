@@ -1,4 +1,60 @@
 
+## 5.24.0
+
+
+### Kernel
+
+- Fixes a bug where `neostore.labelscanstore.db` and `neostore.relationshiptypescanstore.db` would not be removed in migration from 4.4 `aligned/standard/high_limit` format to `block` format. Caused no problems but was a waste of space.
+- Added logging of databaseCount (excluding system) to UDC
+- When creating backups to S3, you no longer need to create the empty object to mimic a directory
+- Update the import admin tool with a new `--schema` option that allows Cypher schema commands to be provided to the create indexes/constraints during the import process.
+
+    
+    Currently, all the data is imported and then the indexes are built followed by all the constraint validation.
+    
+    This functionality is only available in FULL imports - SPD and incremental imports will follow later.
+- The DUMP/LOAD/BACKUP/RESTORE/AGGREGATE/CHECK/IMPORT commands and Cypher's LOAD CSV can now use Azure Storage URIs where appropriate, ex. neo4j-admin database backup --to-path azb://some-account/some-container/some/directory/ neo4j , neo4j-admin database restore --from-path azb://some-account/some-container/some/directory/ neo4j , neo4j-admin import --nodes azb://some-account/some-container/data/large.csv -- newdb and LOAD CSV FROM 'azb://some-account/some-container/path/to/data.csv' AS line RETURN count(line)
+- A bug fix for format migration. Note that the bug had the effect of preserving some element ids and this is no longer the case, users should expect element ids to change.
+- Improves block format importer performance in some cases where ratio between relationship data imported and the configured page cache was high.
+- Fixes a bug only present in 5.23 that may cause an invalid in-memory state regarding latest committed id after concurrent transactions. Symptoms can include failing backups with message like: `java.lang.IllegalArgumentException: Not a valid range. Range to [xx] must be higher or equal to range from [xx].`. Can be fixed by restarting the server.
+- Fixes an issue in `block` format where relationship ids could be incorrectly reused instantly after deletion
+- Fixes an issue in `block` format where the creation of huge tokens could lead to database panic.
+- Fixes a block format relationship cursor issue reading correct relationships from a node for a specific neighbor node for `ALL_RELATIONSHIPS` selection and both nodes having at least one type that was dense.
+
+### Cypher
+
+- Deprecate the CREATE DATABASE option `existingDataSeedInstance`. It is replaced by the new option `existingDataSeedServer`.
+- Added the GQL conformant `OPTIONAL` keyword to procedure and subquery calls. If no results are returned from the procedure or subquery, `OPTIONAL CALL` will return null instead of an empty result.
+- Introduces `DROP DATABASE name CASCADE ALIASES`, specifying `CASCADE ALIASES` will ensure that any local aliases targeting the database or constituents in the composite database are dropped together with the database instead of throwing an error on existing aliases/constituents.
+- Making error messages more general when natively authenticated users are deleted or suspended mid-session.
+
+    Removing all privileges from natively authenticated users who are deleted mid-session, making the behaviour consistent with being suspended mid-session.
+- Allow ORDER BY , SKIP/OFFSET , and LIMIT to be used as standalone clauses. The keyword OFFSET is a synonym for SKIP. These are now GQL conformant statements.
+- OIDC HTTP discovery parsing is more tolerant of missing mandatory fields in the IdP discovery response. These missing values can still be overridden by configuration.
+- Fixes issues https://github.com/neo4j/neo4j/issues/13436, https://github.com/neo4j/neo4j/issues/13487, https://github.com/neo4j/neo4j/issues/13491, with incorrect evaluation order of UNION in some updating queries.
+- Added the ability to dynamically reference labels and properties in `SET` and `REMOVE` clauses. For example: `SET n[$prop]`, `REMOVE n[$prop]`, `SET n:$($label)` and `REMOVE n:$($label)`.
+
+### Clustering
+
+- Introduction of `dbms.cluster.recreateDatabase` procedure, which recreates a database while keeping all RBAC settings. The procedure initiates a process, which when complete, will have synchronized and started all database instances within the cluster.
+- Changes the internal process when creating a database with designated seeder. The other members may, if possible, update incrementally from the designated seeder instead of throwing away and downloading the entire store.
+- Making the rafted status check procedure public under the signature "dbms.cluster.statusCheck()". This procedure can be used to replicate an entry and verify that the raft layer is available. It was previously used by Aura with another signature "internal.dbms.cluster.statusCheck()". The old signature will be available until Aura have switched over to the new one.
+- Filter out System Leadership during LeadershipCounter when we have `EQUAL_BALANCING` strategy.
+- Add option `--temp-path` for backup-related commands (BACKUP, RESTORE, AGGREGATE). This path will be used for temporarily storing backup files until the command is completed.
+
+### Security
+
+- Allow authentication and authorization to be controlled on a user-level using Cypher by setting Auth Providers on users. Allow making it mandatory for local db users to exist for authentication to succeed. Includes addition of the `WITH AUTH` flag to the `SHOW USERS` command which can be used to view users' Auth Providers (adding `WITH AUTH` will return one row per Auth Provider for a given user).
+
+### Docker
+
+- Add support for docker secrets
+
+### Misc
+
+- Including additional GQL information in the JSON Query.log
+- Fixes a bug where duplicated HTTP headers were returned when returning browser content.
+
 ## 5.23.0
 
 
