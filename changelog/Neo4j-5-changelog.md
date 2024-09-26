@@ -4,9 +4,6 @@
 
 ### Kernel
 
-- Fixes a bug where `neostore.labelscanstore.db` and `neostore.relationshiptypescanstore.db` would not be removed in migration from 4.4 `aligned/standard/high_limit` format to `block` format. Caused no problems but was a waste of space.
-- Added logging of databaseCount (excluding system) to UDC
-- When creating backups to S3, you no longer need to create the empty object to mimic a directory
 - Update the import admin tool with a new `--schema` option that allows Cypher schema commands to be provided to the create indexes/constraints during the import process.
 
     
@@ -23,7 +20,6 @@
 
 ### Cypher
 
-- Deprecate the CREATE DATABASE option `existingDataSeedInstance`. It is replaced by the new option `existingDataSeedServer`.
 - Added the GQL conformant `OPTIONAL` keyword to procedure and subquery calls. If no results are returned from the procedure or subquery, `OPTIONAL CALL` will return null instead of an empty result.
 - Introduces `DROP DATABASE name CASCADE ALIASES`, specifying `CASCADE ALIASES` will ensure that any local aliases targeting the database or constituents in the composite database are dropped together with the database instead of throwing an error on existing aliases/constituents.
 - Making error messages more general when natively authenticated users are deleted or suspended mid-session.
@@ -52,7 +48,6 @@
 
 ### Misc
 
-- Including additional GQL information in the JSON Query.log
 - Fixes a bug where duplicated HTTP headers were returned when returning browser content.
 
 ## 5.23.0
