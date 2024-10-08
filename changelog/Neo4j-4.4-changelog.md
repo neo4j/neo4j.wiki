@@ -1,4 +1,19 @@
 
+## 4.4.38
+
+
+### Kernel
+
+- Fixes a bug that blocked the removal or addition of labels in nodes, if the there was any orphaned index targetting those labels.
+
+### Cypher
+
+- speed up AppendList/PrependList.size()
+
+### Docker
+
+- Add support for docker secrets
+
 ## 4.4.37
 
 
