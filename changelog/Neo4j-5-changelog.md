@@ -1,4 +1,11 @@
 
+## 5.24.2
+
+
+### Misc
+
+- Fix bug where the wrong result could be returned when using non-existing relationship types.
+
 ## 5.24.0
 
 
