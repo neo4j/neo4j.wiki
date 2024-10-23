@@ -53,6 +53,11 @@
 
 - Add support for docker secrets
 
+### Browser
+
+- Ensure node expansion runs against the correct database
+- Fix bug where visualizations were unable to load neighbours/relationships in a cluster environment
+
 ### Misc
 
 - Fixes a bug where duplicated HTTP headers were returned when returning browser content.
