@@ -1,4 +1,42 @@
 
+## 5.25.0
+
+
+### Kernel
+
+- Fixes an issue with unexpected store size growth in block format after deleting data, caused by large property values, resulting in deleted large value records rarely being reused.
+- Importer index creation failures and constraint violations are logged in the report file rather than requiring the verbose flag to be set to observe the stack traces
+- Fix NullPointerException in consistency checker when it was trying to copy non-initialized tree key.
+- Improve upload performance of Azure files
+- Introduction of the inspect command to list the backups metadata and search for backup chains.
+- Increase Azure uploads timeout
+- Improve Azure upload failure handling to avoid cases in which it would hang indefinitely
+- Allow the creation of Azure block blobs with 4000 Mib blocks
+- Fix bug where the wrong result could be returned when using non-existing relationship types.
+- Fixes an inefficiency transferring details about the last committed transaction ID during migration of a database to block format.
+- Fixes a bug where `neostore.labelscanstore.db` and `neostore.relationshiptypescanstore.db` would not be removed in migration from 4.4 `aligned/standard/high_limit` format to `block` format. Caused no problems but was a waste of space.
+- Added logging of databaseCount (excluding system) to UDC
+- When creating backups to S3, you no longer need to create the empty object to mimic a directory
+
+### Cypher
+
+- Deprecate the CREATE DATABASE option `existingDataSeedInstance`. It is replaced by the new option `existingDataSeedServer`.
+
+### Clustering
+
+- Databases can now be seeded from a URI hosted in either AWS, Azure, or GCP.
+- What happens if QUARANTINED is below NOT_HERE/DROPPED?
+- Fix for some majority checkers that could disregard the non-voter and therefor provide the wrong outcome. This could impact heartbeats and votes, it had no impact on commit index.
+
+### Docker
+
+- Support docker secrets only for neo4j env vars
+
+### Misc
+
+- Beta support for `neo4j-admin database --import` for Parquet file format to enable the offline creation of databases. Limited to types and a structure that is representative of CSV file support.
+- Including additional GQL information in the JSON Query.log
+
 ## 5.24.2
 
 
