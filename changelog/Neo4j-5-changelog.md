@@ -1,4 +1,11 @@
 
+## 5.25.1
+
+
+### Docker
+
+- Support docker secrets only for neo4j env vars
+
 ## 5.25.0
 
 
@@ -27,10 +34,6 @@
 - Databases can now be seeded from a URI hosted in either AWS, Azure, or GCP.
 - What happens if QUARANTINED is below NOT_HERE/DROPPED?
 - Fix for some majority checkers that could disregard the non-voter and therefor provide the wrong outcome. This could impact heartbeats and votes, it had no impact on commit index.
-
-### Docker
-
-- Support docker secrets only for neo4j env vars
 
 ### Misc
 
