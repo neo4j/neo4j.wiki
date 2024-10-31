@@ -34,7 +34,6 @@
 
 ### Misc
 
-- Beta support for `neo4j-admin database --import` for Parquet file format to enable the offline creation of databases. Limited to types and a structure that is representative of CSV file support.
 - Including additional GQL information in the JSON Query.log
 
 ## 5.24.2
