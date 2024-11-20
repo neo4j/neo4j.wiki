@@ -1,4 +1,15 @@
 
+## 4.4.39
+
+
+### Kernel
+
+- [CVE-2024-47554] Bump commons-io from 2.11.0 to 2.17.0
+
+### Docker
+
+- Support docker secrets only for neo4j env vars
+
 ## 4.4.38
 
 
