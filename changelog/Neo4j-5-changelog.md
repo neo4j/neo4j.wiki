@@ -12,6 +12,7 @@
 - Added the option `--multiline-fields-format` to neo4j-admin import command. The (default) value for this option is `v1` and uses the existing multiline fields processing. The new `v2` option allows individual files to be selected for multiline processing (wildcards are allowed) and processed in a much more performant manner, with the restriction that text fields must now be quoted.
 - Adds additional types to org.neo4j.graphdb.schema.ConstraintType in the Core API
 - `neo4j-admin server report` will put database specific information inside a `database` directory. This was done to avoid mixing database specific information with DBMS level information if there is a database name conflicting with a category name used by the report command.
+- `neo4j-admin import` added support for [Parquet for files residing locally or in cloud buckets](https://neo4j.com/docs/operations-manual/current/tools/neo4j-admin/neo4j-admin-import/#_options)
 
 ### Cypher
 
