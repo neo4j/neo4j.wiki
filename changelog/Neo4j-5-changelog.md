@@ -75,6 +75,7 @@
 
 - The Notification API has been deprecated. It is replaced by the GqlStatusObject API. In conjunction with this, the method getNotifications() of the Result API and the NotificationCategory class have also been deprecated. These have been replaced by the getGqlStatusObjects() method of the Result API and the NotificationClassification class, respectively. These changes will only affect users of the Neo4j core Java API.
 - Introduce Bolt 5.7 with GQL Compliant Errors
+- [CVE-2024-47535] Bump netty from 4.1.114.Final to 4.1.115.Final
 
 ## 5.25.1
 
