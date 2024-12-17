@@ -1,4 +1,24 @@
 
+## 4.4.40
+
+
+### Kernel
+
+- Fix an error that could result in `BTREE index has no value capability` errors.
+
+### Cypher
+
+- Add an internal config setting that can be used to disable a query engine optimization, if needed to prevent a rare bug that can occur with certain complex query plans that can manifest itself as a runtime failure with the error message "java.lang.IndexOutOfBoundsException: bitIndex < 0".
+
+### Browser
+
+- Add analytics events for browser preview
+- Adding advertisement tile for the new browser ui
+
+### Misc
+
+- [CVE-2024-47535] Bump netty from 4.1.111.Final to 4.1.115.Final
+
 ## 4.4.39
 
 
