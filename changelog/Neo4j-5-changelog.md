@@ -103,7 +103,7 @@
 ### Clustering
 
 - Databases can now be seeded from a URI hosted in either AWS, Azure, or GCP.
-- What happens if QUARANTINED is below NOT_HERE/DROPPED?
+- QUARANTINED state gets cleared when database gets dropped or allocated away from the server.
 - Fix for some majority checkers that could disregard the non-voter and therefor provide the wrong outcome. This could impact heartbeats and votes, it had no impact on commit index.
 
 ### Docker
