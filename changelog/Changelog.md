@@ -6,9 +6,11 @@ You'll find relevant links to all of these resources on this index page.
 
 ### Under development
 
-### Latest release
-* [[Neo4j 5|Neo4j-5-changelog]]
+* [[Neo4j 2025|Neo4j-2025-changelog]]
 
+### Latest release
+
+* [[Neo4j 5|Neo4j-5-changelog]]
 
 ### Older releases
 * [[Neo4j 4.4|Neo4j-4.4-changelog]]
