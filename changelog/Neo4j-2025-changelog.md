@@ -27,9 +27,6 @@
 
 ### Cypher
 
-- Cypher planner: improve cardinality estimation by infering labels based on relationship types.
-
-    To configure it, see the [dbms.cypher.infer_schema_parts](https://neo4j.com/docs/operations-manual/5/configuration/configuration-settings/#config_dbms.cypher.infer_schema_parts) setting or the [inferSchemaParts](https://neo4j.com/docs/cypher-manual/5/planning-and-tuning/query-tuning/#cypher-infer-schema-parts) query option.
 - Cypher planner: remove the eagerness analysis logic based on intermediate representation as it was replace by the newer one based on logical plans.
 
     The undocumented setting `cypher_eager_analysis_implementation` is deleted.
