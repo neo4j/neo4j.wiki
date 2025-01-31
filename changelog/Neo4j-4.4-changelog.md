@@ -1,4 +1,16 @@
 
+## 4.4.41
+
+
+### Clustering
+
+- Ensure there are no prior transactions to be processed when switching to store copy. This could lead to a panic.
+
+### Browser
+
+- Adding support for the calendar versioning
+- Adding GQL compliant errors and notifications to Browser
+
 ## 4.4.40
 
 
