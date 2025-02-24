@@ -1,4 +1,11 @@
 
+## 5.26.3
+
+
+### Cypher
+
+- Fix Cypher Shell code completion error handling
+
 ## 5.26.2
 
 
@@ -15,7 +22,7 @@
 
 ### Clustering
 
-- Do not update version vector on dropped/online servers
+- Prevent an issue where dropped servers on an old version of 5.x would cause errors when the rest of the cluster was on a later version.
 
 ### Misc
 
