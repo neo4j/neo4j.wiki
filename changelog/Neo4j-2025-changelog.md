@@ -1,4 +1,31 @@
 
+## 2025.02.0
+
+
+### Kernel
+
+- Fix issue when index population could skip updates from concurrently transactions when multiple indexes of the different types are populated on the same schema
+- Improve warnings when using cloud storage paths in admin commands that require directories and the provided paths do not have a terminal '/'
+- Update the import admin tool to use the new --schema option that allows Cypher schema commands to be provided to create indexes/constraints during the incremental import process using the --stage=all mode.
+
+    
+    NOTE: using the schema option for incremental via --stage=prepare or --stage=build is not supported
+
+### Cypher
+
+- Reduces the memory consumption of eagerness analysis in Cypher in the presence of unions.
+- removing the `indexProvider` option from schema creation commands
+- The status description for notifications about unrecognized labels (01N50), relationship types (01N51) and properties (01N52) now contains the name of the relevant database.
+- Fix `java.lang.NoSuchFieldError: v0_tokenManager` for some queries when returning full nodes or relationships.
+- Split NotSystemDatabaseException into NotSystemDatabaseException and DisallowedOnSystemException, where the first is thrown when system-only queries are run towards another database and the latter is thrown when non-system queries are run towards the system database.
+
+### Clustering
+
+- Fixes an issue where secondaries attempted to apply a transaction twice. This could happen if transactions were large and/or the transaction pull frequency was high.
+- Add dbms.cluster.raft.async_acquisition_of_raft_sender_channels_enabled. This was before internal.dbms.cluster.raft.async_acquisition_of_raft_sender_channels which has been removed
+- deprecation of `<prefix>.cluster.raft.tx_retries`
+- The metric `*.database.*.cluster.raft.last_leader_message` will report the value `-1` until the first message from a leader arrives or the member becomes leader.
+
 ## 2025.01.0
 
 
