@@ -1,111 +1,4 @@
 
-## 5.26.3
-
-
-### Cypher
-
-- Fix Cypher Shell code completion error handling
-
-## 5.26.2
-
-
-### Kernel
-
-- Fixes an issue where dense relationships could be indexed twice. However, this wouldn't produce any functionally error, but could be observable when running consistency check for a database having any Lucene indexes for relationships.
-- Report errors to CDC subscribers when scanners encounter unexpected IO problems
-- Fix warning message around usage of Java Compressed Ordinary Object Pointers and heaps in the range of 32-48G
-- [CVE-2024-47535] Bump netty from 4.1.114.Final to 4.1.115.Final
-
-### Cypher
-
-- Fixes a bug where in certain cases where the collect function wasn't preserving the order defined in the previous query clause in the parallel runtime.
-
-### Clustering
-
-- Prevent an issue where dropped servers on an old version of 5.x would cause errors when the rest of the cluster was on a later version.
-
-### Misc
-
-- Fix java.lang.NoSuchFieldError: v0_tokenManager for some queries when returning full nodes or relationships.
-
-## 5.26.0
-
-
-### Kernel
-
-- Fixes an issue removing the last property from a dense relationship, if that property was indexed. Recovery, or clustered apply of that operation would fail.
-- Fix an issue in metrics rotation when compressed versions of the metrics exist from a previous version
-- Fix an issue where CSV metrics could include a trailing comma indicating an extra empty-cell
-- Always create index with default index provider. Index providers don't control the behaviour of an index anymore (since 5.0), and the latest one is always the correct one to use.
-- Deprecate leftover settings for off heap transaction state allocator
-- Added the option `--multiline-fields-format` to neo4j-admin import command. The (default) value for this option is `v1` and uses the existing multiline fields processing. The new `v2` option allows individual files to be selected for multiline processing (wildcards are allowed) and processed in a much more performant manner, with the restriction that text fields must now be quoted.
-- Adds additional types to org.neo4j.graphdb.schema.ConstraintType in the Core API
-- `neo4j-admin server report` will put database specific information inside a `database` directory. This was done to avoid mixing database specific information with DBMS level information if there is a database name conflicting with a category name used by the report command.
-- `neo4j-admin import` added support for [Parquet for files residing locally or in cloud buckets](https://neo4j.com/docs/operations-manual/current/tools/neo4j-admin/neo4j-admin-import/#_options)
-
-### Cypher
-
-- Adds support for creating, updating, and matching on dynamic labels in Cypher.
-- Bug fix for https://github.com/neo4j/neo4j/issues/13550
-- Include GQLSTATUS when showing notifications in Cypher Shell. If the Bolt version is older than 5.6, GQLSTATUS will be omitted.
-- Add support for `USE graph.byElementId(<elementId>)` on a standard database. It must be:
-
-    - The first clause in the query (or the first clause of the sub-queries in a top-level `UNION`)
-    - Can not be mixed with other USE clauses (if they are not **exactly** the same) 
-    
-    E.g. The following queries are allowed:
-    
-    ```
-    // First clause in the query
-    USE graph.byElementId($elementId) MATCH (n) RETURN n
-    
-    // First clause in top-level union. Note: the USE clauses are exactly the same. 
-    USE graph.byElementId($elementId) MATCH (n) RETURN n  
-    UNION 
-    USE graph.byElementId($elementId) MATCH (n) RETURN n
-    ```
-    
-    And the following queries are not allowed:
-    
-    ```
-    // First clause in top-level union. Note: the USE clauses are not the same, as the graph.byElementId() take different elementIds. 
-    USE graph.byElementId($elementId1) MATCH (n) RETURN n  
-    UNION 
-    USE graph.byElementId($elementId2) MATCH (n) RETURN n
-    
-    // Mixing of direct graph reference and function graph reference is not allowed.
-    USE db1 MATCH (n) RETURN n  
-    UNION 
-    USE graph.byElementId($elementId) MATCH (n) RETURN n
-    
-    // This one will be allowed if the $elementId belongs to the session database
-    UNWIND [0] AS x CALL { USE graph.byElementId($elementId) RETURN 1 AS one } RETURN one
-    ```
-- Fixed a bug where returning a node from a query would result in `key not found: VariableSlotKey` error.
-- Fix an instance of `Type mismatch: expected a map but was null` that could happen for queries using multiple index seeks.
-- Property-based access control does now support temporal and point values.
-- Add a warning when an insecure protocol is used with LOAD CSV
-
-### Clustering
-
-- `SeedProvider` is now deprecated, future implementations should use `DatabaseSeedProvider`.
-- `S3SeedProvider` is now deprecated and `CloudSeedProvider` is added to the default values for `dbms.databases.seed_from_uri_providers`.
-
-### Security
-
-- Introduces immutable roles, which are roles which cannot be dropped, created or renamed. Immutable roles can only be made up of immutable privileges.
-
-### Browser
-
-- Add analytics events for browser preview
-- Adding advertisement tile for the new browser ui
-
-### Misc
-
-- The Notification API has been deprecated. It is replaced by the GqlStatusObject API. In conjunction with this, the method getNotifications() of the Result API and the NotificationCategory class have also been deprecated. These have been replaced by the getGqlStatusObjects() method of the Result API and the NotificationClassification class, respectively. These changes will only affect users of the Neo4j core Java API.
-- Introduce Bolt 5.7 with GQL Compliant Errors
-- [CVE-2024-47535] Bump netty from 4.1.114.Final to 4.1.115.Final
-
 ## 5.25.1
 
 
@@ -157,9 +50,9 @@
 
 - Update the import admin tool with a new `--schema` option that allows Cypher schema commands to be provided to the create indexes/constraints during the import process.
 
-    
+
     Currently, all the data is imported and then the indexes are built followed by all the constraint validation.
-    
+
     This functionality is only available in FULL imports - SPD and incremental imports will follow later.
 - The DUMP/LOAD/BACKUP/RESTORE/AGGREGATE/CHECK/IMPORT commands and Cypher's LOAD CSV can now use Azure Storage URIs where appropriate, ex. neo4j-admin database backup --to-path azb://some-account/some-container/some/directory/ neo4j , neo4j-admin database restore --from-path azb://some-account/some-container/some/directory/ neo4j , neo4j-admin import --nodes azb://some-account/some-container/data/large.csv -- newdb and LOAD CSV FROM 'azb://some-account/some-container/path/to/data.csv' AS line RETURN count(line)
 - A bug fix for format migration. Note that the bug had the effect of preserving some element ids and this is no longer the case, users should expect element ids to change.
@@ -328,7 +221,7 @@
 
 ### Security
 
-- Add ‘Bearer’ token authentication support to the HTTP server. 
+- Add ‘Bearer’ token authentication support to the HTTP server.
 - Netty-tcnative drivers are provided in  <neo4j-home>/lib adding support for OpenSSL 3 network encryption.  This allows customers to configure their database for FIPS 140 compliance.
 
 ## 5.20.0
@@ -374,16 +267,16 @@
 - Fixed transaction logs metrics that weren't incremented in cluster settings
 - Add a new version of CDC's Change Identifier to allow their validation based on transaction commit timestamps
 
-    
+
     This is to allow the change identifiers to be validated against the current transaction log for the provided transaction ID.
-    
+
     This is for the case when a backup/restore has occurred but the restore is to a point in time before an active CDC subscriber. Their current change ID would have a transaction ID ahead of the restored DB but subsequent transaction would have a commit timestamps that is before the new changes.
-    
+
     This change allows this situation to be discovered and an error reported back to the user
 - Update LOAD CSV functionality on Enterprise databases to allow cloud storage URIs to be specified as the source of the data, ex.
 
     `LOAD CSV FROM 's3://some-bucket/some/path/to/data.csv' AS line RETURN count(line)`
-    
+
     Currently, the behaviour can be disabled by setting `dbms.security.allow_csv_import_from_file_urls` to false. In a future PR, an additional setting will be added that is specific to disabling cloud storage access.
     **PLEASE NOTE** that `dbms.security.allow_csv_import_from_file_urls` defaults to _true_ normally but it **IS** set to _false_ in Aura
 - Fixes a rare issue where some internal record IDs could be reused twice in a clustered setting for ID allocations of multiple consecutive IDs and frequent leader switches.
@@ -435,7 +328,7 @@
 - INSERT can now be used as a synonym of CREATE when creating graph elements
 - Adds support to execute CALL IN TRANSACTIONS on composite databases. For example:
 
-    
+
     ```
     LOAD CSV FROM '%s' AS line
                             CALL {
@@ -498,7 +391,7 @@
 
 - Wrap internal parser errors in SyntaxException and improve EOF error message.
 
-    
+
     This way, the errors will have the Neo4j status Neo.ClientError.Statement.SyntaxError instead of Neo.Database.General.UnknownError, meaning they will stop polluting the debug log.
 - Allow for parameters for the index/constraint name in `CREATE INDEX`, `DROP INDEX`, `CREATE CONSTRAINT` and `DROP CONSTRAINT` commands, for example `CREATE INDEX $name FOR (n:Label) ON (n.property)`.
 - Expand the `LOAD` privilege to support CIDR ranges, e.g. `GRANT LOAD ON CIDR "127.0.0.1/32" TO role`.
@@ -524,20 +417,20 @@
 
 - `neo4j-admin database import` normalization behavior for array types have been reverted to 5.13, which means that `byte[]`, `short[]`, `int[]` and `float[]` properties will not be normalized into the corresponding Cypher types: `long[]`, `long[]`, `long[]`, and `double[]` respectively.
 - Prevent background sampling of large indexes from blocking shutdown
-- Updating AWS SDK to V2.20.162 (from v1.12.563). The default credentials chain resolution has been updated in this version (the environment variables have changed to AWS_ACCESS_KEY -> AWS_ACCESS_KEY_ID, AWS_SECRET_KEY -> AWS_SECRET_ACCESS_KEY and 
+- Updating AWS SDK to V2.20.162 (from v1.12.563). The default credentials chain resolution has been updated in this version (the environment variables have changed to AWS_ACCESS_KEY -> AWS_ACCESS_KEY_ID, AWS_SECRET_KEY -> AWS_SECRET_ACCESS_KEY and
 
     AWS_CREDENTIAL_PROFILES_FILE -> AWS_SHARED_CREDENTIALS_FILE and the system property aws.secretKey -> aws.secretAccessKey) Please see https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/migration-client-credentials.html for more details.
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
+
+
+
+
+
      
 
 ### Cypher
@@ -556,7 +449,7 @@
 
 - Fix issue in store copy which could cause inconsistencies in the store. The problem was that the highest transaction in a store file was not represented correctly, either by not being sent or by using the last checkpointed transaction. Therefore, enough transaction are not present to perform recovery correctly. The fix makes sure the highest committed transaction is always sent.
 
-    
+
     This PR also enables transactions larger than 2GB on secondaries.
 - Allow aborting the retrieval of lock handle
 - Introduce forward recovery in backup. This may improve the speed of restoring or aggregating artefact chains.
@@ -782,7 +675,7 @@
 - Gracefully handle when some databases are unavailable
 - Faster bootup & better connection handling
 - improve sysinfo frame consistency
-- Debug connectivity touch ups 
+- Debug connectivity touch ups
 - prevent briefly storing credentials before reading setting
 
 ### Docker
@@ -822,7 +715,7 @@
 ### Clustering
 
 - DBMS upgrade procedures will check all servers are on matching versions before allowing an upgrade.
-- Panic DBMS when local system graph components are behind those installed in the system db 
+- Panic DBMS when local system graph components are behind those installed in the system db
 
 ### Packaging
 
@@ -916,7 +809,7 @@
 
     For example:
     `NEO4J_PLUGINS='["gds"]'` will now return:
-    
+
     ```
     "gds" is not a known Neo4j plugin. Options are:
     apoc
@@ -970,7 +863,7 @@
 
 - Upgrading from 4.4 to 5.x now prompts user to confirm that backups have been made before continuing the upgrade. During the upgrade the data directory is also moved to a new location to prevent data loss.
 
-    
+
     - This is a critical bug fix. The system database cannot be migrated from 4.4 to 5.x, and must be rebuilt entirely on upgrade. This left users who upgrade using the deb or rpm packages in an unrecoverable situation where Neo4j will not start because of an unmigratable system database.
     - Full upgrade instructions are available at: https://neo4j.com/docs/upgrade-migration-guide/current/version-5/
 
@@ -1013,8 +906,8 @@
 
 - Upgrading from 4.4 to 5.x now prompts user to confirm that backups have been made before continuing the upgrade. During the upgrade the data directory is also moved to a new location to prevent data loss.
 
-    
-    - This is a critical bug fix. The system database cannot be migrated from 4.4 to 5.x, and must be rebuilt entirely on upgrade. This left users who upgrade using the deb or rpm packages in an unrecoverable situation where Neo4j will not start because of an unmigratable system 
+
+    - This is a critical bug fix. The system database cannot be migrated from 4.4 to 5.x, and must be rebuilt entirely on upgrade. This left users who upgrade using the deb or rpm packages in an unrecoverable situation where Neo4j will not start because of an unmigratable system
     - Full upgrade instructions are available at: https://neo4j.com/docs/upgrade-migration-guide/current/version-5/
 
 ### Browser
@@ -1024,14 +917,14 @@
 - Fix performance issue with browser background metadata for rbac users
 - Handle connections to composite databases
 - Fix indent formatting in nested objects
-- Fix relationship stylings not getting applied 
+- Fix relationship stylings not getting applied
 - show alias name in database selector
 - Clear metadata on switching database
 - Add neo4j trial banners
 - Allow setting parameters on composite databases
 - Bugfix: role cluster role incorrectly reported as leader
 - Ensure lost connection doesn't break browser
-- Bugfix - :auto didn't handle newlines 
+- Bugfix - :auto didn't handle newlines
 - Update driver to 5.3.0
 
 ## 5.3.0
@@ -1131,19 +1024,19 @@
 
 - Various security fixes
 
-    
+
     This PR is structured to be read either commit by commit, or by looking at the overall diff.
-    
+
     The source code change is a one-liner. The rest of the PR is adding tests which explore the current behaviour, and make sure this one-liner correctly protects from Path traversal vulnerabilities.
-    
+
     **Please read below if you want to explore the PR commit by commit.**
-    
+
     - 52ca2b078ca2bff9b889e59602841ec09c2e507f
-    Adds about ~1000 tests which measure the current behaviour. Some of these tests highlight existing bugs, when this is the case there is a "TODO" comment. 
-    
+    Adds about ~1000 tests which measure the current behaviour. Some of these tests highlight existing bugs, when this is the case there is a "TODO" comment.
+
     - 88b492b544e375c1923c7dd86c33dcba3a699bb7
     Adds a few tests which measure the current behaviour. Some of these tests highlight existing bugs, when this is the case there is a "TODO" comment.
-    
+
     - 225d316e8ffca3d5c4ffa98127fe0463af539974
     One-liner source code change, and fixes the incorrect tests results.
 - Fix [issue](https://github.com/neo4j/neo4j/issues/12926) where performance regressed for queries with "impossible predicates"
@@ -1237,7 +1130,7 @@
 - Remove support for the `USING PERIODIC COMMIT` query hint. The recommended replacement is `CALL {...} IN TRANSACTIONS`
 - Removed the following deprecated procedures (replaced by `SHOW TRANSACTIONS` and `TERMINATE TRANSACTIONS`):
 
-    
+
     - `dbms.listTransactions()`
     - `dbms.killTransaction(<tx-id>)`
     - `dbms.killTransactions(<tx-ids>)`
@@ -1263,7 +1156,7 @@
 - The type of `<prefix>.vm.pause_time` metric is changed from gauge to counter.
 - Consistency checker now checks id files for nodes, relationships and properties. Any used record with id up for reuse will result in a report: `The referenced record is in use but the id is up for reuse in the id file.`
 - Fixes a bug where nodes not having the required property for a node key constraint could be created during the creation of the constraint. They would silently violate the constraint and leave the database with a non-fulfilled node key constraint
-- Setting namespaces validation 
+- Setting namespaces validation
 - The `DbmsInfo` class accessible through the `org.neo4j.kernel.extension.context.ExtensionContext` does not contain the `OperationalMode` (core, read replica, single) anymore. Extension users can resolve the dependency to `HostedOnMode` if they want to find the allocation mode of a database at a particular instance.
 - Update `org.neo4j.kernel.impl.coreapi.schema.PropertyConstraintDefinition#toString` to output the latest Cypher syntax for constraint creation.
 - Update javadoc for IndexDefinition to not assume how index was originally created. Nothing has changed in terms of implementation.
@@ -1272,7 +1165,7 @@
 - Introducing `dbms.checkConfigValue(setting, value)` (enterprise,admin) prodcedure for checking if a given value is valid for provided setting. Extending existing procedure `dbms.listConfig` result with additional information
 - code review and more accurate documentation of the Traversal API
 
-    
+
     documentation: https://github.com/neo4j/docs-java-reference/pull/39
 - Clean usage of deprecated dbms.read_only in default neo4j.conf files.
 - Move `systemdb.secrets.*` settings into `dbms.security.*`.
@@ -1346,24 +1239,24 @@
 - During a rolling upgrade from 4.1 or earlier, roles don't have the privilege required to execute UDFs.
 
     These privileges are added to the PUBLIC role after the upgrade is done, but not during compatibility mode.
-    
+
     This is the error when trying to execute a UDF:
-    
+
     ```
     Executing a user defined function is not allowed for user 'XXX' with roles [PUBLIC, architect].
     ```
-    
+
     This privilege is now in the list of temporary privileges which take effect during upgrades.
 - Improved performance of queries containing `UNWIND` and `CALL IN TRANSACTIONS`
 - Fix a memory leak of the runtime transactional context into the query plan cache
 - Support new syntax for expressing node labels. New operators include:
 
-    
+
     * `&`: logical `AND`
     * `|`: logical `OR`
     * `!`: logical `NOT`
     * `%`: A "wildcard", meaning "any label" (in Cypher this translates to `size(labels(n)) > 0`
-    
+
     Operators can be combined to form assertions on node labels in `MATCH` clauses, e.g. `MATCH (n:A|(B&!C))`.
 - Implied grouping keys are no longer supported. Only expressions that do not contain aggregations are grouping keys.
 - "Expose driver logs in Cypher Shell, with the new `--log` parameter and `:log` command.
@@ -1396,7 +1289,7 @@
 - Fix cache properties invalidation when row does not match the predicate in optional expand
 - Fix a rare bug where the output rows of some queries would be unordered, even though an `ORDER BY` had been correctly placed, see: https://github.com/neo4j/neo4j/issues/12840
 - Fix bug where range index seeks of array types always returns empty result. For example in queries like `MATCH (n:Node) WHERE n.indexedProperty > [0] RETURN n;`.
-- The aliases column in SHOW DATABASES should be CTList(CTString) 
+- The aliases column in SHOW DATABASES should be CTList(CTString)
 - Fix error of the kind arraycopy: last source index 1 out of bounds for long[0]
 
     which could occur when a CartesianProduct was planned under a NestedPlanExpression in
@@ -1427,7 +1320,7 @@
     RETURN [ ()-[r]-()-[r]-() | r ] AS rs`
 - Discontinue support of coercion of list to boolean such as `WHERE [1, 2, 3]`. Please use `NOT isEmpty(...)` instead.
 - Fixed `Comparison method violates its general contract` error during planning.
-- The commands `SHOW TRANSACTIONS` and `TERMINATE TRANSACTIONS` can now be used together in a single query. For example, terminating all of `Alice` transactions: 
+- The commands `SHOW TRANSACTIONS` and `TERMINATE TRANSACTIONS` can now be used together in a single query. For example, terminating all of `Alice` transactions:
 
     ```
     SHOW TRANSACTIONS YIELD transactionId AS txId, username AS user
@@ -1458,10 +1351,10 @@
 - Upgrade Apache Shiro from `1.8.0` to `1.9.1`. This version includes fixes for `CVE-2022-32532`.
 - Add new operators, DirectedAllRelationshipsScan and UndirectedAllRelationshipScan to Cypher.
 
-    
+
     Benchmarks:
     -  ![#c5f015](https://via.placeholder.com/15/c5f015/c5f015.png) 2.12x [generatedmusicdata_read Q35](https://benchmarking.neo4j.today/?tab=benchmarksOverview&benchmarkGroup=macro%2520%253A%2520generatedmusicdata_read&neo4jVersion=5.0.0-dev&neo4jVersion=pontusmelke%25205.0-all-rel-scan%2520pontus.melke&timestamp=1658296971870&benchmark=Q35_%28deployment%2CEMBEDDED%29_%28execution_mode%2CEXECUTE%29_%28host%2Cm5d.large%29_%28planner%2CDEFAULT%29_%28runtime%2CDEFAULT%29_%28mode%2CLATENCY%29)
-    -  ![#c5f015](https://via.placeholder.com/15/c5f015/c5f015.png) 3.11x [musicbrainz Q25](https://benchmarking.neo4j.today/?tab=benchmarksOverview&benchmarkGroup=macro%2520%253A%2520musicbrainz&timestamp=1658312900692&neo4jVersion=5.0.0-dev&neo4jVersion=pontusmelke%25205.0-all-rel-scan%2520pontus.melke&benchmark=Q25_%2528deployment%252CEMBEDDED%2529_%2528execution_mode%252CEXECUTE%2529_%2528host%252Cm5d.2xlarge%2529_%2528planner%252CDEFAULT%2529_%2528runtime%252CDEFAULT%2529_%2528mode%252CLATENCY%2529) 
+    -  ![#c5f015](https://via.placeholder.com/15/c5f015/c5f015.png) 3.11x [musicbrainz Q25](https://benchmarking.neo4j.today/?tab=benchmarksOverview&benchmarkGroup=macro%2520%253A%2520musicbrainz&timestamp=1658312900692&neo4jVersion=5.0.0-dev&neo4jVersion=pontusmelke%25205.0-all-rel-scan%2520pontus.melke&benchmark=Q25_%2528deployment%252CEMBEDDED%2529_%2528execution_mode%252CEXECUTE%2529_%2528host%252Cm5d.2xlarge%2529_%2528planner%252CDEFAULT%2529_%2528runtime%252CDEFAULT%2529_%2528mode%252CLATENCY%2529)
     - no regressions, there aren't many queries where this would be a candidate though. Typically queries use a relationship type and a RelationshipTypeScan should in those cases be more efficient.
 - Fix a bug where SHOW TRANSACTIONS would fail when transaction metadata contains types that cannot be serialised to a property (e.g. List)
 - Fix bug with undirected relationship scans and self-loops
@@ -1493,7 +1386,7 @@
 - Track size of log entries to avoid prefetch buffer exceeding memory constraints.
 - Remove requirement to have multi-DC licence to access multi-DC features.
 
-    
+
     Ticket: https://trello.com/c/ECvnAxM4
 
 ### Packaging
@@ -1557,7 +1450,7 @@
 
     For example:
     `NEO4J_PLUGINS='["gds"]'` will now return:
-    
+
     ```
     "gds" is not a known Neo4j plugin. Options are:
     apoc
@@ -1611,7 +1504,7 @@
 
 - Upgrading from 4.4 to 5.x now prompts user to confirm that backups have been made before continuing the upgrade. During the upgrade the data directory is also moved to a new location to prevent data loss.
 
-    
+
     - This is a critical bug fix. The system database cannot be migrated from 4.4 to 5.x, and must be rebuilt entirely on upgrade. This left users who upgrade using the deb or rpm packages in an unrecoverable situation where Neo4j will not start because of an unmigratable system database.
     - Full upgrade instructions are available at: https://neo4j.com/docs/upgrade-migration-guide/current/version-5/
 
@@ -1655,8 +1548,8 @@
 
 - Upgrading from 4.4 to 5.x now prompts user to confirm that backups have been made before continuing the upgrade. During the upgrade the data directory is also moved to a new location to prevent data loss.
 
-    
-    - This is a critical bug fix. The system database cannot be migrated from 4.4 to 5.x, and must be rebuilt entirely on upgrade. This left users who upgrade using the deb or rpm packages in an unrecoverable situation where Neo4j will not start because of an unmigratable system 
+
+    - This is a critical bug fix. The system database cannot be migrated from 4.4 to 5.x, and must be rebuilt entirely on upgrade. This left users who upgrade using the deb or rpm packages in an unrecoverable situation where Neo4j will not start because of an unmigratable system
     - Full upgrade instructions are available at: https://neo4j.com/docs/upgrade-migration-guide/current/version-5/
 
 ### Browser
@@ -1666,14 +1559,14 @@
 - Fix performance issue with browser background metadata for rbac users
 - Handle connections to composite databases
 - Fix indent formatting in nested objects
-- Fix relationship stylings not getting applied 
+- Fix relationship stylings not getting applied
 - show alias name in database selector
 - Clear metadata on switching database
 - Add neo4j trial banners
 - Allow setting parameters on composite databases
 - Bugfix: role cluster role incorrectly reported as leader
 - Ensure lost connection doesn't break browser
-- Bugfix - :auto didn't handle newlines 
+- Bugfix - :auto didn't handle newlines
 - Update driver to 5.3.0
 
 ## 5.3.0
@@ -1773,19 +1666,19 @@
 
 - Various security fixes
 
-    
+
     This PR is structured to be read either commit by commit, or by looking at the overall diff.
-    
+
     The source code change is a one-liner. The rest of the PR is adding tests which explore the current behaviour, and make sure this one-liner correctly protects from Path traversal vulnerabilities.
-    
+
     **Please read below if you want to explore the PR commit by commit.**
-    
+
     - 52ca2b078ca2bff9b889e59602841ec09c2e507f
-    Adds about ~1000 tests which measure the current behaviour. Some of these tests highlight existing bugs, when this is the case there is a "TODO" comment. 
-    
+    Adds about ~1000 tests which measure the current behaviour. Some of these tests highlight existing bugs, when this is the case there is a "TODO" comment.
+
     - 88b492b544e375c1923c7dd86c33dcba3a699bb7
     Adds a few tests which measure the current behaviour. Some of these tests highlight existing bugs, when this is the case there is a "TODO" comment.
-    
+
     - 225d316e8ffca3d5c4ffa98127fe0463af539974
     One-liner source code change, and fixes the incorrect tests results.
 - Fix [issue](https://github.com/neo4j/neo4j/issues/12926) where performance regressed for queries with "impossible predicates"
@@ -1879,7 +1772,7 @@
 - Remove support for the `USING PERIODIC COMMIT` query hint. The recommended replacement is `CALL {...} IN TRANSACTIONS`
 - Removed the following deprecated procedures (replaced by `SHOW TRANSACTIONS` and `TERMINATE TRANSACTIONS`):
 
-    
+
     - `dbms.listTransactions()`
     - `dbms.killTransaction(<tx-id>)`
     - `dbms.killTransactions(<tx-ids>)`
@@ -1905,7 +1798,7 @@
 - The type of `<prefix>.vm.pause_time` metric is changed from gauge to counter.
 - Consistency checker now checks id files for nodes, relationships and properties. Any used record with id up for reuse will result in a report: `The referenced record is in use but the id is up for reuse in the id file.`
 - Fixes a bug where nodes not having the required property for a node key constraint could be created during the creation of the constraint. They would silently violate the constraint and leave the database with a non-fulfilled node key constraint
-- Setting namespaces validation 
+- Setting namespaces validation
 - The `DbmsInfo` class accessible through the `org.neo4j.kernel.extension.context.ExtensionContext` does not contain the `OperationalMode` (core, read replica, single) anymore. Extension users can resolve the dependency to `HostedOnMode` if they want to find the allocation mode of a database at a particular instance.
 - Update `org.neo4j.kernel.impl.coreapi.schema.PropertyConstraintDefinition#toString` to output the latest Cypher syntax for constraint creation.
 - Update javadoc for IndexDefinition to not assume how index was originally created. Nothing has changed in terms of implementation.
@@ -1914,7 +1807,7 @@
 - Introducing `dbms.checkConfigValue(setting, value)` (enterprise,admin) prodcedure for checking if a given value is valid for provided setting. Extending existing procedure `dbms.listConfig` result with additional information
 - code review and more accurate documentation of the Traversal API
 
-    
+
     documentation: https://github.com/neo4j/docs-java-reference/pull/39
 - Clean usage of deprecated dbms.read_only in default neo4j.conf files.
 - Move `systemdb.secrets.*` settings into `dbms.security.*`.
@@ -1988,24 +1881,24 @@
 - During a rolling upgrade from 4.1 or earlier, roles don't have the privilege required to execute UDFs.
 
     These privileges are added to the PUBLIC role after the upgrade is done, but not during compatibility mode.
-    
+
     This is the error when trying to execute a UDF:
-    
+
     ```
     Executing a user defined function is not allowed for user 'XXX' with roles [PUBLIC, architect].
     ```
-    
+
     This privilege is now in the list of temporary privileges which take effect during upgrades.
 - Improved performance of queries containing `UNWIND` and `CALL IN TRANSACTIONS`
 - Fix a memory leak of the runtime transactional context into the query plan cache
 - Support new syntax for expressing node labels. New operators include:
 
-    
+
     * `&`: logical `AND`
     * `|`: logical `OR`
     * `!`: logical `NOT`
     * `%`: A "wildcard", meaning "any label" (in Cypher this translates to `size(labels(n)) > 0`
-    
+
     Operators can be combined to form assertions on node labels in `MATCH` clauses, e.g. `MATCH (n:A|(B&!C))`.
 - Implied grouping keys are no longer supported. Only expressions that do not contain aggregations are grouping keys.
 - "Expose driver logs in Cypher Shell, with the new `--log` parameter and `:log` command.
@@ -2038,7 +1931,7 @@
 - Fix cache properties invalidation when row does not match the predicate in optional expand
 - Fix a rare bug where the output rows of some queries would be unordered, even though an `ORDER BY` had been correctly placed, see: https://github.com/neo4j/neo4j/issues/12840
 - Fix bug where range index seeks of array types always returns empty result. For example in queries like `MATCH (n:Node) WHERE n.indexedProperty > [0] RETURN n;`.
-- The aliases column in SHOW DATABASES should be CTList(CTString) 
+- The aliases column in SHOW DATABASES should be CTList(CTString)
 - Fix error of the kind arraycopy: last source index 1 out of bounds for long[0]
 
     which could occur when a CartesianProduct was planned under a NestedPlanExpression in
@@ -2069,7 +1962,7 @@
     RETURN [ ()-[r]-()-[r]-() | r ] AS rs`
 - Discontinue support of coercion of list to boolean such as `WHERE [1, 2, 3]`. Please use `NOT isEmpty(...)` instead.
 - Fixed `Comparison method violates its general contract` error during planning.
-- The commands `SHOW TRANSACTIONS` and `TERMINATE TRANSACTIONS` can now be used together in a single query. For example, terminating all of `Alice` transactions: 
+- The commands `SHOW TRANSACTIONS` and `TERMINATE TRANSACTIONS` can now be used together in a single query. For example, terminating all of `Alice` transactions:
 
     ```
     SHOW TRANSACTIONS YIELD transactionId AS txId, username AS user
@@ -2100,10 +1993,10 @@
 - Upgrade Apache Shiro from `1.8.0` to `1.9.1`. This version includes fixes for `CVE-2022-32532`.
 - Add new operators, DirectedAllRelationshipsScan and UndirectedAllRelationshipScan to Cypher.
 
-    
+
     Benchmarks:
     -  ![#c5f015](https://via.placeholder.com/15/c5f015/c5f015.png) 2.12x [generatedmusicdata_read Q35](https://benchmarking.neo4j.today/?tab=benchmarksOverview&benchmarkGroup=macro%2520%253A%2520generatedmusicdata_read&neo4jVersion=5.0.0-dev&neo4jVersion=pontusmelke%25205.0-all-rel-scan%2520pontus.melke&timestamp=1658296971870&benchmark=Q35_%28deployment%2CEMBEDDED%29_%28execution_mode%2CEXECUTE%29_%28host%2Cm5d.large%29_%28planner%2CDEFAULT%29_%28runtime%2CDEFAULT%29_%28mode%2CLATENCY%29)
-    -  ![#c5f015](https://via.placeholder.com/15/c5f015/c5f015.png) 3.11x [musicbrainz Q25](https://benchmarking.neo4j.today/?tab=benchmarksOverview&benchmarkGroup=macro%2520%253A%2520musicbrainz&timestamp=1658312900692&neo4jVersion=5.0.0-dev&neo4jVersion=pontusmelke%25205.0-all-rel-scan%2520pontus.melke&benchmark=Q25_%2528deployment%252CEMBEDDED%2529_%2528execution_mode%252CEXECUTE%2529_%2528host%252Cm5d.2xlarge%2529_%2528planner%252CDEFAULT%2529_%2528runtime%252CDEFAULT%2529_%2528mode%252CLATENCY%2529) 
+    -  ![#c5f015](https://via.placeholder.com/15/c5f015/c5f015.png) 3.11x [musicbrainz Q25](https://benchmarking.neo4j.today/?tab=benchmarksOverview&benchmarkGroup=macro%2520%253A%2520musicbrainz&timestamp=1658312900692&neo4jVersion=5.0.0-dev&neo4jVersion=pontusmelke%25205.0-all-rel-scan%2520pontus.melke&benchmark=Q25_%2528deployment%252CEMBEDDED%2529_%2528execution_mode%252CEXECUTE%2529_%2528host%252Cm5d.2xlarge%2529_%2528planner%252CDEFAULT%2529_%2528runtime%252CDEFAULT%2529_%2528mode%252CLATENCY%2529)
     - no regressions, there aren't many queries where this would be a candidate though. Typically queries use a relationship type and a RelationshipTypeScan should in those cases be more efficient.
 - Fix a bug where SHOW TRANSACTIONS would fail when transaction metadata contains types that cannot be serialised to a property (e.g. List)
 - Fix bug with undirected relationship scans and self-loops
@@ -2135,7 +2028,7 @@
 - Track size of log entries to avoid prefetch buffer exceeding memory constraints.
 - Remove requirement to have multi-DC licence to access multi-DC features.
 
-    
+
     Ticket: https://trello.com/c/ECvnAxM4
 
 ### Packaging

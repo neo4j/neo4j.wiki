@@ -1,0 +1,107 @@
+
+## 5.26.3
+
+
+### Cypher
+
+- Fix Cypher Shell code completion error handling
+
+## 5.26.2
+
+
+### Kernel
+
+- Fixes an issue where dense relationships could be indexed twice. However, this wouldn't produce any functionally error, but could be observable when running consistency check for a database having any Lucene indexes for relationships.
+- Report errors to CDC subscribers when scanners encounter unexpected IO problems
+- Fix warning message around usage of Java Compressed Ordinary Object Pointers and heaps in the range of 32-48G
+- [CVE-2024-47535] Bump netty from 4.1.114.Final to 4.1.115.Final
+
+### Cypher
+
+- Fixes a bug where in certain cases where the collect function wasn't preserving the order defined in the previous query clause in the parallel runtime.
+
+### Clustering
+
+- Prevent an issue where dropped servers on an old version of 5.x would cause errors when the rest of the cluster was on a later version.
+
+### Misc
+
+- Fix java.lang.NoSuchFieldError: v0_tokenManager for some queries when returning full nodes or relationships.
+
+## 5.26.0
+
+
+### Kernel
+
+- Fixes an issue removing the last property from a dense relationship, if that property was indexed. Recovery, or clustered apply of that operation would fail.
+- Fix an issue in metrics rotation when compressed versions of the metrics exist from a previous version
+- Fix an issue where CSV metrics could include a trailing comma indicating an extra empty-cell
+- Always create index with default index provider. Index providers don't control the behaviour of an index anymore (since 5.0), and the latest one is always the correct one to use.
+- Deprecate leftover settings for off heap transaction state allocator
+- Added the option `--multiline-fields-format` to neo4j-admin import command. The (default) value for this option is `v1` and uses the existing multiline fields processing. The new `v2` option allows individual files to be selected for multiline processing (wildcards are allowed) and processed in a much more performant manner, with the restriction that text fields must now be quoted.
+- Adds additional types to org.neo4j.graphdb.schema.ConstraintType in the Core API
+- `neo4j-admin server report` will put database specific information inside a `database` directory. This was done to avoid mixing database specific information with DBMS level information if there is a database name conflicting with a category name used by the report command.
+- `neo4j-admin import` added support for [Parquet for files residing locally or in cloud buckets](https://neo4j.com/docs/operations-manual/current/tools/neo4j-admin/neo4j-admin-import/#_options)
+
+### Cypher
+
+- Adds support for creating, updating, and matching on dynamic labels in Cypher.
+- Bug fix for https://github.com/neo4j/neo4j/issues/13550
+- Include GQLSTATUS when showing notifications in Cypher Shell. If the Bolt version is older than 5.6, GQLSTATUS will be omitted.
+- Add support for `USE graph.byElementId(<elementId>)` on a standard database. It must be:
+
+    - The first clause in the query (or the first clause of the sub-queries in a top-level `UNION`)
+    - Can not be mixed with other USE clauses (if they are not **exactly** the same)
+
+    E.g. The following queries are allowed:
+
+    ```
+    // First clause in the query
+    USE graph.byElementId($elementId) MATCH (n) RETURN n
+
+    // First clause in top-level union. Note: the USE clauses are exactly the same.
+    USE graph.byElementId($elementId) MATCH (n) RETURN n  
+    UNION
+    USE graph.byElementId($elementId) MATCH (n) RETURN n
+    ```
+
+    And the following queries are not allowed:
+
+    ```
+    // First clause in top-level union. Note: the USE clauses are not the same, as the graph.byElementId() take different elementIds.
+    USE graph.byElementId($elementId1) MATCH (n) RETURN n  
+    UNION
+    USE graph.byElementId($elementId2) MATCH (n) RETURN n
+
+    // Mixing of direct graph reference and function graph reference is not allowed.
+    USE db1 MATCH (n) RETURN n  
+    UNION
+    USE graph.byElementId($elementId) MATCH (n) RETURN n
+
+    // This one will be allowed if the $elementId belongs to the session database
+    UNWIND [0] AS x CALL { USE graph.byElementId($elementId) RETURN 1 AS one } RETURN one
+    ```
+- Fixed a bug where returning a node from a query would result in `key not found: VariableSlotKey` error.
+- Fix an instance of `Type mismatch: expected a map but was null` that could happen for queries using multiple index seeks.
+- Property-based access control does now support temporal and point values.
+- Add a warning when an insecure protocol is used with LOAD CSV
+
+### Clustering
+
+- `SeedProvider` is now deprecated, future implementations should use `DatabaseSeedProvider`.
+- `S3SeedProvider` is now deprecated and `CloudSeedProvider` is added to the default values for `dbms.databases.seed_from_uri_providers`.
+
+### Security
+
+- Introduces immutable roles, which are roles which cannot be dropped, created or renamed. Immutable roles can only be made up of immutable privileges.
+
+### Browser
+
+- Add analytics events for browser preview
+- Adding advertisement tile for the new browser ui
+
+### Misc
+
+- The Notification API has been deprecated. It is replaced by the GqlStatusObject API. In conjunction with this, the method getNotifications() of the Result API and the NotificationCategory class have also been deprecated. These have been replaced by the getGqlStatusObjects() method of the Result API and the NotificationClassification class, respectively. These changes will only affect users of the Neo4j core Java API.
+- Introduce Bolt 5.7 with GQL Compliant Errors
+- [CVE-2024-47535] Bump netty from 4.1.114.Final to 4.1.115.Final
