@@ -1,4 +1,41 @@
 
+## 5.26.4
+
+
+### Kernel
+
+- Fixed a memory leak when starting and stopping databases with unified caches enabled.
+- Fixes a very rare issue with reusing an internal relationship cursor, resulting in a `NullPointerException`.
+- Fixes a problem where the experimental feature `--parallel-recovery` for backup and aggregate could fail on trying to apply schema changes out of order with index updates.
+- Add config options for custom Azure blob storage and host authority endpoints. These add support to non-public and/or private cloud Azure deployments.
+- Fix issue when index population could skip updates from concurrently transactions when multiple indexes of the different types are populated on the same schema
+- Fixes an issue where dense relationships could be indexed twice. However, this wouldn't produce any functionally error, but could be observable when running consistency check for a database having any Lucene indexes for relationships.
+- Report errors to CDC subscribers when scanners encounter unexpected IO problems
+- Fix warning message around usage of Java Compressed Ordinary Object Pointers and heaps in the range of 32-48G
+- [CVE-2024-47535] Bump netty from 4.1.114.Final to 4.1.115.Final
+
+### Cypher
+
+- Fix issue where ...DELETE n RETURN n could fail in some scenarios.
+- Fix issue where we returned `true` instead of the actual property value for some specific WHERE clauses. See [GH issue #13582](https://github.com/neo4j/neo4j/issues/13582).
+- Add an internal setting that can be enabled to alleviate problems with overestimation of heap usage in certain queries, by preventing duplicate references to large objects from being counted multiple times.
+- Fix a bug with Dynamic Relationship Types where the first type would be inadvertently cached and reused for all rows
+- Fix Cypher Shell code completion error handling
+- Fixes a bug where in certain cases where the collect function wasn't preserving the order defined in the previous query clause in the parallel runtime.
+
+### Clustering
+
+- Prevent an issue where dropped servers on an old version of 5.x would cause errors when the rest of the cluster was on a later version.
+
+### Browser
+
+- Adding support for the calendar versioning
+- Adding GQL compliant errors and notifications to Browser
+
+### Misc
+
+- Fix java.lang.NoSuchFieldError: v0_tokenManager for some queries when returning full nodes or relationships.
+
 ## 5.26.3
 
 
