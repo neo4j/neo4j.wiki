@@ -23,6 +23,10 @@
 - Adding support for the calendar versioning
 - Adding GQL compliant errors and notifications to Browser
 
+### Misc
+
+- Netty bump to 4.1.118.Final. Fixes CVE-2025-24970.
+
 ## 5.26.3
 
 
