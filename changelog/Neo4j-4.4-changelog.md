@@ -1,4 +1,15 @@
 
+## 4.4.42
+
+
+### Kernel
+
+- Fix issue when index population could skip updates from concurrently transactions when multiple indexes of the different types are populated on the same schema
+
+### Misc
+
+- Patch Netty to 4.1.118.Final
+
 ## 4.4.41
 
 
