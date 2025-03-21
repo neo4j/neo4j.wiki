@@ -1,4 +1,35 @@
 
+## 2025.03.0
+
+
+### Kernel
+
+- Fix a bug with relationship traversal cursor pooling that could cause an ExpandInto operator to generate an incorrect relationship match in certain rare queries when executing on a block format database (if the start node of the ExpandInto was created in the same transaction, and it was preceded by another expand operator fused with a limit operator in pipelined runtime).
+- Update `server.metrics.filter` default value to include the 'Database data count metrics' (`*neo4j.count*`) that have replaced the deprecated `*ids_in_use*` metrics.
+- Fixed a memory leak when starting and stopping databases with unified caches enabled.
+- Ensure global extensions start earlier to prevent incorrect CDC initialization.
+- Add database name and uuid to json log messages
+- Add config options for custom Azure blob storage and host authority endpoints. These add support to non-public and/or private cloud Azure deployments.
+- Added the config options `dbms.integrations.cloud_storage.s3.target_throughput_gbps` and `dbms.integrations.cloud_storage.gs.project_id`
+- Fixes a problem where the experimental feature `--parallel-recovery` for backup and aggregate could fail on trying to apply schema changes out of order with index updates.
+
+### Cypher
+
+- Fix `X1 page does not exist for node -1` errors appearing after node deletion.
+- Don't fail with `Neo.TransientError.Transaction.Outdated` for  MERGE clauses with `dbms.cypher.lenient_create_relationship` is set to `true`. See [GH issue #13593](https://github.com/neo4j/neo4j/issues/13593).
+- Fix issue where `...DELETE n RETURN n` could fail in some scenarios.
+- Fix issue where we returned `true` instead of the actual property value for some specific WHERE clauses. See [GH issue #13582](https://github.com/neo4j/neo4j/issues/13582).
+- Fix issue where serialization of an empty list inside another list would cause an index out of bounds exception.
+- Fix a bug with Dynamic Relationship Types where the first type would be inadvertently cached and reused for all rows
+
+### Clustering
+
+- Return non zero exit code when aggregate backup command fails.
+
+### Misc
+
+- Dynamic TLS Certificate Rotation (Squashed)
+
 ## 2025.02.0
 
 
