@@ -26,9 +26,9 @@
 
 - Return non zero exit code when aggregate backup command fails.
 
-### Misc
+### Security
 
-- Dynamic TLS Certificate Rotation (Squashed)
+- TLS / SSL configuration can now be updated at run-time.  This feature allows for TLS certificate rotation without the need for a database system restart.  A new setting, dbms.security.tls_reload_enabled, must be set to true to enable this capability.
 
 ## 2025.02.0
 
