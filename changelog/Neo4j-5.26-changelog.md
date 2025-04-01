@@ -1,4 +1,20 @@
 
+## 5.26.5
+
+
+### Kernel
+
+- Fix a bug with relationship traversal cursor pooling that could cause an ExpandInto operator to generate an incorrect relationship match in certain rare queries when executing on a block format database (if the start node of the ExpandInto was created in the same transaction, and it was preceded by another expand operator fused with a limit operator in pipelined runtime).
+- Fixed a memory leak when starting and stopping databases with unified caches enabled.
+
+### Cypher
+
+- Remove AggregationSkippedNull warning
+
+### Clustering
+
+- Fix the bug in backup chains that prevented the latest one from being picked up. This caused issues in admin tools like database check
+
 ## 5.26.4
 
 
