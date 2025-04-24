@@ -1,4 +1,50 @@
 
+## 2025.04.0
+
+
+### Kernel
+
+- Addition of `db.cdc.translateId` to allow renamed databases to migrate existing CDC change identifiers to the new database
+
+    
+    Also changes the DB validation to be based off name rather than UUID - but as this is opaque to the user (they are inside the change identifier) this isn't mentioned in the change log
+- dbms.components() procedure will now return accurate calendar version for the "Neo4j Kernel" component. 
+
+    
+    - The `internal.neo4j.custom.version` system property will still override procedure output.
+    - There is an internal configuration `internal.dbms.custom_kernel_version` which can be used to the same effect.
+    - The system property takes priority over the internal config.
+    
+    Replaces: https://github.com/neo-technology/neo4j/pull/30267
+- * Change output of `neo4j-admin server license`, when a license expired, to also inform how many days ago
+
+      the license expired.
+    * On startup, add log messages to `neo4j.log` that inform about the license status when evaluating a license.
+- Update CDC to correctly handle recreation of clustered databases
+- Make DatabaseManagementService AutoCloseable
+- Adds `--temp-path` to `neo4j-admin import` for specifying a directory in which temporary files during import will be stored.
+- Adds `--max-off-heap-memory` option to `neo4j-admin database migrate` command, so that it's consistent with other commands like `import` and `copy` and allows for better control of the amount of memory the process is allowed to allocate. The `--pagecache` option is still supoorted, but considered deprecated.
+- Adds `transaction.last_committed_tx_id` metric for tracking lowest available transaction ID present in the transaction logs.
+
+### Cypher
+
+- Fix a bug that could cause incorrect `Mixing label expression symbols ('|', '&', '!', and '%') with colon (':') between labels is not allowed...` errors.
+- Don't throw a transient when returning `startNode` and `endNode` on a deleted relationship.
+- Fixed a bug where EXPLAIN would sometimes report slightly modified return columns if these variables were reused in the query.
+- Remove AggregationSkippedNull warning
+- Database alias can now be used as default database.
+- Fix issue in Legacy runtime where relationships created in a `FOREACH` block would all be created with a rightward direction ie `FOREACH (... | CREATE (a)<-[:R]-(b))` would create `(a)-[:R]->(b)` relationship
+
+### Clustering
+
+- Added option `--prefer-diff-as-parent` to the `neo4j-admin database backup` command.
+- Fix the bug in backup chains that prevented the latest one from being picked up. This caused issues in admin tools like `database check`
+- We deprecate the `dbms.cluster.recreateDatabase()` procedure in favour of `dbms.recreateDatabase()`.
+
+### Misc
+
+- Introduce `--error-format` argument to Cypher Shell to control how errors are displayed.
+
 ## 2025.03.0
 
 
