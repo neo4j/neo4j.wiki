@@ -1,4 +1,22 @@
 
+## 5.26.6
+
+
+### Kernel
+
+- Update AWS S3 dependencies
+
+### Cypher
+
+- Fix a bug in pipelined runtime, where in certain scenarios cached properties in an OPTIONAL MATCH were not properly cleared between rows, which could lead to incorrect results.
+- Fix a bug that could cause incorrect `Mixing label expression symbols ('|', '&', '!', and '%') with colon (':') between labels is not allowed...` errors.
+- Don't throw a transient when returning `startNode` and `endNode` on a deleted relationship.
+- Fixed a bug where EXPLAIN would sometimes report slightly modified return columns if these variables were reused in the query.
+
+### Clustering
+
+- The metrics `*.database.*.cluster.raft.last_leader_message` / `*.database.*.cluster.core.last_leader_message` will report the value `-1` until the first message from a leader arrives or the member becomes leader.
+
 ## 5.26.5
 
 
