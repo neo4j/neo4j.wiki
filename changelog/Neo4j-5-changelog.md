@@ -73,6 +73,7 @@
 - OIDC HTTP discovery parsing is more tolerant of missing mandatory fields in the IdP discovery response. These missing values can still be overridden by configuration.
 - Fixes issues https://github.com/neo4j/neo4j/issues/13436, https://github.com/neo4j/neo4j/issues/13487, https://github.com/neo4j/neo4j/issues/13491, with incorrect evaluation order of UNION in some updating queries.
 - Added the ability to dynamically reference labels and properties in `SET` and `REMOVE` clauses. For example: `SET n[$prop]`, `REMOVE n[$prop]`, `SET n:$($label)` and `REMOVE n:$($label)`.
+- Added auto-completions to cypher-shell.
 
 ### Clustering
 
