@@ -1,4 +1,11 @@
 
+## 4.4.43
+
+
+### Clustering
+
+- Improve K8S type discovery address resolution
+
 ## 4.4.42
 
 
