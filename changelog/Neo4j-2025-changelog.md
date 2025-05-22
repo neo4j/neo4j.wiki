@@ -1,4 +1,22 @@
 
+## 2025.05.0
+
+
+### Kernel
+
+- Update dbms.components procedure to include also supported cypher versions
+- Move intended debug logging for block format out of the user log (neo4j.log) and into intended location (debug.log)
+- Expose metric about number of virtual threaded tasks from threaded metrics
+
+### Cypher
+
+- Fix a bug in pipelined runtime, where in certain scenarios cached properties in an OPTIONAL MATCH were not properly cleared between rows, which could lead to incorrect results.
+- Property-based access control for relationships.
+
+### Clustering
+
+- Introduce the setting `server.backup.advertised_address`.
+
 ## 2025.04.0
 
 
