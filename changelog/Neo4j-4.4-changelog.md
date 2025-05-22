@@ -1,4 +1,11 @@
 
+## 4.4.44
+
+
+### Clustering
+
+- Add configuration `causal_clustering.so_keepalive_enabled` to enable KEEP_ALIVE for Causal Clustering Sockets
+
 ## 4.4.43
 
 
