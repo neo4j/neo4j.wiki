@@ -1,4 +1,18 @@
 
+## 5.26.7
+
+
+### Kernel
+
+- Fixes a bug in the GBP-Tree that could cause a `GSPP write error` on applying an update to the index, which in turn could cause a database panic by not being able to apply a transaction that had been written to the transaction log. It was a rare case affecting only indexes with values larger than about 4000 bytes, where some values also have to have to have the first ~4000 bytes equivalent to other values. Not only that, but it also depends on the structure of the GBP-Tree at the moment of the update to the index.
+
+    Existing indexes might have values of this composition already and could possibly still run into the `GSPP write error` even on a version with the fix. It is unlikely, but if it should happen an index rebuild will solve it. Newly created indexes from this version should not have any problems.
+
+### Cypher
+
+- Fix a bug in slotted/pipelined/parallel runtimes, where OPTIONAL within a CALL subquery could sometimes erroneously overwrite variables returned from a preceding subquery with NULL, if those variables were not explicitly imported into the CALL subquery.
+- Fix a bug in pipelined runtime, where in certain scenarios cached properties in an OPTIONAL MATCH were not properly cleared between rows, which could lead to incorrect results.
+
 ## 5.26.6
 
 
