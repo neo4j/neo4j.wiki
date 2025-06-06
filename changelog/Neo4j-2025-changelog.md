@@ -109,7 +109,6 @@
 ### Cypher
 
 - Reduces the memory consumption of eagerness analysis in Cypher in the presence of unions.
-- removing the `indexProvider` option from schema creation commands
 - The status description for notifications about unrecognized labels (01N50), relationship types (01N51) and properties (01N52) now contains the name of the relevant database.
 - Fix `java.lang.NoSuchFieldError: v0_tokenManager` for some queries when returning full nodes or relationships.
 - Split NotSystemDatabaseException into NotSystemDatabaseException and DisallowedOnSystemException, where the first is thrown when system-only queries are run towards another database and the latter is thrown when non-system queries are run towards the system database.
@@ -154,7 +153,6 @@
     The undocumented setting `cypher_eager_analysis_implementation` is deleted.
     The cypher query option `CYPHER eagerAnalyzer=[ir | lp]` now raises a deprecation warning. It is a no-op. The planner will only ever use the logical plan based implementation regardless of the option provided.
 - Fixes a bug where in certain cases  where the collect function wasn't preserving the order defined in the previous query clause in the parallel runtime.
-- In Cypher 25, administration commands using `WAIT` will return the cluster state as notifications instead of as a result.
 - GQLSTATUS 42NA7 is now used as a cause of GQLSTATUS 42002, instead of being used as a top-level error.
 - Allow parameters in `SHORTEST k`, `SHORTEST k GROUPS` and `ANY k` path selectors.
 - When creating a database via seed from URI it can now be restored up to a transaction id or transaction date.
