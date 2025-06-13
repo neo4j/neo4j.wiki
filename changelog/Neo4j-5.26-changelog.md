@@ -15,6 +15,10 @@
 - This fixes an issue where a hint could not be fulfilled when it was on an OPTIONAL MATCH that was used together with a DISTINCT.
 - Fix a bug in planning, Optional operator could sometimes reference an unavailable Variable.
 
+### Drivers
+
+- Fixed an issue in which connections may get stuck when no more threads are available caused by the previous scheduler implementation not accounting for a direct inline change from SCHEDULED to CLOSED.
+
 ## 5.26.7
 
 
