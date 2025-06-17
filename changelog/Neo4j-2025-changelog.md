@@ -1,4 +1,63 @@
 
+## 2025.06.0
+
+
+### Clustering
+
+- Fixed sporadic checkpoint and backup errors introduced in 2025.05.
+- Added boolean recovered column in inspect backup command
+
+### Cypher
+
+- Allow any IntegralType for parameters when setting topology. Previously only Int was allowed.
+- Introduce query language versioning. The query language can be managed per database. You can specify a query language on database creation and when altering a database. The setting `db.query.default_language` controls the default language used for new databases that do not specify an explicit version as part of creation. Individual queries can override the default language with the `CYPHER <version>` prefix.
+
+    
+    As part of this change, version 25 of Cypher is now available including the following changes compared to Cypher 5:
+    
+    - Add support for walk semantics (relationships can be repeated) with the new `REPEATABLE ELEMENTS` match mode. Trail semantics (relationships are not repeated) is still the default match mode, and can now also be explicitly specified with `MATCH DIFFERENT RELATIONSHIPS`.
+    - Add new syntax from GQL for enclosing certain queries in curly braces (either top-level queries or argument queries to a composite query such as `UNION` or `UNION ALL`).
+    - Introduction of `WHEN`/`ELSE` branches which enable the composition of conditional queries, similar to the `IF` statement in other programming languages.
+    - Introduction of the `FILTER` clause which allows mid-query filtering with a dedicated standalone clause. This is a GQL conformant clause.
+    - Introduction of the `LET` clause which allows mid-query projection of additional variables with a dedicated standalone clause. This is a GQL conformant clause.
+    - Introduction of a new `NEXT` keyword used for the linear composition of queries. This is a GQL conformant keyword.
+    - Introduction of 4 new hyperbolic trigonometric functions: `coth()`, `cosh()`, `sinh()` and `tanh()`.
+    - The `SHOW TRANSACTION` columns `startTime` and `currentQueryStartTime` change type to `ZONED DATETIME` (from `STRING`). If not available, set the default to null for the following columns: : `clientAddress`, `outerTransactionId`, `currentQuery`, `currentQueryId`, `parameters`, `planner`, `runtime`, `indexes`, `currentQueryStartTime`, `currentQueryElapsedTime`, `currentQueryCpuTime`, `currentQueryIdleTime`, and `currentQueryStatus`.
+    - Allow optional keyword `PROPERTY` to the uniqueness constraint filtering for `SHOW CONSTRAINTS`, `SHOW [NODE|REL[ATIONSHIP]] [PROPERTY] UNIQUE[NESS] CONSTRAINTS`. This also updates the returned constraint types for the uniqueness constraints to include the property keyword, `NODE_PROPERTY_UNIQUENESS` and `RELATIONSHIP_PROPERTY_UNIQUENESS`.
+    - The `seedCredentials` option to `CREATE DATABASE` has been removed. Credentials for seeding from cloud buckets are now loaded via the cloud providers built-in mechanisms.
+    - The `existingData` option to `CREATE DATABASE` is deprecated and has been made optional.
+    - An error is now thrown when trying to revoke a privilege that does not exist.
+    - Added the option `seedSourceDatabase` to `CREATE DATABASE`, used to filter the backup artifacts that need to be restored.
+    - Administration commands using `WAIT` will return the cluster state as notifications instead of as a result.
+    - Deprecate the `CREATE DATABASE` option `existingDataSeedInstance`. It is replaced by the new option `existingDataSeedServer`.
+    - The `indexProvider` option has been removed from the create index and constraint commands.
+    - The column `propertyTypes` returned by the procedures `db.schema.nodeTypeProperties()` and `db.schema.relTypeProperties()` previously returned a list of strings representing the potential Java types for a given property. It now returns a list of strings representing the possible Cypher types the given property has.
+    - Nodes and relationship are no longer allowed on the right hand side of a `SET` clause updating properties.
+    - String graph references: graph references in graph function arguments containing additional dots apart from the dot separating the composite database and the alias making up a constituent require no quotes of the name part containing dots in Cypher 25, e.g.: `USE graph.byName("composite.with.dot.constituent")`.
+    - Ambiguous graph references: Quoting rules for graph references (database names, alias names, composite constituent names) previously allowed to distinguish ambiguous names, for example having a composite constituent `compdb`.`constituent` together with a local alias with the name `compdb.constituent`. Attempting to create these conflicting graph references now results in a 'Graph reference already exists' exception.
+    - Graph reference resolution: In Cypher 25 graph reference resolution has been unified across admin cypher literals, admin cypher parameters, procedures and functions. It is no longer allowed to specify composite and constituent as separate parts (`compdb`.`constituent`). Instead, the entire graph reference should be specified as a single symbolic name (`compdb.constituent`). Whether 'compdb' should be interpreted as a composite or as part of a local alias name is inferred by the existence of a composite with that name.
+    - `WITH` is no longer required as a separator between write and read clauses.
+    - `UNION [ALL]` with different ordering of return items is no longer deprecated.
+    - The keyword `ALL` can now be added after a `RETURN` and `WITH` as the explicit form of the clause without duplicate removal.
+    - The `replace()` function has been extended with an optional `limit` argument.
+    - Parameters can now be used in `SHORTEST` and `ANY` path patterns
+    - In accordance with GQL, parameters can now begin with extended identifier characters.
+    - Subquery expressions no longer use imported variables as grouping variables in aggregations.
+    - The character `\u0085` (next line) is considered whitespace and not allowed in identifiers.
+    - Disallow use of previously deprecated characters in identifiers, see documentation for the full list.
+- Fixed a bug when comparing a node degree expression to a property access.
+- Cypher Shell change the default value of `--error-format` to `gql`.
+- This fixes an issue where a hint could not be fulfilled when it was on an OPTIONAL MATCH that was used together with a DISTINCT.
+- fix bug supporting local constituents as a home database
+
+### Kernel
+
+- Fixes a bug in the GBP-Tree that could cause a `GSPP write error` on applying an update to the index, which in turn could cause a database panic by not being able to apply a transaction that had been written to the transaction log. It was a rare case affecting only indexes with values larger than about 4000 bytes, where some values also have to have to have the first ~4000 bytes equivalent to other values. Not only that, but it also depends on the structure of the GBP-Tree at the moment of the update to the index.
+
+    Existing indexes might have values of this composition already and could possibly still run into the `GSPP write error` even on a version with the fix. It is unlikely, but if it should happen an index rebuild will solve it. Newly created indexes from this version should not have any problems.
+- Fixes an issue dropping a constraint while another constraint or index was created. The end result would be a failure for the transaction dropping the constraint; a retry of that transaction would likely succeed.
+- Fixes an issue where parallel recovery would be less parallel than optimally possible.
+
 ## 2025.05.0
 
 
