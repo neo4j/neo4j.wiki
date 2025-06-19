@@ -65,6 +65,13 @@
 - Fixes an issue dropping a constraint while another constraint or index was created. The end result would be a failure for the transaction dropping the constraint; a retry of that transaction would likely succeed.
 - Fixes an issue where parallel recovery would be less parallel than optimally possible.
 
+## 2025.05.1
+
+
+### Misc
+
+- Improves the speed of terminating transactions.
+
 ## 2025.05.0
 
 
