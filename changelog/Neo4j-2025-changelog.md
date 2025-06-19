@@ -1,4 +1,11 @@
 
+## 2025.05.1
+
+
+### Misc
+
+- Improves the speed of terminating transactions.
+
 ## 2025.06.0
 
 
