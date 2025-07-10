@@ -1,4 +1,12 @@
 
+## 5.26.9
+
+
+### Cypher
+
+- remove invalid deprecation for graph references in USE clause
+- Fixed a bug when comparing a node degree expression to a property access.
+
 ## 5.26.8
 
 
