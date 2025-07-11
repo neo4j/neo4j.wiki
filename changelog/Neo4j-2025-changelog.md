@@ -1,3 +1,10 @@
+## 2025.06.1
+
+
+### Clustering
+
+- Fixed sporadic checkpoint mutex deadlock introduced in 2025.06.0.
+
 ## 2025.06.0
 
 
