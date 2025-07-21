@@ -1,3 +1,32 @@
+
+## 2025.07.0
+
+
+### Clustering
+
+- Add raft processing delay metric which is of type Timer
+
+### Cypher
+
+- Allow alter database privileges (including sub-privileges) to be specified per database and not just at dbms level. e.g.
+
+    
+    `GRANT ALTER DATABASE ON DATABASE foo TO role`
+    `DENY SET DATABASE DEFAULT LANGUAGE ON DATABASE foo, bar TO role`
+    `REVOKE SET DATABASE ACCESS ON DATABASE * FROM role`
+- Dynamic labels (for nodes) and dynamic types (for relationships) can now be used in label/type expressions e.g. `WHERE n:$($label)`
+- Fixes a bug that caused parallel runtime to return incorrect results for queries containing desugared map projections, e.g., 
+
+    MATCH (n) RETURN n {.*} AS map
+
+### Kernel
+
+- Removed restrictions on models in VertexAI and Bedrock with the GenAI plugin. This allows current models to be used. The default model used by the plugin for VertexAI has been retired; therefore, the user must explicitly note a model in the configuration map. Some of these models have additional optional parameters, which have been accommodated.
+- Allow multiple `:START_ID`/`:END_ID` columns in `neo4j-admin database import` with CSV.
+
+    If there are multiple `:ID` columns for a group, it is now allowed to use a matching number of `:START_ID`/`:END_ID` columns to refer to those IDs.
+    Also fixes a bug with false duplicates with multiple `:ID` columns. E.g. "AB,CD" and "A,BCD" were treated as duplicates, which has been fixed.
+- Throughput based checkpoint limiter
 ## 2025.06.1
 
 
