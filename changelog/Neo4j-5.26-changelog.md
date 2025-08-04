@@ -1,4 +1,11 @@
 
+## 5.26.10
+
+
+### Kernel
+
+- Safe conversion to nanoseconds in TransactionMonitor
+
 ## 5.26.9
 
 
