@@ -14,6 +14,10 @@
 
 - Ensure range index is consistent with no index when doing equality comparisons over points, durations and arrays variants of the two.
 
+### Misc
+
+- Update netty to 4.2.4.Final to resolve CVE‑2025‑55163
+
 ## 2025.07.0
 
 
