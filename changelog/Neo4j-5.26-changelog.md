@@ -6,6 +6,10 @@
 
 - Safe conversion to nanoseconds in TransactionMonitor
 
+### Cypher
+
+- Fix a bug where creating linked users with a parameter for username will fail to create the second and subsequent users with a constraint violation.
+
 ## 5.26.9
 
 
