@@ -9,6 +9,7 @@
 - Fixed bug of large long values overflowing.
 - Fix an issue where for point index created with a restricted region, sometimes points that fall just outside this region are not returned in distance-based queries. Note that in some scenarios you might need to rebuild the point index in order for the fix to have effect.
 - Fix a bug where creating linked users with a parameter for username will fail to create the second and subsequent users with a constraint violation.
+- Implemented correct behavior for aggregations, updating queries and `DISTINCT` in the context of `UNION`, `USE` and when wrapped in braces when preceded by `NEXT`. The previously unsupported cases no longer throws an error.
 
 ### Kernel
 
