@@ -7,9 +7,13 @@
 - Enable dynamic labels by default
 - Added `allReduce()` function. The `allReduce()` function is a boolean expression designed to optimize path expansion in graph database queries. It enables the stepwise evaluation of a value accumulated over a path, allowing for early pruning of paths that do not satisfy a given predicate. This function is equivalent to combining the functionality of `all()` and `reduce()`.
 - Fixed bug of large long values overflowing.
-- Fix an issue where for point index created with a restricted region, sometimes points that fall just outside this region are not returned in distance-based queries. Note that in some scenarios you might need to rebuild the point index in order for the fix to have effect.
-- Fix a bug where creating linked users with a parameter for username will fail to create the second and subsequent users with a constraint violation.
 - Implemented correct behavior for aggregations, updating queries and `DISTINCT` in the context of `UNION`, `USE` and when wrapped in braces when preceded by `NEXT`. The previously unsupported cases no longer throws an error.
+- Fix an issue where for point index created with a restricted region, sometimes points that fall just outside this region are not returned in distance-based queries. Note that in some scenarios you might need to rebuild the point index in order for the fix to have effect.
+- Allow the alter composite database privilege to be specified per database and not just at dbms level. e.g.
+
+    
+    `GRANT ALTER COMPOSITE DATABASE ON DATABASE foo TO role`
+- Fix a bug where creating linked users with a parameter for username will fail to create the second and subsequent users with a constraint violation.
 
 ### Kernel
 
