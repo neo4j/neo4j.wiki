@@ -1,4 +1,16 @@
 
+## 5.26.11
+
+
+### Cypher
+
+- Fixed bug of large long values overflowing.
+
+### Misc
+
+- Update netty to 4.1.124.Final to resolve CVE‑2025‑55163
+- Bump commons-lang3 from 3.17.0 to 3.18.0
+
 ## 5.26.10
 
 
