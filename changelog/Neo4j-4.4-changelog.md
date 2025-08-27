@@ -1,4 +1,11 @@
 
+## 4.4.45
+
+
+### Cypher
+
+- Fixed bug of large long values overflowing.
+
 ## 4.4.44
 
 
