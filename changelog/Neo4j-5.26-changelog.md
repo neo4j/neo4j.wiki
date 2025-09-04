@@ -1,4 +1,16 @@
 
+## 5.26.12
+
+
+### Cypher
+
+- Fix a bug in pipelined runtime dynamic scheduling that could cause certain queries with multiple SelectOrSemiApply operators in the query plan to sometimes fail with error messages like: "Cannot put key 1234 before first key 1235".
+- fix a bug where relationship indexes were not returned in the `indexes` column of `SHOW TRANSACTIONS`
+
+### Misc
+
+- Update netty to 4.1.124.Final to resolve CVE‑2025‑55163
+
 ## 5.26.11
 
 
