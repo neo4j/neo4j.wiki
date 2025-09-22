@@ -1,4 +1,37 @@
 
+## 2025.09.0
+
+
+### Clustering
+
+- Added `--remote-address-resolution` to the `neo4j-admin database backup` command. When used allows the DBMS to determine which servers are valid targets take a backup from for a given database.
+
+### Cypher
+
+- Valid Cypher 25 queries now give an informative error when run as Cypher 5
+- Fix missing null-pointer check which could lead to a NullPointerException being thrown for variable path patterns when concurrent deletions of nodes occurred.
+- Fix for a memory issue that could lead to OutOfMemoryError in physical planning.
+- Increased the cost of `SubtractionNodeByLabelsScan`. Planner should prefer `NodeIndexScan` over it more often.
+- Added `format()` function. The `format()` function returns a string representation of a temporal value according to a user-defined pattern.
+- Fix bug that sometimes lead to the wrong result for queries with `p=shortestPath()` combined with `all(n IN nodes(p) WHERE...)'
+- Fix a bug in pipelined runtime dynamic scheduling that could cause certain queries with multiple `SelectOrSemiApply` operators in the query plan to sometimes fail with error messages like: "Cannot put key 1234 before first key 1235".
+- The GQL error code on an invalid allReduce invocation is now 42I51
+- fix a bug where relationship indexes were not returned in the `indexes` column of `SHOW TRANSACTIONS`
+- Production-ready Unix Domain Socket connector
+
+### Kernel
+
+- * add the ability to run consistency check against a specific full backup when many fulls are in same path
+
+    * allow consistency checking of a dump to check a specific dump file
+- Fix a bug where, in very rare cases, a uniqueness constraint would mistakenly allow duplicate properties during population of the constraint backing index.
+- Fixes an issue with block format importer where a very long `:ID` string could fail the import due internal buffer overflow
+
+### Misc
+
+- Update netty to `4.2.5.Final` to resolve `CVE-2025-58057`
+- Update netty to 4.2.4.Final to resolve CVE‑2025‑55163
+
 ## 2025.08.0
 
 
