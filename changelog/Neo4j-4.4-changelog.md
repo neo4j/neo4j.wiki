@@ -1,4 +1,11 @@
 
+## 4.4.46
+
+
+### Misc
+
+- Update netty to `4.1.126.Final` to resolve `CVE-2025-58057`
+
 ## 4.4.45
 
 
