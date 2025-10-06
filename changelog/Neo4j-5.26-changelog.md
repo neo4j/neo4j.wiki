@@ -1,4 +1,20 @@
 
+## 5.26.13
+
+
+### Cypher
+
+- Fix missing null-pointer check which could lead to a NullPointerException being thrown for variable path patterns when concurrent deletions of nodes occurred.
+
+### Kernel
+
+- Avoid stack overflow when sorting free IDs for big value store
+- Fix a bug where, in very rare cases, a uniqueness constraint would mistakenly allow duplicate properties during population of the constraint backing index.
+
+### Misc
+
+- Update netty to `4.1.126.Final` to resolve `CVE-2025-58057`
+
 ## 5.26.12
 
 
