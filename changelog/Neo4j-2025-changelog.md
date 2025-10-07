@@ -16,6 +16,7 @@
 - The GQL error code on an invalid allReduce invocation is now 42I51
 - fix a bug where relationship indexes were not returned in the `indexes` column of `SHOW TRANSACTIONS`
 - Production-ready Unix Domain Socket connector
+- Improve cardinality estimation of queries with `:A|B` label predicates.
 
 ### Kernel
 
