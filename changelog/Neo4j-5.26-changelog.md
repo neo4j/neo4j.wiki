@@ -5,6 +5,7 @@
 ### Cypher
 
 - Fix missing null-pointer check which could lead to a NullPointerException being thrown for variable path patterns when concurrent deletions of nodes occurred.
+- Improve cardinality estimation of queries with :A|B label predicates.
 
 ### Kernel
 
