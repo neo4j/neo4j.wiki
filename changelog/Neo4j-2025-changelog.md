@@ -1,4 +1,25 @@
 
+## 2025.10.0
+
+
+### Cypher
+
+- Introduced VECTOR as a new type supported by Cypher, Block store format, and v6 drivers.
+- Allow using `null` as default procedure parameter value for all non-primitive types.
+- Append the position and relevant query line with caret to the status description of the last GqlStatusObject cause of errors in the query log and Cypher Shell. This information is part of the legacy error message and has been requested to be part of the new error system as well.
+- Fixes a bug where the values in the options maps of CREATE INDEX and CONSTRAINTS, CREATE DATABASE, ALTER DATABASE commands could become transposed
+- Extended temporal values constructors with additional pattern field. The user-defined pattern defines the structure of the incoming temporal string representation and parses accordingly.
+
+### Kernel
+
+- Fixes a rare issue where malformed tokens (empty string or containing null bytes) could bypass validation and cause database panic.
+- Avoid stack overflow when sorting free IDs for big value store
+- * Introduce a deny list setting `server.metrics.deny_filter` which overrides metrics requested in `server.metrics.filter`
+
+### Misc
+
+- Insecure CBC ciphers are removed from defaults in all TLS configurations
+
 ## 2025.09.0
 
 
