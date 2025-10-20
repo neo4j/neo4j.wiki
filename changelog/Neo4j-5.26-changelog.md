@@ -1,4 +1,16 @@
 
+## 5.26.14
+
+
+### Clustering
+
+- Progress made during catchup will now delay the scheduled timeout.
+
+### Kernel
+
+- Fix possible "Index 2 out of bounds for length 2" errors when using excessively long label, relationship type, or property names
+- CVE-2025-53864 Bump azure dependencies
+
 ## 5.26.13
 
 
