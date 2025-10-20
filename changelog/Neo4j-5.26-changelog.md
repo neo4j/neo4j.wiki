@@ -10,11 +10,11 @@
 
 - Fix possible "Index 2 out of bounds for length 2" errors when using excessively long label, relationship type, or property names
 - Updated Azure dependency libraries to resolve CVE-2025-53864
-> azure-core 1.53.0 -> 1.57.0
-> azure-core-http-netty 1.16.0 -> 1.16.2
-> azure-storage-blob 12.28.1 -> 12.31.3
-> azure-identity 1.15.2 -> 1.18.0
-> azure-core-management 1.16.0 -> 1.19.2
+    * azure-core 1.53.0 -> 1.57.0
+    * azure-core-http-netty 1.16.0 -> 1.16.2
+    * azure-storage-blob 12.28.1 -> 12.31.3
+    * azure-identity 1.15.2 -> 1.18.0
+    * azure-core-management 1.16.0 -> 1.19.2
 
 ## 5.26.13
 
