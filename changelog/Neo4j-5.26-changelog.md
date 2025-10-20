@@ -9,7 +9,7 @@
 ### Kernel
 
 - Fix possible "Index 2 out of bounds for length 2" errors when using excessively long label, relationship type, or property names
-- Updated Azure dependency libraries to resolve CVE-2025-53864
+- Updated Azure dependency libraries to resolve `CVE-2025-53864`
     * azure-core 1.53.0 -> 1.57.0
     * azure-core-http-netty 1.16.0 -> 1.16.2
     * azure-storage-blob 12.28.1 -> 12.31.3
