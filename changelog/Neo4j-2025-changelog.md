@@ -18,7 +18,6 @@
 
 ### Misc
 
-- Fix issue when querying a `fulltext-1.0` index with transaction state relevant to the index, would try and use the incorrect version of Lucene and failing the transaction.
 - Insecure CBC ciphers are removed from defaults in all TLS configurations
 
 ## 2025.09.0
