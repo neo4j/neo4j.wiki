@@ -1,4 +1,11 @@
 
+## 2025.10.1
+
+
+### Security
+
+- CVE-2025-11602 Fix init of self-allocated Bolt BitMask
+
 ## 2025.10.0
 
 
@@ -18,6 +25,7 @@
 
 ### Misc
 
+- Fix issue when querying a `fulltext-1.0` index with transaction state relevant to the index, would try and use the incorrect version of Lucene and failing the transaction.
 - Insecure CBC ciphers are removed from defaults in all TLS configurations
 
 ## 2025.09.0
