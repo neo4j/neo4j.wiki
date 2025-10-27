@@ -1,10 +1,10 @@
-
-## 2025.10.1
+<!-- ## 2025.10.1
 
 
 ### Security
 
 - CVE-2025-11602 Fix init of self-allocated Bolt BitMask
+-->
 
 ## 2025.10.0
 
