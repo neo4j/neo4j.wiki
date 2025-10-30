@@ -1,4 +1,24 @@
 
+## 5.26.15
+
+
+### Clustering
+
+- Fix but where a secondary may not fully wait for all transactions to have been applied before stopping which could put it in quarantine
+
+### Cypher
+
+- Fix a bug in privilege loading which can prevent cleanup of dropped databases references from the system graph.
+- Performance improvements for `SHOW DATABASES` with a large number of databases
+
+### Security
+
+- CVE-2025-11602 Fix init of self-allocated Bolt BitMask
+
+### Misc
+
+- Bump reactor 2023.0.19 -> 2024.0.11
+
 ## 5.26.14
 
 
