@@ -1,5 +1,7 @@
 ## 5.26.16
 
+### Packaging
+
 - Updated bundled Bloom plugin to latest available version.
 
 ## 5.26.15
