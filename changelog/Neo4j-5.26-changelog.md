@@ -1,0 +1,301 @@
+
+## 5.26.15
+
+
+### Clustering
+
+- Fix but where a secondary may not fully wait for all transactions to have been applied before stopping which could put it in quarantine
+
+### Cypher
+
+- Fix a bug in privilege loading which can prevent cleanup of dropped databases references from the system graph.
+- Performance improvements for `SHOW DATABASES` with a large number of databases
+
+### Security
+
+- CVE-2025-11602 Fix init of self-allocated Bolt BitMask
+
+### Misc
+
+- Bump reactor 2023.0.19 -> 2024.0.11
+
+## 5.26.14
+
+
+### Clustering
+
+- Progress made during catchup will now delay the scheduled timeout.
+
+### Kernel
+
+- Fix possible "Index 2 out of bounds for length 2" errors when using excessively long label, relationship type, or property names
+- Updated Azure dependency libraries to resolve `CVE-2025-53864`
+    * azure-core 1.53.0 -> 1.57.0
+    * azure-core-http-netty 1.16.0 -> 1.16.2
+    * azure-storage-blob 12.28.1 -> 12.31.3
+    * azure-identity 1.15.2 -> 1.18.0
+    * azure-core-management 1.16.0 -> 1.19.2
+
+## 5.26.13
+
+
+### Cypher
+
+- Fix missing null-pointer check which could lead to a NullPointerException being thrown for variable path patterns when concurrent deletions of nodes occurred.
+- Improve cardinality estimation of queries with :A|B label predicates.
+
+### Kernel
+
+- Avoid stack overflow when sorting free IDs for big value store
+- Fix a bug where, in very rare cases, a uniqueness constraint would mistakenly allow duplicate properties during population of the constraint backing index.
+
+### Misc
+
+- Update netty to `4.1.126.Final` to resolve `CVE-2025-58057`
+
+## 5.26.12
+
+
+### Cypher
+
+- Fix a bug in pipelined runtime dynamic scheduling that could cause certain queries with multiple SelectOrSemiApply operators in the query plan to sometimes fail with error messages like: "Cannot put key 1234 before first key 1235".
+- fix a bug where relationship indexes were not returned in the `indexes` column of `SHOW TRANSACTIONS`
+- Improve cardinality estimation of queries with `:A|B` label predicates.
+
+### Misc
+
+- Update netty to 4.1.124.Final to resolve CVE‑2025‑55163
+
+## 5.26.11
+
+
+### Cypher
+
+- Fixed bug of large long values overflowing.
+
+### Misc
+
+- Update netty to 4.1.124.Final to resolve CVE‑2025‑55163
+- Bump commons-lang3 from 3.17.0 to 3.18.0
+
+## 5.26.10
+
+
+### Kernel
+
+- Safe conversion to nanoseconds in TransactionMonitor
+
+### Cypher
+
+- Fix a bug where creating linked users with a parameter for username will fail to create the second and subsequent users with a constraint violation.
+
+## 5.26.9
+
+
+### Cypher
+
+- remove invalid deprecation for graph references in USE clause
+- Fixed a bug when comparing a node degree expression to a property access.
+
+## 5.26.8
+
+
+### Kernel
+
+- Fixes an issue where parallel recovery would be less parallel than optimally possible.
+- Although Neo4j does not include the parquet-avro module some scanners are reporting CVE-2025-30065, so upgraded the parquet dependency to 1.51
+- Fixes a bug in the GBP-Tree that could cause a GSPP write error on applying an update to the index, which in turn could cause a database panic by not being able to apply a transaction that had been written to the transaction log. It was a rare case affecting only indexes with values larger than about 4000 bytes, where some values also have to have to have the first ~4000 bytes equivalent to other values. Not only that, but it also depends on the structure of the GBP-Tree at the moment of the update to the index.
+
+    Existing indexes might have values of this composition already and could possibly still run into the GSPP write error even on a version with the fix. It is unlikely, but if it should happen an index rebuild will solve it. Newly created indexes from this version should not have any problems.
+
+### Cypher
+
+- This fixes an issue where a hint could not be fulfilled when it was on an OPTIONAL MATCH that was used together with a DISTINCT.
+- Fix a bug in planning, Optional operator could sometimes reference an unavailable Variable.
+
+### Drivers
+
+- Fixed an issue in which connections may get stuck when no more threads are available caused by the previous scheduler implementation not accounting for a direct inline change from SCHEDULED to CLOSED.
+
+## 5.26.7
+
+
+### Kernel
+
+- Fixes a bug in the GBP-Tree that could cause a `GSPP write error` on applying an update to the index, which in turn could cause a database panic by not being able to apply a transaction that had been written to the transaction log. It was a rare case affecting only indexes with values larger than about 4000 bytes, where some values also have to have to have the first ~4000 bytes equivalent to other values. Not only that, but it also depends on the structure of the GBP-Tree at the moment of the update to the index.
+
+    Existing indexes might have values of this composition already and could possibly still run into the `GSPP write error` even on a version with the fix. It is unlikely, but if it should happen an index rebuild will solve it. Newly created indexes from this version should not have any problems.
+
+### Cypher
+
+- Fix a bug in slotted/pipelined/parallel runtimes, where OPTIONAL within a CALL subquery could sometimes erroneously overwrite variables returned from a preceding subquery with NULL, if those variables were not explicitly imported into the CALL subquery.
+- Fix a bug in pipelined runtime, where in certain scenarios cached properties in an OPTIONAL MATCH were not properly cleared between rows, which could lead to incorrect results.
+
+## 5.26.6
+
+
+### Kernel
+
+- Update AWS S3 dependencies
+
+### Cypher
+
+- Fix a bug in pipelined runtime, where in certain scenarios cached properties in an OPTIONAL MATCH were not properly cleared between rows, which could lead to incorrect results.
+- Fix a bug that could cause incorrect `Mixing label expression symbols ('|', '&', '!', and '%') with colon (':') between labels is not allowed...` errors.
+- Don't throw a transient when returning `startNode` and `endNode` on a deleted relationship.
+- Fixed a bug where EXPLAIN would sometimes report slightly modified return columns if these variables were reused in the query.
+
+### Clustering
+
+- The metrics `*.database.*.cluster.raft.last_leader_message` / `*.database.*.cluster.core.last_leader_message` will report the value `-1` until the first message from a leader arrives or the member becomes leader.
+
+## 5.26.5
+
+
+### Kernel
+
+- Fix a bug with relationship traversal cursor pooling that could cause an ExpandInto operator to generate an incorrect relationship match in certain rare queries when executing on a block format database (if the start node of the ExpandInto was created in the same transaction, and it was preceded by another expand operator fused with a limit operator in pipelined runtime).
+- Fixed a memory leak when starting and stopping databases with unified caches enabled.
+
+### Cypher
+
+- Remove AggregationSkippedNull warning
+
+### Clustering
+
+- Fix the bug in backup chains that prevented the latest one from being picked up. This caused issues in admin tools like database check
+
+## 5.26.4
+
+
+### Kernel
+
+- Fixed a memory leak when starting and stopping databases with unified caches enabled.
+- Fixes a very rare issue with reusing an internal relationship cursor, resulting in a `NullPointerException`.
+- Fixes a problem where the experimental feature `--parallel-recovery` for backup and aggregate could fail on trying to apply schema changes out of order with index updates.
+- Add config options for custom Azure blob storage and host authority endpoints. These add support to non-public and/or private cloud Azure deployments.
+- Fix issue when index population could skip updates from concurrently transactions when multiple indexes of the different types are populated on the same schema
+
+### Cypher
+
+- Fix issue where ...DELETE n RETURN n could fail in some scenarios.
+- Fix issue where we returned `true` instead of the actual property value for some specific WHERE clauses. See [GH issue #13582](https://github.com/neo4j/neo4j/issues/13582).
+- Add an internal setting that can be enabled to alleviate problems with overestimation of heap usage in certain queries, by preventing duplicate references to large objects from being counted multiple times.
+- Fix a bug with Dynamic Relationship Types where the first type would be inadvertently cached and reused for all rows
+- Fix Cypher Shell code completion error handling
+
+### Browser
+
+- Adding support for the calendar versioning
+- Adding GQL compliant errors and notifications to Browser
+
+### Misc
+
+- Netty bump to 4.1.118.Final. Fixes CVE-2025-24970.
+
+## 5.26.3
+
+
+### Cypher
+
+- Fix Cypher Shell code completion error handling
+
+## 5.26.2
+
+
+### Kernel
+
+- Fixes an issue where dense relationships could be indexed twice. However, this wouldn't produce any functionally error, but could be observable when running consistency check for a database having any Lucene indexes for relationships.
+- Report errors to CDC subscribers when scanners encounter unexpected IO problems
+- Fix warning message around usage of Java Compressed Ordinary Object Pointers and heaps in the range of 32-48G
+- [CVE-2024-47535] Bump netty from 4.1.114.Final to 4.1.115.Final
+
+### Cypher
+
+- Fixes a bug where in certain cases where the collect function wasn't preserving the order defined in the previous query clause in the parallel runtime.
+
+### Clustering
+
+- Prevent an issue where dropped servers on an old version of 5.x would cause errors when the rest of the cluster was on a later version.
+
+### Misc
+
+- Fix java.lang.NoSuchFieldError: v0_tokenManager for some queries when returning full nodes or relationships.
+
+## 5.26.0
+
+
+### Kernel
+
+- Fixes an issue removing the last property from a dense relationship, if that property was indexed. Recovery, or clustered apply of that operation would fail.
+- Fix an issue in metrics rotation when compressed versions of the metrics exist from a previous version
+- Fix an issue where CSV metrics could include a trailing comma indicating an extra empty-cell
+- Always create index with default index provider. Index providers don't control the behaviour of an index anymore (since 5.0), and the latest one is always the correct one to use.
+- Deprecate leftover settings for off heap transaction state allocator
+- Added the option `--multiline-fields-format` to neo4j-admin import command. The (default) value for this option is `v1` and uses the existing multiline fields processing. The new `v2` option allows individual files to be selected for multiline processing (wildcards are allowed) and processed in a much more performant manner, with the restriction that text fields must now be quoted.
+- Adds additional types to org.neo4j.graphdb.schema.ConstraintType in the Core API
+- `neo4j-admin server report` will put database specific information inside a `database` directory. This was done to avoid mixing database specific information with DBMS level information if there is a database name conflicting with a category name used by the report command.
+- `neo4j-admin import` added support for [Parquet for files residing locally or in cloud buckets](https://neo4j.com/docs/operations-manual/current/tools/neo4j-admin/neo4j-admin-import/#_options)
+
+### Cypher
+
+- Adds support for creating, updating, and matching on dynamic labels in Cypher.
+- Bug fix for https://github.com/neo4j/neo4j/issues/13550
+- Include GQLSTATUS when showing notifications in Cypher Shell. If the Bolt version is older than 5.6, GQLSTATUS will be omitted.
+- Add support for `USE graph.byElementId(<elementId>)` on a standard database. It must be:
+
+    - The first clause in the query (or the first clause of the sub-queries in a top-level `UNION`)
+    - Can not be mixed with other USE clauses (if they are not **exactly** the same)
+
+    E.g. The following queries are allowed:
+
+    ```
+    // First clause in the query
+    USE graph.byElementId($elementId) MATCH (n) RETURN n
+
+    // First clause in top-level union. Note: the USE clauses are exactly the same.
+    USE graph.byElementId($elementId) MATCH (n) RETURN n  
+    UNION
+    USE graph.byElementId($elementId) MATCH (n) RETURN n
+    ```
+
+    And the following queries are not allowed:
+
+    ```
+    // First clause in top-level union. Note: the USE clauses are not the same, as the graph.byElementId() take different elementIds.
+    USE graph.byElementId($elementId1) MATCH (n) RETURN n  
+    UNION
+    USE graph.byElementId($elementId2) MATCH (n) RETURN n
+
+    // Mixing of direct graph reference and function graph reference is not allowed.
+    USE db1 MATCH (n) RETURN n  
+    UNION
+    USE graph.byElementId($elementId) MATCH (n) RETURN n
+
+    // This one will be allowed if the $elementId belongs to the session database
+    UNWIND [0] AS x CALL { USE graph.byElementId($elementId) RETURN 1 AS one } RETURN one
+    ```
+- Fixed a bug where returning a node from a query would result in `key not found: VariableSlotKey` error.
+- Fix an instance of `Type mismatch: expected a map but was null` that could happen for queries using multiple index seeks.
+- Property-based access control does now support temporal and point values.
+- Add a warning when an insecure protocol is used with LOAD CSV
+
+### Clustering
+
+- `SeedProvider` is now deprecated, future implementations should use `DatabaseSeedProvider`.
+- `S3SeedProvider` is now deprecated and `CloudSeedProvider` is added to the default values for `dbms.databases.seed_from_uri_providers`.
+
+### Security
+
+- Introduces immutable roles, which are roles which cannot be dropped, created or renamed. Immutable roles can only be made up of immutable privileges.
+
+### Browser
+
+- Add analytics events for browser preview
+- Adding advertisement tile for the new browser ui
+
+### Misc
+
+- The Notification API has been deprecated. It is replaced by the GqlStatusObject API. In conjunction with this, the method getNotifications() of the Result API and the NotificationCategory class have also been deprecated. These have been replaced by the getGqlStatusObjects() method of the Result API and the NotificationClassification class, respectively. These changes will only affect users of the Neo4j core Java API.
+- Introduce Bolt 5.7 with GQL Compliant Errors
+- [CVE-2024-47535] Bump netty from 4.1.114.Final to 4.1.115.Final
