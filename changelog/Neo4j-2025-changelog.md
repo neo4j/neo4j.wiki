@@ -1,3 +1,25 @@
+
+## Unreleased
+
+
+### Clustering
+
+- allow filtering of users along with the `--include-metadata` option of the backup command
+
+### Cypher
+
+- Add new operator MergeInto speeding up queries like `MATCH (a), (b) MERGE (a)-[r:R]->(b)`
+- Performance improvements for `SHOW DATABASES` with a large number of databases
+
+### Kernel
+
+- Fixes bug in `neo4j-admin database dump`, where if the flag `--overwrite-destination` was used, the command could under some circumstances produce a corrupt dump file. This dump file would fail to be loaded by the `neo4j-admin database load` command with a Zstd error "Unknown frame descriptor".
+- Fix possible "Index 2 out of bounds for length 2" errors when using excessively long label, relationship type, or property names
+- Fix to not allow migration of a database from block-format to record-standard-format
+
+### Security
+
+- CVE-2025-11602 Fix init of self-allocated Bolt BitMask
 ## 2025.10.1
 
 
