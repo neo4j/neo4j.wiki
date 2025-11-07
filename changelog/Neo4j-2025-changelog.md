@@ -16,6 +16,7 @@
 - Append the position and relevant query line with caret to the status description of the last GqlStatusObject cause of errors in the query log and Cypher Shell. This information is part of the legacy error message and has been requested to be part of the new error system as well.
 - Fixes a bug where the values in the options maps of CREATE INDEX and CONSTRAINTS, CREATE DATABASE, ALTER DATABASE commands could become transposed
 - Extended temporal values constructors with additional pattern field. The user-defined pattern defines the structure of the incoming temporal string representation and parses accordingly.
+- Allow using the `allReduce` step variable in predicate expression.
 
 ### Kernel
 
