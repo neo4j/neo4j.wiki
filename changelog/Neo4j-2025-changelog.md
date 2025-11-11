@@ -9,6 +9,9 @@
 
 ### Cypher
 
+- Adds new collection based functions: coll.distinct, coll.flatten, coll.indexOf, coll.insert, coll.max, coll.min, coll.remove, coll.sort.
+- Add new operator MergeUniqueNode speeding up some merge queries when there are uniqueness constraints.
+- Every property change will now result in a change for the database and in the transaction log, even setting the value to the existing one, resolves CVE-2025-12738
 - Replaces error 42N68 with correct 42I58 error code.
 - Fixes bug where `IF NOT EXISTS` for fulltext indexes would mistakenly also match on other indexes on the same schema and not just fulltext indexes:
 
@@ -22,6 +25,7 @@
 
 ### Kernel
 
+- Fix backup/dump commands when the target location is a cloud object store and the artefact to store is greater than 8g
 - Fixes bug in `neo4j-admin database dump`, where if the flag `--overwrite-destination` was used, the command could under some circumstances produce a corrupt dump file. This dump file would fail to be loaded by the `neo4j-admin database load` command with a Zstd error "Unknown frame descriptor".
 - Fix possible "Index 2 out of bounds for length 2" errors when using excessively long label, relationship type, or property names
 - Fix to not allow migration of a database from block-format to record-standard-format
