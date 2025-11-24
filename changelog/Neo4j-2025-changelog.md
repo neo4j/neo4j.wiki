@@ -1,34 +1,4 @@
 
-## Unreleased
-
-
-### Clustering
-
-- Releasing `--skip-recovery` and `--parallel-download` as additional options in backup.
-- allow filtering of users along with the `--include-metadata` option of the backup command
-
-### Cypher
-
-- Replaces error 42N68 with correct 42I58 error code.
-- Fixes bug where `IF NOT EXISTS` for fulltext indexes would mistakenly also match on other indexes on the same schema and not just fulltext indexes:
-
-    ```
-    CREATE TEXT INDEX foo FOR (n:Label) ON (n.prop);
-    CREATE FULLTEXT INDEX bar IF NOT EXISTS FOR (n:Label) ON EACH [n.prop]; <- No index got created :(
-    ```
-    Fixes github issue: https://github.com/neo4j/neo4j/issues/13712
-- Add new operator MergeInto speeding up queries like `MATCH (a), (b) MERGE (a)-[r:R]->(b)`
-- Performance improvements for `SHOW DATABASES` with a large number of databases
-
-### Kernel
-
-- Fixes bug in `neo4j-admin database dump`, where if the flag `--overwrite-destination` was used, the command could under some circumstances produce a corrupt dump file. This dump file would fail to be loaded by the `neo4j-admin database load` command with a Zstd error "Unknown frame descriptor".
-- Fix possible "Index 2 out of bounds for length 2" errors when using excessively long label, relationship type, or property names
-- Fix to not allow migration of a database from block-format to record-standard-format
-
-### Security
-
-- CVE-2025-11602 Fix init of self-allocated Bolt BitMask
 
 ## 2025.10.1
 
