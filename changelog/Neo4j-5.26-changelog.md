@@ -15,6 +15,7 @@
 - Bump google-cloud-storage 2.43.2 -> 2.60.0  to mitigate CVE-2025-55163
 - Avoid potential issues in backup/dump commands when the target location is a cloud object store and the artefact to store is greater than 8g
 - Fixes bug in neo4j-admin database dump, where if the flag --overwrite-destination was used, the command could under some circumstances produce a corrupt dump file. This dump file would fail to be loaded by the neo4j-admin database load command with a Zstd error "Unknown frame descriptor".
+- Fixes an issue when selecting relationship degrees where the type ID's are not in the correct order.
 
 ### Misc
 
