@@ -9,6 +9,7 @@
 ### Cypher
 
 - CVE-2025-12738 Fix to block users from setting a property to the existing value if they don't have permission
+- Enable the use of property index-backed dynamic labels and types when exact-seeking with the `$` (all) operator
 
 ### Kernel
 
