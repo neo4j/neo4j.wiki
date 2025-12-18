@@ -40,7 +40,6 @@
 
 - Patch jersey to 2.46 to resolve CVE-2025-12383
 
-
 ## 2025.10.1
 
 
