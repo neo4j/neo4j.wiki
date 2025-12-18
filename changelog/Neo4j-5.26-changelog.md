@@ -1,4 +1,27 @@
 
+## 5.26.19
+
+
+### Clustering
+
+- Migrate lz4 to forked at.yawk.lz4
+- Fixes a problem where the same transactions might have been pulled multiple times during a store copy. 
+
+    
+    Part of DATA-224
+
+### Cypher
+
+- Add eager operator before returning full entities located in a Map, List
+
+    or other type.
+- More timely query queue maintenance in parallel runtime, to prevent failed queries from holding on to heap memory for longer than necessary.
+
+### Kernel
+
+- Fixes an issue where any single relationship having more than ~10MiB worth of property data may fail the import. Now that limit is ~2GiB.
+- Fixes an issue when running e.g. copy or migrate where the source and target database is block format, where relationships with a large amount of properties might lose their properties.
+
 ## 5.26.18
 
 
