@@ -16,6 +16,7 @@
 
     or other type.
 - More timely query queue maintenance in parallel runtime, to prevent failed queries from holding on to heap memory for longer than necessary.
+- Fix termination of remote transactions as an asynchronous operation so that it does not block external connections.
 
 ### Kernel
 
