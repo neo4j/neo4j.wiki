@@ -34,9 +34,6 @@
 
 - Less agressive pruning of CDC cache
 
-### Misc
-
-- Patch jersey to 2.46 to resolve CVE-2025-12383
 
 ## 5.26.17
 
