@@ -1,4 +1,35 @@
 
+## 2025.12.0
+
+
+### Clustering
+
+- Fixes a problem where the same transactions might have been pulled multiple times during a store copy. 
+
+    
+    
+    Part of DATA-224
+
+### Cypher
+
+- Fix an issue where we could underestimate the heap usage of DISTINCT in Cypher queries. For queries with very large DISTINCT sets this could lead to a JVM OutOfMemoryError instead of the normal recoverable "The memory pool limit was exceeded" error.
+- Add `--transaction-timeout <duration>` argument to Cypher Shell.
+- Optimize path value comparisons
+- Add eager operator before returning full entities located in a Map, List or other type.
+- More timely query queue maintenance in parallel runtime, to prevent failed queries from holding on to heap memory for longer than necessary.
+- Fixed a bug where using a subquery expression in `allReduce()` initializer would fail with error like `Did not find  UNNAMED9 in the slot configuration`.
+
+### Kernel
+
+- Changes default value of `--bad-tolerance` for neo4j-admin import command to `-1`, i.e. meaning unlimited.
+- Fixes an issue where any single relationship having more than ~10MiB worth of property data may fail the import. Now that limit is ~2GiB.
+- Fixes an issue when running e.g. copy or migrate where the source and target database is block format, where relationships with a large amount of properties might lose their properties.
+
+### Misc
+
+- Bump lz4 to 1.10.1 mitigate CVE-2025-66566
+- Patch jersey to 2.46 to resolve CVE-2025-12383
+
 ## 2025.11.0
 
 
