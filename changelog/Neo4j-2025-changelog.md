@@ -120,6 +120,7 @@
 - fix a bug where relationship indexes were not returned in the `indexes` column of `SHOW TRANSACTIONS`
 - Production-ready Unix Domain Socket connector
 - Improve cardinality estimation of queries with `:A|B` label predicates.
+- Fixed issue with path variables being unexpectedly referenced in QPPs.
 
 ### Kernel
 
