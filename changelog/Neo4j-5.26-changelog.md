@@ -1,4 +1,19 @@
 
+## 5.26.20
+
+
+### Kernel
+
+- Improves reuse of deleted space for big property values in block format, i.e. some large value records have the potential to be split into multiple smaller if there are lots of unused records in that store.
+
+    
+    cherry-picks: #34739
+
+### Misc
+
+- Allow transaction termination to happen Async so that it does not block external connections
+- Bump lz4 to 1.10.1 mitigate CVE-2025-66566
+
 ## 5.26.19
 
 
