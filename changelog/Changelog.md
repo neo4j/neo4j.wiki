@@ -8,7 +8,7 @@ You'll find relevant links to all of these resources on this index page.
 
 ### Latest Release
 
-* [[Neo4j 2025|Neo4j-2025-changelog]]
+* [[Neo4j 2026|Neo4j-2026-changelog]]
 
 ### Long Term Support
 
@@ -16,6 +16,7 @@ You'll find relevant links to all of these resources on this index page.
 
 ### Older Releases
 
+* [[Neo4j 2025|Neo4j-2025-changelog]]
 * [[Neo4j 5|Neo4j-5-changelog]]
 * [[Neo4j 4.4|Neo4j-4.4-changelog]]
 * [[Neo4j 4.3|Neo4j-4.3-changelog]]
