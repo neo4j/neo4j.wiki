@@ -1,4 +1,15 @@
 
+## 4.4.47
+
+
+### Cypher
+
+- Upgraded jose4j to 0.9.6 to mitigate CVE-2024-29371
+
+### Misc
+
+- Patch jersey to 2.46 to resolve CVE-2025-12383
+
 ## 4.4.46
 
 
