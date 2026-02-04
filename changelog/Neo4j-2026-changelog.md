@@ -1,4 +1,20 @@
 
+## 2026.01.4
+
+
+### Clustering
+
+- in the event the `neo4j-admin backup aggregate` command is ran on a backup chain stored in cloud storage that requires no aggregation correctly resolve the backup artifact path which is included in the command result output
+
+### Cypher
+
+- Bug fix for privileges targeting remote alias constituents.
+- Bug fixes and security updates on components of Neo4j
+
+### Misc
+
+- Fix a bug where use of a composite property index in combination with a dynamic node label or dynamic relationship type could result in an incorrect MATCH result being returned. Note: this could also affect the MATCHing portion of a MERGE statement, potentially resulting in the runtime issuing a CREATE that cannot succeed, or an update to the incorrect node.
+
 ## 2026.01.3
 
 
