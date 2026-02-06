@@ -1,4 +1,11 @@
 
+## 4.4.48
+
+
+### Misc
+
+- adds new configuration flag "db.logs.query.obfuscate_errors" which obfuscates errors from the query log
+
 ## 4.4.47
 
 
