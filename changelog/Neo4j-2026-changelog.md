@@ -1,4 +1,68 @@
 
+## 2026.02.0
+
+
+### Clustering
+
+- Resolved a rare concurrency issue that could cause a database to get stuck during a recreate operation when multiple databases were recreated simultaneously.
+
+    
+    
+    Part of CLUSTER-914
+
+### Cypher
+
+- Fix a bug in pipelined runtime where sometimes queries with multiple SelectOrSemiApply operators in the query plan could fail with error messages like: "Cannot invoke "org.neo4j.cypher.internal.runtime.pipelined.state.AbstractArgumentStateMap$StateController.peek()" because "controller" is null".
+- Security hardening of auth controls
+- Added GQL-compliant aliases for existing Cypher functions (e.g., `ceiling`, `local_time`, `local_datetime`, `zoned_time`, `zoned_datetime`, `duration_between`, `path_length`, `ln`, `collect_list`, `percentile_disc`, `percentile_cont`, `stdev_pop`, `stdev_samp`). These aliases redirect to the existing implementations, improving GQL compliance without changing behaviour.
+- Change the type of exception thrown for a NodeByIdSeek when ids argument is not a valid list. Exception is now CypherTypeException, rather than ClassCastException or InternalException
+- Set db.query.default_language=CYPHER_25 in the default neo4j.conf, meaning that new self-managed installations will have Cypher 25 as default language.
+- add support db.index.fulltext.awaitEventuallyConsistentIndexRefresh for property sharded databases
+- support properties function in composite database context when possible
+- Fix a bug where use of a composite property index in combination with a dynamic node label or dynamic relationship type could result in an incorrect MATCH result being returned. Note: this could also affect the MATCHing portion of a MERGE statement, potentially resulting in the runtime issuing a CREATE that cannot succeed, or an update to the incorrect node.
+- Add ai.text.structuredOutput() function to the GenAI Plugin, taking a textual prompt and map schema and outputting the result as a map adhering to the given schema.
+- Restored behavior allowing simple node patterns in `FOREACH` to shadow incoming variables.
+- Bug fixes and security updates on components of Neo4j
+- Security hardening of auth controls
+- Including composite namespace in privileges targeting remote alias constituents.
+- Fixed issue with conditional query WHEN not aggregating null values correctly without a grouping key
+
+### Kernel
+
+- Introduced a new option to offline import that will profile the import run with java flight recorder (--profile)
+- Added a `--dry-run` option to admin import to sanity check your parameters without running an actual import
+
+    
+    Dry run performs the validate/estimate phase of the import and outputs these to the log, i.e.
+    
+    ```
+    ...
+    
+    Available resources:
+      Total machine memory: 64.00GiB
+      Free machine memory: 9.997GiB
+      Max heap memory : 14.22GiB
+      Max worker threads: 10
+      Configured max memory: 40.00GiB
+      High parallel IO: true
+    
+    Estimated entity counts / sizes:
+      Nodes: 2702496410
+        Labels: 2702496410
+        Property count: 16348903762
+        Property size: 253.6GiB
+      Relationships: 18094004256
+        Property count: 6076138797
+        Property size: 96.14GiB
+    ```
+    
+    Schema information highlights are outputted if any commands are provided.
+    
+    With this in place, more interesting things can now be added like memory suggestions, disk warnings, better error feedback, etc.
+    
+    NOTE dry run does work for RECORD format but the property size information isn't included (but is in block/SPD) as agreed with PMs
+- KRNL-88 - User-friendly collector errors
+
 ## 2026.01.4
 
 
