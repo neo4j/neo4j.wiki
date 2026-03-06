@@ -1,3 +1,9 @@
+## 2026.02.2
+
+
+### Cypher
+
+- Fix type error with MERGE when using ON MATCH/CREATE to update relationship property.
 
 ## 2026.02.1
 
