@@ -1,4 +1,11 @@
 
+## 2026.02.1
+
+
+### Cypher
+
+- Fix potential data loss with MERGE when ON MATCH expression depends on the variable being merged.
+
 ## 2026.02.0
 
 
