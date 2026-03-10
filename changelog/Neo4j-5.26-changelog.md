@@ -1,4 +1,30 @@
 
+## 5.26.22
+
+
+### Clustering
+
+- Resolved a rare concurrency issue that could cause a database to get stuck during a recreate operation when multiple databases were recreated simultaneously.
+
+    
+    Cherry-picks: #35043
+    
+    Part of CLUSTER-914
+
+### Cypher
+
+- Security hardening of auth controls
+
+    
+    cherry-picks: https://github.com/neo-technology/neo4j/pull/35360
+- Fix a bug in pipelined runtime where sometimes queries with multiple SelectOrSemiApply operators in the query plan could fail with error messages like: "Cannot invoke "org.neo4j.cypher.internal.runtime.pipelined.state.AbstractArgumentStateMap$StateController.peek()" because "controller" is null".
+- Bug fixes and security updates on components of Neo4j
+- Including composite namespace in privileges targeting remote alias constituents.
+
+### Security
+
+- Bump jackson 2.18.0 -> 2.21.1 to resolve GHSA-72hv-8253-57qq
+
 ## 5.26.21
 
 
