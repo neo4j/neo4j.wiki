@@ -5,6 +5,12 @@
 ### Cypher
 
 - Fix a bug in pipelined runtime where some queries with `EXISTS`-subqueries planned with `SelectOrSemiApply` could in special circumstances cause incorrect intermediate result rows to be produced. The circumstances depends on a combination of the structure of the query, the input parameters and the queried data set. The bug did not affect parallel runtime. It could occur in cases where the order of intermediate rows needs to be preserved by `SelectOrSemiApply`, i.e. when it is planned on the right-hand side of an `Apply` or the plan relies on indexed-backed order. The symptoms and error messages triggered by the bug could vary. There is a theoretical risk that In the worst case it could potentially have resulted in incorrect data being written to the graph or an incorrect result returned to the client, even though we have seen no such example.
+
+### Misc
+
+- Bump jackson 2.20.1 -> 2.21.1 to resolve GHSA-72hv-8253-57qq
+- Bump jetty 12.0.25 -> 12.0.33 to resolve CVE-2026-1605 (#36101)
+
 ## 2026.02.2
 
 
