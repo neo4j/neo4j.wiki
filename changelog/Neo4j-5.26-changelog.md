@@ -1,4 +1,12 @@
 
+## 5.26.23
+
+### Security
+
+- Bump parquet-floor 1.51 -> 1.62 to resolve GHSA-72hv-8253-57qq
+
+- Bump jetty 12.0.25 -> 12.0.33 to resolve CVE-2026-1605
+
 ## 5.26.22
 
 
