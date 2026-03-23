@@ -1,4 +1,30 @@
 
+## 2026.03.0
+
+
+### Cypher
+
+- feat(ACYCLIC): Remove PathModes feature flag
+- Adds query progress to SHOW TRANSACTIONS.
+- General availability release of attribute based access control
+- Fix a bug in pipelined runtime where some queries with `EXISTS`-subqueries planned with `SelectOrSemiApply` could in special circumstances cause incorrect intermediate result rows to be produced. The circumstances depends on a combination of the structure of the query, the input parameters and the queried data set. The bug did not affect parallel runtime. It could occur in cases where the order of intermediate rows needs to be preserved by `SelectOrSemiApply`, i.e. when it is planned on the right-hand side of an `Apply` or the plan relies on indexed-backed order. The symptoms and error messages triggered by the bug could vary. There is a theoretical risk that In the worst case it could potentially have resulted in incorrect data being written to the graph or an incorrect result returned to the client, even though we have seen no such example.
+- Add new aggregating text completion functions to the GenAI Plugin, `ai.text.aggregateCompletion` and `ai.text.aggregateStructuredCompletion`.
+- Dynamic lookups now use locking index seeks when required, whereas previously they were vulnerable to constraint violations if used concurrently in a merge context.
+- Fleet Manager is now built-in and ready by default. Go to https://console.neo4j.io/ to set it up.
+
+### Kernel
+
+- Fixes an issue where large CSV from cloud storage stores could close the underlying SDK client prematurely
+- neo4j-admin import tool now requires the --delimiter option to be a single-byte UTF-8 character.
+
+### Security
+
+- Bump jetty 12.0.25 -> 12.0.33 to resolve CVE-2026-1605
+
+### Misc
+
+- bug fix for sharded databases: db.prepareForReplanning respects custom timeout
+
 ## 2026.02.3
 
 
