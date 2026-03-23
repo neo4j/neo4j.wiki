@@ -4,6 +4,9 @@
 
 ### Cypher
 
+- Fixes bug where SHORTEST would sometimes omit a valid path when multiple targets are found
+- Introduces a new `ai.text.countToken` function, for estimating token counts of the given input string.
+- Fixes a bug in record format where iterating the relationships of a node that concurrently turns dense could return wrong query results.
 - feat(ACYCLIC): Remove PathModes feature flag
 - Adds query progress to SHOW TRANSACTIONS.
 - General availability release of attribute based access control
@@ -14,6 +17,7 @@
 
 ### Kernel
 
+- Fixes a bug where the last group in an IPv6 address was misinterpreted as a port in the `server.default_advertised_address` setting.
 - Fixes an issue where large CSV from cloud storage stores could close the underlying SDK client prematurely
 - neo4j-admin import tool now requires the --delimiter option to be a single-byte UTF-8 character.
 
@@ -23,6 +27,7 @@
 
 ### Misc
 
+- Increase the QueryAPI transaction ID length from 4 to 6 char
 - bug fix for sharded databases: db.prepareForReplanning respects custom timeout
 
 ## 2026.02.3
