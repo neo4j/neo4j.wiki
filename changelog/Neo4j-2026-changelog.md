@@ -2,6 +2,10 @@
 ## 2026.03.0
 
 
+### Clustering
+
+- Improved replication of transactions in a cluster to ensure a transaction is only written once to the replication log even when multiple replication attempts are made.
+
 ### Cypher
 
 - feat(ACYCLIC): Remove PathModes feature flag
