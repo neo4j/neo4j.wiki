@@ -1,4 +1,21 @@
 
+## 5.26.24
+
+
+### Cypher
+
+- Upgrade Apache Shiro to 2.1.0 to mitigate CVE-2026-23901 and CVE-2026-23903
+
+### Kernel
+
+- Fixes a bug where the last group in an IPv6 address was misinterpreted as a port in the `server.default_advertised_address` setting.
+- Fixes an issue where large CSV from cloud storage stores could close the underlying SDK client prematurely
+
+### Security
+
+- Bump jetty 12.0.25 -> 12.0.33 to resolve CVE-2026-1605
+- Bump jackson 2.18.0 -> 2.21.1 to resolve GHSA-72hv-8253-57qq
+
 ## 5.26.23
 
 ### Security
