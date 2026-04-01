@@ -18,6 +18,9 @@
 
 ### Kernel
 
+- There is now data collector issue reporting of the admin import process (in JSON format) in the import context directory. Use of the `--report-file` option overrides the location of the information collected
+- There is now detailed progress reporting of the admin import process (in JSON format) in the import context directory
+- There is now an import context directory created for each admin import process with the `server/data/imports` folder. Any logging from the import will be within this directory
 - Fixes an issue where large CSV from cloud storage stores could close the underlying SDK client prematurely
 - neo4j-admin import tool now requires the --delimiter option to be a single-byte UTF-8 character.
 
