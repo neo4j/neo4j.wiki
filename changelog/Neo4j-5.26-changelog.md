@@ -13,6 +13,7 @@
 
 ### Security
 
+- In order to block unauthenticated bind behaviour, LDAP authentication will never accept a 0-length password.
 - Bump jetty 12.0.25 -> 12.0.33 to resolve CVE-2026-1605
 - Bump jackson 2.18.0 -> 2.21.1 to resolve GHSA-72hv-8253-57qq
 
