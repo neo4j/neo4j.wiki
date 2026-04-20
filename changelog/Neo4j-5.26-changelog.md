@@ -1,4 +1,26 @@
 
+## 5.26.25
+
+
+### Clustering
+
+- Fix bug in seed syncing where a server may fail even if the seeding servers can eventually find a quorum.
+
+### Cypher
+
+- Always report underlying Neo4j version in EXPLAIN and PROFILE output, up to and including the point release.
+- Fix bug where running the same GRANT/REVOKE PBAC privilege command containing a temporal function will throw an error on the second command. Now it succeeds and gives a warning that no changes were made on the second command.
+
+### Drivers
+
+- Update neo4j-java-driver from 5.28.11 to 5.28.12.
+- Update `neo4j-java-driver` from 5.28.10 to 5.28.11 and `netty-bom` from 4.1.129.Final to 4.1.131.Final.
+
+### Kernel
+
+- Fixes a bug in record format where iterating the relationships of a node that concurrently turns dense could return wrong query results.
+- Fixes some cases of ID allocation not reusing available free IDs and instead growing store file unnecessarily. Also fixes some cases of prolonged/slow scanning of the .ids files to look for available free IDs to reuse.
+
 ## 5.26.24
 
 
