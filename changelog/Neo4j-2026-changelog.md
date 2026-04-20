@@ -1,4 +1,46 @@
 
+## 2026.04.0
+
+
+### Clustering
+
+- Fix bug in seed syncing where a server may fail even if the seeding servers can eventually find a quorum.
+- when creating a sharded database multiple `server` URIs can now be provided in a list to the `seedUri` option.
+- when searching through backup artefacts to find the most recent backup chain using the inspect command ensure backup artefacts with the same highest append index are then ordered by time.
+- backup artefacts with the same highest append index are now ordered by time in inspect command output
+
+### Cypher
+
+- Improve the accuracy of memory tracking in the Top operator in pipelined runtime
+- reduces memory use of SHORTEST to align with estimated memory
+- Always report underlying Neo4j version in EXPLAIN and PROFILE output, up to and including the point release.
+- Introduces the config item `GENAI_AZURE_OPENAI_BASE_URL` allowing for users to adjust the base url used in ai.text calls.
+- Fix bug where running the same GRANT/REVOKE PBAC privilege command containing a temporal function will throw an error on the second command. Now it succeeds and gives a warning that no changes were made on the second command.
+- Fix an incorrect error message when passing a parameter with the incorrect type to `SHOW DATABASES`
+- Adds the GQL FOR .. IN clause as alternative syntax to Cypher's UNWIND statement.
+- Adds `ai.text.chunkByTokenLimit` function to split a string into a list of strings based on the given token limit.
+- Fixes bug where SHORTEST would sometimes omit a valid path when multiple targets are found
+- Adds the GQL labeled predicate feature; IS LABELED (and IS NOT LABELED) tests if a node has or hasn't the specified labels. This is a GQL-compliant alternative to the existing Cypher predicate IS (and IS NOT).
+- Introduces a new `ai.text.countToken` function, for estimating token counts of the given input string.
+- Fixes a bug in record format where iterating the relationships of a node that concurrently turns dense could return wrong query results.
+
+### Drivers
+
+- Update `neo4j-java-driver` from 6.0.3 to 6.0.4 and `netty-bom` from 4.2.10.Final to 4.2.12.Final.
+
+### Kernel
+
+- Update admin import to allow composite keys to be made from either STRING or INTEGER ID types, rather than only STRING IDs
+- Fixes some cases of ID allocation not reusing available free IDs and instead growing store file unnecessarily. Also fixes some cases of prolonged/slow scanning of the .ids files to look for available free IDs to reuse.
+- Fixes a bug where the last group in an IPv6 address was misinterpreted as a port in the `server.default_advertised_address` setting.
+
+### Misc
+
+- Support for proxy protocol v1/v2 headers on bolt port. Disabled by default. Enabled with internal.dbms.bolt.proxy_protocol.enabled=true. As this is an internal setting right now, maybe we don't want a changelog?
+- add new option --compress to neo4j-admin database copy & import with--target-format=backup
+- Fixes a bug for vector-3.0 indexes, where quantized data was correctly written, but then silently discarded when reading, leading to increased memory usage. Quantized vectors are now correctly used during reading for new and existing vector-3.0 indexes.
+- Increase the QueryAPI transaction ID length from 4 to 6 char
+
 ## 2026.03.1
 
 
