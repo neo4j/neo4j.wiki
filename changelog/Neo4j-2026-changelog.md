@@ -36,7 +36,6 @@
 
 ### Misc
 
-- Support for proxy protocol v1/v2 headers on bolt port. Disabled by default. Enabled with internal.dbms.bolt.proxy_protocol.enabled=true. As this is an internal setting right now, maybe we don't want a changelog?
 - add new option --compress to neo4j-admin database copy & import with--target-format=backup
 - Fixes a bug for vector-3.0 indexes, where quantized data was correctly written, but then silently discarded when reading, leading to increased memory usage. Quantized vectors are now correctly used during reading for new and existing vector-3.0 indexes.
 - Increase the QueryAPI transaction ID length from 4 to 6 char
