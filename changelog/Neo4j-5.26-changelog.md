@@ -6,8 +6,6 @@
 
 - Fix missing planned leveraged order causing `COUNT(DISTINCT)` to overcount in pipelined runtime under certain conditions
 
-    cherry-picks: #36965
-
 ### Drivers
 
 - Update neo4j-java-driver from 5.28.12 to 5.28.13.
