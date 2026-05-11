@@ -1,4 +1,22 @@
 
+## 5.26.26
+
+
+### Cypher
+
+- Fix missing planned leveraged order causing `COUNT(DISTINCT)` to overcount in pipelined runtime under certain conditions
+
+    cherry-picks: #36965
+
+### Drivers
+
+- Update neo4j-java-driver from 5.28.12 to 5.28.13.
+
+### Misc
+
+- Bump netty to 4.1.133.Final for CVE-2026-42579 etc.
+- Bump log4j 2.25.3 -> 2.25.4 to mitigate CVE-2026-34480, CVE-2026-34478, CVE-2026-34477, CVE-2026-34481
+
 ## 5.26.25
 
 
