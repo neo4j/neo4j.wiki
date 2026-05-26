@@ -1,4 +1,46 @@
 
+## 2026.05.0
+
+
+### Clustering
+
+- Fix concurrency issue when acquiring network channels. This avoids messages being deliver out of order which would slow down the write path because the log matching would force a message to be recent.
+
+### Cypher
+
+- Experimental support for transaction batch scheduling aimed at deadlock prevention for `CALL {...} IN CONCURRENT TRANSACTIONS`. Introduces a new configuration setting `dbms.cypher.transactions.default_subquery_batch_strategy` and a matching Cypher query option `CYPHER transactionBatchStrategy=default|none|auto` that overrides the strategy per query. The available modes are `default`, `none` and `auto`. The `default` is currently the same as `none` and results in no change of behaviour. Use `auto` to opt-in to the new experimental feature of `CALL {...} IN CONCURRENT TRANSACTIONS`-queries to  support transaction batch dependency tracking and scheduling aimed at preventing deadlocks between concurrent batches. This is achieved by performing static analysis of the transaction subquery during query planning to try to identify expressions that influence locking. If such expressions are found it enables the execution engine to evaluate them up-front on the incoming rows of a transaction subquery in order to divide them into batches with minimal dependencies, while also tracking the dependencies between batches, so that it can avoid dispatching dependent batches concurrently that it predicts could cause deadlocks. Note that this feature is currently considered experimental and will be officially supported along with new Cypher 25 syntax in an upcoming future release. The static analysis currently only covers certain common query patterns (e.g. merging or creating a relationship between nodes matched by unique index seeks), so there is no guarantee that the setting will have effect on a particular query. When running `EXPLAIN` or `PROFILE` on the query, usage of the feature will be indicated by "BATCH BY" occurring in the query plan.
+- Adds support for using explicit paths modes, in particular `ACYCLIC`, with GPM shortest (`ANY SHORTEST`, `SHORTEST k`, `ALL SHORTEST`, `SHORTEST k GROUPS`).
+- Fix missing planned leveraged order causing `COUNT(DISTINCT)` to overcount in pipelined runtime under certain conditions
+- Adds new string based functions: string.indexOf, string.join, string.regexReplace.
+- When using the parallel runtime, the planner previously preferred planning Repeat over VarExpand for variable-length patterns when the input cardinality was exactly one (e.g. a single starting node lookup). This behaviour is now disabled by default.                                                                                                                                                                           
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                 
+    It can be re-enabled on a per-query basis using the new parallelRepeatHeuristic preparser option:                                                                                                                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                                                                                                                                                                                                                 
+    CYPHER parallelRepeatHeuristic=enabled                                                                                                                                                                                                                                                                                                                                                                                     
+    MATCH (a:A {prop: 123}) ((n)-[r:R]->(m))+ (b) RETURN a, b                                                                                                                                                                                                                                                                                                                                                                                
+       
+    Valid values: enabled, disabled (default: disabled).
+- Bug fix, throw error when creating an auth rule with invalid time function. Instead of failing evaluation at authorization time.
+- `SHOW DATABASES`, `SHOW INDEXES`, `SHOW CONSTRAINTS`, `SHOW CURRENT GRAPH TYPE`, `SHOW FUNCTIONS`, `SHOW PROCEDURES`, `SHOW SETTINGS`, `SHOW TRANSACTIONS`, and `TERMINATE TRANSACTIONS` can now be combined with general Cypher clauses in a single query.
+
+    
+    However, for `SHOW DATABASES` it is still required that all parts of the query are allowed on the system database as `SHOW DATABASES` are required to run against it. The automatic routing of the `SHOW DATABASES` command to the system database is disabled when combined with other clauses, however the `USE system` clause can now be used for this command to explicitly route the query.
+- Fixed issue where `stDev` aggregation would return `0` rather than `null` for empty input
+
+### Drivers
+
+- Update neo4j-java-driver from 6.0.4 to 6.0.5.
+
+### Kernel
+
+- Updated Netty to 4.2.14.Final to fix [CVE-2026-42577](https://nvd.nist.gov/vuln/detail/CVE-2026-42577)
+- Added support for `ALTER CURRENT GRAPH TYPE SET {... }`  in the `--schema` option for `neo4j-admin database import full` command.
+
+### Misc
+
+- Updated org.apache.commons:commons-configuration2 dependency to fix CVE-2026-45205
+
 ## 2026.04.0
 
 
