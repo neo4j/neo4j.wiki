@@ -1,4 +1,11 @@
 
+## 5.26.27
+
+
+### Misc
+
+- Update to netty `4.1.135.Final` to address various CVEs
+
 ## 5.26.26
 
 
