@@ -1,4 +1,79 @@
 
+## 2026.06.0
+
+
+### Benchmarks
+
+- Add support for Binary Quantization and Rescoring for Vector Index. Introduces two new index config values:
+
+    
+    1. `vector.quantization.type`, which can be `NONE`, `SCALAR`, or `BINARY`, currently defaulting to `SCALAR`, deprecating the existing `vector.quantization.enabled`.
+    2. `vector.default_search_expansion_factor`, which is a `FLOAT` value, defaults being `1.0` for `NONE`, `1.5` for `SCALAR`, and `2.0` for `BINARY`. Any value above `1.0`  for quantized vectors enables automatic rescoring using full precision (unquantized) vectors. The value cannot currently be set at query time.
+
+### Clustering
+
+- Fix bug which allowed cached pages to exceed the configured limit
+- Fix bug where outbound network chunks for secondaries where not flushed properly. This could lead to buffer overflow in the outbound
+
+### Cypher
+
+- COPS-699: Bump Shiro to 2.2.1
+- enable tags against native db users which can be used in ABAC rules via the `abac.native.user_tags()` function.
+- New Cypher 25 syntax: `DISJOINT BY` for `CALL {...} IN CONCURRENT TRANSACTIONS`
+
+    
+      `CALL {...} IN CONCURRENT TRANSACTIONS` now accepts an optional `DISJOINT BY` clause that enables batch scheduling aimed at deadlock prevention. The runtime divides the incoming rows of the
+      transaction subquery into batches based on expressions that identify lock-prone resources, schedules batches that share resources sequentially, and runs batches that do not share resources
+      concurrently. Deadlocks between concurrent batches are thereby prevented rather than detected and retried. This is particularly useful when importing relationships.
+    
+      `DISJOINT BY` has three forms:
+    
+      * `DISJOINT BY (<expr>, ...)`: declares the lock-identifying expressions explicitly. The expressions may only use variables imported from the outer query (for example `line.movieId`), since they
+      are evaluated on the incoming rows before the subquery runs. The runtime guarantees that no two concurrent batches share a value for any of the declared expressions.
+      * `DISJOINT BY AUTO`: the runtime infers the lock expressions automatically through static analysis of the subquery. Inference covers common patterns such as `MERGE` on properties with unique
+      constraints and backing indexes. If no lock expressions can be inferred, the subquery executes without scheduling restrictions.
+      * `DISJOINT BY NONE`: disables batch scheduling explicitly, overriding any database-level default.
+    
+      The database-wide default strategy can be configured with the `dbms.cypher.transactions.default_subquery_batch_strategy` setting (accepted values: `NONE`, `AUTO`, and `DEFAULT`, where `DEFAULT`
+      is currently equivalent to `NONE`). A `DISJOINT BY` clause on a query overrides this setting.
+    
+      Running `EXPLAIN` or `PROFILE` on a query shows the effective scheduling: the declared or inferred lock expressions appear as `DISJOINT BY (...)` in the `Details` column of the
+      `TransactionForeach` operator.
+    
+      Note that batch scheduling only prevents deadlocks between batches executed from the same outer query, not between separate concurrent queries.
+    
+      `DISJOINT BY` requires Cypher 25 and is only valid together with `IN CONCURRENT TRANSACTIONS`.
+    
+      For details and examples, see the Cypher Manual: [Batch scheduling and deadlock prevention with `DISJOINT
+      BY`](https://neo4j.com/docs/cypher-manual/25/subqueries/subqueries-in-transactions/#disjoint-by).
+- reject user-defined functions in PBAC property-rule predicates
+- Adds a `txCommitTime` column to the  `db.cdc.current` procedure so clients can easily find the commit time of this transaction.
+- Fixes a bug in the pipelined runtime where an `OR EXISTS` subquery containing ordering could silently drop a result row:
+
+    ```
+    MATCH (c:Customer)
+    WHERE c.vipStatus = true
+       OR EXISTS {
+            MATCH (c)-[:PLACED]->(o:Order)
+            RETURN o
+            ORDER BY o.total DESC
+       }
+    RETURN c.name
+    ```
+- Extend `SHOW CURRENT GRAPH TYPE` to be able to return lists of virtual nodes and relationships representing the graph type instead of the current string representation. To get the graph version of the command use `SHOW CURRENT GRAPH TYPE AS GRAPH`.
+- Fixed a record format bug where undirected scans of multiple relationship types omitted sibling relationships, resulting in a ~50% undercount in the output.
+
+### Kernel
+
+- Added support for `ALTER CURRENT GRAPH TYPE ADD/DROP/ALTER {... }` in the `--schema` option for `neo4j-admin database import incremental` command.
+- In `neo4j admin import`, require that the `--vector-delimiter` character is different from both the `--delimiter` and `--quote` characters.
+
+### Misc
+
+- In neo4j admin import: Added support for importing vector values directly from native parquet list types.
+- Update to netty `4.2.15.Final` to address various CVEs
+- Add support for using IN in SEARCH queries.
+
 ## 2026.05.0
 
 
