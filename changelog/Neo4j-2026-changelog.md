@@ -71,6 +71,7 @@
 ### Misc
 
 - In neo4j admin import: Added support for importing vector values directly from native parquet list types.
+- In neo4j admin import: Properly scope parquet header files to the file group.
 - Update to netty `4.2.15.Final` to address various CVEs
 - Add support for using IN in SEARCH queries.
 
