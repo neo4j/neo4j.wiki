@@ -1,4 +1,18 @@
 
+## 5.26.28
+
+
+### Cypher
+
+- COPS-699: Bump Shiro to 2.2.1 (#38315)
+- Fixes a bug that caused parallel runtime to return incorrect results for queries containing desugared map projections, e.g. `MATCH (n) RETURN n {.*} AS map`.
+
+### Misc
+
+- In neo4j admin import: Allow importing from parquet files containing row groups of size 0.
+- In neo4j admin import: Properly scope parquet header files to the file group.
+- Fix bug where outbound network chunks for secondaries where not flushed properly. This could lead to buffer overflow in the outbound
+
 ## 5.26.27
 
 
