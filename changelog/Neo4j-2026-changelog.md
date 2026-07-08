@@ -2,14 +2,6 @@
 ## 2026.06.0
 
 
-### Benchmarks
-
-- Add support for Binary Quantization and Rescoring for Vector Index. Introduces two new index config values:
-
-    
-    1. `vector.quantization.type`, which can be `NONE`, `SCALAR`, or `BINARY`, currently defaulting to `SCALAR`, deprecating the existing `vector.quantization.enabled`.
-    2. `vector.default_search_expansion_factor`, which is a `FLOAT` value, defaults being `1.0` for `NONE`, `1.5` for `SCALAR`, and `2.0` for `BINARY`. Any value above `1.0`  for quantized vectors enables automatic rescoring using full precision (unquantized) vectors. The value cannot currently be set at query time.
-
 ### Clustering
 
 - Fix bug which allowed cached pages to exceed the configured limit
@@ -67,6 +59,11 @@
 
 - Added support for `ALTER CURRENT GRAPH TYPE ADD/DROP/ALTER {... }` in the `--schema` option for `neo4j-admin database import incremental` command.
 - In `neo4j admin import`, require that the `--vector-delimiter` character is different from both the `--delimiter` and `--quote` characters.
+- Add support for Binary Quantization and Rescoring for Vector Index. Introduces two new index config values:
+
+    
+    1. `vector.quantization.type`, which can be `NONE`, `SCALAR`, or `BINARY`, currently defaulting to `SCALAR`, deprecating the existing `vector.quantization.enabled`.
+    2. `vector.default_search_expansion_factor`, which is a `FLOAT` value, defaults being `1.0` for `NONE`, `1.5` for `SCALAR`, and `2.0` for `BINARY`. Any value above `1.0`  for quantized vectors enables automatic rescoring using full precision (unquantized) vectors. The value cannot currently be set at query time.
 
 ### Misc
 
