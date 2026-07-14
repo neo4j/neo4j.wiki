@@ -1,4 +1,48 @@
 
+## 2026.07.0
+
+
+### Clustering
+
+- The backup command can be configured to avoid producing empty diff files.
+
+    
+    The docs are added in:
+    - https://github.com/neo4j/docs-operations/pull/3162
+    
+    Part of CLUSTER-1675
+- Correctly picks the most recent valid chain when restoring from folder. This would previously fail if last backup was an orphaned diff
+- when the raft prefetch buffer is reset the size of the buffer is now reset
+- deprecation of `<prefix>.cluster.raft.in_flight_cache.max_elements` and `<prefix>.cluster.raft.in_flight_cache.max_bytes`
+
+### Cypher
+
+- Fixed a bug where EXISTS expression nested in a quantified path pattern would trigger a class cast exception.
+- enables RemoteNodeIndexSeek in read-only queries: batched index seek operator for use in sharded property graph deployments
+- Fix rendering issue with vector index statements in the `neo4j-admin database copy` schema cypher file.
+- Introduces the `GROUP BY` subclause to `WITH` and `RETURN`. The `GROUP BY` clause allows the user to explicitly state the grouping keys for an aggregating operation. This is an alternative to the implicit grouping already available in Cypher, and is introduced to better align Cypher with the GQL standard.
+- Deprecate subclause expressions that reference projection item expressions that are more complex than a variable or a property access on a variable. Cases where there is an ambiguity between an incoming variable and a new declared variable in the subclause expression are also deprecated. `ORDER BY` and `WHERE` now supports the use of aggregation functions that are not projection items as long as the containing projection clause is already aggregating.
+- COPS-699: Bump Shiro to 2.2.1
+- Procedure calls run against the system database now allow using the `WHERE` clause.
+- Adds the GQL cardinality() function for Cypher 25 (GF12); it returns the number of keys in a MAP, elements in a LIST, or nodes and relationships in a PATH.
+
+### Drivers
+
+- Update neo4j-java-driver from 6.1.0 to 6.2.0.
+
+### Kernel
+
+- Disallow newlines as delimiters in CSV imports
+
+### Misc
+
+- High-Fidelity Quantization and Binary Quantization are now generally available. The default value for for `vector.default_search_expansion_factor` for newly created indexes has changed from 2.0 to 3.0 when `vector.quantization.type` is set to `binary`.
+- In neo4j admin import: Import `INTERVAL` typed values as durations while importing from parquet files.
+- In neo4j admin import: Improve handling of temporal types and fix array construction from lists of temporal types while importing from parquet files.
+- Fixes an issue where notification filters set on the driver session were dropped when a query was forwarded via server-side routing, causing suppressed notifications to still be returned to the client.
+- Fix creating vector index when setting `` `vector.quantization.enabled`: false `` without `` `vector.quantization.type`: 'NONE' `` in the index configuration. Fix offline migration across storage engines of vector indexes to latest.
+- In neo4j admin import: Allow importing from parquet files containing row groups of size 0.
+
 ## 2026.06.0
 
 
