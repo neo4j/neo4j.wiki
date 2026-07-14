@@ -179,6 +179,7 @@
 - There is now an import context directory created for each admin import process with the `server/data/imports` folder. Any logging from the import will be within this directory
 - Fixes an issue where large CSV from cloud storage stores could close the underlying SDK client prematurely
 - neo4j-admin import tool now requires the --delimiter option to be a single-byte UTF-8 character.
+- Ensure that Page Cache Warmup does not block Store Copy on clustered Neo4j.
 
 ### Security
 
