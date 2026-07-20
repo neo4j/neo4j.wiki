@@ -4,13 +4,6 @@
 
 ### Clustering
 
-- The backup command can be configured to avoid producing empty diff files.
-
-    
-    The docs are added in:
-    - https://github.com/neo4j/docs-operations/pull/3162
-    
-    Part of CLUSTER-1675
 - Correctly picks the most recent valid chain when restoring from folder. This would previously fail if last backup was an orphaned diff
 - when the raft prefetch buffer is reset the size of the buffer is now reset
 - deprecation of `<prefix>.cluster.raft.in_flight_cache.max_elements` and `<prefix>.cluster.raft.in_flight_cache.max_bytes`
@@ -21,7 +14,7 @@
 - enables RemoteNodeIndexSeek in read-only queries: batched index seek operator for use in sharded property graph deployments
 - Fix rendering issue with vector index statements in the `neo4j-admin database copy` schema cypher file.
 - Introduces the `GROUP BY` subclause to `WITH` and `RETURN`. The `GROUP BY` clause allows the user to explicitly state the grouping keys for an aggregating operation. This is an alternative to the implicit grouping already available in Cypher, and is introduced to better align Cypher with the GQL standard.
-- Deprecate subclause expressions that reference projection item expressions that are more complex than a variable or a property access on a variable. Cases where there is an ambiguity between an incoming variable and a new declared variable in the subclause expression are also deprecated. `ORDER BY` and `WHERE` now supports the use of aggregation functions that are not projection items as long as the containing projection clause is already aggregating.
+- Deprecate subclause expressions that reference projection item expressions that are more complex than a variable or a property access on a variable. Cases where there is an ambiguity between an incoming variable and a new declared variable in the subclause expression are also deprecated. `ORDER BY` and `WHERE` now supports the use of aggregation functions that are not projection items as long as the containing projection clause is already aggregating. Bug fix: behavior of syntactic checks verifying that complex aggregating expressions correctly reference grouping keys has been restored.
 - COPS-699: Bump Shiro to 2.2.1
 - Procedure calls run against the system database now allow using the `WHERE` clause.
 - Adds the GQL cardinality() function for Cypher 25 (GF12); it returns the number of keys in a MAP, elements in a LIST, or nodes and relationships in a PATH.
