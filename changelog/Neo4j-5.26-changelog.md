@@ -1,4 +1,26 @@
 
+## 5.26.29
+
+
+### Clustering
+
+- Introduce a setting `dbms.cluster.raft.async_channel_acquisition_enabled` which is defaulted to false. When set to true, raft message sending is asynchronous and can help cases where unavailable members can cause write delays (see documentation for further details). Note that this is not new functionality, rather this setting exposes and internal setting publicly.
+
+### Cypher
+
+- Fixes a bug in Composite where subquery dependencies were mistakenly propagated to all `WITH` clauses. For aggregating `WITH` clauses, this incorrectly altered the set of grouping keys.
+- Update Apache Shiro to 3.0.0 as the 2.x series is now EOL
+- Fix error classification of "create relationship %s, node %s is missing" from database error to client error.
+- Fixed a bug where EXISTS expression nested in a quantified path pattern would trigger a class cast exception.
+
+### Drivers
+
+- Update neo4j-java-driver from 5.28.13 to 5.28.14.
+
+### Kernel
+
+- Update log4j version to 2.26.1 to fix CVE-2026-49844
+
 ## 5.26.28
 
 
