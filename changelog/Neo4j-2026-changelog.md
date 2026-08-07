@@ -1,4 +1,11 @@
 
+## 2026.07.1
+
+
+### Kernel
+
+- Revert changes to UTF8 encoding in block format that affected cypher trim() function behavior
+
 ## 2026.07.0
 
 
