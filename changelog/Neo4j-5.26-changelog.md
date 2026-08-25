@@ -1,33 +1,13 @@
 ## 5.26.30
 
-
-### Benchmarks
-
-- BEN-1409: Skip incremental import toggle [\#39501](https://github.com/neo-technology/neo4j/pull/39501)
-- BEN-1327: Configurable memory in import [\#39485](https://github.com/neo-technology/neo4j/pull/39485)
-- BEN-1385: MoveBenchmarkQuery should update HAS_RESULTS_FROM [\#39399](https://github.com/neo-technology/neo4j/pull/39399)
-- BEN-1327: Configurable memory in import [\#39358](https://github.com/neo-technology/neo4j/pull/39358)
-- BEN-605 Network traceroute profiler - macro [\#39393](https://github.com/neo-technology/neo4j/pull/39393)
-- BEN-1347 fix mixed ldbc workloads over cypher with correct frequency [\#39374](https://github.com/neo-technology/neo4j/pull/39374)
-- not uploading store after succesfull builds [\#39370](https://github.com/neo-technology/neo4j/pull/39370)
-- BEN-1360: set max heap in macro tests [\#39290](https://github.com/neo-technology/neo4j/pull/39290)
-- BEN-348: Force benchmarked cluster size [\#39273](https://github.com/neo-technology/neo4j/pull/39273)
-- BEN-1009: add birk_dirty workload [\#39256](https://github.com/neo-technology/neo4j/pull/39256)
-- BEN-1009: Never skip import problems [\#39202](https://github.com/neo-technology/neo4j/pull/39202)
-
 ### Drivers
 
 - Update neo4j-java-driver from 5.28.14 to 5.28.15. [\#39405](https://github.com/neo-technology/neo4j/pull/39405)
 
-### Kernel
-
-- Backport admin report enhancements for deployment check [\#38958](https://github.com/neo-technology/neo4j/pull/38958)
-
 ### Misc
 
-- Bump bouncycastle 1.79 -> 1.85 [\#39559](https://github.com/neo-technology/neo4j/pull/39559)
-- Bump netty and parquet [\#39436](https://github.com/neo-technology/neo4j/pull/39436)
-- Update poms to 5.26.30 [\#39215](https://github.com/neo-technology/neo4j/pull/39215)
+- Bump bouncycastle 1.79 -> 1.85
+- Bump netty and parquet
 
 ## 5.26.29
 
