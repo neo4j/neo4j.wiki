@@ -1,4 +1,48 @@
 
+## 2026.08.0
+
+
+### Clustering
+
+- Add a backup argument to skip producing empty diff backup artifacts
+
+    
+    Part of CLUSTER-1675
+- Introduce SPD-specific options for changing the topology when recreating a SPD: `graphShardPrimaries`, `graphShardSecondaries`, and `propertyShardReplicas`.
+
+### Cypher
+
+- [COPS-832] Bump Google Secret Manager jar
+- Fixes https://github.com/neo4j/neo4j/issues/13898; an issue where an lone USE was inside a COUNT/EXISTS subquery expression
+- Introduces the new UUID type alongside new constructor functions uuid(), uuid(name :: STRING) and uuid(mostSigBits :: INTEGER, leastSigBits :: INTEGER) as well as helper functions; uuid.leastSignificantBits(uuid :: UUID) and uuid.mostSignificantBits(uuid :: UUID).
+- Fix bug where dynamic property targets could observe earlier assignments in the same SET clause.
+
+    ```
+      CREATE (:A {x: 0, y: 1});                                                                                                                                                                                                                                                                                                                                                     
+      MATCH (n:A) SET n['x'] = n.y, n['y'] = n.x;                                                                                                                                                                                                                                                                                                                                   
+      MATCH (n:A) RETURN n.x AS x, n.y AS y;
+    ```
+    now correctly returns x=1, y=0 as in 2026.05.0 and before, instead of x=1, y=1.
+- Add AS COMMANDS for SHOW USERS and SHOW ROLES, to get a create role/user or grant role to user/auth rule command string that can be executed to recreate the current setup of roles, users and their assignments.
+- Introduction of string interpolation, a `STRING` literal syntax (`s"..."` or `S"..."`) that embeds expressions enclosed in `{}` directly within a string.
+- Fix `null / 0` raising a division-by-zero error instead of returning `null` as per the GQL specification and the documented behaviour.
+- Fixes a bug in Composite where subquery dependencies were mistakenly propagated to all `WITH` clauses. For aggregating `WITH` clauses, this incorrectly altered the set of grouping keys.
+- LIMIT/SKIP INTEGER as well as LOAD CSV's FIELDTERMINATOR STRING no longer considered sensitive for logging purposes (I.e they will now show up unobfuscated in query log)
+- Allows PBAC rules to have predicates which check for the presence of a value in a list property e.g. `GRANT ... FOR (n) WHERE 'gold' IN n.clearanceLevels TO role`.  Also allows other predicates to have the property on the RHS. e.g. `GRANT ... FOR (n) WHERE 1 > n.level TO role`.
+- Update Apache Shiro to 3.0.0 as the 2.x series is now EOL
+
+### Drivers
+
+- Update neo4j-java-driver from 6.2.0 to 6.2.1.
+
+### Kernel
+
+- Update log4j version to 2.26.1 to fix CVE-2026-49844
+
+### Misc
+
+- In neo4j admin import: Improved resource management in Parquet imports.
+
 ## 2026.07.1
 
 
