@@ -6,8 +6,8 @@
 
 ### Misc
 
-- Bump bouncycastle 1.79 -> 1.85
-- Bump netty and parquet
+- Bump bouncycastle 1.79 -> 1.85 to fix CVE-2025-14813, CVE-2026-0636 and CVE-2026-5588
+- Bump netty to 4.1.137 and parquet to 1.18.0 to fix GHSA-r7wm-3cxj-wff9, CVE-2026-54513, CVE-2026-54512 (Note: parquet brings in its own shaded jackson, so the bump in parquest also bumped the version of the shaded jackson, which resolved the CVEs)
 
 ## 5.26.29
 
