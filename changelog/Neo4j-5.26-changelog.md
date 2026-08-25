@@ -31,6 +31,9 @@
 
 - Update log4j version to 2.26.1 to fix CVE-2026-49844
 
+### Misc
+- Bump google-cloud-storage 2.60.0 -> 2.70.0 to fix CVE-2026-45292
+
 ## 5.26.28
 
 
