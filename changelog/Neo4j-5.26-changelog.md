@@ -2,7 +2,7 @@
 
 ### Drivers
 
-- Update neo4j-java-driver from 5.28.14 to 5.28.15. [\#39405](https://github.com/neo-technology/neo4j/pull/39405)
+- Update neo4j-java-driver from 5.28.14 to 5.28.15.
 
 ### Misc
 
