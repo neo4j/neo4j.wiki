@@ -23,7 +23,6 @@
       MATCH (n:A) RETURN n.x AS x, n.y AS y;
     ```
     now correctly returns x=1, y=0 as in 2026.05.0 and before, instead of x=1, y=1.
-- Add AS COMMANDS for SHOW USERS and SHOW ROLES, to get a create role/user or grant role to user/auth rule command string that can be executed to recreate the current setup of roles, users and their assignments.
 - Introduction of string interpolation, a `STRING` literal syntax (`s"..."` or `S"..."`) that embeds expressions enclosed in `{}` directly within a string.
 - Fix `null / 0` raising a division-by-zero error instead of returning `null` as per the GQL specification and the documented behaviour.
 - Fixes a bug in Composite where subquery dependencies were mistakenly propagated to all `WITH` clauses. For aggregating `WITH` clauses, this incorrectly altered the set of grouping keys.
