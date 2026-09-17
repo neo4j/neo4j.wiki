@@ -17,6 +17,7 @@
 - Add AS COMMANDS for SHOW USERS and SHOW ROLES, to get a create role/user or grant role to user/auth rule command string that can be executed to recreate the current setup of roles, users and their assignments.
 - `$any` dynamic type evaluation on a list containing invalid elements in the list tail will now correctly throw instead of short-circuit accept on the list head, and the error message now no longer erroneously suggests that `LIST<LIST<STRING NOT NULL>>` is an accepted outer list type.
 - Fixes https://github.com/neo4j/neo4j/issues/13913 for incorrect error message when the rhs of the % operation is 0.
+- Added native Cypher full-text search support via the SEARCH clause for simple node and relationship patterns (a single node pattern or a single relationship pattern).
 
 ### Kernel
 
