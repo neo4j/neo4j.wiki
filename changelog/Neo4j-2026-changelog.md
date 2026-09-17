@@ -27,6 +27,8 @@
 
 - Introduce `dbms.bolt.local_connector.object_transport_enabled` setting
 
+## 2026.08.1
+
 ### Kernel
 
 - Fixed an issue where internal resource monitoring could fail queries
