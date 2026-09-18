@@ -11,13 +11,13 @@
 
 ### Cypher
 
+- Added native Cypher full-text search support via the `SEARCH` clause for simple node and relationship patterns (a single node pattern or a single relationship pattern).
 - Introduced map comprehension, which allows the creation of a `MAP` value by iterating over an existing `MAP` or `LIST` e.g {k: v IN map | keyExpression: valueExpression}
 - The functions toString(), toStringList() and toStringOrNull() have been updated to accept `LIST`, `MAP`, `NODE`, `RELATIONSHIP` and `PATH` types.
 - Add new `AUTH RULES authRule` filter to `SHOW PRIVILEGES [AS COMMANDS]` to filter on privileges assigned to roles granted to the given auth rules, similar to the existing `USERS` or `ROLES` filters. Also add some useful columns to the `SHOW PRIVILEGES AS COMMANDS` to be able to filter the commands on.
 - Add AS COMMANDS for SHOW USERS and SHOW ROLES, to get a create role/user or grant role to user/auth rule command string that can be executed to recreate the current setup of roles, users and their assignments.
 - `$any` dynamic type evaluation on a list containing invalid elements in the list tail will now correctly throw instead of short-circuit accept on the list head, and the error message now no longer erroneously suggests that `LIST<LIST<STRING NOT NULL>>` is an accepted outer list type.
-- Fixes https://github.com/neo4j/neo4j/issues/13913 for incorrect error message when the rhs of the % operation is 0.
-- Added native Cypher full-text search support via the SEARCH clause for simple node and relationship patterns (a single node pattern or a single relationship pattern).
+- When the rhs of % operation is 0, the error thrown is now correctly "division by zero" instead of an overflow.
 
 ### Kernel
 
