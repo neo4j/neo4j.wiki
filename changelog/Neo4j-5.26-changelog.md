@@ -8,9 +8,7 @@
 
 ### Misc
 
-- Netty-tcnative is now compatible with OpenSSL3 so we no longer need to ship with special rebuilds of these libraries.
-
-    The netty-tcnative jars shipped inside ./lib/netty-tcnative are now the same as those from Maven Central. The aarch_64 linux and fedora specific jars are no longer included as they are not available from Maven central.
+- Bump jackson dependency to 2.22.2 to fix CVE-2026-19032, CVE-2026-68497, CVE-2026-83557.
 
 ## 5.26.30
 
