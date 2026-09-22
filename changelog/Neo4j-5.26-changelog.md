@@ -11,7 +11,7 @@
 - Netty-tcnative is now compatible with OpenSSL3 so we no longer need to ship with special rebuilds of these libraries.
 
     The netty-tcnative jars shipped inside ./lib/netty-tcnative are now the same as those from Maven Central. The aarch_64 linux and fedora specific jars are no longer included as they are not available from Maven central.
-- Bump bouncycastle 1.79 -> 1.85
+
 ## 5.26.30
 
 ### Drivers
