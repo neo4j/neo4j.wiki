@@ -4,11 +4,11 @@
 
 ### Cypher
 
-- plain text query log now escapes potentially dangerous unicode characters to avoid log injection
+- plain text query log now escapes potentially dangerous unicode characters to avoid log injection. Fixes `CVE-2026-1337` and `GHSA-xr72-g735-4vwp`.
 
 ### Misc
 
-- Bump jackson dependency to 2.22.2 to fix CVE-2026-19032, CVE-2026-68497, CVE-2026-83557.
+- Bump jackson dependency to 2.22.2 to fix `CVE-2026-19032`, `CVE-2026-68497`, `CVE-2026-83557`.
 
 ## 5.26.30
 
