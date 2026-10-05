@@ -1,36 +1,4 @@
 
-## 4.4.46
-
-
-### Misc
-
-- Update neo4j-java-driver from 4.4.26 to 4.4.27 and netty-bom from 4.1.135.Final to 4.1.137.Final.
-- Update Neo4j Java Driver from 4.4.25 to 4.4.26. In addition, Scala is updated from 2.12.13 to 2.12.18 and ScalaTest from 3.0.5 to 3.2.17. As part of the latter update, the following libraries are added: org.scalatest:scalatest-funsuite_2.12:3.2.17, org.scalatestplus:scalacheck-1-17_2.12:3.2.17.0, org.scalatestplus:junit-4-13_2.12:3.2.17.0, org.scalatestplus:mockito-4-11_2.12:3.2.17.0.
-
-    
-    Since Neo4j Java Driver `4.4.26` is built using Java 26 while targeting Java 8, it is necessary to upgrade Scala to `2.12.18`, which includes compatibility fixes for newer Java compilers. Without this update, the project does not build. Upgrading Scala also requires updating ScalaTest to resolve dependency conversion issues. The ScalaTest upgrade introduces API relocations and deprecations that need to be addressed, which in turn requires the addition of the aforementioned libraries.
-- Update neo4j-java-driver from 4.4.22 to 4.4.25.
-- Update neo4j-java-driver from 4.4.21 to 4.4.22 and netty-bom from 4.1.127.Final to 4.1.131.Final.
-
-## 4.4.48
-
-
-### Misc
-
-- adds new configuration flag "db.logs.query.obfuscate_errors" which obfuscates errors from the query log
-
-## 4.4.47
-
-
-### Cypher
-
-- Upgraded jose4j to 0.9.6 to mitigate CVE-2024-29371
-
-### Misc
-
-- Patch jersey to 2.46 to resolve CVE-2025-12383
-- Update netty to `4.1.126.Final` to resolve `CVE-2025-58057`
-
 ## 4.4.48
 
 
