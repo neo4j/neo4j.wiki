@@ -1,4 +1,25 @@
 
+## 5.26.32
+
+
+### Clustering
+
+- when migrating the `causal_clustering.load_balancing.config.server_policies` configuration setting do not duplicate `server_policies` in the resulting migrated configuration.
+
+### Cypher
+
+- Don't let a stale sort-column projection block unrelated ones in SortPlanner
+- Add missing eager operator when a variable is reused across multiple renames.
+
+### Security
+
+- Bump Netty to 4.1.138.Final
+
+### Misc
+
+- Bump parquet 1.18.0 -> 1.18.1
+- Bump azure-core-http-netty 1.16.2 -> 1.16.7
+
 ## 5.26.31
 
 
