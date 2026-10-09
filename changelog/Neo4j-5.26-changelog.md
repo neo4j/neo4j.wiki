@@ -17,7 +17,7 @@
 
 ### Misc
 
-- Bump parquet 1.18.0 -> 1.18.1
+- Bump parquet 1.18.0 -> 1.18.1 to fix `CVE-2026-73334`
 - Bump azure-core-http-netty 1.16.2 -> 1.16.7
 - Bump jackson-core and jackson-databind 2.22.2 -> 2.22.3 to fix `CVE-2026-89407`, `CVE-2026-89425`, `CVE-2026-91776`, `CVE-2026-91777`
 
