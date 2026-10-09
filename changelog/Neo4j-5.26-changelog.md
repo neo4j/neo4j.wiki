@@ -8,7 +8,7 @@
 
 ### Cypher
 
-- Don't let a stale sort-column projection block unrelated ones in SortPlanner
+- Fix planner crash on ORDER BY after WITH DISTINCT * when a path variable is involved.
 - Add missing eager operator when a variable is reused across multiple renames.
 
 ### Security
@@ -19,7 +19,7 @@
 
 - Bump parquet 1.18.0 -> 1.18.1
 - Bump azure-core-http-netty 1.16.2 -> 1.16.7
-- Bump jackson-core and jackson-databind 2.22.2 -> 2.22.3 to fix CVE-2026-89407, CVE-2026-89425, CVE-2026-91776, CVE-2026-91777
+- Bump jackson-core and jackson-databind 2.22.2 -> 2.22.3 to fix `CVE-2026-89407`, `CVE-2026-89425`, `CVE-2026-91776`, `CVE-2026-91777`
 
 ## 5.26.31
 
