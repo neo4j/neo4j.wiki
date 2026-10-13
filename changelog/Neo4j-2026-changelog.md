@@ -1,4 +1,39 @@
 
+## 2026.10.0
+
+
+### Clustering
+
+- when migrating configuration `groups` routing DSL is now migrated to `tags`.
+- when migrating the `causal_clustering.load_balancing.config.server_policies` configuration setting do not duplicate `server_policies` in the resulting migrated configuration.
+- when taking backups using `AUTO` mode and `--prefer-diff-as-parent`, if transaction logs have been pruned such that taking a differential backup is not possible check if there exists a more recent full backup that can be used to base the differential backup on, before then falling back to try a new full backup. 
+
+    
+    
+    Part of CLUSTER-2097
+
+### Cypher
+
+- `PROFILE` now reports the concurrency achieved by `CALL { ... } IN CONCURRENT TRANSACTIONS`. A new `Concurrency` column on the `TransactionApply` and `TransactionForeach` operators shows the peak and average number of batches that ran at the same time. The profiled plan returned to drivers also includes further statistics, such as the concurrency limit, queued batches and retries, which help identify whether input, batch scheduling with `DISJOINT BY`, or transient errors are limiting the query.
+
+    
+    These statistics are recorded for every query that runs concurrent transactions, not only under `PROFILE`. With `internal.dbms.logs.query.log_query_statistics=true`, the `queryStatistics` field of the JSON query log includes them for the whole query: `concurrentTransactionsConcurrencyLimit`, `concurrentTransactionsPeakConcurrency`, `concurrentTransactionsAvgConcurrency`, `concurrentTransactionsPeakQueuedBatches`, `concurrentTransactionsAvgQueuedBatches` and `concurrentTransactionsRetries`.
+- Bump Jline from 3.29.0 to 3.30.15 to fix CVE-2026-77420
+- Improve the concurrency of `CALL { ... } IN CONCURRENT TRANSACTIONS DISJOINT BY` transaction batch scheduling with resource access conflicts between batches.
+- Allow the use of the `abac.native.user_tags()` function in PBAC rules using the `IN` operator to check for list membership.
+- Added a parameter to db.schema.visualization() to eliminate ghost relationships, at the cost of some performance
+- Introduces map addition, allowing maps to be merged using the plus operator; `RETURN map1 + map2`
+- Fixes: https://github.com/neo4j/neo4j/issues/13964
+
+### Security
+
+- Bump Jetty to 12.1.13
+
+### Misc
+
+- Fix CVE-2026-89425, CVE-2026-91776 and CVE-2026-91777
+- Fix CVE-2026-77420, CVE-2026-89044, CVE-2026-93488, CVE-2026-104721, CVE-2026-89407, CVE-2026-89425
+
 ## 2026.09.0
 
 
