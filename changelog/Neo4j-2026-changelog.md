@@ -8,10 +8,7 @@
 - when migrating the `causal_clustering.load_balancing.config.server_policies` configuration setting do not duplicate `server_policies` in the resulting migrated configuration.
 - when taking backups using `AUTO` mode and `--prefer-diff-as-parent`, if transaction logs have been pruned such that taking a differential backup is not possible check if there exists a more recent full backup that can be used to base the differential backup on, before then falling back to try a new full backup. 
 
-    
-    
-    Part of CLUSTER-2097
-
+ 
 ### Cypher
 
 - `PROFILE` now reports the concurrency achieved by `CALL { ... } IN CONCURRENT TRANSACTIONS`. A new `Concurrency` column on the `TransactionApply` and `TransactionForeach` operators shows the peak and average number of batches that ran at the same time. The profiled plan returned to drivers also includes further statistics, such as the concurrency limit, queued batches and retries, which help identify whether input, batch scheduling with `DISJOINT BY`, or transient errors are limiting the query.
@@ -23,7 +20,7 @@
 - Allow the use of the `abac.native.user_tags()` function in PBAC rules using the `IN` operator to check for list membership.
 - Added a parameter to db.schema.visualization() to eliminate ghost relationships, at the cost of some performance
 - Introduces map addition, allowing maps to be merged using the plus operator; `RETURN map1 + map2`
-- Fixes: https://github.com/neo4j/neo4j/issues/13964
+- Fixed an issue where dividing the minimum 64-bit integer (-9223372036854775808) by -1 silently returned an incorrect result due to integer overflow. Cypher now correctly detects this condition and raises an arithmetic overflow error (22N28), ensuring consistent overflow handling across integer arithmetic operations.
 
 ### Security
 
