@@ -1,4 +1,11 @@
 
+## 2026.10.1
+
+
+### Kernel
+
+- Fix regression when updating dense relationships during checkpoint
+
 ## 2026.10.0
 
 
