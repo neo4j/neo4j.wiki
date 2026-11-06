@@ -1,4 +1,26 @@
 
+## 5.26.33
+
+
+### Cypher
+
+- no longer erroneously simplifies `v IN [0, 0.0]` to `v IN []`.
+
+### Kernel
+
+- Fixed an issue where a deleted entity would be returned when querying an index if the index had a change for that entity in the same transaction before the deletion.
+
+### Misc
+
+- Bump lz4-java from 1.11.1 to 1.12.1 for https://github.com/advisories/GHSA-mcr4-qmvw-px4g
+
+    Bump guava from 33.3.1-jre to 33.7.2-jre for https://github.com/advisories/GHSA-xxph-c9ww-hj94
+    Bump snappy-java from 1.1.10.8 to 1.1.10.12 for https://github.com/advisories/GHSA-gwq9-9ffj-mvrv, https://github.com/advisories/GHSA-q233-g92q-qxp6, https://github.com/advisories/GHSA-xqrx-qh46-34m7
+    Bump zstd-jni from 1.5.6-6 to 1.5.7-25 for https://github.com/advisories/GHSA-vc57-7frc-7vqx, https://github.com/advisories/GHSA-392q-wrgq-6wmj
+    Bump logback from 1.5.9 to 1.6.6 for https://github.com/advisories/GHSA-567r-vvh5-jjr8
+- Native truncation of transaction log files on rotation
+- Fix CVE-2026-89407, CVE-2026-89425, CVE-2026-91776, CVE-2026-91777
+
 ## 5.26.32
 
 
