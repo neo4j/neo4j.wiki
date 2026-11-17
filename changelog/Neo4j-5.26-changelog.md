@@ -12,12 +12,12 @@
 
 ### Misc
 
-- Bump lz4-java from 1.11.1 to 1.12.1 for https://github.com/advisories/GHSA-mcr4-qmvw-px4g
+- Bump lz4-java from 1.11.1 to 1.12.1 for CVE-2026-106451
 
-    Bump guava from 33.3.1-jre to 33.7.2-jre for https://github.com/advisories/GHSA-xxph-c9ww-hj94
-    Bump snappy-java from 1.1.10.8 to 1.1.10.12 for https://github.com/advisories/GHSA-gwq9-9ffj-mvrv, https://github.com/advisories/GHSA-q233-g92q-qxp6, https://github.com/advisories/GHSA-xqrx-qh46-34m7
-    Bump zstd-jni from 1.5.6-6 to 1.5.7-25 for https://github.com/advisories/GHSA-vc57-7frc-7vqx, https://github.com/advisories/GHSA-392q-wrgq-6wmj
-    Bump logback from 1.5.9 to 1.6.6 for https://github.com/advisories/GHSA-567r-vvh5-jjr8
+    Bump guava from 33.3.1-jre to 33.7.2-jre for CVE-2026-102554
+    Bump snappy-java from 1.1.10.8 to 1.1.10.12 for CVE-2026-93451, CVE-2026-108106, CVE-2026-116590
+    Bump zstd-jni from 1.5.6-6 to 1.5.7-25 for CVE-2026-87795, CVE-2026-90560
+    Bump logback from 1.5.9 to 1.6.6 for CVE-2026-13006
 - Native truncation of transaction log files on rotation
 - Fix CVE-2026-89407, CVE-2026-89425, CVE-2026-91776, CVE-2026-91777
 
