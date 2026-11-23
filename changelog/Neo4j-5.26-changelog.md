@@ -1,4 +1,22 @@
 
+## 5.26.34
+
+
+### Clustering
+
+- Fix bug to ensure to we discard inbound netty frames when pipeline fails.
+
+### Cypher
+
+- Address CVE-2026-8484 (remove the jansi dependency)
+
+### Misc
+
+- Bump google-cloud-storage from 2.70.0 to 2.79.0 to fix CVE-2026-118259.
+- Fix CVE-2026-89407,  CVE-2026-89425, CVE-2026-91776, CVE-2026-91777
+- Fix block format read tearing on concurrently created and deleted nodes (5.26 backport)
+- Bump reactor-bom 2024.0.11 -> 2025.0.8, pin reactor-netty to 1.2.18 for r Netty 4.1 compatibility
+
 ## 5.26.33
 
 
