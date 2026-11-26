@@ -1,4 +1,33 @@
 
+## 2026.11.0
+
+
+### Clustering
+
+- when taking a backup using `AUTO` mode only build on top of the existing backup chain if it is valid.
+
+### Cypher
+
+- `ALTER CURRENT GRAPH TYPE` now supports `VECTOR` types which are `NOT NULL` an creates the necessary existence constraint.
+- Added the temporal comparison operators `IS BEFORE`, `IS AFTER` and `IS SAME INSTANT` (compare by instant) and `IS SAME REPRESENTATION` (compare by representation), including their `IS NOT` forms.
+- enable tags assigned to users by authorization plugins, which can be used in ABAC rules via the `abac.plugin.user_tags()` function.
+- Introduces coll.hasAnyOf(), coll.hasAllOf() and coll.hasNoneOf() functions.
+- The GenAI plugin introduces 4 new functions; ai.text.decide(), ai.text.classify, ai.text.predicate() and ai.text.score() supported for OpenAI and Typesafe AI providers. A new helper ai.text.decide.providers() procedure is also added.
+- no longer erroneously simplifies `v IN [0, 0.0]` to `v IN []`.
+- Introduces a `coll.zip()` function which returns a list of lists, where the i-th list contains the i-th element from each of the given lists.
+- Use MergeUniqueNode for queries using ON MATCH/CREATE SET n:LABEL
+
+### Kernel
+
+- Enable page cache prefetcher by default
+- Make a limited version of block format available for community edition, which also becomes the default store format.
+- Native truncation of transaction log files on rotation
+- Fixed an issue where a deleted entity would be returned when querying an index if the index had a change for that entity in the same transaction before the deletion.
+
+### Misc
+
+- Fix race condition that allowed semantically equal values, e.g. 1 and 1.0, to be missed by uniqueness constraint checking.
+
 ## 2026.10.1
 
 
