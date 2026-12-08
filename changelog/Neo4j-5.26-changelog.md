@@ -1,4 +1,37 @@
 
+## 5.26.35
+
+
+### Cypher
+
+- https://github.com/neo4j/neo4j/issues/14041
+- [COPS-1114] Bump Shiro to 3.0.2
+
+### Misc
+
+- Bump akka from 2.6.19 to 2.6.21.
+- Bump grpc from 1.68.0 to 1.85.1 to align all gRPC modules on a single version.
+- Bump netty from 4.1.138.Final to 4.1.141.Final for security fixes in HTTP/1.1, HTTP/2, TLS, buffer and DNS handling.
+
+    Bump jetty from 12.1.13 to 12.1.15 for bug fixes.
+- Bump slf4j from 2.0.9 to 2.0.20 for bug fixes.
+
+    Bump dropwizard metrics from 4.2.28 to 4.2.40 for bug fixes.
+    Bump protobuf from 3.25.5 to 3.25.9 for bug fixes.
+    Bump AWS SDK from 2.31.20 to 2.31.78 for bug fixes.
+    Bump Azure SDK libraries (azure-core 1.57.1, azure-core-http-netty 1.16.8, azure-identity 1.18.7, azure-core-management 1.19.8) for bug fixes.
+    Bump picocli from 4.7.6 to 4.7.7 for bug fixes.
+    Bump jctools from 4.0.5 to 4.0.7 for bug fixes.
+    Bump jettison from 1.5.4 to 1.5.7 for bug fixes.
+    Bump jose4j from 0.9.6 to 0.9.7 for bug fixes.
+    Bump zstd-jni from 1.5.7-25 to 1.5.7-29 for bug fixes.
+    Bump reactor from 2025.0.8 to 2025.0.9 for bug fixes.
+    Bump typesafe config from 1.4.2 to 1.4.10 for bug fixes.
+- Bump commons-codec from 1.17.1 to 1.23.0 for CVE-2026-119078
+
+    Bump wiremock from 2.35.0 to 3.13.2 for CVE-2023-41329
+- Fix possible "Queue full" in Rx2SyncStream
+
 ## 5.26.34
 
 
