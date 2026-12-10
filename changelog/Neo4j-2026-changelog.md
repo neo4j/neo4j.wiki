@@ -8,12 +8,15 @@
 
 ### Cypher
 
+- reject non-ASCII hex digits in unicode escapes
+- [COPS-1114] Bump Shiro to 3.0.2 (#42103)
 - `ALTER CURRENT GRAPH TYPE` now supports `VECTOR` types which are `NOT NULL` an creates the necessary existence constraint.
 - Added the temporal comparison operators `IS BEFORE`, `IS AFTER` and `IS SAME INSTANT` (compare by instant) and `IS SAME REPRESENTATION` (compare by representation), including their `IS NOT` forms.
 - enable tags assigned to users by authorization plugins, which can be used in ABAC rules via the `abac.plugin.user_tags()` function.
 - Introduces coll.hasAnyOf(), coll.hasAllOf() and coll.hasNoneOf() functions.
 - The GenAI plugin introduces 4 new functions; ai.text.decide(), ai.text.classify, ai.text.predicate() and ai.text.score() supported for OpenAI and Typesafe AI providers. A new helper ai.text.decide.providers() procedure is also added.
 - no longer erroneously simplifies `v IN [0, 0.0]` to `v IN []`.
+- Fix CVE-2026-111589
 - Introduces a `coll.zip()` function which returns a list of lists, where the i-th list contains the i-th element from each of the given lists.
 - Use MergeUniqueNode for queries using ON MATCH/CREATE SET n:LABEL
 
@@ -26,6 +29,9 @@
 
 ### Misc
 
+- Bump netty from 4.2.20.Final to 4.2.21.Final to restore the previous glibc requirement of the native transports.
+- Bump commons-codec from 1.22.1 to 1.23.0 for CVE-2026-119078.
+- Fix CVE-2026-89407, CVE-2026-89425, CVE-2026-91776, CVE-2026-91777
 - Fix race condition that allowed semantically equal values, e.g. 1 and 1.0, to be missed by uniqueness constraint checking.
 
 ## 2026.10.1
