@@ -1,4 +1,74 @@
 
+## 2026.12.0
+
+
+### Clustering
+
+- `neo4j-admin database backup` options `--parallel-download` and `--remote-address-resolution` now default to true
+- in-flight cache settings: `db.cluster.raft.log_shipping.buffer.max_bytes` and `db.cluster.raft.log_shipping.buffer.max_entries` are deprecated. The `<prefix>.cluster.raft.in_flight_cache.*` metrics are also deprecated.
+- when taking a backup using `DIFF` mode, only build on the latest artifact if it is part of a backup chain.
+- add the option `--skip-backup-chain-validation` to `neo4j-admin database backup`. It turns off the check that the latest backup is part of a backup chain.
+
+### Cypher
+
+- The parallel runtime now supports `CALL { ... } IN TRANSACTIONS` and
+
+    `CALL { ... } IN CONCURRENT TRANSACTIONS`, including `ON ERROR` handling
+    and `DISJOINT BY`. Updating queries whose writes are all inside such a
+    subquery can run with `CYPHER runtime=parallel`, with inner transactions
+    executed by the parallel runtime's worker threads. Updates outside a
+    transactional subquery are still not supported by the parallel runtime.
+- Introduce the Cypher Debugger, a server-side debugger for Cypher
+
+    queries. A query that runs with the `CYPHER debugSession=attach` option
+    attaches to a debug session. There it can be paused with breakpoints on
+    the operators of its plan, stepped row by row, and inspected through
+    streams of its intermediate rows. Sessions are controlled with the new
+    `debug.*` procedures, `debug.trace` traces a read query in one call, and
+    `CALL debug.help()` returns the user guide. The debugger is off by
+    default and is enabled with the new dynamic setting
+    `server.cypher.debugger.enabled`. In Enterprise Edition the `debug.*`
+    procedures require the new `DEBUG` privilege (`GRANT DEBUG ON DBMS`,
+    Cypher 25). It is part of `ALL DBMS PRIVILEGES`, so roles with that
+    grant, such as `admin`, gain it. The slotted and pipelined runtimes are
+    supported.
+- Secrets can be created, shown, dropped, and used with `LOAD CSV ... WITH SECRET` and in other places, such as the GenAI plugin Cypher 25.
+- Allows the use of the `abac.plugin.user_tags()` function in PBAC rules, in the same circumstances where `abac.native.user_tags()` is allowed:
+
+    - With the `IN` operator to check for list membership
+    - With the `coll.hasAnyOf` function to check for list intersection
+- Allow concatenation of two paths, similarly to String and List concatenation.
+- Add concurrent transactions statistics snapshots to the `SHOW TRANSACTIONS` `currentQueryProgress` column. These statistics are only shown for queries running with `CALL {...} IN CONCURRENT TRANSACTIONS`.
+- Added support for Path Value Construction.
+
+    Introduces manual construction of a path of elements, for example: PATH [node, relationship, node2]
+- add support for `coll.hasAnyOf(abac.native.user_tags(), n.listProperty)` in property-based access control rules.
+- Fix rows returned in the wrong order with sharded property databases in the pipelined runtime, for some queries planned with an OrderedUnion on the right-hand side of an Apply.
+- Fixed incorrect results from `COUNT { }` when a relationship type is repeated in a disjunction (e.g. `[:R|R]`); duplicate types are now counted once. See [GH issue #14041](https://github.com/neo4j/neo4j/issues/14041).
+- [COPS-1114] Bump Shiro to 3.0.2
+- Fixes a bug when a CASE-expression was used as a predicate in a triangular query (when the query gets planned using a triadic selection). See [GH issue #14039](https://github.com/neo4j/neo4j/issues/14039).
+- Adds support for using complex patterns together with SEARCH, both VECTOR and FULLTEXT. With this change you are able to write queries on the form `MATCH (a)-[r1:R1]->(b)-[r2:R]->(c) WHERE c.prop > 5 SEARCH a IN (...)`
+- Fix queries failing in the pipelined runtime with the internal error "Should not reach await until tracking is complete, cancelled or out-of demand", for some queries with unions nested in several levels of subqueries, such as `EXISTS` subqueries over a `UNION`.
+- Address CVE-2026-8484 (remove the jansi dependency)
+- Cypher Shell now displays the license warning from the server when an Enterprise license is not valid or expiring.
+- Introduces the Cypher Annotations framework, allowing queries to be annotated `@annotation(arg1: 'example')`.
+- Fixes a bug where an `IS NOT NULL` predicate in a disjunction can cause a `VerifyBestPlan internal error`. See [GH issue #14030](https://github.com/neo4j/neo4j/issues/14030).
+
+### Kernel
+
+- Added support for registering license keys in Neo4j Enterprise Edition. A license key can be added by an administrator with `CYPHER 25 CALL dbms.license.add($key)`, or by putting a file with the `.license` file extension in the directory configured by `server.directories.licenses` (default:  `$NEO4J_HOME/licenses`).  Registered licenses can be inspected with `dbms.license.status()` and removed with `dbms.license.remove($licenseId)`.
+- Make store segment size a public setting
+
+### Misc
+
+- Update neo4j-java-driver from 6.4.0 to 6.5.0 and neo4j-bolt-connection-bom from 12.2.2 to 12.3.0.
+- Update neo4j-java-driver from 6.3.0 to 6.4.0.
+- Bump jetty from 12.1.15 to 12.1.16.
+- Bump msal4j from 1.26.0 to 1.26.1.
+- Bump sourcecode_3 from 0.4.4 to 0.4.6.
+- Bump magnolia_3 from 1.3.0 to 1.3.24.
+- Bump agrona from 2.7.1 to 2.7.2.
+
 ## 2026.11.0
 
 
